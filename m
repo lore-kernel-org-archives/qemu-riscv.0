@@ -1,82 +1,82 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1C63606A325
-	for <qemu-riscv@archiver.kernel.org>; Sun, 29 Nov 2026 17:11:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5E0606A323
+	for <qemu-riscv@archiver.kernel.org>; Sun, 29 Nov 2026 17:11:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=AOWQ//pu
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=JlVnhxuX
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xXiPe-00011X-4h; Sun, 29 Nov 2026 12:10:06 -0500
+	id 1xXiPd-00010y-K8; Sun, 29 Nov 2026 12:10:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xXiPZ-0000zc-Vg
- for qemu-riscv@nongnu.org; Sun, 29 Nov 2026 12:10:02 -0500
-Received: from mail-yw1-x1134.google.com ([2607:f8b0:4864:20::1134])
+ id 1xXiPX-0000yj-Uh
+ for qemu-riscv@nongnu.org; Sun, 29 Nov 2026 12:10:00 -0500
+Received: from mail-yw1-x112d.google.com ([2607:f8b0:4864:20::112d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xXiPU-0005ZO-C9
- for qemu-riscv@nongnu.org; Sun, 29 Nov 2026 12:10:00 -0500
-Received: by mail-yw1-x1134.google.com with SMTP id
- 00721157ae682-8b4d26094beso79411307b3.1
- for <qemu-riscv@nongnu.org>; Sun, 29 Nov 2026 09:09:55 -0800 (PST)
+ id 1xXiPV-0005e7-BY
+ for qemu-riscv@nongnu.org; Sun, 29 Nov 2026 12:09:59 -0500
+Received: by mail-yw1-x112d.google.com with SMTP id
+ 00721157ae682-8b4cd576f2aso68470877b3.0
+ for <qemu-riscv@nongnu.org>; Sun, 29 Nov 2026 09:09:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1795972195; x=1796576995; darn=nongnu.org;
+ d=tenstorrent.com; s=google; t=1795972196; x=1796576996; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=d7xQzn4Jf2V4KUwzltZSGilgUKyTPB3O9z50rO+WoIM=;
- b=AOWQ//puWxarzvxgkxrzagfGaOj4IpKRb2UhPDlAJlS28VL1Fy6PXaNRuEBIOduI4A
- lvgv5nWTgc43hOWh1fcI9aQlyXv4zE4GKiwotaOUrqXxRAbbMjQudP6JsrQpm7Q7JQg5
- c+mIPYCLTmAP7TbhCQKbc7BLp/rgq/I2BAwjYXPjA0yi2IOwrIs7JICkL4bItHB8Tx4s
- HzACdP/6ADhjYeDMBbZzTXMOGHvKkjjLgwNMPUt+dsmkWJGADW3jXKltE/hwANW+PN/F
- RCYKqC7SWeRAvI6T4dBNZhVzuXPf62FhR5mTHW2VpJb99Xjd85awvr5ANLPQN7Iy0DuZ
- gdaQ==
+ bh=vyF3/kzV3O1q7jjDD58BkdnbYUlXeLTew5EMFvL29Yc=;
+ b=JlVnhxuXoEHBiWTfeoXhhgkVKZooxKOw1rh3yOcXrXf/lb6Wv9JPVfH2kVaq+tCWyN
+ jcY4LFG08q1cdmQL9JmrFPPgXTMKEeKur5iMOGV8RjKXarbHDFwY/yqOTslmR4K111CC
+ qLiq5cmN3td7Aa3QVjkzjhEQY5MQ0UoaVjq7+ZAKgUUIU7e1INYuNXncQWhXx1+DesJx
+ XiCaqJUVwhkSEsAXeKwUhZMuQNTtuYsqnKXewzzzMVcWd82NQsf7H20IrroMj9mh7SKp
+ OqDZPt5KbBVga5HFmTsB1s90ck8wTovcdYTmevtkatOvOP0YWZYnQ6bQrEnA9+HltCAn
+ 0fQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795972195; x=1796576995;
+ d=1e100.net; s=20260707; t=1795972196; x=1796576996;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=d7xQzn4Jf2V4KUwzltZSGilgUKyTPB3O9z50rO+WoIM=;
- b=0z7QE4iARfktf2O38KogW4eboXXE0LYkY+yFF9dEV0y8+JeLB0pw60FxArT2atsuuo
- t4VAVwkL5DeCel50gh840BO+N+LO6cfomj2nZZapALoyxoR0vRP59peBvN8M2tch2ydo
- I8BDEBVnND3s567SYzXnw6m/y+u8BVpmzrV1qD4Q3mYFl9xVWG5ljSaS7+pAUV5GUXus
- 8GsZCLIgStpqIpnRepgmk0y+IN+98t88M0lDioqXbQRE0w1OJcV2Pa1R+oVe4Ltolfwi
- 5xvT9IhyKDe7YYLklYneTVNmJeP91v8ti4Zf/n38pIXVXrNbpa3oW3n1nfJnlEF7WQVQ
- lu9Q==
+ bh=vyF3/kzV3O1q7jjDD58BkdnbYUlXeLTew5EMFvL29Yc=;
+ b=QfDunl/AIU8++qbm5G1frTklosj012Odsa8Z0j4bVKdcixL3yY2hRbZgwHkQInBq0J
+ /lITTTgxkKh6VQoI2JSVjPtndJlmS69cTw1AelomQKo+as06Pn5g1o/Mh61dwKcy3EUs
+ ntOrUXADunlRnO1gjj6Ttnt58PQELKlS6O3kzvCfpkWD63kH9FjMA/uYp3kNO68bn4oz
+ stZOskVjkPK93RYbRvimG3pcGmB2hIyV4MdBNYTjceEJrA2wZ8C+jcbBlEr5U5ukJ2H2
+ s6dXojEEtyykx2buFObY2xcBj9YmolW1Nkr9ieBcRKCzc4Qlv3vHcsKt+zotwQD9dZ4o
+ JD0Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErFt9gjeautT8taFfstJjhSsNJEf5DCxHF6S9NNwcuscojJVeaz8j35VxVhFr+VIK20RPzRZxUCvrsqS@nongnu.org
-X-Gm-Message-State: APuU4Z/Hjr7r56zjBoejVaUiO1W1907O+oa0x20KpEEchdMwI4IO0L3h
- rDeiX+H7/4gGY6D7tcWS8f7YzS41/j/XHOIX9Z8XIUTs9qep9ysYpmjCALYgC2XN9Y4=
-X-Gm-Gg: AZFdTZd0PpY4i/Ettd/uQ5AUOLM15LY/SkD8JcgOilRiCGu25S4uN+dsvDllTcF+q1t
- krDUzzhWo8763Ntl4Pm04t7Yx9q4I4WOs/8HXTRMnEKp262G9VngfA1Hy2gm+goJWfuci/ZFEaa
- GuJqfoljfYKpyoHtR3CVkXVfE3gZzBeGWbiTsnNKrHNUNxqP/aJYkGEuXcdgGCSsqYiLgh0bteJ
- dTEmdutWwXpvWXlHVS1fnNHAbuuZLGDunOs3QworU0c/sTEpq1QQCdwsv9xjZ54FMrRU4pZ8yM2
- IZVOfcvvzPryByWIloBA2i/wHJny3kH/aL42XGQBj79ovxJnM3nV80LgRH4If5F4MpXW3fP2jDa
- jRXCzoSk0uDlWA6v+bzAQsKPnQQiH0BxsJ6ZtmlijM8R8BmmysSUKsBpEHzvHBTzcoBB8hdN44W
- HRqcprRI8vuKatwM3FG3qW1B8riDXG1/3NNE27a9YCR7hvU7MOZk+H+ZlZGu3ZyQTqCmn/MnK7O
- 68DmQklRTjJe6z5+4jjMEdMUBe5PfsL6cVZPGXOH4ycJRkDLB5PgUJJ214J7wKiYmG9DkSw4DrH
- JMASQGw1FrjTfCOE4MHq5CIKWDYaAiFWLlHMHkhqaKQXquI7lglqotiCFS9HfThvHoXuypm2Mhi
- BcROg230H
-X-Received: by 2002:a05:690c:3703:b0:8b4:cba5:fd6d with SMTP id
- 00721157ae682-8b520556149mr119163257b3.66.1795972194906; 
- Sun, 29 Nov 2026 09:09:54 -0800 (PST)
+ AL+hErG2bsynFBVVB74dlf8aSCM3YvoQuigLu1VqZHtT6xbMofcuL/wCbrlHDHhiwPSLRajaEA0CEp8NKY1i@nongnu.org
+X-Gm-Message-State: APuU4Z9Ls/ZweJ/rmD9JhTC96zwQorTAuUDzbZKxSlgHhHUUHtCoj2yN
+ PmV4V1HHYKZdA8rOWuXwi4s59Ok4m5c+T0DY0WcNiAQnUy4nDDiDnvook24Vcl62GWk=
+X-Gm-Gg: AZFdTZckptWgtrdLG2uti5Mfv0v2ch1StyQ/OXnndHi5kcqs+ZSeA7xuTHNDgP1HyWQ
+ CxxDlGsRyCRIYVwaEZO8vgXT26qBqzJOz6cRuwCRTzr9yZb6fMrD5G2W14Zo8cfvGwCzwM86CLt
+ h/zPDomuOiSFmeLbSr4xEeCiIxoICud4cCm7d5s/iJZUHKu37lFnmM21QOiCYFSIA6Qta0XfzTY
+ YEnTRCGxqvUSUsbPvitei4HcLRfRZPi3Cio1JPIFz7pPNGwRnycNjuiZa6njJMdPd5ml81pVEmg
+ KiCQW0Me8KQNfhtJgWS31Cd/hZYL7RpGTPNHWoXsS+WLl2puAKOEb2U8lUNvKQqafj0t+MKS24I
+ V1eSUGShQ7Mz7xjNg8Kpmd8fvKjr31CWE3CwQCK8HhXxmIN9RabbqKcnLONbCSkW+dCIOGGUKpe
+ OpwC0Ca5ducwcxciP0LU2kOWXfO0+JeWvFc1OLKi7SP4Sv/BGNutty/a06VQrqpTHPndWgMx3JH
+ zIMhbRbKBw+bQkF74FVgEnzJKy2PEcaw/6R/Lw7dQhHyT5M7+H+wiZimBL7Frp0T1NxsGjOb+4T
+ VebPiamd825iatIhpcPp6Ucq5tG3wBElSXAkjEfTGy/1hNDNPyR3nc5mJnzgybV7z96lQuN4xv/
+ 6x3i2AvB6
+X-Received: by 2002:a05:690c:e21b:10b0:8b5:942b:1995 with SMTP id
+ 00721157ae682-8b5942b24c4mr23613747b3.45.1795972196054; 
+ Sun, 29 Nov 2026 09:09:56 -0800 (PST)
 Received: from [192.168.2.129] ([2600:1700:220:59e0:c9dd:5601:d0c8:5eb6])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b52028d160sm120348927b3.10.2026.11.29.09.09.54
+ 00721157ae682-8b52028d160sm120348927b3.10.2026.11.29.09.09.55
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 09:09:54 -0800 (PST)
+ Sun, 29 Nov 2026 09:09:55 -0800 (PST)
 From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Date: Sun, 29 Nov 2026 11:09:20 -0600
-Subject: [PATCH v2 1/9] target/riscv: Add Spacemit X100 CPU type
+Date: Sun, 29 Nov 2026 11:09:21 -0600
+Subject: [PATCH v2 2/9] hw/ufs: Add Spacemit K3 UFS controller
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-spacemit_k3-v2-1-462c078463e9@oss.tenstorrent.com>
+Message-Id: <20261129-spacemit_k3-v2-2-462c078463e9@oss.tenstorrent.com>
 References: <20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com>
 In-Reply-To: <20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com>
 To: qemu-devel@nongnu.org
@@ -93,14 +93,14 @@ Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, mps@arvanta.net, 
  tgamblin@baylibre.com, w1355457260@gmail.com
 X-Mailer: b4 0.15.1
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1134;
- envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x1134.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112d;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x112d.google.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
 X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -112,206 +112,56 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Adds a CPU definition for the X100 cores present in the Spacemit K3 SoC.
-The CPU definition is based on information from datasheet[1] and Linux
-device tree. The custom CSRs are based on what the Spacemit K3 bootrom,
-U-Boot SPL and OpenSBI write to during the boot process.
-
-[1] https://github.com/spacemit-com/docs-chip/tree/main/en/key_stone/k3
+Implement a UFS controller for Spacemit K3 that is built on top of the
+existing sysbus-ufs controller. The K3 has a standard UFS controller
+with a vendor region with PHY registers overlayed at 0x1b00 within the
+sysbus-ufs device's standard register region.
 
 Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 ---
- MAINTAINERS                     |  6 +++
- target/riscv/cpu-qom.h          |  1 +
- target/riscv/cpu.c              | 88 +++++++++++++++++++++++++++++++++++++++++
- target/riscv/cpu_vendorid.h     |  4 ++
- target/riscv/tcg/csr.h          |  3 ++
- target/riscv/tcg/meson.build    |  1 +
- target/riscv/tcg/spacemit_csr.c | 82 ++++++++++++++++++++++++++++++++++++++
- 7 files changed, 185 insertions(+)
+ MAINTAINERS              |   1 +
+ hw/ufs/meson.build       |   1 +
+ hw/ufs/spacemit_k3_ufs.c | 109 +++++++++++++++++++++++++++++++++++++++++++++++
+ hw/ufs/spacemit_k3_ufs.h |  27 ++++++++++++
+ hw/ufs/trace-events      |   4 ++
+ 5 files changed, 142 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 40bf63651c..a9dbb39815 100644
+index a9dbb39815..89e40885a0 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -1854,6 +1854,12 @@ F: hw/*/*sifive*.c
- F: include/hw/*/*sifive*.h
- F: tests/functional/riscv64/test_sifive_u.py
+@@ -1858,6 +1858,7 @@ Spacemit Machines
+ M: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+ L: qemu-riscv@nongnu.org
+ S: Supported
++F: hw/ufs/spacemit_*.c
+ F: target/riscv/tcg/spacemit_csr.c
  
-+Spacemit Machines
-+M: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-+L: qemu-riscv@nongnu.org
-+S: Supported
-+F: target/riscv/tcg/spacemit_csr.c
-+
  Tenstorrent Machines
- M: Joel Stanley <joel@jms.id.au>
- M: Nicholas Piggin <npiggin@gmail.com>
-diff --git a/target/riscv/cpu-qom.h b/target/riscv/cpu-qom.h
-index 61234842e3..d88a56f514 100644
---- a/target/riscv/cpu-qom.h
-+++ b/target/riscv/cpu-qom.h
-@@ -56,6 +56,7 @@
- #define TYPE_RISCV_CPU_THEAD_C908       RISCV_CPU_TYPE_NAME("thead-c908")
- #define TYPE_RISCV_CPU_THEAD_C908V      RISCV_CPU_TYPE_NAME("thead-c908v")
- #define TYPE_RISCV_CPU_VEYRON_V1        RISCV_CPU_TYPE_NAME("veyron-v1")
-+#define TYPE_RISCV_CPU_SPACEMIT_X100    RISCV_CPU_TYPE_NAME("spacemit-x100")
- #define TYPE_RISCV_CPU_TT_ASCALON       RISCV_CPU_TYPE_NAME("tt-ascalon")
- #define TYPE_RISCV_CPU_XIANGSHAN_NANHU  RISCV_CPU_TYPE_NAME("xiangshan-nanhu")
- #define TYPE_RISCV_CPU_XIANGSHAN_KMH    RISCV_CPU_TYPE_NAME("xiangshan-kunminghu")
-diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
-index 15c27f4ce4..03a44452d4 100644
---- a/target/riscv/cpu.c
-+++ b/target/riscv/cpu.c
-@@ -3616,6 +3616,94 @@ static const TypeInfo riscv_cpu_type_infos[] = {
-         .misa_mxl_max = MXL_RV64,
-     ),
- 
-+    DEFINE_RISCV_CPU(TYPE_RISCV_CPU_SPACEMIT_X100, TYPE_RISCV_VENDOR_CPU,
-+        .misa_mxl_max = MXL_RV64,
-+        .misa_ext = RVG | RVB | RVC | RVS | RVU | RVH | RVV,
-+        .priv_spec = PRIV_VERSION_1_13_0,
-+        .vext_spec = VEXT_VERSION_1_00_0,
-+#if !defined(CONFIG_USER_ONLY)
-+        .cfg.pmp_granularity = 1 << 12,
-+        /*
-+         * QEMU doesn't allow setting this yet
-+         * .cfg.pmp_addr_bits = 38,
-+         */
-+        .custom_csrs = spacemit_csr_list,
-+        .num_triggers = 4,
-+        .cfg.ext_sdtrig = true,
-+#endif
-+
-+        /* ISA extensions */
-+        .cfg.mmu = true,
-+        .cfg.vlenb = 256 >> 3,
-+        .cfg.elen = 64,
-+        .cfg.pmp = true,
-+        .cfg.pmp_regions = 16,
-+        .cfg.cbom_blocksize = 64,
-+        .cfg.cbop_blocksize = 64,
-+        .cfg.cboz_blocksize = 64,
-+        .cfg.ext_zic64b = true,
-+        .cfg.ext_zicbom = true,
-+        .cfg.ext_zicbop = true,
-+        .cfg.ext_zicboz = true,
-+        .cfg.ext_zicntr = true,
-+        .cfg.ext_zicond = true,
-+        .cfg.ext_zicsr = true,
-+        .cfg.ext_zifencei = true,
-+        .cfg.ext_zihintntl = true,
-+        .cfg.ext_zihintpause = true,
-+        .cfg.ext_zihpm = true,
-+        .cfg.ext_zimop = true,
-+        .cfg.ext_zawrs = true,
-+        .cfg.ext_zfa = true,
-+        .cfg.ext_zfbfmin = true,
-+        .cfg.ext_zfh = true,
-+        .cfg.ext_zfhmin = true,
-+        .cfg.ext_zcb = true,
-+        .cfg.ext_zcmop = true,
-+        .cfg.ext_zba = true,
-+        .cfg.ext_zbb = true,
-+        .cfg.ext_zbc = true,
-+        .cfg.ext_zbs = true,
-+        .cfg.ext_zkt = true,
-+        .cfg.ext_zvbb = true,
-+        .cfg.ext_zvbc = true,
-+        .cfg.ext_zvfbfmin = true,
-+        .cfg.ext_zvfbfwma = true,
-+        .cfg.ext_zvfh = true,
-+        .cfg.ext_zvfhmin = true,
-+        .cfg.ext_zvkb = true,
-+        .cfg.ext_zvkg = true,
-+        .cfg.ext_zvkn = true,
-+        .cfg.ext_zvknc = true,
-+        .cfg.ext_zvkned = true,
-+        .cfg.ext_zvkng = true,
-+        .cfg.ext_zvknha = true,
-+        .cfg.ext_zvknhb = true,
-+        .cfg.ext_zvks = true,
-+        .cfg.ext_zvksc = true,
-+        .cfg.ext_zvksed = true,
-+        .cfg.ext_zvksg = true,
-+        .cfg.ext_zvksh = true,
-+        .cfg.ext_zvkt = true,
-+        .cfg.ext_smaia = true,
-+        .cfg.ext_smcntrpmf = true,
-+        .cfg.ext_smstateen = true,
-+        .cfg.ext_ssaia = true,
-+        .cfg.ext_sscofpmf = true,
-+        .cfg.ext_sstc = true,
-+        .cfg.ext_svinval = true,
-+        .cfg.ext_svnapot = true,
-+        .cfg.ext_svpbmt = true,
-+
-+        .cfg.mvendorid = SPACEMIT_VENDOR_ID,
-+        .cfg.marchid = SPACEMIT_X100_MARCHID,
-+        .cfg.mimpid = SPACEMIT_X100_MIMPID,
-+
-+        .cfg.pmu_mask = MAKE_64BIT_MASK(3, 16),
-+
-+        .cfg.max_satp_mode = VM_1_10_SV39,
-+    ),
-+
-     DEFINE_RISCV_CPU(TYPE_RISCV_CPU_THEAD_C906, TYPE_RISCV_VENDOR_CPU,
-         .misa_mxl_max = MXL_RV64,
-         .misa_ext = RVG | RVC | RVS | RVU,
-diff --git a/target/riscv/cpu_vendorid.h b/target/riscv/cpu_vendorid.h
-index 751a13aace..885604604d 100644
---- a/target/riscv/cpu_vendorid.h
-+++ b/target/riscv/cpu_vendorid.h
-@@ -10,4 +10,8 @@
- 
- #define TENSTORRENT_VENDOR_ID   0x7a1
- 
-+#define SPACEMIT_VENDOR_ID      0x710
-+#define SPACEMIT_X100_MARCHID   0x8000000058000002
-+#define SPACEMIT_X100_MIMPID    0x33d8a600
-+
- #endif /*  TARGET_RISCV_CPU_VENDORID_H */
-diff --git a/target/riscv/tcg/csr.h b/target/riscv/tcg/csr.h
-index 53ba3b4a4d..e2515a9e4c 100644
---- a/target/riscv/tcg/csr.h
-+++ b/target/riscv/tcg/csr.h
-@@ -81,6 +81,9 @@ bool riscv_csr_is_vpu(int csrno);
- void riscv_get_csr_ops(int csrno, riscv_csr_operations *ops);
- void riscv_set_csr_ops(int csrno, const riscv_csr_operations *ops);
- 
-+/* In spacemit_csr.c */
-+extern const RISCVCSR spacemit_csr_list[];
-+
- /* In th_csr.c */
- extern const RISCVCSR th_csr_list[];
- 
-diff --git a/target/riscv/tcg/meson.build b/target/riscv/tcg/meson.build
-index 86805b30cb..3d7fc5fcc7 100644
---- a/target/riscv/tcg/meson.build
-+++ b/target/riscv/tcg/meson.build
-@@ -24,6 +24,7 @@ riscv_system_ss.add(files(
-   'mips_csr.c',
-   'pmp.c',
-   'pmu.c',
-+  'spacemit_csr.c',
-   'th_csr.c',
- ))
- 
-diff --git a/target/riscv/tcg/spacemit_csr.c b/target/riscv/tcg/spacemit_csr.c
+diff --git a/hw/ufs/meson.build b/hw/ufs/meson.build
+index a84627b96a..a8ba27fe16 100644
+--- a/hw/ufs/meson.build
++++ b/hw/ufs/meson.build
+@@ -1,3 +1,4 @@
+ system_ss.add(when: 'CONFIG_UFS', if_true: files('ufs.c', 'lu.c'))
+ system_ss.add(when: 'CONFIG_UFS_PCI', if_true: files('ufs-pci.c'))
+ system_ss.add(when: 'CONFIG_UFS_SYSBUS', if_true: files('ufs-sysbus.c'))
++system_ss.add(when: 'CONFIG_SPACEMIT', if_true: files('spacemit_k3_ufs.c'))
+diff --git a/hw/ufs/spacemit_k3_ufs.c b/hw/ufs/spacemit_k3_ufs.c
 new file mode 100644
-index 0000000000..8f7a9b9418
+index 0000000000..03a631e45f
 --- /dev/null
-+++ b/target/riscv/tcg/spacemit_csr.c
-@@ -0,0 +1,82 @@
++++ b/hw/ufs/spacemit_k3_ufs.c
+@@ -0,0 +1,109 @@
 +/*
-+ * Spacemit X100 CSRs
++ * Spacemit K3 UFS Controller
 + *
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + *
@@ -319,79 +169,151 @@ index 0000000000..8f7a9b9418
 + */
 +
 +#include "qemu/osdep.h"
-+#include "cpu.h"
-+#include "cpu_vendorid.h"
-+#include "csr.h"
++#include "hw/core/sysbus.h"
++#include "qom/object.h"
++#include "qemu/module.h"
++#include "hw/ufs/spacemit_k3_ufs.h"
++#include "system/memory.h"
++#include "trace.h"
 +
-+#define CSR_SPACEMIT_TCMCFG   0x5db
-+#define CSR_SPACEMIT_MSETUP   0x7c0
-+#define CSR_SPACEMIT_MHCR     0x7c1
-+#define CSR_SPACEMIT_MHCOR    0x7c2
-+#define CSR_SPACEMIT_PMACFG0  0x7de
-+#define CSR_SPACEMIT_PMAADDR8 0x7e8
-+#define CSR_SPACEMIT_ML2SETUP 0x7f0
-+#define CSR_SPACEMIT_ML2HINT  0x7f7
-+#define CSR_SPACEMIT_MVMD1    0xbf9
++#define K3_UFS_VENDOR_BASE 0x1b00
++#define K3_UFS_VENDOR_SIZE 0x500
 +
-+static RISCVException read_zero(CPURISCVState *env, int csrno,
-+                                target_ulong *val)
++#define K3_UFS_TOTAL_SIZE 0x2000
++
++#define K3_UFS_MPHY_PU_PLL_LOCK BIT(31)
++
++#define K3_UFS_MPHY_PU_CTRL 0x4
++
++static uint64_t spacemit_k3_ufs_vendor_read(void *opaque, hwaddr addr,
++                                              unsigned size)
 +{
-+    *val = 0;
++    uint32_t ret = 0;
 +
-+    return RISCV_EXCP_NONE;
-+}
-+
-+static RISCVException write_none(CPURISCVState *env, int csrno,
-+                                 target_ulong val, uintptr_t ra)
-+{
-+    return RISCV_EXCP_NONE;
-+}
-+
-+static RISCVException any_x100(CPURISCVState *env, int csrno)
-+{
-+    if (env_archcpu(env)->cfg.mimpid != SPACEMIT_X100_MIMPID ||
-+      env_archcpu(env)->cfg.marchid != SPACEMIT_X100_MARCHID) {
-+        return RISCV_EXCP_ILLEGAL_INST;
++    switch (addr) {
++    case K3_UFS_MPHY_PU_CTRL:
++        ret = K3_UFS_MPHY_PU_PLL_LOCK;
++        break;
 +    }
 +
-+    return RISCV_EXCP_NONE;
++    trace_spacemit_k3_ufs_vendor_read(addr, size, ret);
++    return ret;
 +}
 +
-+static bool test_spacemit_mvendorid(RISCVCPU *cpu)
++static void spacemit_k3_ufs_vendor_write(void *opaque, hwaddr addr,
++                                           uint64_t value, unsigned size)
 +{
-+    return cpu->cfg.mvendorid == SPACEMIT_VENDOR_ID;
++    trace_spacemit_k3_ufs_vendor_write(addr, size, value);
 +}
 +
-+const RISCVCSR spacemit_csr_list[] = {
-+    { .csrno = CSR_SPACEMIT_TCMCFG,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "tcmcfg", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_MSETUP,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "msetup", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_MHCR,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "mhcr", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_MHCOR,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "mhcor", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_PMACFG0,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "pmacfg0", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_PMAADDR8,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "pmaaddr8", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_ML2SETUP,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "ml2setup", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_ML2HINT,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "ml2hint", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_MVMD1,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "mvmd1", any_x100, read_zero, write_none } },
-+    { }
++static const MemoryRegionOps spacemit_k3_ufs_vendor_ops = {
++    .read = spacemit_k3_ufs_vendor_read,
++    .write = spacemit_k3_ufs_vendor_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .impl = {
++            .min_access_size = 4,
++            .max_access_size = 4,
++        },
 +};
++
++static void spacemit_k3_ufs_realize(DeviceState *dev, Error **errp)
++{
++    SpacemitK3UFSState *s = SPACEMIT_K3_UFS(dev);
++    SysBusDevice *sbd = SYS_BUS_DEVICE(dev);
++    SysBusDevice *ufs_sbd = SYS_BUS_DEVICE(&s->ufs);
++
++    memory_region_init(&s->container, OBJECT(s), "k3.ufs",
++                       K3_UFS_VENDOR_BASE + K3_UFS_VENDOR_SIZE);
++    sysbus_init_mmio(sbd, &s->container);
++
++    sysbus_realize(ufs_sbd, errp);
++    memory_region_add_subregion(&s->container, 0,
++                                sysbus_mmio_get_region(ufs_sbd, 0));
++
++    sysbus_pass_irq(sbd, ufs_sbd);
++    s->bus = BUS(&s->ufs.ufs.bus);
++
++    memory_region_init_io(
++        &s->vendor_mem, OBJECT(s), &spacemit_k3_ufs_vendor_ops, s,
++        "k3.ufs.vendor", K3_UFS_VENDOR_SIZE);
++    memory_region_add_subregion_overlap(&s->container, K3_UFS_VENDOR_BASE,
++                                &s->vendor_mem, 1);
++}
++
++static void spacemit_k3_ufs_instance_init(Object *obj)
++{
++
++    SpacemitK3UFSState *s = SPACEMIT_K3_UFS(obj);
++
++    object_initialize_child(obj, "ufs", &s->ufs, TYPE_SYSBUS_UFS);
++}
++
++static void spacemit_k3_ufs_class_init(ObjectClass *oc, const void *data)
++{
++    DeviceClass *dc = DEVICE_CLASS(oc);
++
++    dc->realize = spacemit_k3_ufs_realize;
++}
++
++static const TypeInfo spacemit_k3_ufs_info = {
++    .name = TYPE_SPACEMIT_K3_UFS,
++    .parent = TYPE_SYS_BUS_DEVICE,
++    .instance_size = sizeof(SpacemitK3UFSState),
++    .instance_init = spacemit_k3_ufs_instance_init,
++    .class_init = spacemit_k3_ufs_class_init,
++};
++
++static void spacemit_k3_ufs_register_types(void)
++{
++    type_register_static(&spacemit_k3_ufs_info);
++}
++
++type_init(spacemit_k3_ufs_register_types)
+diff --git a/hw/ufs/spacemit_k3_ufs.h b/hw/ufs/spacemit_k3_ufs.h
+new file mode 100644
+index 0000000000..68b9c13323
+--- /dev/null
++++ b/hw/ufs/spacemit_k3_ufs.h
+@@ -0,0 +1,27 @@
++/*
++ * Spacemit K3 UFS Controller
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ *
++ * Copyright 2026 Anirudh Srinivasan
++ */
++
++#ifndef HW_UFS_SPACEMIT_K3_UFS_H
++#define HW_UFS_SPACEMIT_K3_UFS_H
++
++#include "hw/core/sysbus.h"
++#include "hw/ufs/ufs-sysbus.h"
++#include "qom/object.h"
++
++#define TYPE_SPACEMIT_K3_UFS "spacemit.k3.ufs"
++OBJECT_DECLARE_SIMPLE_TYPE(SpacemitK3UFSState, SPACEMIT_K3_UFS)
++
++struct SpacemitK3UFSState {
++    SysBusDevice parent_obj;
++    SysbusUfsState ufs;
++    MemoryRegion container;  /* Main MMIO container */
++    MemoryRegion vendor_mem; /* Vendor regs (0x1b00 onwards) */
++    BusState *bus;
++};
++
++#endif
+diff --git a/hw/ufs/trace-events b/hw/ufs/trace-events
+index 17acbebd30..81bd9b517f 100644
+--- a/hw/ufs/trace-events
++++ b/hw/ufs/trace-events
+@@ -61,3 +61,7 @@ ufs_err_mcq_delete_cq_sq_not_deleted(uint8_t sqid, uint8_t cqid) "mcq sq %"PRIu8
+ # HID (Host Initiated Defragmentation)
+ ufs_hid_defrag_operation(uint8_t op, uint8_t state) "HID defrag operation 0x%"PRIx8", new state 0x%"PRIx8""
+ ufs_hid_defrag_progress(uint32_t remaining, uint8_t progress) "HID defrag remaining %"PRIu32", progress %"PRIu8"%%"
++
++# spacemit_k3_ufs.c
++spacemit_k3_ufs_vendor_read(uint64_t offset, uint32_t size, uint64_t data) "offset 0x%" PRIx64 " size %u: data 0x%" PRIx64
++spacemit_k3_ufs_vendor_write(uint64_t offset, uint32_t size, uint64_t data) "offset 0x%" PRIx64 " size %u: data 0x%" PRIx64
 
 -- 
 2.43.0
