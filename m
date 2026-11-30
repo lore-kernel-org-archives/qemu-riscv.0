@@ -1,108 +1,146 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FACD606A31C
-	for <qemu-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 13:58:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25DBA606A31C
+	for <qemu-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 16:11:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CAIEsT/e
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ExYGMa8n;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hI5Lz+Ct
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xY1to-0002tE-Uu; Mon, 30 Nov 2026 08:58:32 -0500
+	id 1xY3yK-0004rt-KY; Mon, 30 Nov 2026 11:11:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jeuk20.kim@gmail.com>)
- id 1xXvfT-00020q-Hw
- for qemu-riscv@nongnu.org; Mon, 30 Nov 2026 02:19:20 -0500
-Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <jeuk20.kim@gmail.com>)
- id 1xXvfR-0005Fh-C0
- for qemu-riscv@nongnu.org; Mon, 30 Nov 2026 02:19:19 -0500
-Received: by mail-dy1-x132b.google.com with SMTP id
- 5a478bee46e88-3282db206d3so1562091eec.0
- for <qemu-riscv@nongnu.org>; Sun, 29 Nov 2026 23:19:15 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xY3yE-0004ot-FD
+ for qemu-riscv@nongnu.org; Mon, 30 Nov 2026 11:11:17 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xY3yA-0006dH-1X
+ for qemu-riscv@nongnu.org; Mon, 30 Nov 2026 11:11:13 -0500
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6AUFjvLk3449402
+ for <qemu-riscv@nongnu.org>; Mon, 30 Nov 2026 16:11:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ CaaNw/+/GiMfM0ftH3rGUwTGaTF8nTqqySjNXVzNwYw=; b=ExYGMa8nyFdi0Sr/
+ D6Ao+0HDwWcpQJsIWU2REfrGylrzTHW3uuJHNFm1JwV1vKmjs/XOtwcuzSdqlj1t
+ wzzNq+6gSZQb4KKUESlhmc5XYUaDeG9Z3jqNR7z1eq6tJcDsCh4C3hOYTA09SfiN
+ 4dBZpW7dUtjqJ18Oc5AOkWVVigUNv5yeA/qc7nzUc+ScfmEV5lsKC1t7LuzzXqzx
+ ToWmv8KIO4ZnNYWwOnue2o0RwaQZWu3hWXJf/PEfJkfswdvq8z6IfuK+LOMJHJbv
+ nrYs8i9aoj8JHt9HX26qCnuOHFcKZ7lN7O2jXRd98q9HWDsPbECN8j5DFkBu6Djf
+ IEuPDw==
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com
+ [209.85.128.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j98ud90f4-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-riscv@nongnu.org>; Mon, 30 Nov 2026 16:11:04 +0000 (GMT)
+Received: by mail-yw1-f199.google.com with SMTP id
+ 00721157ae682-8b51464f007so129042327b3.0
+ for <qemu-riscv@nongnu.org>; Mon, 30 Nov 2026 08:11:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796023154; x=1796627954; darn=nongnu.org;
- h=message-id:date:references:in-reply-to:cc:to:from:subject
- :content-transfer-encoding:content-type:mime-version:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=ufDt1yml8sMjjX2HfG2Wfh0D/D6vKscEKKOoGvhQq5I=;
- b=CAIEsT/eYzTtSB+IzOnXz4OQI0ebtQtBLtd/sXcaKEy5BlTvOk5I0alao31G7b8fR3
- QyiQYF3EBK42nWNZ9NybOYaXLEXvgIfRRJi60ZMxWpiaj9XP0G0fk4yk0t/ZVkH+cbNa
- KHaHWhsWiqKsnogZWqXBdSVHz49gpGPDyc9Q8yGSWrWT294zvc72ovgGmv2iccmQcEMm
- 9YEC1qjgS7TNSuwhZE8tUXrZQu7QknjTZSr+VPxBqxlG176KYvdEgsrvAKKa6rjr5r1W
- vexv2NWDzbuLCjqjloqPO8zkSUSlp0utsYfDhm89nAjdnb1Xj1FnQ8qoVNRkisCMIJkX
- 6jqA==
+ d=oss.qualcomm.com; s=google; t=1796055063; x=1796659863; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from:references
+ :cc:to:content-language:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=CaaNw/+/GiMfM0ftH3rGUwTGaTF8nTqqySjNXVzNwYw=;
+ b=hI5Lz+Ctb0kPJD3uQvWFFBcWjBOeL3+fw5tGnBHooC7tlmdSaoBiHvKi+zIl7Qs2Hz
+ mgfYhskEmNfaEDwNvBy4mCP7+yeVILn4sMYxU2TtJz/S1nx4ePjVgbdRsww+wRUYRNaa
+ XetHkZdTL6svB9GkjPtAEsmC+NFcv33Yannxtku1xpWnPKk3Le33OldUKfmZ6MLGTHWk
+ UMjmF036Vu51A1EhxBbitaapqTbJu1CL6QBc5X4ma2A1S3ztfqvSEAX2TPd0EadvOcLy
+ tDcp1l6fjK/k145W5MkfuMEnE7DAFJ/QtgMOFMJcR7yih65cib6GtXWWx9wnmoGHpGEU
+ g2iQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796023154; x=1796627954;
- h=message-id:date:references:in-reply-to:cc:to:from:subject
- :content-transfer-encoding:content-type:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=ufDt1yml8sMjjX2HfG2Wfh0D/D6vKscEKKOoGvhQq5I=;
- b=kv2WTgveDYtusX7pnL6tZg5zwG858QyR5B/s2RGxtGqTf3o9F/UcGxnEUsbpwMqh9S
- gO4m4rVwLNhStlR5epAFqndEyosqgnzA3UklTODHo+tzmupWeJoR5al2VIjXnGRsUGdU
- 66cqWhnsyNld2T+CxaG5OLaoMkBr6PUnTce9KYV3Xz3oD0buycE/9j2aR6BJufhC230w
- 063jQAIpz/KVTxczn1GGP7bjPorgPFIef0gFAEQwQRNZ5tALwcGbjT/1b5z2hd1/sMtu
- MAeGuXFgk+NWqQhUJyP79SL4TUkK0O9IGu/niBYaHFqng9gpf7kuAImV+OSw32NwH/MV
- iO7w==
-X-Forwarded-Encrypted: i=1;
- AL+hErFdgZe5TlBswA4PtWqqGtG6ObiDg1PYzzjqBLwvuWd9bgn8DAQFN12NNWF2T9x3d8+rmAOmpZ6V/E8b@nongnu.org
-X-Gm-Message-State: APuU4Z9rRP4u+sbB5FaEKclzl7ZV4BA7b76InayM5RI5fBUADGeGa0we
- izt/aepE0iz3mhFwSgZojyl6ndTlcLtTHBK+9jn0sICRLXyRMzLA96KE
-X-Gm-Gg: AZFdTZcv55WpxwNwBEXtJUqR7SMzz8uiXOCU11xdxCO643qZmQqAkv0H3gg3vIChgt6
- h8D3JiKKslV0w9CeHNDQJ4d1UPLvl44+5MnRz0I3fgrkhR+qKwCYI8bQqQN3SWBq/eRLUjYTb5T
- 2pnv2NJMP6TgFRVqJ3yJiVyUIYHQ5oXKJuKEQQlK060R4aZxm94iAAL0us4GJSBtMeMVRFJa1s9
- 78k8sRhH0KZknSEnp6dM+rmI5R1Ew2ghq3aw9eLJQAi1PL5VFtMVwkJAtTcOK9DS30m6YwOEp7M
- rglfbBxK8JLK2BjiaWwHE564lidTPfQY3m15yFcgNv8A7ydpraeRn1DO49HLJxKRrdFMjOPPIu4
- 6/6QPAU0AhumsUD4izFCSwrxcp9q8gNUW+U8rIkD78dDPxfYXBTcL695yVe/qifO12hm2FWuaMm
- PVP98Yis+i1O7JnZhNos0OG/asDcIbSac2eIF0h9C7NmSZqYSxs648141+g8rbYn+ufQlaCv0E7
- TtRbCJY0V4ICwPt7bEwf955zZ6iUr35xdwlIsbaXATGOJbmT/ABLSOBWG3dV10OsSAs8Wa44E74
- xizmnZcBd7GmuwvQseI0hq3B/3j7QfSp1Lx+YlwL0pmbZFnKPFki2VH8p/LlPQ==
-X-Received: by 2002:a05:693c:6205:b0:386:a498:3ab1 with SMTP id
- 5a478bee46e88-386a4983cc5mr30824300eec.25.1796023154210; 
- Sun, 29 Nov 2026 23:19:14 -0800 (PST)
-Received: from [127.0.1.1] ([211.226.54.223]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38567abb870sm81196660eec.25.2026.11.29.23.19.10
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 23:19:13 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796055063; x=1796659863;
+ h=content-transfer-encoding:content-type:in-reply-to:from:references
+ :cc:to:content-language:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=CaaNw/+/GiMfM0ftH3rGUwTGaTF8nTqqySjNXVzNwYw=;
+ b=YYuPKUyD+t85ctsq9JiMdWI2XQNVah+wl6x/bZsF+xrVuZnNJcuqNI3KdmMK/qckjX
+ WG27mFOwJdnhWIi7e/0WYAQvSxkzflNkGD4qJxYOhAkWmGu9jLh7NOR/QZmw2k55rEBR
+ Sdsq/OgQYOZ4KJqsuSH/GNRNddePqElSUlbOutEWXiX0Yr+BPTG23BkPC/+VPXMi8kOq
+ o7CB5iCbL2sJW8NFxM91jzmIsZlVNQ5v16XMiROLoqX7o5zQ4FMQreso45JyY4ZmLuAB
+ vnvJhdkNgBjjk5+0w6co0eonAKsuy+tk1qfJdCDvjSnpyZbp8nWWGOPjFJQz3Je+9y3n
+ ZoEw==
+X-Gm-Message-State: APuU4Z+6s45aVK0JuI1/ODtDpSHxjRCEje7fIkTIyMPkeFNQXf6I0p+z
+ ycFHl2ieZKim/ulh+MhGRPwztuCbvrmNwo1bJy1AkWNFoUYh8MKNTzS5039/acBtPsE0StGfBtc
+ MSQ6U4RNSt3aAuYqEqrBO9WAiKGKepUJeELJIbEGzB6W3mNnhf1TkBAvX+JjiLEeN3A==
+X-Gm-Gg: AZFdTZf+UvuzqwV2Vw61lKtHPrCxkQsHGpphFGFzcU3q/+GAuv+1FJCKOhKObmKLTEq
+ +LGA3bvLHlnffvVsi6I3b66u1Lh4+0rx53xsq24b6LFuGcl839XQepnPU80eBQphnFIF19UtXtu
+ C9hMlHPv7cisLnC43J8u5SYMjNqU5ygqDd1h93dVJ+zQHI0RngB1KzazPa2lDN7u5zZpXdyDH/j
+ EXSCgkNwYfFiCXulozv9KIzGElzvD8lMGqisSiHFvJjk4GkIPPK/7JhwKTeijXeD4HpqbqxBCn3
+ 1YoUhRZa/KpdwUplf1Jlcy+mTDdGeq7LgwXwhwsMu56PpkSdVw3OW2eG9Z8e/UUN+7wAcysO7Jr
+ XQhk4A4vEEVDQbEfO+6NKFrtYK3iOH93kLDuQdzRoLf5mAKe01yBsNtqRnM2WJ8GIz67POe3C1v
+ GyWy/Xz7ogyQO/Gt90F/RSNkLHa6DFSac=
+X-Received: by 2002:a05:690c:450c:b0:8b4:dc54:1d2d with SMTP id
+ 00721157ae682-8b52031aee1mr111473397b3.1.1796055063134; 
+ Mon, 30 Nov 2026 08:11:03 -0800 (PST)
+X-Received: by 2002:a05:690c:450c:b0:8b4:dc54:1d2d with SMTP id
+ 00721157ae682-8b52031aee1mr111472987b3.1.1796055062656; 
+ Mon, 30 Nov 2026 08:11:02 -0800 (PST)
+Received: from [192.168.1.14] (alyon-655-1-564-32.w80-9.abo.wanadoo.fr.
+ [80.9.105.32]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ab658e2d60sm66394808f8f.3.2026.11.30.08.11.01
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 30 Nov 2026 08:11:01 -0800 (PST)
+Message-ID: <d8d94b77-011f-4722-aab5-34c863c493d7@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 17:11:00 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 2/9] hw/ufs: Add Spacemit K3 UFS controller
-From: Jeuk Kim <jeuk20.kim@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 06/17] hw/usb/hcd-ohci: Replace deprecated sprintf()
+ with snprintf()
+Content-Language: en-US
 To: qemu-devel@nongnu.org
-Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
- Palmer Dabbelt <palmer@dabbelt.com>, 
- Alistair Francis <alistair.francis@wdc.com>, 
- Weiwei Li <liwei1518@gmail.com>, 
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org, 
- Jeuk Kim <jeuk20.kim@samsung.com>, 
- Alistair Francis <alistair@alistair23.me>, 
- Paolo Bonzini <pbonzini@redhat.com>, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, mps@arvanta.net, 
- tgamblin@baylibre.com, w1355457260@gmail.com, j-young.choi@samsung.com
-In-Reply-To: <20261129-spacemit_k3-v2-2-462c078463e9@oss.tenstorrent.com>
-References: <20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com>
- <20261129-spacemit_k3-v2-2-462c078463e9@oss.tenstorrent.com>
-Date: Mon, 30 Nov 2026 16:18:57 +0900
-Message-Id: <179602313736.28605.4808025196407480869.b4-review@b4>
-X-Mailer: b4 0.17-dev
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132b;
- envelope-from=jeuk20.kim@gmail.com; helo=mail-dy1-x132b.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Cc: qemu-riscv@nongnu.org, qemu-arm@nongnu.org, qemu-ppc@nongnu.org
+References: <20261105125203.40320-1-philmd@oss.qualcomm.com>
+ <20261105125203.40320-7-philmd@oss.qualcomm.com>
+From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+In-Reply-To: <20261105125203.40320-7-philmd@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2NCBTYWx0ZWRfXzXNxUAhRCRsK
+ gu8GlbWeF9qZX5vrkeJcUZPjukHCKVo8xsBffrA0YvmDwyUh++ssbmLoavd2IH6e9owO9PNH/o1
+ MM85sP8p/nSIsM1iRODGzfDMXSR2Us4=
+X-Authority-Analysis: v=2.4 cv=edqo7LEH c=1 sm=1 tr=0 ts=6b0da018 cx=c_pps
+ a=72HoHk1woDtn7btP4rdmlg==:117 a=lZDquRDjqjh+6htrSBzAZQ==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=R-6oIgqtTm9mYedTzdsA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=zZCYzV9kfG8A:10 a=kA6IBgd4cpdPkAWqgNAz:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2NCBTYWx0ZWRfX04RwfCooKYum
+ 6fJpGaoXBmz29TP+k96uj8KO8Spcxjqi171u3XeBWCM0NDlCb24f0yQlhYdfChzhDXPREjRth1i
+ Rfu+WBqcENDK/OmbFzDW3xBYxZ/m0egckZz1a0AfwXF2tRU8lUN41blAgXr4VfKbdlFtccWKcMS
+ Yd7C7G79yLv3/QIuzxS2eV1mdZgfzoUFOQ7BUFIL/uxoxD1W0w200dG92Ix3FTTDjAQSEO68Sgg
+ P/EZwFRHLHrV+PQqAf2qLNhNQ/hegbGnN2k3XC7Ga0ZqZUmyuWX4KVp8t13rhpg1kbNEd+0533g
+ 6u/t4hNK3W4mVySQsaMuCwhmfdYJCOLwjqTXJ74zIXEtDR7uQS8+VrbTyeVX7bjFAJWRswwW9rq
+ OFTtNQI3gYzAuu9LT3fHKl7AUR2fnnqUyNXBaohj0UGGYmqEc0zvv0WaICpVSJ4/0Nt1U5oBZDy
+ Rfk555xy8sWi9+eaX9Q==
+X-Proofpoint-GUID: jmbWHWXFNzfg_IvA__sZ8l1-nFNpKdaW
+X-Proofpoint-ORIG-GUID: jmbWHWXFNzfg_IvA__sZ8l1-nFNpKdaW
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 impostorscore=0 bulkscore=0 lowpriorityscore=0 malwarescore=0
+ phishscore=0 spamscore=0 adultscore=0 suspectscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300064
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Mon, 30 Nov 2026 08:58:31 -0500
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -113,127 +151,38 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Implement a UFS controller for Spacemit K3 that is built on top of the
-> existing sysbus-ufs controller. The K3 has a standard UFS controller
-> with a vendor region with PHY registers overlayed at 0x1b00 within the
-> sysbus-ufs device's standard register region.
+On 5/11/26 13:51, Philippe Mathieu-DaudÃ© wrote:
+> Replace sprintf() by safer snprintf() to avoid when using
+> Apple clang 17.0.0 on macOS ARM64:
 > 
-> Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+>    ../hw/usb/hcd-ohci.c:875:14: warning: 'sprintf' is deprecated [-Wdeprecated-declarations]
+> 
+> Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 > ---
->  MAINTAINERS              |   1 +
->  hw/ufs/meson.build       |   1 +
->  hw/ufs/spacemit_k3_ufs.c | 109 +++++++++++++++++++++++++++++++++++++++++++++++
->  hw/ufs/spacemit_k3_ufs.h |  27 ++++++++++++
->  hw/ufs/trace-events      |   4 ++
->  5 files changed, 142 insertions(+)
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index a9dbb39815..89e40885a0 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -1858,6 +1858,7 @@ Spacemit Machines
->  M: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
->  L: qemu-riscv@nongnu.org
->  S: Supported
-> +F: hw/ufs/spacemit_*.c
->  F: target/riscv/tcg/spacemit_csr.c
->  
->  Tenstorrent Machines
-> diff --git a/hw/ufs/meson.build b/hw/ufs/meson.build
-> index a84627b96a..a8ba27fe16 100644
-> --- a/hw/ufs/meson.build
-> +++ b/hw/ufs/meson.build
-> @@ -1,3 +1,4 @@
->  system_ss.add(when: 'CONFIG_UFS', if_true: files('ufs.c', 'lu.c'))
->  system_ss.add(when: 'CONFIG_UFS_PCI', if_true: files('ufs-pci.c'))
->  system_ss.add(when: 'CONFIG_UFS_SYSBUS', if_true: files('ufs-sysbus.c'))
-> +system_ss.add(when: 'CONFIG_SPACEMIT', if_true: files('spacemit_k3_ufs.c'))
-> diff --git a/hw/ufs/spacemit_k3_ufs.c b/hw/ufs/spacemit_k3_ufs.c
-> new file mode 100644
-> index 0000000000..03a631e45f
-> --- /dev/null
-> +++ b/hw/ufs/spacemit_k3_ufs.c
-> @@ -0,0 +1,109 @@
-> +/*
-> + * Spacemit K3 UFS Controller
-> + *
-> + * SPDX-License-Identifier: GPL-2.0-or-later
-> + *
-> + * Copyright 2026 Anirudh Srinivasan
-> + */
-> +
-> +#include "qemu/osdep.h"
-> +#include "hw/core/sysbus.h"
-> +#include "qom/object.h"
-> +#include "qemu/module.h"
-> +#include "hw/ufs/spacemit_k3_ufs.h"
-> +#include "system/memory.h"
-> +#include "trace.h"
-> +
-> +#define K3_UFS_VENDOR_BASE 0x1b00
-> +#define K3_UFS_VENDOR_SIZE 0x500
-> +
-> +#define K3_UFS_TOTAL_SIZE 0x2000
-> +
-> +#define K3_UFS_MPHY_PU_PLL_LOCK BIT(31)
-> +
-> +#define K3_UFS_MPHY_PU_CTRL 0x4
-> +
-> +static uint64_t spacemit_k3_ufs_vendor_read(void *opaque, hwaddr addr,
-> +                                              unsigned size)
-> +{
-> +    uint32_t ret = 0;
-> +
-> +    switch (addr) {
-> +    case K3_UFS_MPHY_PU_CTRL:
-> +        ret = K3_UFS_MPHY_PU_PLL_LOCK;
-> +        break;
-> +    }
-> +
-> +    trace_spacemit_k3_ufs_vendor_read(addr, size, ret);
-> +    return ret;
-> +}
-> +
-> +static void spacemit_k3_ufs_vendor_write(void *opaque, hwaddr addr,
-> +                                           uint64_t value, unsigned size)
-> +{
-> +    trace_spacemit_k3_ufs_vendor_write(addr, size, value);
-> +}
-> +
-> +static const MemoryRegionOps spacemit_k3_ufs_vendor_ops = {
-> +    .read = spacemit_k3_ufs_vendor_read,
-> +    .write = spacemit_k3_ufs_vendor_write,
-> +    .endianness = DEVICE_LITTLE_ENDIAN,
-> +    .impl = {
-> +            .min_access_size = 4,
-> +            .max_access_size = 4,
-> +        },
-> +};
-> +
-> +static void spacemit_k3_ufs_realize(DeviceState *dev, Error **errp)
-> +{
-> +    SpacemitK3UFSState *s = SPACEMIT_K3_UFS(dev);
-> +    SysBusDevice *sbd = SYS_BUS_DEVICE(dev);
-> +    SysBusDevice *ufs_sbd = SYS_BUS_DEVICE(&s->ufs);
-> +
-> +    memory_region_init(&s->container, OBJECT(s), "k3.ufs",
-> +                       K3_UFS_VENDOR_BASE + K3_UFS_VENDOR_SIZE);
-> +    sysbus_init_mmio(sbd, &s->container);
-> +
-> +    sysbus_realize(ufs_sbd, errp);
-> +    memory_region_add_subregion(&s->container, 0,
-> +                                sysbus_mmio_get_region(ufs_sbd, 0));
+>   hw/usb/hcd-ohci.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/hw/usb/hcd-ohci.c b/hw/usb/hcd-ohci.c
+> index 4d38150a8458..d9fcee6c0b4b 100644
+> --- a/hw/usb/hcd-ohci.c
+> +++ b/hw/usb/hcd-ohci.c
+> @@ -872,7 +872,7 @@ static void ohci_td_pkt(const char *msg, const uint8_t *buf, size_t len)
+>               break;
+>           }
+>   
+> -        p += sprintf(p, " %.2x", buf[i]);
+> +        p += snprintf(p, tmp + sizeof(tmp) - p, " %.2x", buf[i]);
+>       }
+>   }
+>   
 
-Please check the return value of sysbus_realize().
-
--- 
-Jeuk Kim <jeuk20.kim@samsung.com>
+ping?
 
