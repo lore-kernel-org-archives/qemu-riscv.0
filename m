@@ -1,120 +1,108 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86DC1606A335
-	for <qemu-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 13:17:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FACD606A31C
+	for <qemu-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 13:58:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=g+5zx83G
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CAIEsT/e
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xY1EH-0001uf-DB; Mon, 30 Nov 2026 08:15:37 -0500
+	id 1xY1to-0002tE-Uu; Mon, 30 Nov 2026 08:58:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xY1EE-0001td-Rk
- for qemu-riscv@nongnu.org; Mon, 30 Nov 2026 08:15:34 -0500
-Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
+ (Exim 4.90_1) (envelope-from <jeuk20.kim@gmail.com>)
+ id 1xXvfT-00020q-Hw
+ for qemu-riscv@nongnu.org; Mon, 30 Nov 2026 02:19:20 -0500
+Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xY1EC-0005NL-Fs
- for qemu-riscv@nongnu.org; Mon, 30 Nov 2026 08:15:34 -0500
-Received: by mail-wr1-x433.google.com with SMTP id
- ffacd0b85a97d-48e20ed3b9dso9328021f8f.2
- for <qemu-riscv@nongnu.org>; Mon, 30 Nov 2026 05:15:31 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <jeuk20.kim@gmail.com>)
+ id 1xXvfR-0005Fh-C0
+ for qemu-riscv@nongnu.org; Mon, 30 Nov 2026 02:19:19 -0500
+Received: by mail-dy1-x132b.google.com with SMTP id
+ 5a478bee46e88-3282db206d3so1562091eec.0
+ for <qemu-riscv@nongnu.org>; Sun, 29 Nov 2026 23:19:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796044531; x=1796649331; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=GtSxQaqeHa6BvAChWRGXsQFxgYTkNFKAVuPrU9vQu3o=;
- b=g+5zx83G+DZGlsmNlI9JG7gx4F8o0LBTciYFiKPgOGE4rmoRFZFDxCffqWxuKnz+ty
- cqclfx3seAAVDavJ+KVgXTmJLXnazzTknoPTshAxlJbox78e5qK+0WS0YF/F0+fzSEwa
- kxWIVBCL/nG9XGZTfAt0EFWW1rHJMx3oRHAcSsNwjUvBUREBN/bBTkAdpE8vCOjmB2tq
- wQpVxz9wHYwycnMEXmrrHxbqtJ0pNYyFsp8agUBrcKeY6ulZawlrenMcGiZN9aYpmC8a
- xJTsZIafOpASxY7PvQ9iWQZPRsXuJvER6gvkZfJiJNCjoRAvRC2NugaWdAZuLuouvL1s
- 1s9g==
+ d=gmail.com; s=20260707; t=1796023154; x=1796627954; darn=nongnu.org;
+ h=message-id:date:references:in-reply-to:cc:to:from:subject
+ :content-transfer-encoding:content-type:mime-version:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=ufDt1yml8sMjjX2HfG2Wfh0D/D6vKscEKKOoGvhQq5I=;
+ b=CAIEsT/eYzTtSB+IzOnXz4OQI0ebtQtBLtd/sXcaKEy5BlTvOk5I0alao31G7b8fR3
+ QyiQYF3EBK42nWNZ9NybOYaXLEXvgIfRRJi60ZMxWpiaj9XP0G0fk4yk0t/ZVkH+cbNa
+ KHaHWhsWiqKsnogZWqXBdSVHz49gpGPDyc9Q8yGSWrWT294zvc72ovgGmv2iccmQcEMm
+ 9YEC1qjgS7TNSuwhZE8tUXrZQu7QknjTZSr+VPxBqxlG176KYvdEgsrvAKKa6rjr5r1W
+ vexv2NWDzbuLCjqjloqPO8zkSUSlp0utsYfDhm89nAjdnb1Xj1FnQ8qoVNRkisCMIJkX
+ 6jqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796044531; x=1796649331;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ d=1e100.net; s=20260707; t=1796023154; x=1796627954;
+ h=message-id:date:references:in-reply-to:cc:to:from:subject
+ :content-transfer-encoding:content-type:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=GtSxQaqeHa6BvAChWRGXsQFxgYTkNFKAVuPrU9vQu3o=;
- b=Enm4c6RtTfgYxx+SCKdn6HzdBZr9obNcToHoYxCKjT+lYYQWmF01/DRQodeMq6TS83
- dOtVYA4D0kw9Qhthan2ZYlt/kiV6WxPWxWKh+jd8QEMv0hGou9K05sA12V8HBXiDFcLG
- yoA7669/8RZNmVHTa4y7toEG2L6LmGH0jcbIPLi1RE4pO0PJ+VzIULvbr0dRiHTnI4rV
- 2pGxzo93HgNJG7B1q+309dSbQ9HoALpZahPfX/rkifl5MqUrjhoDF9vPDeztq/IGSDH8
- oSWt68o8yd22jtH3Gmh0XwrLT/kpc4inwmR3r+QJFvPWcADMhJ3CcMq8OHIk+i7ae4ue
- lJaA==
+ bh=ufDt1yml8sMjjX2HfG2Wfh0D/D6vKscEKKOoGvhQq5I=;
+ b=kv2WTgveDYtusX7pnL6tZg5zwG858QyR5B/s2RGxtGqTf3o9F/UcGxnEUsbpwMqh9S
+ gO4m4rVwLNhStlR5epAFqndEyosqgnzA3UklTODHo+tzmupWeJoR5al2VIjXnGRsUGdU
+ 66cqWhnsyNld2T+CxaG5OLaoMkBr6PUnTce9KYV3Xz3oD0buycE/9j2aR6BJufhC230w
+ 063jQAIpz/KVTxczn1GGP7bjPorgPFIef0gFAEQwQRNZ5tALwcGbjT/1b5z2hd1/sMtu
+ MAeGuXFgk+NWqQhUJyP79SL4TUkK0O9IGu/niBYaHFqng9gpf7kuAImV+OSw32NwH/MV
+ iO7w==
 X-Forwarded-Encrypted: i=1;
- AL+hErE9xEigX0qnSPt2wH9HBEt2SPW0fA4xM/GYABscgfMVqh7B9a/zdWQTJY6VHDbsdoowJ9nQZZjSHnRt@nongnu.org
-X-Gm-Message-State: APuU4Z8L/IXEnNX8vOoCfiQwvgh2QM7xfBVcWq72wfEtUya1Ylv/6mVS
- NCPUG8I4FoRQRU1RAqs3oW71JzhaXeK+HNlLzL9+RTnPhA6uhEBY8qPX+EhAP0ZgNwo=
-X-Gm-Gg: AZFdTZeao+uCMwzAf6PSt3QhxnJEHhhdUCAoJUstu03R51Htzhv3SBlHvLS+iPsxE7W
- UyzG89NvgcZ5urWWtBblcPki8j9geJn6cTAH23UJolQB96a+inag2iQ/h27QBKI4sVV3UuSNuH6
- zxr8gk5cL+ECc4Tl8wFCiQewjkqF4xqbPUJvAshG5EkjT7fyVzDzhbYi3IIH1Xz/3V22g80UZ2y
- YuCdQ5H6Gg/fcBQeidGMCyv6axOQtAPehmcQlWkhDH4CkaYXsMLpYdte8LEpXjA+Yjg294tUPkz
- rG2x7nkqHvbB4cmXsfMOtroKdRILmDc/XO7XJxl5MSrh+T3Kwdb5brWGdCSeWLgMTvlAMgm0XgV
- XVP0IGF6JVTFFLdHg48xxFbv69V8FYBxFV7ldmcu8uLoCcw42Xb9dMAH6dTv/CtCaZRCEr5ujKQ
- 6C5PqYyeckuLd18MrnbMaGm2l4KenqdjZ4BfJcx4XhllzJK0mAAFJMOykJ60P1HiTZgGtxmBkB3
- cIlNXBiLUHTa9kFk59+TxyS8RW3y9LZVu4tHxczPZZHAJwALpow4/82MMMRXc6PLqj9vs0aBj6J
- 3dauL0Nu5PG93vZLv0WaO3DXPxyv
-X-Received: by 2002:a05:6000:184d:b0:4b7:66fb:b15d with SMTP id
- ffacd0b85a97d-4b766fbb8b1mr41655640f8f.11.1796044530755; 
- Mon, 30 Nov 2026 05:15:30 -0800 (PST)
-Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6c61f558sm66608086f8f.58.2026.11.30.05.15.27
+ AL+hErFdgZe5TlBswA4PtWqqGtG6ObiDg1PYzzjqBLwvuWd9bgn8DAQFN12NNWF2T9x3d8+rmAOmpZ6V/E8b@nongnu.org
+X-Gm-Message-State: APuU4Z9rRP4u+sbB5FaEKclzl7ZV4BA7b76InayM5RI5fBUADGeGa0we
+ izt/aepE0iz3mhFwSgZojyl6ndTlcLtTHBK+9jn0sICRLXyRMzLA96KE
+X-Gm-Gg: AZFdTZcv55WpxwNwBEXtJUqR7SMzz8uiXOCU11xdxCO643qZmQqAkv0H3gg3vIChgt6
+ h8D3JiKKslV0w9CeHNDQJ4d1UPLvl44+5MnRz0I3fgrkhR+qKwCYI8bQqQN3SWBq/eRLUjYTb5T
+ 2pnv2NJMP6TgFRVqJ3yJiVyUIYHQ5oXKJuKEQQlK060R4aZxm94iAAL0us4GJSBtMeMVRFJa1s9
+ 78k8sRhH0KZknSEnp6dM+rmI5R1Ew2ghq3aw9eLJQAi1PL5VFtMVwkJAtTcOK9DS30m6YwOEp7M
+ rglfbBxK8JLK2BjiaWwHE564lidTPfQY3m15yFcgNv8A7ydpraeRn1DO49HLJxKRrdFMjOPPIu4
+ 6/6QPAU0AhumsUD4izFCSwrxcp9q8gNUW+U8rIkD78dDPxfYXBTcL695yVe/qifO12hm2FWuaMm
+ PVP98Yis+i1O7JnZhNos0OG/asDcIbSac2eIF0h9C7NmSZqYSxs648141+g8rbYn+ufQlaCv0E7
+ TtRbCJY0V4ICwPt7bEwf955zZ6iUr35xdwlIsbaXATGOJbmT/ABLSOBWG3dV10OsSAs8Wa44E74
+ xizmnZcBd7GmuwvQseI0hq3B/3j7QfSp1Lx+YlwL0pmbZFnKPFki2VH8p/LlPQ==
+X-Received: by 2002:a05:693c:6205:b0:386:a498:3ab1 with SMTP id
+ 5a478bee46e88-386a4983cc5mr30824300eec.25.1796023154210; 
+ Sun, 29 Nov 2026 23:19:14 -0800 (PST)
+Received: from [127.0.1.1] ([211.226.54.223]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38567abb870sm81196660eec.25.2026.11.29.23.19.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 05:15:29 -0800 (PST)
-Received: from draig.lan (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id B95FD5FAE4;
- Mon, 30 Nov 2026 13:15:24 +0000 (GMT)
-From: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-To: qemu-devel@nongnu.org
-Cc: =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
- =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
- Kuan-Wei Chiu <visitorckw@gmail.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li <liwei1518@gmail.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>, Joel Stanley <joel@jms.id.au>,
- Nicholas Piggin <npiggin@gmail.com>,
- Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
- Michael Ellerman <mpe@kernel.org>,
- Portia Stephens <portias@oss.tenstorrent.com>,
- Halil Pasic <pasic@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Eric Farman <farman@linux.ibm.com>,
- Matthew Rosato <mjrosato@linux.ibm.com>,
- "Michael S. Tsirkin" <mst@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
- Zhao Liu <zhao1.liu@intel.com>, qemu-arm@nongnu.org (open list:Virt),
- qemu-riscv@nongnu.org (open list:RISC-V TCG CPUs),
- qemu-s390x@nongnu.org (open list:S390 Virtio-ccw)
-Subject: [PULL 5/8] tests/functional: use immutable tuxboot kernel URLs
-Date: Mon, 30 Nov 2026 13:15:20 +0000
-Message-ID: <20261130131524.35590-6-alex.bennee@linaro.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261130131524.35590-1-alex.bennee@linaro.org>
-References: <20261130131524.35590-1-alex.bennee@linaro.org>
+ Sun, 29 Nov 2026 23:19:13 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::433;
- envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x433.google.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 2/9] hw/ufs: Add Spacemit K3 UFS controller
+From: Jeuk Kim <jeuk20.kim@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, 
+ Alistair Francis <alistair.francis@wdc.com>, 
+ Weiwei Li <liwei1518@gmail.com>, 
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
+ Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
+ Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org, 
+ Jeuk Kim <jeuk20.kim@samsung.com>, 
+ Alistair Francis <alistair@alistair23.me>, 
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, mps@arvanta.net, 
+ tgamblin@baylibre.com, w1355457260@gmail.com, j-young.choi@samsung.com
+In-Reply-To: <20261129-spacemit_k3-v2-2-462c078463e9@oss.tenstorrent.com>
+References: <20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com>
+ <20261129-spacemit_k3-v2-2-462c078463e9@oss.tenstorrent.com>
+Date: Mon, 30 Nov 2026 16:18:57 +0900
+Message-Id: <179602313736.28605.4808025196407480869.b4-review@b4>
+X-Mailer: b4 0.17-dev
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132b;
+ envelope-from=jeuk20.kim@gmail.com; helo=mail-dy1-x132b.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Mon, 30 Nov 2026 08:58:31 -0500
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -125,136 +113,127 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Marc-André Lureau <marcandre.lureau@redhat.com>
+> Implement a UFS controller for Spacemit K3 that is built on top of the
+> existing sysbus-ufs controller. The K3 has a standard UFS controller
+> with a vendor region with PHY registers overlayed at 0x1b00 within the
+> sysbus-ufs device's standard register region.
+> 
+> Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+> ---
+>  MAINTAINERS              |   1 +
+>  hw/ufs/meson.build       |   1 +
+>  hw/ufs/spacemit_k3_ufs.c | 109 +++++++++++++++++++++++++++++++++++++++++++++++
+>  hw/ufs/spacemit_k3_ufs.h |  27 ++++++++++++
+>  hw/ufs/trace-events      |   4 ++
+>  5 files changed, 142 insertions(+)
+>
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index a9dbb39815..89e40885a0 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -1858,6 +1858,7 @@ Spacemit Machines
+>  M: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+>  L: qemu-riscv@nongnu.org
+>  S: Supported
+> +F: hw/ufs/spacemit_*.c
+>  F: target/riscv/tcg/spacemit_csr.c
+>  
+>  Tenstorrent Machines
+> diff --git a/hw/ufs/meson.build b/hw/ufs/meson.build
+> index a84627b96a..a8ba27fe16 100644
+> --- a/hw/ufs/meson.build
+> +++ b/hw/ufs/meson.build
+> @@ -1,3 +1,4 @@
+>  system_ss.add(when: 'CONFIG_UFS', if_true: files('ufs.c', 'lu.c'))
+>  system_ss.add(when: 'CONFIG_UFS_PCI', if_true: files('ufs-pci.c'))
+>  system_ss.add(when: 'CONFIG_UFS_SYSBUS', if_true: files('ufs-sysbus.c'))
+> +system_ss.add(when: 'CONFIG_SPACEMIT', if_true: files('spacemit_k3_ufs.c'))
+> diff --git a/hw/ufs/spacemit_k3_ufs.c b/hw/ufs/spacemit_k3_ufs.c
+> new file mode 100644
+> index 0000000000..03a631e45f
+> --- /dev/null
+> +++ b/hw/ufs/spacemit_k3_ufs.c
+> @@ -0,0 +1,109 @@
+> +/*
+> + * Spacemit K3 UFS Controller
+> + *
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + *
+> + * Copyright 2026 Anirudh Srinivasan
+> + */
+> +
+> +#include "qemu/osdep.h"
+> +#include "hw/core/sysbus.h"
+> +#include "qom/object.h"
+> +#include "qemu/module.h"
+> +#include "hw/ufs/spacemit_k3_ufs.h"
+> +#include "system/memory.h"
+> +#include "trace.h"
+> +
+> +#define K3_UFS_VENDOR_BASE 0x1b00
+> +#define K3_UFS_VENDOR_SIZE 0x500
+> +
+> +#define K3_UFS_TOTAL_SIZE 0x2000
+> +
+> +#define K3_UFS_MPHY_PU_PLL_LOCK BIT(31)
+> +
+> +#define K3_UFS_MPHY_PU_CTRL 0x4
+> +
+> +static uint64_t spacemit_k3_ufs_vendor_read(void *opaque, hwaddr addr,
+> +                                              unsigned size)
+> +{
+> +    uint32_t ret = 0;
+> +
+> +    switch (addr) {
+> +    case K3_UFS_MPHY_PU_CTRL:
+> +        ret = K3_UFS_MPHY_PU_PLL_LOCK;
+> +        break;
+> +    }
+> +
+> +    trace_spacemit_k3_ufs_vendor_read(addr, size, ret);
+> +    return ret;
+> +}
+> +
+> +static void spacemit_k3_ufs_vendor_write(void *opaque, hwaddr addr,
+> +                                           uint64_t value, unsigned size)
+> +{
+> +    trace_spacemit_k3_ufs_vendor_write(addr, size, value);
+> +}
+> +
+> +static const MemoryRegionOps spacemit_k3_ufs_vendor_ops = {
+> +    .read = spacemit_k3_ufs_vendor_read,
+> +    .write = spacemit_k3_ufs_vendor_write,
+> +    .endianness = DEVICE_LITTLE_ENDIAN,
+> +    .impl = {
+> +            .min_access_size = 4,
+> +            .max_access_size = 4,
+> +        },
+> +};
+> +
+> +static void spacemit_k3_ufs_realize(DeviceState *dev, Error **errp)
+> +{
+> +    SpacemitK3UFSState *s = SPACEMIT_K3_UFS(dev);
+> +    SysBusDevice *sbd = SYS_BUS_DEVICE(dev);
+> +    SysBusDevice *ufs_sbd = SYS_BUS_DEVICE(&s->ufs);
+> +
+> +    memory_region_init(&s->container, OBJECT(s), "k3.ufs",
+> +                       K3_UFS_VENDOR_BASE + K3_UFS_VENDOR_SIZE);
+> +    sysbus_init_mmio(sbd, &s->container);
+> +
+> +    sysbus_realize(ufs_sbd, errp);
+> +    memory_region_add_subregion(&s->container, 0,
+> +                                sysbus_mmio_get_region(ufs_sbd, 0));
 
-tuxboot rebuilds the 6.18.54 kernel images in place, so the URLs
-without a datestamp now serve content that does not match the recorded
-hashes and the tuxrun tests fail to fetch their assets. Point the
-x86_64, arm64 and s390 tests at the immutable 20260930 snapshots and
-keep the hashes that were recorded against them, instead of implicitly
-switching to the rebuilt images.
+Please check the return value of sysbus_realize().
 
-Do the same for the riscv64 6.11.9 kernel assets, which still used
-non-datestamped URLs; their recorded hashes already match the 20241122
-snapshot.
-
-Fixes: 8ac1aab21fca ("tests/functional: update arm64 tuxrun images")
-Fixes: 09961fafc5a0 ("tests/functional: update s390x tuxrun images")
-Fixes: 467c9eb7dd31 ("tests/functional: update x86_64 tuxrun images")
-Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
-Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
-Reviewed-by: Daniel P. Berrangé <berrange@redhat.com>
-Acked-by: Alex Bennée <alex.bennee@linaro.org>
-Reviewed-by: Kuan-Wei Chiu <visitorckw@gmail.com>
-Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
-Message-ID: <20261112133320.418012-2-marcandre.lureau@redhat.com>
-Message-ID: <20261126143607.2374676-6-alex.bennee@linaro.org>
-Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
-
-diff --git a/tests/functional/aarch64/test_tuxrun.py b/tests/functional/aarch64/test_tuxrun.py
-index 2ff321582d3..035984d8e3e 100755
---- a/tests/functional/aarch64/test_tuxrun.py
-+++ b/tests/functional/aarch64/test_tuxrun.py
-@@ -17,10 +17,10 @@
- class TuxRunAarch64Test(TuxRunBaselineTest):
- 
-     ASSET_ARM64_KERNEL = Asset(
--        'https://storage.tuxboot.com/kernels/6.18.54/arm64/Image.gz',
-+        'https://storage.tuxboot.com/kernels/20260930/6.18.54/arm64/Image.gz',
-         '39f4633bbcb444267d4d829bd28d8868a287c4c160cda64b0fd23fb090571c4e')
-     ASSET_ARM64_VMLINUX = Asset(
--        'https://storage.tuxboot.com/kernels/6.18.54/arm64/vmlinux.xz',
-+        'https://storage.tuxboot.com/kernels/20260930/6.18.54/arm64/vmlinux.xz',
-         '6487eb113ef6e841aedab6cb6fa704006377d68f64dd544570aa42f462a52b85')
-     ASSET_ARM64_ROOTFS = Asset(
-         'https://storage.tuxboot.com/buildroot/20260924/arm64/rootfs.ext4.zst',
-diff --git a/tests/functional/riscv64/test_milkv_duo.py b/tests/functional/riscv64/test_milkv_duo.py
-index 6a7e2a5d196..fdc83d7c828 100755
---- a/tests/functional/riscv64/test_milkv_duo.py
-+++ b/tests/functional/riscv64/test_milkv_duo.py
-@@ -14,11 +14,11 @@ class MilkvDuoMachine(LinuxKernelTest):
-     timeout = 120
- 
-     ASSET_KERNEL = Asset(
--        'https://storage.tuxboot.com/kernels/6.11.9/riscv64/Image',
-+        'https://storage.tuxboot.com/kernels/20241122/6.11.9/riscv64/Image',
-         '174f8bb87f08961e54fa3fcd954a8e31f4645f6d6af4dd43983d5e9841490fb0'
-     )
-     ASSET_DTBS = Asset(
--        'https://storage.tuxboot.com/kernels/6.11.9/riscv64/dtbs.tar.xz',
-+        'https://storage.tuxboot.com/kernels/20241122/6.11.9/riscv64/dtbs.tar.xz',
-         '97e5e65a7e6c68303e53486af120c0846ee8df572e9c15f0c4dccb831d0cef4b'
-     )
-     ASSET_ROOTFS = Asset(
-diff --git a/tests/functional/riscv64/test_tt_atlantis.py b/tests/functional/riscv64/test_tt_atlantis.py
-index 48abd5cd27c..7cd5234432d 100755
---- a/tests/functional/riscv64/test_tt_atlantis.py
-+++ b/tests/functional/riscv64/test_tt_atlantis.py
-@@ -14,7 +14,7 @@
- class TTAtlantis(LinuxKernelTest):
- 
-     ASSET_KERNEL = Asset(
--        'https://storage.tuxboot.com/kernels/6.11.9/riscv64/Image',
-+        'https://storage.tuxboot.com/kernels/20241122/6.11.9/riscv64/Image',
-         '174f8bb87f08961e54fa3fcd954a8e31f4645f6d6af4dd43983d5e9841490fb0')
-     ASSET_ROOTFS = Asset(
-         ('https://github.com/groeck/linux-build-test/raw/'
-diff --git a/tests/functional/riscv64/test_tuxrun.py b/tests/functional/riscv64/test_tuxrun.py
-index 6203a45060c..b470c05300a 100755
---- a/tests/functional/riscv64/test_tuxrun.py
-+++ b/tests/functional/riscv64/test_tuxrun.py
-@@ -17,7 +17,7 @@
- class TuxRunRiscV64Test(TuxRunBaselineTest):
- 
-     ASSET_RISCV64_KERNEL = Asset(
--        'https://storage.tuxboot.com/kernels/6.11.9/riscv64/Image',
-+        'https://storage.tuxboot.com/kernels/20241122/6.11.9/riscv64/Image',
-         '174f8bb87f08961e54fa3fcd954a8e31f4645f6d6af4dd43983d5e9841490fb0')
-     ASSET_RISCV64_ROOTFS = Asset(
-         'https://storage.tuxboot.com/buildroot/20241119/riscv64/rootfs.ext4.zst',
-diff --git a/tests/functional/s390x/test_tuxrun.py b/tests/functional/s390x/test_tuxrun.py
-index 1dd662aaaf0..420e7146bb1 100755
---- a/tests/functional/s390x/test_tuxrun.py
-+++ b/tests/functional/s390x/test_tuxrun.py
-@@ -17,10 +17,10 @@
- class TuxRunS390xTest(TuxRunBaselineTest):
- 
-     ASSET_S390X_KERNEL = Asset(
--        'https://storage.tuxboot.com/kernels/6.18.54/s390/bzImage',
-+        'https://storage.tuxboot.com/kernels/20260930/6.18.54/s390/bzImage',
-         '5efeb31754b211440e1595ab11355bb006fe78a2c0604ed0a8c55c4598b71aec')
-     ASSET_S390X_VMLINUX = Asset(
--        'https://storage.tuxboot.com/kernels/6.18.54/s390/vmlinux.xz',
-+        'https://storage.tuxboot.com/kernels/20260930/6.18.54/s390/vmlinux.xz',
-         '5bbd4d34e0950f88053a9bfd16078896df4b1ee1696fc2ad62488e681a6bdd8e')
-     ASSET_S390X_ROOTFS = Asset(
-         'https://storage.tuxboot.com/buildroot/20260924/s390/rootfs.ext4.zst',
-diff --git a/tests/functional/x86_64/test_tuxrun.py b/tests/functional/x86_64/test_tuxrun.py
-index 1a1138d16ae..d2e6008ae70 100755
---- a/tests/functional/x86_64/test_tuxrun.py
-+++ b/tests/functional/x86_64/test_tuxrun.py
-@@ -17,10 +17,10 @@
- class TuxRunX86Test(TuxRunBaselineTest):
- 
-     ASSET_X86_64_KERNEL = Asset(
--        'https://storage.tuxboot.com/kernels/6.18.54/x86_64/bzImage',
-+        'https://storage.tuxboot.com/kernels/20260930/6.18.54/x86_64/bzImage',
-         '24a3ade610c2cc426ff821050de8a35930b0371357d94cc2c334abac6658552b')
-     ASSET_X86_64_VMLINUX = Asset(
--        'https://storage.tuxboot.com/kernels/6.18.54/x86_64/vmlinux.xz',
-+        'https://storage.tuxboot.com/kernels/20260930/6.18.54/x86_64/vmlinux.xz',
-         '77bf44cca48c9c1b9c142e16a2311d58b8ae3462b61bce44bcaf9243b5f26628')
-     ASSET_X86_64_ROOTFS = Asset(
-         'https://storage.tuxboot.com/buildroot/20260924/x86_64/rootfs.ext4.zst',
 -- 
-2.47.3
-
+Jeuk Kim <jeuk20.kim@samsung.com>
 
