@@ -1,74 +1,74 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67E75606A322
-	for <qemu-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 16:06:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD298606A327
+	for <qemu-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 16:06:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=ZLxWJ81G
+	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=P/xiMZ2m
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xYQIS-0007Ji-A2; Tue, 01 Dec 2026 11:01:36 -0500
+	id 1xYQL6-0003vq-8y; Tue, 01 Dec 2026 11:04:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <max.chou@sifive.com>)
- id 1xYQI8-00077p-9W
- for qemu-riscv@nongnu.org; Tue, 01 Dec 2026 11:01:21 -0500
-Received: from mail-pg1-x534.google.com ([2607:f8b0:4864:20::534])
+ id 1xYQJj-0008Tc-S7
+ for qemu-riscv@nongnu.org; Tue, 01 Dec 2026 11:02:56 -0500
+Received: from mail-pl1-x632.google.com ([2607:f8b0:4864:20::632])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <max.chou@sifive.com>)
- id 1xYQI6-0006kE-2G
- for qemu-riscv@nongnu.org; Tue, 01 Dec 2026 11:01:15 -0500
-Received: by mail-pg1-x534.google.com with SMTP id
- 41be03b00d2f7-cdb75699c7cso4629446a12.2
- for <qemu-riscv@nongnu.org>; Tue, 01 Dec 2026 08:01:13 -0800 (PST)
+ id 1xYQJi-00065b-3w
+ for qemu-riscv@nongnu.org; Tue, 01 Dec 2026 11:02:55 -0500
+Received: by mail-pl1-x632.google.com with SMTP id
+ d9443c01a7336-2f0481b35c9so70435045ad.0
+ for <qemu-riscv@nongnu.org>; Tue, 01 Dec 2026 08:02:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sifive.com; s=google; t=1796140872; x=1796745672; darn=nongnu.org;
+ d=sifive.com; s=google; t=1796140973; x=1796745773; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=cyXQNmE2DqJhuxrdBq7udan4OC1vbdGnIzXpNemCrS0=;
- b=ZLxWJ81GXKb7h+vVB65EPX3H/HhXKup4KEByYI3BkbFzZumUe1wSHB//nib7xsaViX
- Sq5e5cll7Kv1tiC6HDdTTzGHgSknJWZYpOZPcC4/APEVZ9oPquONbL4wH6jz9PwqVhps
- iYF4Hpm1pgSlQtKQOT4b/NOc8K4SJTu2aXvzzzk3mUKTXg4URzgeBONNnO7QB1R27wvS
- CVlckGOuFQuKUdORKfk4JydCykndWZzU1fLz5XHx+HEp75fIjiY+TRl36JetZ4sXosbi
- vWM9uGtQ7gKKhm1U50VS6/xsESJA1wwOumivx713zQBqYaxFFThqzO0vBllNSOH5YfaB
- 6q4Q==
+ bh=g1YBVnRGa9Ulg26vsbF/VDxqDWY8MVK4/hn8AWmMwVk=;
+ b=P/xiMZ2mUjnbSfJGhD6OJH0AinIgp9Mq0urfQBTFyxp0eq4D1/oQJUcL6bZLDxRDOu
+ JSd1mvXtAGfsbOY7mQyQDTIVw/JK9IayQ1h2BzKnrqOMtVNqRDcJ5YIx/e1IEGTJo3Ce
+ 4A/tP/mgfAMXGjW1WlimeeuTS7OrMXk4YKMC9tZIIepD3lUhcwENMCzSykmbxLA6jUyJ
+ f/vTPsCm7r+zz5qbZ/7Y932neV8ACjGKJO69Gt8ZgX/j6D/nrqIvU1ZyJ2AdLKaQUZHZ
+ 1F+AEmFGJutVNT7cVW9MNySLiUlYykxJgrBlXZgaMrzD5utSGHi7vamNy9aXltRub9bx
+ DZuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796140872; x=1796745672;
+ d=1e100.net; s=20260707; t=1796140973; x=1796745773;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=cyXQNmE2DqJhuxrdBq7udan4OC1vbdGnIzXpNemCrS0=;
- b=xWtoidZ84LXypOvnMkJG/HgMjkknM0gIaJgWbr6368sdrG8v2Cj67QvRalkbFjbbW8
- 4MMFu58lnTIk4I4xqzYeanNtXvWoEwhVb+ewrCm0SzmkEdSIw4k0hg7sHAX9MSg0Uni1
- ryjxKEqfDtsyVJX2ir2Ri0g1Kk2Pnbr99/zXpil31M5+OeZT2TbdivAcJLd6RizafuLW
- yF9Z2lpwvZJGTtoIPtpxa7daXsMMi1EwJ4SesxBi9dPdmbWOaeyE/AStd+zx1sdqZd0/
- Zq6ZNpxRYerZvfu2W53JNe+kOqFzog0ESusdt1DhFW8A74j8e9KpiN2AOeiDsyCiAPzY
- XYIw==
+ bh=g1YBVnRGa9Ulg26vsbF/VDxqDWY8MVK4/hn8AWmMwVk=;
+ b=DnJlG8XPMfNM3RryfWur6hf1TR0YegrHodtR1CB/dAyIYfB2E8q7QgTyDYO6lmNb6Z
+ 5xyplNFC/kmLfT2hdz9MQDJh6tmagNXc+ewEKHyMAjiMLvvx2a9LKO9p9XZTtfkb5Iym
+ qDjmpLmD1KJPTD4ShkCs9kjxa2sxmKSw/5Qmcl5oZOHf4lA0mV0OoLhlw5ocA61gtSR9
+ Mgc+KJZYWmso2QQB8Xshja46oy9yfps76lM5CO02U4kzncqVxQl42nm+DUZ3x3W839k9
+ k0vRoRmFpUG8HqYLlkwBqq3l4goh/lov7IlCF09gDnf4lsyfn7EP3FQlRqdyQCk7ncnu
+ B6sQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErH9lgi1SALGZ0Pgq1w8+iH9YYyOukV7mr6Z+Md4PrwFR950AVIur41ENc4NRs9wf/mkCBiE337l6fFR@nongnu.org
-X-Gm-Message-State: APuU4Z88b+4wR4CBtBnAz6+Z4ADbgwgH6tvRHV9FjKkPq5/xSbxk+f4k
- V06ZO8Os/pXZVF0kY9ls4H+unZUUckhn5fIF1se1ry2l+JqqEmnuVAH8J1e6O4v0cUs=
-X-Gm-Gg: AZFdTZdyuLzuHnR/YMxCm7yehk5Sn9zAk1k4yLXiFuJpWIN5uTM0pzNcasoqsiLW7Wy
- nQwBeBml6NI/8ZujMzXRgySmfJA3mBPRHlQ/BYuIJ9fhBhLJkuk4o13MWX2R5uxtyrmE9xYUHpF
- iKBLEpmlDaj9oVpQwEld8HKZRVc6V9OVQf965lf6mHDKOlbLI/lvVrbIqxjIqJixXFFpeXeuRP+
- SdA1djSa7hhkAUlyIb+COnvp3t9ofFXGrhVSh4YeuAZscLl8hwgvzFr13FAshfV2MGw+6VtJ7pO
- +zIk2FcVPST188e07HkRFVDJgFPvYJNS9UnKGBukwvfaBhMj4gjdZyutwniTtU41QUNJQGpF/pO
- yF7AAOMN0qzJ69+L6cQYKGf5CnYHPnGm8G2D9DN5zkyF9WWG4jd4JPTgOtLiJtox4xamQBwNS/X
- 8ax4JvnBXMGCo1ulmip6WgfQ4Mh/48oz84O0US2xPwWyOPrToAyfAVQCvzCn45hVkHcbGSP0Ey6
- l5M8QQkKxm4QOBDEMDzO1trODM8E7Pcmy7A1YeUA8+rG9AO5oTdvgaDaWAMYMutjIa2KeLQvWyC
- X6oWPn1Ue4UUlg3nGy+ubbZYa24lu2H/mscMWND5ZsJSiI8W4D/wIAki2CIT1iYo4AIobF/0vEd
- R7wryfzvK6TuipxHiGl8SPaDoL+3KeFDTe6/qzjz/3OquG109IUTE2QgXBLZdZ7CuXcDEOuXegk
- hQQZ8b0tdQEh+uMi6l/5LUdaGBt1mSBZ+4YL8=
-X-Received: by 2002:a17:903:228f:b0:2f0:7707:2294 with SMTP id
- d9443c01a7336-2f077072a3dmr346835835ad.22.1796140871887; 
- Tue, 01 Dec 2026 08:01:11 -0800 (PST)
+ AL+hErEe65tRxLZdAKxkKYsCSwttpJyelnoUAgKLrkGUoJjq6lgCQymT/iB+9r55L7uAS0m+I7Wc5ovmSX97@nongnu.org
+X-Gm-Message-State: APuU4Z9bt3cyotASTfN4w1IUVDrdq7N9p3NqnRRCw96WYd0US7JA2nbE
+ cdJB9eq8upRaXb2xj0uyYRI+fmDxo4CLIjGdY/2t5nMVDheN6ZINcIeEWXt0JTDZqeY=
+X-Gm-Gg: AZFdTZdtYzGXf2oIWql8USevnSAc0Q3uGt/Uchx2ziwnEDYB/eMNA31fLnKyuI8qJWu
+ ADURRcm2z2DVvBu1ButDR3MfbndjsCvvTK0/a/EpZnSjxePaXvkDStMjGGAsyuLoA5rak9KNBsl
+ FSqNr6WRCR2AvLIBv60/+X9VKgx4iG5QJlNS/AORw+n1qn3RRgOijp9mvVcx2Kf/eWI3w5xGezC
+ wK81Skuj/DIRTQ5IpVh+QpC0GO5+6CLPc/Kr49Ec9QmUGeLgIvL05sWOWuNCl9rj7wbN6FQvBuQ
+ od38U34HX3DUXffSdRx0kdcZgOeZ5cm9HCIHDiQcsqgnDnhml9K+GQSTRClWcfGLFkZ9U2IEEht
+ Tx7ZcJK79uHrrQ19NDbEkIfKEPwnw5S6IefCjj+sUO5mxIhgMjshGvaRjUhx0z7LmmROd40+kfw
+ 3Ea2AuVF7hPsB1xTuMgyyB3aAYVqBNTzav+wU2BRWA4Dl06rGRMava8dF7SPtWr7kmyYyqULXMD
+ zUXjnF5fGzS18WU/z1PUe2GqsIGl8axrgly+V5vbVJKqMggX8+PvqUEoQ/GI5Gb2jTvXokMsbVG
+ ueXBOcFSLgzq5nHR8E64g6P0NXQoTqTQ+hGUTjJ+CjE9g86Fg7pSIT5Xbla56If7vedSNxkaj+6
+ ev/X3bHlKC+5v3CYmXb/yfGJhZTN8+Pweqf3S9qLOIkQz7EY9naNh2nqRwWbC7Oozt6kzN4YOHJ
+ ++JOC2MRVwD9hI5DY5f/ZL7glsy8BYsMjbfkw=
+X-Received: by 2002:a17:902:ce0c:b0:2f0:51c5:f20b with SMTP id
+ d9443c01a7336-2f051c600e2mr310775685ad.49.1796140972791; 
+ Tue, 01 Dec 2026 08:02:52 -0800 (PST)
 Received: from duncan.localdomain (114-35-142-126.hinet-ip.hinet.net.
  [114.35.142.126]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f08d73dfe0sm149803225ad.69.2026.12.01.08.01.09
+ d9443c01a7336-2f08d73dfe0sm149803225ad.69.2026.12.01.08.02.50
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 08:01:11 -0800 (PST)
+ Tue, 01 Dec 2026 08:02:52 -0800 (PST)
 From: Max Chou <max.chou@sifive.com>
 To: qemu-devel@nongnu.org,
 	qemu-riscv@nongnu.org
@@ -80,18 +80,17 @@ Cc: Palmer Dabbelt <palmer@dabbelt.com>,
  =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
  Weiwei Li <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
  Chao Liu <chao.liu@processmission.com>, Max Chou <max.chou@sifive.com>
-Subject: [PATCH v1 01/38] fpu/softfloat: Support OCP(Open Compute Project)
- OFP8 checking functions
-Date: Wed,  2 Dec 2026 00:00:21 +0800
-Message-ID: <20261201160100.1911581-2-max.chou@sifive.com>
+Subject: [PATCH v1 33/38] disas/riscv: Support Zvfqwbdota8f extension
+Date: Wed,  2 Dec 2026 00:00:53 +0800
+Message-ID: <20261201160100.1911581-34-max.chou@sifive.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201160100.1911581-1-max.chou@sifive.com>
 References: <20261201160100.1911581-1-max.chou@sifive.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::534;
- envelope-from=max.chou@sifive.com; helo=mail-pg1-x534.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::632;
+ envelope-from=max.chou@sifive.com; helo=mail-pl1-x632.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -118,173 +117,46 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Include following checking functions like other fp types:
-- *_nan_is_snan
-- *_is_quiet_nan
-- *_is_signaling_nan
-- *_is_any_nan
-- *_is_neg
-- *_is_infinity
-- *_is_zero
-- *_is_zero_or_denormal
-- *_is_normal
+Adds support to disassemble Zvfqwbdota8f instructions.
+- vfqwbdota.vv
+- vfqwbdota.alt.vv
 
 Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Reviewed-by: Chao Liu <chao.liu@processmission.com>
 Tested-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Max Chou <max.chou@sifive.com>
 ---
- fpu/softfloat-specialize.c.inc | 55 ++++++++++++++++++++++++++
- include/fpu/softfloat.h        | 70 ++++++++++++++++++++++++++++++++++
- 2 files changed, 125 insertions(+)
+ disas/riscv-op.c.inc | 3 +++
+ disas/riscv.c        | 2 ++
+ 2 files changed, 5 insertions(+)
 
-diff --git a/fpu/softfloat-specialize.c.inc b/fpu/softfloat-specialize.c.inc
-index 8b765ef623f..22a3188f99b 100644
---- a/fpu/softfloat-specialize.c.inc
-+++ b/fpu/softfloat-specialize.c.inc
-@@ -255,6 +255,61 @@ floatx80 floatx80_default_inf(bool zSign, float_status *status)
-     return packFloatx80(zSign, 0x7fff, z ? 0 : (1ULL << 63));
- }
- 
-+/*----------------------------------------------------------------------------
-+| Determine if a OCP FP8 E4M3 NaN is signaling NaN.
-+| E4M3 has only one NaN encoding, so classification is policy-based.
-+*----------------------------------------------------------------------------*/
-+
-+static bool float8_e4m3_nan_is_snan(float8_e4m3 a, float_status *status)
-+{
-+    return get_float_e4m3_nan_is_snan(status);
-+}
-+
-+/*----------------------------------------------------------------------------
-+| Returns 1 if the OCP FP8 E4M3 value `a' is a quiet NaN; otherwise returns 0.
-+*----------------------------------------------------------------------------*/
-+
-+bool float8_e4m3_is_quiet_nan(float8_e4m3 a_, float_status *status)
-+{
-+    return float8_e4m3_is_any_nan(a_) && !float8_e4m3_nan_is_snan(a_, status);
-+}
-+
-+/*----------------------------------------------------------------------------
-+| Returns 1 if the OCP FP8 E4M3 value `a' is a signaling NaN; otherwise 0.
-+*----------------------------------------------------------------------------*/
-+
-+bool float8_e4m3_is_signaling_nan(float8_e4m3 a_, float_status *status)
-+{
-+    return float8_e4m3_is_any_nan(a_) && float8_e4m3_nan_is_snan(a_, status);
-+}
-+
-+/*----------------------------------------------------------------------------
-+| Determine if a OCP FP8 E5M2 NaN is signaling NaN.
-+*----------------------------------------------------------------------------*/
-+
-+static bool float8_e5m2_nan_is_snan(float8_e5m2 a, float_status *status)
-+{
-+    return frac_msb_is_snan((a >> 1) & 1, status);
-+}
-+
-+/*----------------------------------------------------------------------------
-+| Returns 1 if the OCP FP8 E5M2 value `a' is a quiet NaN; otherwise returns 0.
-+*----------------------------------------------------------------------------*/
-+
-+bool float8_e5m2_is_quiet_nan(float8_e5m2 a_, float_status *status)
-+{
-+    return float8_e5m2_is_any_nan(a_) && !float8_e5m2_nan_is_snan(a_, status);
-+}
-+
-+/*----------------------------------------------------------------------------
-+| Returns 1 if the OCP FP8 E5M2 value `a' is a signaling NaN; otherwise 0.
-+*----------------------------------------------------------------------------*/
-+
-+bool float8_e5m2_is_signaling_nan(float8_e5m2 a_, float_status *status)
-+{
-+    return float8_e5m2_is_any_nan(a_) && float8_e5m2_nan_is_snan(a_, status);
-+}
-+
- /*----------------------------------------------------------------------------
- | Determine if a float16 NaN is signaling NaN.
- *----------------------------------------------------------------------------*/
-diff --git a/include/fpu/softfloat.h b/include/fpu/softfloat.h
-index d48fc6b0437..4d91599e25d 100644
---- a/include/fpu/softfloat.h
-+++ b/include/fpu/softfloat.h
-@@ -222,6 +222,76 @@ bfloat16 float8_e5m2_to_bfloat16(float8_e5m2, float_status *status);
- float8_e5m2 bfloat16_to_float8_e5m2(bfloat16, bool sat, float_status *status);
- float8_e5m2 float32_to_float8_e5m2(float32, bool sat, float_status *status);
- 
-+/*----------------------------------------------------------------------------
-+| OCP FP{4,8} classify operations.
-+*----------------------------------------------------------------------------*/
-+
-+bool float8_e4m3_is_quiet_nan(float8_e4m3, float_status *status);
-+bool float8_e4m3_is_signaling_nan(float8_e4m3, float_status *status);
-+bool float8_e5m2_is_quiet_nan(float8_e5m2, float_status *status);
-+bool float8_e5m2_is_signaling_nan(float8_e5m2, float_status *status);
-+
-+static inline bool float8_e4m3_is_any_nan(float8_e4m3 a)
-+{
-+    return ((a & ~0x80) == 0x7f);
-+}
-+
-+static inline bool float8_e5m2_is_any_nan(float8_e5m2 a)
-+{
-+    return ((a & ~0x80) > 0x7c);
-+}
-+
-+static inline bool float8_e4m3_is_neg(float8_e4m3 a)
-+{
-+    return a >> 7;
-+}
-+
-+static inline bool float8_e5m2_is_neg(float8_e5m2 a)
-+{
-+    return a >> 7;
-+}
-+
-+static inline bool float8_e4m3_is_infinity(float8_e4m3 a)
-+{
-+    return false;
-+}
-+
-+static inline bool float8_e5m2_is_infinity(float8_e5m2 a)
-+{
-+    return (a & 0x7f) == 0x7c;
-+}
-+
-+static inline bool float8_e4m3_is_zero(float8_e4m3 a)
-+{
-+    return (a & 0x7f) == 0;
-+}
-+
-+static inline bool float8_e5m2_is_zero(float8_e5m2 a)
-+{
-+    return (a & 0x7f) == 0;
-+}
-+
-+static inline bool float8_e4m3_is_zero_or_denormal(float8_e4m3 a)
-+{
-+    return (a & 0x78) == 0;
-+}
-+
-+static inline bool float8_e5m2_is_zero_or_denormal(float8_e5m2 a)
-+{
-+    return (a & 0x7c) == 0;
-+}
-+
-+static inline bool float8_e4m3_is_normal(float8_e4m3 a)
-+{
-+    uint8_t em = a & 0x7f;
-+    return em >= 0x8 && em <= 0x7e;
-+}
-+
-+static inline bool float8_e5m2_is_normal(float8_e5m2 a)
-+{
-+    return (((a >> 2) + 1) & 0x1f) >= 2;
-+}
-+
- /*----------------------------------------------------------------------------
- | Software half-precision conversion routines.
- *----------------------------------------------------------------------------*/
+diff --git a/disas/riscv-op.c.inc b/disas/riscv-op.c.inc
+index b24ffb45d8e..58f6ddac35a 100644
+--- a/disas/riscv-op.c.inc
++++ b/disas/riscv-op.c.inc
+@@ -583,6 +583,9 @@ OP(vfnmsac_vf, "vfnmsac.vf", rv_codec_v_r, rv_fmt_vd_fs1_vs2_vm)
+ OP(vfnmsac_vv, "vfnmsac.vv", rv_codec_v_r, rv_fmt_vd_vs1_vs2_vm)
+ OP(vfnmsub_vf, "vfnmsub.vf", rv_codec_v_r, rv_fmt_vd_fs1_vs2_vm)
+ OP(vfnmsub_vv, "vfnmsub.vv", rv_codec_v_r, rv_fmt_vd_vs1_vs2_vm)
++OP(vfqwbdota_alt_vv, "vfqwbdota.alt.vv", rv_codec_v_r_ci,
++   rv_fmt_vd_vs2_vs1_ci_vm)
++OP(vfqwbdota_vv, "vfqwbdota.vv", rv_codec_v_r_ci, rv_fmt_vd_vs2_vs1_ci_vm)
+ OP(vfqwdota_alt_vv, "vfqwdota.alt.vv", rv_codec_v_r, rv_fmt_vd_vs2_vs1_vm)
+ OP(vfqwdota_vv, "vfqwdota.vv", rv_codec_v_r, rv_fmt_vd_vs2_vs1_vm)
+ OP(vfrdiv_vf, "vfrdiv.vf", rv_codec_v_r, rv_fmt_vd_vs2_fs1_vm)
+diff --git a/disas/riscv.c b/disas/riscv.c
+index af41c2204f5..a124cbb4bbe 100644
+--- a/disas/riscv.c
++++ b/disas/riscv.c
+@@ -2648,6 +2648,8 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
+                 case 38: return &op_vfqwdota_vv;
+                 case 39: return &op_vfqwdota_alt_vv;
+                 case 44: return &op_vfwbdota_vv;
++                case 46: return &op_vfqwbdota_vv;
++                case 47: return &op_vfqwbdota_alt_vv;
+                 }
+             }
+             if (((inst >> 25) & 1) == 1 && ((inst >> 12) & 0b111) == 2) {
 -- 
 2.43.0
 
