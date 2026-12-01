@@ -1,74 +1,72 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9FC5606A31A
-	for <qemu-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 11:31:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A33E7606A31A
+	for <qemu-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 11:31:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Yg08dcaa
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bORlnUG6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xYM3p-0004V4-BT; Tue, 01 Dec 2026 06:30:13 -0500
+	id 1xYM3y-0004gW-Gv; Tue, 01 Dec 2026 06:30:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xYM3o-0004UD-FX
- for qemu-riscv@nongnu.org; Tue, 01 Dec 2026 06:30:12 -0500
-Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
+ id 1xYM3r-0004XK-Eu
+ for qemu-riscv@nongnu.org; Tue, 01 Dec 2026 06:30:15 -0500
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xYM3l-0000LG-4h
- for qemu-riscv@nongnu.org; Tue, 01 Dec 2026 06:30:11 -0500
-Received: by mail-wm1-x329.google.com with SMTP id
- 5b1f17b1804b1-4bb72b44a97so100982125e9.0
- for <qemu-riscv@nongnu.org>; Tue, 01 Dec 2026 03:30:08 -0800 (PST)
+ id 1xYM3m-0000Lo-0f
+ for qemu-riscv@nongnu.org; Tue, 01 Dec 2026 06:30:15 -0500
+Received: by mail-wm1-x332.google.com with SMTP id
+ 5b1f17b1804b1-4a9a8d6cea8so148406725e9.1
+ for <qemu-riscv@nongnu.org>; Tue, 01 Dec 2026 03:30:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796124607; x=1796729407; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=bYl/Qv0npCXI1B7ezVkIEaP2SuNycC28Hntwy9cqgio=;
- b=Yg08dcaauTSIFqnoj25+qxHcLvIWd5hi1mf9d/TlsvW+AYDtKWYCLkuiIp29fgfucg
- Fsr70mUN8CRyw3kjPSOjOXCUy9LEQxGy/iKkZxFgkCzz5dnkcAD/Icl2XrPJVPL85xZS
- iPqG7CTthE7l+Khu9hGTgOSJP+HrcCVfeo/9opdf50NOPzgaQGieHg+LuzxEcPATLFqo
- IJqqmNQhCgFFSRL6OuXz2rlsEWVoiX6jPtTkhd6ooE7ZS/tbvu+b4o2QOSpeJvxplIZ+
- ZNi884lPS3O4NuaAEgFsBCoNHOuWMWMdu7RyNQcH/xyCHdTmYMvumNKkmR09CJ6bEqVs
- JMug==
+ d=linaro.org; s=google; t=1796124608; x=1796729408; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=Z9q6wNpfhc7q6IxtUfngV9STBCtWgcmCFmRZt1mavsI=;
+ b=bORlnUG69ud/uOHzHhDuIj89BheyqjRuHvhPA++Szx8rUGp0VhE1ERY43PFbmh2Dng
+ AjrfTfMswRbu04Jbze3XKA9VDnn1s8HFuGcqi8caVpfX218cYnCxwiIBEHV4hYVsb2iU
+ DmXsd/1AaIreEJm90w72E1aR1iW5G0GYjLQcCRIUNN/GoJJCEb+4ajTbegGqqVNW86nq
+ 75E78vlATtyayg3WXqhIxsUoLKqF7YizYknVFqa1wLe5Iw/x+pZHkBiNDS4c2Zk8gXle
+ Qqpq1+a5iKXve0gSruyf31xHlfiNIGDexv/lyBnOnAUqjlQZqj1jvo6zxnmd4fNdK/fQ
+ 52Ig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796124607; x=1796729407;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=bYl/Qv0npCXI1B7ezVkIEaP2SuNycC28Hntwy9cqgio=;
- b=xri1eFt55EumQKG9plbs3NLm0EEH7ouqmE60nwMYZ0tRtrZ5F4OmaqZZHmh+msRiVj
- QfqPs1EqJB6iFAnbHT6bHsp9/J2h9WcJM5SkyOdV8lsTqZi9dqv+V3hhcPoVi+Krklii
- fqG+BiTugJ/QxxN1A7ZDpU5JIDzQILJWqc/tH5cBgxI6xTs9M8TukXJnzmnQRXUxWcBZ
- COMvhRKn9jyprfIBFPW3YZupHOvM/VlZJKj1GhpJl57qyhcSAVuENDqlYrFmPYGEO3YF
- LxCzRMvNI1Pqzh3Kv/joIt5TmkePvBPuGycLiCC+m1Tl8KkKMEbfPQfh2nYWpEEmLtBf
- v/cw==
+ d=1e100.net; s=20260707; t=1796124608; x=1796729408;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=Z9q6wNpfhc7q6IxtUfngV9STBCtWgcmCFmRZt1mavsI=;
+ b=jh306bkWYlyBnz30EfmtY7OZJvaq4orBGvl70+YG/ewO2t70DWSWwUknm4xDkimOb9
+ nw5dykxKAoVKCiidv0OrV8tiWYLCnqnUyPgxGxLT8j2if4jASri9jtLgWMgP/0p0HloF
+ WZuuKiFeOm6J0okyLqPWW7qCF0Xo4aRUX3rRAvkreGLCHmTLeO7k+f8aPxkSIKDMYSDF
+ aaeXaC4Q01WnWbyAQC4FzlT/Gm6IDt7YbPRZ7IHAM9mSvyCYr1Xg8ttoySCv09Y0lK1u
+ eHHdmly/HYma4WhA9agdlZPJ/wcE14IaYCxzkdgS9ATmRllrEatNdD8spZVdSHnvKi74
+ Gjvw==
 X-Forwarded-Encrypted: i=1;
- AL+hErEdtkDDNW0Bld77ZqhQMarrGXjsaorR8rNonpBmQ+oErrLd1Ci8uUez1qwL97UwUZUup81VUIaX0nLV@nongnu.org
-X-Gm-Message-State: APuU4Z/0NHcOOI2NkYvngSxzdNYL/SjolUKop79xG0nAhfGckHSAc3Vi
- l1nHyAJ1cEFI7hHdIvrcLgx8GtGh+8o/Wzv6cmF5igaTImv/IX2ugH7V4/qH58ko86g=
-X-Gm-Gg: AZFdTZeK+YJ2wiB/d1MHVkantUZetxg8Ai1xvVCd5xGfuOuhvnUPytA34jPcoKtEmNq
- nHw2qdcRX39R4OVYrkAwjI3hl5hCjOAkn0FJ/P+AwzTrmMbKPJ0lFeRAM9VOCN8TpmaujJaZ5vz
- /GyqcRxfaokXcDRDzHWa03lGpnsRdCc2Z8sRgCzxv/SwORB8XjsvvQFuSQsEYabn/nV0scqHYw2
- 33JErJbS4RCZXkLTaaPQ/Fyxwm0f3KuOrRyo9DtXjtZhqsR/ncdY1y+xUesPES7OhYe7HdCIuNF
- 5aSFhuTYPtBMX2vdZ48I79Ik5BWjykhRwtea6tI0dKtZXyPVO5oNImRDfpxRpj/VM5TKZv9o53O
- QSqg9ebNGqxqAB68YSm3zOgVkQskb77R/VZ/4ZLyyyBOQtSklOoVGnP15LybzZpiHiOhX9KG7nw
- ETVyAOaQZeaoQCZIYyQJzCK+GFUpO3VnfDtX6D7sDuLTi8OsALXzH/B9see/bAspPtGbpwg/qOF
- xEhG1IoQkBj1hCgVTmuP9hNHPmW3bPJdVtNNnUA8pDKLpm+kM/onqC8ZCcl5DmtnFcRMD3mz3oB
- zDVCaLqrZR5aIRfV7tWTLK7e2mok
-X-Received: by 2002:a05:600c:c8c:b0:4b7:6942:39bd with SMTP id
- 5b1f17b1804b1-4bb88820e06mr736906675e9.26.1796124607332; 
- Tue, 01 Dec 2026 03:30:07 -0800 (PST)
+ AL+hErEAdV5ZWYoitrOLtHjl/uGFGkljYC2mBccsreX6Y2aWtdLkgE06VgQwSEQvf40x1Cb0pSytHMA4qgba@nongnu.org
+X-Gm-Message-State: APuU4Z9adwAKg2j7IRA11w95f396Eqc2RloZbeZaHWwu1/nifYa4iZZw
+ dv4d5l2gVl0/l/V4dZ5JVY8RmPCSfl4xzHtYP9T8D5v1lW+z8pfwb08YsEKo1fUG3vw=
+X-Gm-Gg: AZFdTZe3YMdrNWc1GxsLnnZm7s2Aeab86sAS+2c+nmqMhixxOqmxrimXfY+KbFf5wjr
+ YZGLbGgrsXqEk6WuN5QeX7ND9xQkHxPxdKBUHlHSFmqCrEyxRbfZCXTVU+OoSGrXlik7deynnrR
+ Z+fA1IjxoYne9kbbRnTIag239e0IEI31nt44GZ5lh5GLJfCXy0n0eRHWBq60BL2gnYsub1id5ix
+ QPzIt+IOBR7zW90aPG8t6yzUruY5O4Ch0oYtxaAwG5HCM51Z8Aoog2wSu0jTywniECuUbJ+3+aB
+ R7N+Y0fTr3iVQGhlK4IVaxlb0yQ7UrLSk2doFcvvyyE98tmVKO4zwbfWxikBgKtL+1C1qSJmuCg
+ JurSdyk6G8BfsrBO99PVrespZKPUCdJQ99w1jCX2c7vdDQIzs5xnHBh/5nRybq1GGUFaF9uz1Vk
+ hl+x80NfD9vYO5HcmOCIx/rWgqNCC4Tv1T+PloRkPZ/68/AhBsx9DoAwP6TSIiFW3DBOJl5HSqp
+ nXwQy2T+2/3cJhkYBL7NMbEOyFfG9WR357HeC00Tjz4zYoRwIFzPZvMppaKmU9q+XCWz1qkBg6i
+ 9r32yxUs8m6qonRcbRm/YRLtHU1Fr8TX/SDSUaddJ2HvA/xkMA==
+X-Received: by 2002:a05:600c:828e:b0:4a2:526b:d40f with SMTP id
+ 5b1f17b1804b1-4bb88785898mr744553695e9.0.1796124608312; 
+ Tue, 01 Dec 2026 03:30:08 -0800 (PST)
 Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbab390cf5sm582048355e9.7.2026.12.01.03.30.06
+ 5b1f17b1804b1-4bbc98e876asm110793485e9.7.2026.12.01.03.30.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
  Tue, 01 Dec 2026 03:30:06 -0800 (PST)
 Received: from draig.lan (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id 842EB5F915;
+ by draig.lan (Postfix) with ESMTP id 6DE495F7EC;
  Tue, 01 Dec 2026 11:30:05 +0000 (GMT)
 From: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
 To: qemu-devel@nongnu.org
@@ -97,18 +95,16 @@ Cc: Aurelien Jarno <aurelien@aurel32.net>,
  =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
  Nicholas Piggin <npiggin@gmail.com>, Aleksandar Rikalo <arikalo@gmail.com>,
  Paolo Bonzini <pbonzini@redhat.com>, Glenn Miles <milesg@linux.ibm.com>
-Subject: [PATCH v2 1/6] meson: expose MESON_SOURCE_ROOT to scripts
-Date: Tue,  1 Dec 2026 11:29:59 +0000
-Message-ID: <20261201113005.394788-2-alex.bennee@linaro.org>
+Subject: [PATCH v2 0/6] [soft|hard]float: tests and bug fix for #5203
+Date: Tue,  1 Dec 2026 11:29:58 +0000
+Message-ID: <20261201113005.394788-1-alex.bennee@linaro.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201113005.394788-1-alex.bennee@linaro.org>
-References: <20261201113005.394788-1-alex.bennee@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::329;
- envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x329.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::332;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x332.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -127,36 +123,80 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If we are mandating using the ./run wrapper when calling scripts we
-should also expose the source root to save scripts having to jump
-hoops to find it.
+We had a bug reported that fma fails on some platforms. I can't test
+the fix but I took the opportunity to extend the TCG test cases to
+cover a few more of the fma corner cases along with what is hopefully
+the fix.
 
-Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
----
- meson.build | 1 +
- 1 file changed, 1 insertion(+)
+It occurred to me that the linux-user tests would be hard to run on
+windows and also only covered fma() so I added fp-test-hard to do
+general A/B test comparing softfloat and hardfloat results. Whether
+this is worth the cost of promoting force_soft_fma to force_soft_float
+remains to be seen. My initial run with fp-bench shows a drop
 
-diff --git a/meson.build b/meson.build
-index f8dd3926dd8..a74e82222c9 100644
---- a/meson.build
-+++ b/meson.build
-@@ -3501,6 +3501,7 @@ config_host_h = configure_file(output: 'config-host.h', configuration: config_ho
- genh += config_host_h
- 
- devenv = environment()
-+devenv.set('MESON_SOURCE_ROOT', meson.project_source_root())
- devenv.set('MESON_BUILD_ROOT', meson.project_build_root())
- devenv.set('VIRTUAL_ENV', meson.project_build_root() / 'pyvenv')
- devenv.prepend('PATH', meson.project_build_root() / 'pyvenv'/ 'bin')
+Before:
+
+760.21 MFlops
+
+After:
+
+720.04 MFlops
+
+So it might we worth scaling the test back just to fma() and any other
+places where the compiler/libc can get in the way.
+
+v2
+  - added tags from pbo
+  - moved the ref updates to the right commit
+  - added fp-test-hard
+
+Alex.
+
+Alex Bennée (6):
+  meson: expose MESON_SOURCE_ROOT to scripts
+  scripts/tests: add regen-reference.sh
+  tests/tcg: extend the float_madds test case
+  fpu/softfloat: gate hardfloat on working fmaf
+  fpu: promote force_soft_fma to force_soft_float
+  tests/fp: add fp-test-hard
+
+ meson.build                           |   1 +
+ include/fpu/softfloat.h               |   6 +
+ fpu/softfloat.c                       |  26 +-
+ tests/fp/fp-test-hard.c               | 702 ++++++++++++++++++++++++++
+ tests/tcg/multiarch/float_madds.c     |  13 +
+ scripts/tests/regen-reference.sh      |  87 ++++
+ tests/fp/meson.build                  |  30 +-
+ tests/tcg/aarch64/float_madds.ref     |  64 +++
+ tests/tcg/alpha/float_madds.ref       |  64 +++
+ tests/tcg/arm/float_madds.ref         |  64 +++
+ tests/tcg/hexagon/float_madds.ref     |  64 +++
+ tests/tcg/hppa/float_madds.ref        |  64 +++
+ tests/tcg/i386/float_madds.ref        |  64 +++
+ tests/tcg/loongarch64/float_madds.ref |  64 +++
+ tests/tcg/m68k/float_madds.ref        |  64 +++
+ tests/tcg/mips/float_madds.ref        |  64 +++
+ tests/tcg/mips64/float_madds.ref      |  64 +++
+ tests/tcg/mips64el/float_madds.ref    |  64 +++
+ tests/tcg/mipsel/float_madds.ref      |  64 +++
+ tests/tcg/or1k/float_madds.ref        |  16 +
+ tests/tcg/ppc64/float_madds.ref       |  64 +++
+ tests/tcg/ppc64le/float_madds.ref     |  64 +++
+ tests/tcg/riscv64/float_madds.ref     |  64 +++
+ tests/tcg/s390x/float_madds.ref       |  64 +++
+ tests/tcg/sh4/float_madds.ref         |  32 ++
+ tests/tcg/x86_64/float_madds.ref      |  64 +++
+ 26 files changed, 1979 insertions(+), 22 deletions(-)
+ create mode 100644 tests/fp/fp-test-hard.c
+ create mode 100755 scripts/tests/regen-reference.sh
+
 -- 
 2.47.3
 
