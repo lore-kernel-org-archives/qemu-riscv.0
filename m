@@ -1,73 +1,73 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 121AC606A31A
-	for <qemu-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 01:56:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 205FE606A31A
+	for <qemu-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 01:56:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=NPZY7dOG
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=cCT5pmtI
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xYD5u-00016U-4s; Mon, 30 Nov 2026 20:55:46 -0500
+	id 1xYD5P-0000zq-Fi; Mon, 30 Nov 2026 20:55:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <portias@tenstorrent.com>)
- id 1xYD5f-00014G-0p
- for qemu-riscv@nongnu.org; Mon, 30 Nov 2026 20:55:31 -0500
-Received: from mail-pf1-x432.google.com ([2607:f8b0:4864:20::432])
+ id 1xYD5H-0000sc-GZ
+ for qemu-riscv@nongnu.org; Mon, 30 Nov 2026 20:55:08 -0500
+Received: from mail-pf1-x42d.google.com ([2607:f8b0:4864:20::42d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <portias@tenstorrent.com>)
- id 1xYD5c-0000f7-Vr
- for qemu-riscv@nongnu.org; Mon, 30 Nov 2026 20:55:30 -0500
-Received: by mail-pf1-x432.google.com with SMTP id
- d2e1a72fcca58-89ecfdbe443so1069465b3a.0
- for <qemu-riscv@nongnu.org>; Mon, 30 Nov 2026 17:55:28 -0800 (PST)
+ id 1xYD5E-0006fy-Ma
+ for qemu-riscv@nongnu.org; Mon, 30 Nov 2026 20:55:07 -0500
+Received: by mail-pf1-x42d.google.com with SMTP id
+ d2e1a72fcca58-89ecfdbe443so1069407b3a.0
+ for <qemu-riscv@nongnu.org>; Mon, 30 Nov 2026 17:55:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1796090127; x=1796694927; darn=nongnu.org;
+ d=tenstorrent.com; s=google; t=1796090103; x=1796694903; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=guQ2T2RkC0IFFBAxhPYMuvvjeEIxPgGlzabt6gTSOm8=;
- b=NPZY7dOG3ljKRenOtWmQ1JszmapqKvaK9wxN+0mCvHfHv+XRxjFQg3zaDJpXIhJsAF
- Q62gTo/6d+YEKpSP/BvqBsZ/pp8u9AiuoyRKeRmMqJh257tcmuYsvsfg4Dz1i1bVPrF7
- OEJ+bENIcywnwHaRk2cz7PKoBRDJPZTVk2u0vqowdy2cypKhJW7EfKAhXHYkMJgszWxN
- ddUVOcxFYM0cifaVqBbViCMqJkeeR30mrJfHTeyO8ma4krkps3cjmsag2QtoDTrjdsTf
- iATPQ1V9aM5clIVYgohCAeWSLuU0SQQJ4phmLkBPbXcwbJqLD5RUlHjpKrohlg9QDizs
- 5Wpw==
+ bh=gSOh5mE3SOQ4QFrKAfgIqJVqZOea3mDSmaueHDSkqDw=;
+ b=cCT5pmtIQtnrC2Aq8YY7GUFlYhooj2XAz0I4Mpe9z5orQhgNi30VL1N3RuuMG7dcax
+ HfruvPltOrQQjFvUvLfQ/qeSIw4PRR69/wCTrrrT7xwDMGRoqANNFuRO/7ifh8o2aAxv
+ cMNQGDt8BcfZTi2aUOkrZnN7LmUAV7BD5CR43LeNnmMPTHf5xclUEqvszsZ/LSLeo6Yd
+ xeuZ8RPveKZwv25DqmYWSLaNOVkz6fkYCd0d7T/0lFVNGjWpgBJ0rJNwNKwqfNKnKuLr
+ NJMBltszd+EFlZu2T5U+M7tm/unNjrjWA1IcWG/FsWQelpP9yAsMcV24DQxolG9F9z8v
+ pRqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796090127; x=1796694927;
+ d=1e100.net; s=20260707; t=1796090103; x=1796694903;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=guQ2T2RkC0IFFBAxhPYMuvvjeEIxPgGlzabt6gTSOm8=;
- b=p7M2onGOqIzDAYyFZBA17P0YsLvUsNrIHYTGoAol2eqBVAjCGAZ7UPv+QHW0QCA6aQ
- tHfD9T8WZbj3nRt8fIBCPQr7RdK0b9KiQS7ryFhCtTsJPb90DMtBWmUK+eZKQEQX6plP
- Qu7OJOy77S+4ZRxPw3yylx9LdIPuXhjY8Zv0KlcjmgZtP3X+mmskx0v2kbRJx/QW+tOv
- mLIzeqLKfen5bkALRAu+8Vn2xZw3q1Prz6Lil8gRUKBpuKB+uMjO/kGw6g94MJFiWLND
- kcfx/8qSB76Ukmz64msaREvcsgj5b55bVWmBQm3nTEddnOhG3GMvL1RKvGWyQttAifY7
- ljNA==
+ bh=gSOh5mE3SOQ4QFrKAfgIqJVqZOea3mDSmaueHDSkqDw=;
+ b=bD2nqWe2pB7L9WOdBLnqpa3RSgnYgf9Dq05p78EO7q0kF6vov13oW+DA2bywpwzH3y
+ +Yg25g9ZjiPm5WVRM8sY8+aampwNLp9PvvnlZgoiUZqpltcD+9jxcqTqgqS2v1RYIQLJ
+ XMTK88cZ3prBTySsRM5HhRBFyg7tGEh18uA7bIOEL0DjjWfKBAbm042vb6Wrx6uTpda7
+ Fz+MkGy0CQQRgSBpimpLnLV7lxG33ZmcW2zxlc1b+Wwm+3LKOnatIomH5H28QzuIRkaD
+ tvq3Z+laQNjWD7gaXMkuqwR7gS1+pRWYGOpc42UGj7oR2E+CjkqRff4R9RgMK8x0kqsD
+ pKnw==
 X-Forwarded-Encrypted: i=1;
- AL+hErH2pmxgVuvDtYhudWyr8S4dlIk5pAfu4mJtTElLutAoH0BYrXRIB4T1pWIIavi2A8ZXbrZE3jwwZyGM@nongnu.org
-X-Gm-Message-State: APuU4Z93HLenZQyJjLdO13ygIeo8Gmx21WtxfM0HGlv6vE/PVep/yvKP
- +WsppBJmfEKDG/MsY+Xmk6nT3snowvSWXaiBY1wOJ1k+LkBe/b5hZljRRriDUOFMq/w=
-X-Gm-Gg: AZFdTZdrNkOupC9dHCr1+eTTO69w7RVGfXMbYMp7TFx/DUlRI4FqO5FE5hua68mz0Mi
- JmZqBnxT0eVpJ3+sxUGOIHTJHLvOiwkhQggmjl7Nqy2etgGO4gPp7BYMdISE2nUA4nX00hVu2un
- lBdGJugE7mtJr9nAYjHPuKwlsC8ZHEU/TMLCO4Fhlw4vKA0389VSSBZk8QBChW7c5qpjNsI27fh
- 5YLnIzcJcFFA3mXdqRP9i1CvkTWmeQNdkn2sc3O3c3vA1Hgcnu8stVVBqlpnG60NGdSltS2LAbN
- hUj/f8fjP3rHMUPADxVqmyPAJpmrKdemlhHtEiDqHdMXyqhhVD/kZT9aYzqCXWxLMEJn9sce18Y
- JWh0CUgP/XWAX0oknY7HU7Rr+mtUoI39wj1J0ToiJ4LU97BgDLqqedHCui7FXPZSJaUwfht1hXV
- wkyxLpHV3iHw5U1F65LXeV+6LMWTKux0/WQInilpwJjFcv7AVkZZm2emMq8PL7P1dxf+MeP+7Ae
- 1L48TLpi8xx2bOKuXkYdFWzjakzcwAnypzvCEGyXMjVF60Kq32VTO0qe3eGNEVjgtcoJwDYyVVN
- zASEkdtK1G9Njo7QuRx1Ie0YQgUhyt6Xi25bEgrIU50wHyoybqusRP94WPAaBkmV8xV7zXXmJ/Z
- 7/4qPkkuM7JL+Ly4OePoxRY21UDbQAqk=
-X-Received: by 2002:a05:6a20:a710:b0:3fa:c9d8:658f with SMTP id
- adf61e73a8af0-4014b0747c8mr38066387637.2.1796090127412; 
- Mon, 30 Nov 2026 17:55:27 -0800 (PST)
+ AL+hErHEIwlHQCH9nQquBBWg9QywZG70yJqtLEeTrRZVHMZMuwhwhZhcsHRkjConNggHL4SDXHDfBC5yuBm/@nongnu.org
+X-Gm-Message-State: APuU4Z81Q3rlvB7r8NUXfZnaEZkggQk23AyaPp8YxHItf+1LqFe/LRhk
+ dzPIx0zAKtYxZYzWkNvR9h3Irfp0XKZvWu/UmlJIC7llKxBHyD2MUaniAw+7XmP736o=
+X-Gm-Gg: AZFdTZdH+kGkvA9Fxalrfo9qKmLaLJDsJ4tItmp259zAxSQTeVN9GLfqAeGXmbzWxDy
+ ZNY8zmXDxKcYQ7xYiLaUlQXsD12MsoF4NEklw2asuNmwEI5Nr+FRBwWj7haPRqlRsa6z+lQ570E
+ BrTz36xGhvq9RchTghWCpDAnWTnL/55Wez4vXVXKFsq/XO2hPtW+TpV5oCHOAL4Wm2eZGQtVtBP
+ WNj9RFsOOB4xN/E9uahPEHApWEvtBNecve7EE3agmZqj9CkqMB0vt9TUp9XVnDqSk1h7mcumXPL
+ I3n9bUl15gI1xb+eh5CdS16qi9Y2rSP3fcY1nWHJzmT/8toZACzEelvUnIBq5nvYJM+phG3TxUP
+ 6XJVxLOdj7RakvxKhUp2kAwbadlUKVvisEUJ7aaPocKZPR9GHPQwg1QpCZRTuea133co27VKIH3
+ R9+61v8i5GIM2kTIrcVC7k/7Kad3SjqJUWugfmlO6kNIjvDMCFl6jrJOsZkxnhX2CYV5EfP4kwv
+ qPRcMn+uGvYRTKA9bRlC8rJj1CRLQ1tCvHFH9ATTFQyWiuElSY+XaHWv2SS+EfOwDpLVPHCwZex
+ +6VbqvZjmqdKFvSvyW5VdyHptOFh/Q7tTQGcKcVajclP425tbe+RS3GxgprdUt9ZSySPmSBY4Sr
+ XNgscDo4H
+X-Received: by 2002:aa7:824e:0:b0:8a0:9308:9b7a with SMTP id
+ d2e1a72fcca58-8c876735a71mr41937684b3a.0.1796090103177; 
+ Mon, 30 Nov 2026 17:55:03 -0800 (PST)
 Received: from lima-default.local.tenstorrent.com ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8c87353b333sm18566573b3a.40.2026.11.30.17.55.19
+ d2e1a72fcca58-8c87353b333sm18566573b3a.40.2026.11.30.17.54.56
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 17:55:27 -0800 (PST)
+ Mon, 30 Nov 2026 17:55:02 -0800 (PST)
 From: Portia Stephens <portias@oss.tenstorrent.com>
 To: qemu-devel@nongnu.org
 Cc: Portia Stephens <portias@oss.tenstorrent.com>,
@@ -85,17 +85,17 @@ Cc: Portia Stephens <portias@oss.tenstorrent.com>,
  Paolo Bonzini <pbonzini@redhat.com>,
  =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
  Michael Ellerman <mpe@kernel.org>, Joel Stanley <joel@jms.id.au>
-Subject: [PATCH v4 5/8] target/riscv: Add Tenstorrent Real-time CPU
-Date: Tue,  1 Dec 2026 11:54:32 +1000
-Message-ID: <20261201015436.3443-6-portias@oss.tenstorrent.com>
+Subject: [PATCH v4 2/8] hw/riscv/atlantis: Move Ascalon into cluster struct
+Date: Tue,  1 Dec 2026 11:54:29 +1000
+Message-ID: <20261201015436.3443-3-portias@oss.tenstorrent.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201015436.3443-1-portias@oss.tenstorrent.com>
 References: <20261201015436.3443-1-portias@oss.tenstorrent.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::432;
- envelope-from=portias@tenstorrent.com; helo=mail-pf1-x432.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42d;
+ envelope-from=portias@tenstorrent.com; helo=mail-pf1-x42d.google.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
@@ -113,200 +113,459 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RCPU is a high-performance 32-bit RISC-V embedded processor featuring
-a 6-stage, dual-issue superscalar pipeline, with tightly-coupled memories
-(TCMs), advanced interrupt controller (CLIC), and comprehensive
-debug/trace capabilities. It is designed for real-time, system
-management, and safety-critical applications requiring deterministic
-execution and low interrupt latency. See the Atlantis Datasheet, section
-2.2 for more information [1].
-
-The Atlantis SoC includes an RCPU used for boot, low-level control, and
-ongoing system management [1]. This adds a cpu entry for the RCPU
-and implementation specific CSRs. The CSRs are stubbed to allow code to
-run without exceptions but does not implement their functionality.
-
-[1] https://github.com/tenstorrent/atlantis-soc-docs/blob/main/data_sheet/atl_soc_data_sheet.pdf
+The Atlantis SoC has 3 CPU clusters of different CPU types and with
+different memory views of the system; Ascalon, RCPU, and CPL. In preparation
+for adding additional CPU clusters, move the Ascalon state information
+into its own device.
 
 Signed-off-by: Portia Stephens <portias@oss.tenstorrent.com>
 Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- MAINTAINERS                  |  1 +
- target/riscv/cpu-qom.h       |  1 +
- target/riscv/cpu.c           | 30 +++++++++++++++++
- target/riscv/tcg/csr.h       |  3 ++
- target/riscv/tcg/meson.build |  1 +
- target/riscv/tcg/tt_csr.c    | 63 ++++++++++++++++++++++++++++++++++++
- 6 files changed, 99 insertions(+)
- create mode 100644 target/riscv/tcg/tt_csr.c
+ hw/riscv/tt_atlantis.c         | 193 ++++++++++++++++++++-------------
+ include/hw/riscv/tt_atlantis.h |  25 ++++-
+ 2 files changed, 139 insertions(+), 79 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 3d53e104c5..22237ff1ec 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1861,6 +1861,7 @@ R: Portia Stephens <portias@oss.tenstorrent.com>
- L: qemu-riscv@nongnu.org
- S: Supported
- F: docs/system/riscv/tt_*.rst
-+F: target/riscv/tcg/tt_*.c
- F: hw/misc/tt_*.c
- F: hw/riscv/tt_*.c
- F: include/hw/misc/tt_*.h
-diff --git a/target/riscv/cpu-qom.h b/target/riscv/cpu-qom.h
-index 61234842e3..72570ed47e 100644
---- a/target/riscv/cpu-qom.h
-+++ b/target/riscv/cpu-qom.h
-@@ -57,6 +57,7 @@
- #define TYPE_RISCV_CPU_THEAD_C908V      RISCV_CPU_TYPE_NAME("thead-c908v")
- #define TYPE_RISCV_CPU_VEYRON_V1        RISCV_CPU_TYPE_NAME("veyron-v1")
- #define TYPE_RISCV_CPU_TT_ASCALON       RISCV_CPU_TYPE_NAME("tt-ascalon")
-+#define TYPE_RISCV_CPU_TT_RCPU          RISCV_CPU_TYPE_NAME("tt-rcpu")
- #define TYPE_RISCV_CPU_XIANGSHAN_NANHU  RISCV_CPU_TYPE_NAME("xiangshan-nanhu")
- #define TYPE_RISCV_CPU_XIANGSHAN_KMH    RISCV_CPU_TYPE_NAME("xiangshan-kunminghu")
- #define TYPE_RISCV_CPU_MIPS_P8700       RISCV_CPU_TYPE_NAME("mips-p8700")
-diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
-index 15c27f4ce4..c2cf51e1a5 100644
---- a/target/riscv/cpu.c
-+++ b/target/riscv/cpu.c
-@@ -3503,6 +3503,36 @@ static const TypeInfo riscv_cpu_type_infos[] = {
-         .cfg.pmp_regions = 8
-     ),
+diff --git a/hw/riscv/tt_atlantis.c b/hw/riscv/tt_atlantis.c
+index 7e59799749..30e8372092 100644
+--- a/hw/riscv/tt_atlantis.c
++++ b/hw/riscv/tt_atlantis.c
+@@ -432,6 +432,7 @@ static void finalize_fdt(void *fdt, RISCVHartArrayState *harts,
+ static void create_fdt(TTAtlantisState *ams)
+ {
+     MachineState *ms = MACHINE(ams);
++    TTAscalonClusterState *ac = &ams->soc.ascalon;
+     int fdt_size = 0;
  
-+#if defined(CONFIG_TCG) && !defined(CONFIG_USER_ONLY)
-+    DEFINE_RISCV_CPU(TYPE_RISCV_CPU_TT_RCPU, TYPE_RISCV_VENDOR_CPU,
-+        .misa_mxl_max = MXL_RV32,
-+        .misa_ext = RVI | RVM | RVA | RVB | RVC | RVD | RVF | RVU,
-+        .priv_spec = PRIV_VERSION_1_13_0,
-+
-+        .cfg.mmu = false,
-+        .cfg.ext_zbc = true,
-+
-+        .cfg.ext_zba = true,
-+        .cfg.ext_zbb = true,
-+        .cfg.ext_zbs = true,
-+        .cfg.ext_zca = true,
-+        .cfg.ext_zcb = true,
-+        .cfg.ext_zifencei = true,
-+        .cfg.ext_zicsr = true,
-+        .cfg.ext_zicbom = true,
-+        .cfg.ext_zicntr = true,
-+        .cfg.ext_zihpm = true,
-+        .cfg.ext_zicond = true,
-+        .cfg.pmp = true,
-+        /*
-+         * marchid for the Atlantis RCPU. The RCPU is based off the Rondel CPU.
-+         * Future Rondel cores may have a different marchid
-+         */
-+        .cfg.marchid = 0x80000171,
-+        .custom_csrs = tt_csr_list,
-+    ),
-+#endif
-+
- #if defined(TARGET_RISCV32) || \
-     (defined(TARGET_RISCV64) && !defined(CONFIG_USER_ONLY))
-     DEFINE_RISCV_CPU(TYPE_RISCV_CPU_BASE32, TYPE_RISCV_DYNAMIC_CPU,
-diff --git a/target/riscv/tcg/csr.h b/target/riscv/tcg/csr.h
-index 53ba3b4a4d..4bc55b70d6 100644
---- a/target/riscv/tcg/csr.h
-+++ b/target/riscv/tcg/csr.h
-@@ -87,6 +87,9 @@ extern const RISCVCSR th_csr_list[];
- /* Implemented in mips_csr.c */
- extern const RISCVCSR mips_csr_list[];
+     ms->fdt = riscv_create_board_device_tree("Tenstorrent Atlantis RISC-V Machine",
+@@ -443,12 +444,13 @@ static void create_fdt(TTAtlantisState *ams)
  
-+/* In tt_csr.c */
-+extern const RISCVCSR tt_csr_list[];
-+
- /* PMP CSRs, defined in pmp.c */
- void pmpcfg_csr_write(CPURISCVState *env, uint32_t reg_index,
-                       target_ulong val);
-diff --git a/target/riscv/tcg/meson.build b/target/riscv/tcg/meson.build
-index 86805b30cb..77357475c3 100644
---- a/target/riscv/tcg/meson.build
-+++ b/target/riscv/tcg/meson.build
-@@ -25,6 +25,7 @@ riscv_system_ss.add(files(
-   'pmp.c',
-   'pmu.c',
-   'th_csr.c',
-+  'tt_csr.c',
- ))
+     qemu_fdt_add_subnode(ms->fdt, "/aliases");
  
+-    create_fdt_pmu(ms->fdt, &ams->soc.cpus);
++    create_fdt_pmu(ms->fdt, &ac->cpus);
+ }
  
-diff --git a/target/riscv/tcg/tt_csr.c b/target/riscv/tcg/tt_csr.c
-new file mode 100644
-index 0000000000..6ab9117486
---- /dev/null
-+++ b/target/riscv/tcg/tt_csr.c
-@@ -0,0 +1,63 @@
-+/*
-+ * Tenstorrent CPU implementation specifics.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ *
-+ * Copyright 2026 Tenstorrent
-+ */
-+
-+#include "qemu/osdep.h"
-+#include "cpu.h"
-+#include "target/riscv/tcg/csr.h"
-+
-+/* RCPU custom CSRs */
-+#define RCPU_CSR_MICACHE          0x7c0
-+#define RCPU_CSR_MDCACHE          0x7c1
-+#define RCPU_CSR_MITCMCR          0x7c5
-+#define RCPU_CSR_MDTCMCR          0x7c6
-+#define RCPU_CSR_MHCR             0x7c7
-+#define RCPU_CSR_MEXINFO          0x7ca
-+#define RCPU_CSR_MNMIE            0xbc6
-+
-+#define RCPU_MARCH_ID             0x80000171
-+
-+/* predicate for an RCPU core */
-+static RISCVException rcpu(CPURISCVState *env, int csrno)
+ static void load_fdt(TTAtlantisState *ams)
+ {
+     MachineState *ms = MACHINE(ams);
++    TTAscalonClusterState *ac = &ams->soc.ascalon;
+     char **node_path;
+     Error *err = NULL;
+     int fdt_size = 0;
+@@ -474,18 +476,19 @@ static void load_fdt(TTAtlantisState *ams)
+         g_strfreev(node_path);
+     }
+ 
+-    create_fdt_memory(ms->fdt, ams->soc.memmap, ms->ram_size);
++    create_fdt_memory(ms->fdt, ac->memmap, ms->ram_size);
+ }
+ 
+ static void tt_atlantis_machine_done(Notifier *n, void *data)
+ {
+     TTAtlantisState *ams = container_of(n, TTAtlantisState, machine_done);
+     TTAtlantisSoCState *s = &ams->soc;
++    TTAscalonClusterState *ac = &s->ascalon;
+     MachineState *machine = MACHINE(ams);
+-    hwaddr start_addr = s->memmap[TT_ATL_DDR_LO].base;
++    hwaddr start_addr = ac->memmap[TT_ATL_DDR_LO].base;
+     hwaddr mem_size;
+     target_ulong firmware_end_addr, kernel_start_addr;
+-    const char *firmware_name = riscv_default_firmware_name(&s->cpus);
++    const char *firmware_name = riscv_default_firmware_name(&ac->cpus);
+     uint64_t fdt_load_addr;
+     uint64_t kernel_entry;
+     RISCVBootInfo boot_info;
+@@ -495,15 +498,16 @@ static void tt_atlantis_machine_done(Notifier *n, void *data)
+      * dynamic sysbus devices. Our FDT needs to be finalized.
+      */
+     if (machine->dtb == NULL) {
+-        finalize_fdt(machine->fdt, &s->cpus, s->memmap, machine->ram_size);
++        finalize_fdt(machine->fdt, &ac->cpus, ac->memmap,
++                     machine->ram_size);
+     }
+ 
+     mem_size = machine->ram_size;
+-    if (mem_size > s->memmap[TT_ATL_DDR_LO].size) {
+-        mem_size = s->memmap[TT_ATL_DDR_LO].size;
++    if (mem_size > ac->memmap[TT_ATL_DDR_LO].size) {
++        mem_size = ac->memmap[TT_ATL_DDR_LO].size;
+     }
+-    riscv_boot_info_init_discontig_mem(&boot_info, &s->cpus,
+-                                       s->memmap[TT_ATL_DDR_LO].base,
++    riscv_boot_info_init_discontig_mem(&boot_info, &ac->cpus,
++                                       ac->memmap[TT_ATL_DDR_LO].base,
+                                        mem_size);
+ 
+     firmware_end_addr = riscv_find_and_load_firmware(machine, &boot_info,
+@@ -526,15 +530,15 @@ static void tt_atlantis_machine_done(Notifier *n, void *data)
+         kernel_entry = kernel_start_addr;
+     }
+ 
+-    fdt_load_addr = riscv_compute_fdt_addr(s->memmap[TT_ATL_DDR_LO].base,
+-                                           s->memmap[TT_ATL_DDR_LO].size,
++    fdt_load_addr = riscv_compute_fdt_addr(ac->memmap[TT_ATL_DDR_LO].base,
++                                           ac->memmap[TT_ATL_DDR_LO].size,
+                                            machine, &boot_info);
+     riscv_load_fdt(fdt_load_addr, machine->fdt);
+ 
+     /* load the reset vector */
+-    riscv_setup_rom_reset_vec(machine, &s->cpus, start_addr,
+-                              s->memmap[TT_ATL_BOOTROM].base,
+-                              s->memmap[TT_ATL_BOOTROM].size,
++    riscv_setup_rom_reset_vec(machine, &ac->cpus, start_addr,
++                              ac->memmap[TT_ATL_BOOTROM].base,
++                              ac->memmap[TT_ATL_BOOTROM].size,
+                               kernel_entry,
+                               fdt_load_addr);
+ }
+@@ -544,11 +548,71 @@ static inline int tt_atlantis_uart_index(int uart_dev)
+     return uart_dev - TT_ATL_UART0;
+ }
+ 
++static void tt_ascalon_cluster_init(Object *obj)
 +{
-+    if (env_archcpu(env)->cfg.marchid != RCPU_MARCH_ID) {
-+        return RISCV_EXCP_ILLEGAL_INST;
++    TTAscalonClusterState *ac = TT_ASCALON_CLUSTER(obj);
++
++    object_initialize_child(obj, "cpus", &ac->cpus, TYPE_RISCV_HART_ARRAY);
++}
++
++static void tt_ascalon_cluster_realize(DeviceState *dev, Error **errp)
++{
++    TTAscalonClusterState *ac = TT_ASCALON_CLUSTER(dev);
++
++    if (!ac->memory) {
++        error_setg(errp, "'memory' link is not set");
++        return;
 +    }
-+    return RISCV_EXCP_NONE;
++    ac->memmap = tt_atlantis_memmap;
++
++    /* Boot ROM */
++    if (!memory_region_init_rom(&ac->bootrom, OBJECT(ac), "tt-atlantis.bootrom",
++                                ac->memmap[TT_ATL_BOOTROM].size, errp)) {
++        return;
++    }
++    memory_region_add_subregion(ac->memory, ac->memmap[TT_ATL_BOOTROM].base,
++                                &ac->bootrom);
++
++    /* CPUs */
++    object_property_set_str(OBJECT(&ac->cpus), "cpu-type", ac->cpu_type,
++                            &error_abort);
++    object_property_set_int(OBJECT(&ac->cpus), "hartid-base", 0,
++                            &error_abort);
++    object_property_set_int(OBJECT(&ac->cpus), "num-harts", ac->num_harts,
++                            &error_abort);
++    object_property_set_int(OBJECT(&ac->cpus), "resetvec",
++                            ac->memmap[TT_ATL_BOOTROM].base,
++                            &error_abort);
++    object_property_set_link(OBJECT(&ac->cpus), "memory",
++                             OBJECT(ac->memory),
++                             &error_abort);
++    if (!sysbus_realize(SYS_BUS_DEVICE(&ac->cpus), errp)) {
++        return;
++    }
 +}
 +
-+static RISCVException read_zero(CPURISCVState *env, int csrno,
-+                                target_ulong *val)
-+{
-+    *val = 0;
-+
-+    return RISCV_EXCP_NONE;
-+}
-+
-+static RISCVException write_none(CPURISCVState *env, int csrno,
-+                                 target_ulong val, uintptr_t ra)
-+{
-+    return RISCV_EXCP_NONE;
-+}
-+
-+const RISCVCSR tt_csr_list[] = {
-+    { .csrno = RCPU_CSR_MICACHE,
-+      .csr_ops = { "micache", rcpu, read_zero, write_none} },
-+    { .csrno = RCPU_CSR_MDCACHE,
-+      .csr_ops = { "mdcache", rcpu, read_zero, write_none} },
-+    { .csrno = RCPU_CSR_MITCMCR,
-+      .csr_ops = { "mitcmcr", rcpu, read_zero, write_none} },
-+    { .csrno = RCPU_CSR_MDTCMCR,
-+      .csr_ops = { "mdtcmcr", rcpu, read_zero, write_none} },
-+    { .csrno = RCPU_CSR_MHCR,
-+      .csr_ops = { "mhcr", rcpu, read_zero, write_none} },
-+    { .csrno = RCPU_CSR_MEXINFO,
-+      .csr_ops = { "mexinfo", rcpu, read_zero, write_none} },
-+    { .csrno = RCPU_CSR_MNMIE,
-+       .csr_ops = { "mnmie", rcpu, read_zero, write_none} },
-+    { },
++static const Property tt_ascalon_cluster_props[] = {
++    DEFINE_PROP_STRING("cpu-type", TTAscalonClusterState, cpu_type),
++    DEFINE_PROP_UINT32("num-harts", TTAscalonClusterState, num_harts, 8),
++    DEFINE_PROP_LINK("memory", TTAscalonClusterState, memory,
++                     TYPE_MEMORY_REGION, MemoryRegion *),
 +};
++
++static void tt_ascalon_cluster_class_init(ObjectClass *oc, const void *data)
++{
++    DeviceClass *dc = DEVICE_CLASS(oc);
++
++    dc->realize = tt_ascalon_cluster_realize;
++    device_class_set_props(dc, tt_ascalon_cluster_props);
++    /* The cluster must be instantiated by a machine or SoC */
++    dc->user_creatable = false;
++}
++
+ static void tt_atlantis_soc_init(Object *obj)
+ {
+     TTAtlantisSoCState *s = TT_ATLANTIS_SOC(obj);
+ 
+-    object_initialize_child(obj, "cpus", &s->cpus, TYPE_RISCV_HART_ARRAY);
++    object_initialize_child(obj, "ascalon", &s->ascalon, TYPE_TT_ASCALON_CLUSTER);
+ 
+     for (int i = 0; i < TT_ATL_NUM_UARTS; i++) {
+         object_initialize_child(obj, "uart[*]", &s->uart[i],
+@@ -577,52 +641,36 @@ static void tt_atlantis_soc_init(Object *obj)
+ static void tt_atlantis_soc_realize(DeviceState *dev, Error **errp)
+ {
+     TTAtlantisSoCState *s = TT_ATLANTIS_SOC(dev);
++    TTAscalonClusterState *ac = &s->ascalon;
+     ram_addr_t lo_ram_size, ram_size;
+-    int hart_count = s->num_harts;
++    int hart_count = ac->num_harts;
+ 
+-    if (!s->memory) {
+-        error_setg(errp, "'memory' link is not set");
+-        return;
+-    }
+     if (!s->dram) {
+         error_setg(errp, "'dram' link is not set");
+         return;
+     }
+-    ram_size = memory_region_size(s->dram);
+-
+-    s->memmap = tt_atlantis_memmap;
+ 
+-    /* CPUs */
+-    object_property_set_str(OBJECT(&s->cpus), "cpu-type", s->cpu_type,
+-                            &error_abort);
+-    object_property_set_int(OBJECT(&s->cpus), "hartid-base", 0,
+-                            &error_abort);
+-    object_property_set_int(OBJECT(&s->cpus), "num-harts", hart_count,
+-                            &error_abort);
+-    object_property_set_int(OBJECT(&s->cpus), "resetvec",
+-                            s->memmap[TT_ATL_BOOTROM].base,
+-                            &error_abort);
+-    object_property_set_link(OBJECT(&s->cpus), "memory", OBJECT(s->memory),
+-                             &error_abort);
+-    if (!sysbus_realize(SYS_BUS_DEVICE(&s->cpus), errp)) {
++    if (!qdev_realize(DEVICE(&s->ascalon), NULL, errp)) {
+         return;
+     }
+ 
+-    s->irqchip = riscv_create_aia(s->memory,
++    ram_size = memory_region_size(s->dram);
++
++    s->irqchip = riscv_create_aia(ac->memory,
+                                   true, TT_IMSIC_GUESTS,
+                                   TT_IMSIC_STRIDE,
+                                   TT_IMSIC_STRIDE,
+                                   TT_IRQCHIP_NUM_SOURCES,
+-                                  &s->memmap[TT_ATL_MAPLIC],
+-                                  &s->memmap[TT_ATL_SAPLIC],
+-                                  &s->memmap[TT_ATL_MIMSIC],
+-                                  &s->memmap[TT_ATL_SIMSIC],
++                                  &ac->memmap[TT_ATL_MAPLIC],
++                                  &ac->memmap[TT_ATL_SAPLIC],
++                                  &ac->memmap[TT_ATL_MIMSIC],
++                                  &ac->memmap[TT_ATL_SIMSIC],
+                                   0, 0, hart_count,
+                                   TT_IRQCHIP_NUM_MSIS,
+                                   TT_IRQCHIP_NUM_PRIO_BITS);
+ 
+-    riscv_aclint_mtimer_create(s->memory,
+-            s->memmap[TT_ATL_ACLINT].base,
++    riscv_aclint_mtimer_create(ac->memory,
++            ac->memmap[TT_ATL_ACLINT].base,
+             TT_ACLINT_MTIME_SIZE,
+             0, hart_count,
+             TT_ACLINT_MTIMECMP,
+@@ -635,30 +683,22 @@ static void tt_atlantis_soc_realize(DeviceState *dev, Error **errp)
+      * The high address is where RAM lives. It is always present and may be
+      * up to 64GB. The low address is an alias of the first 2GB of that RAM.
+      */
+-    if (ram_size > s->memmap[TT_ATL_DDR_HI].size) {
+-        g_autofree char *sz = size_to_str(s->memmap[TT_ATL_DDR_HI].size);
++    if (ram_size > ac->memmap[TT_ATL_DDR_HI].size) {
++        g_autofree char *sz = size_to_str(ac->memmap[TT_ATL_DDR_HI].size);
+         error_setg(errp, "RAM size is too large, maximum is %s", sz);
+         return;
+     }
+ 
+     memory_region_init_alias(&s->ram_hi, OBJECT(s), "ram.high", s->dram,
+                              0, ram_size);
+-    memory_region_add_subregion(s->memory,
+-                                s->memmap[TT_ATL_DDR_HI].base, &s->ram_hi);
++    memory_region_add_subregion(ac->memory,
++                                ac->memmap[TT_ATL_DDR_HI].base, &s->ram_hi);
+ 
+-    lo_ram_size = MIN(ram_size, s->memmap[TT_ATL_DDR_LO].size);
++    lo_ram_size = MIN(ram_size, ac->memmap[TT_ATL_DDR_LO].size);
+     memory_region_init_alias(&s->ram_lo, OBJECT(s), "ram.low", s->dram,
+                              0, lo_ram_size);
+-    memory_region_add_subregion(s->memory,
+-                                s->memmap[TT_ATL_DDR_LO].base, &s->ram_lo);
+-
+-    /* Boot ROM */
+-    if (!memory_region_init_rom(&s->bootrom, OBJECT(s), "tt-atlantis.bootrom",
+-                                s->memmap[TT_ATL_BOOTROM].size, errp)) {
+-        return;
+-    }
+-    memory_region_add_subregion(s->memory, s->memmap[TT_ATL_BOOTROM].base,
+-                                &s->bootrom);
++    memory_region_add_subregion(ac->memory,
++                                ac->memmap[TT_ATL_DDR_LO].base, &s->ram_lo);
+ 
+     /* 4 PRCM blocks */
+     if (!sysbus_realize(SYS_BUS_DEVICE(&s->prcm[TT_ATLANTIS_PRCM_DOMAIN_RCPU]),
+@@ -666,7 +706,7 @@ static void tt_atlantis_soc_realize(DeviceState *dev, Error **errp)
+         return;
+     }
+     memory_region_add_subregion(
+-        s->memory, s->memmap[TT_ATL_PRCM_RCPU].base,
++        ac->memory, ac->memmap[TT_ATL_PRCM_RCPU].base,
+         sysbus_mmio_get_region(
+             SYS_BUS_DEVICE(&s->prcm[TT_ATLANTIS_PRCM_DOMAIN_RCPU]), 0));
+ 
+@@ -675,7 +715,7 @@ static void tt_atlantis_soc_realize(DeviceState *dev, Error **errp)
+         return;
+     }
+     memory_region_add_subregion(
+-        s->memory, s->memmap[TT_ATL_PRCM_HSIO].base,
++        ac->memory, ac->memmap[TT_ATL_PRCM_HSIO].base,
+         sysbus_mmio_get_region(
+             SYS_BUS_DEVICE(&s->prcm[TT_ATLANTIS_PRCM_DOMAIN_HSIO]), 0));
+ 
+@@ -684,7 +724,7 @@ static void tt_atlantis_soc_realize(DeviceState *dev, Error **errp)
+         return;
+     }
+     memory_region_add_subregion(
+-        s->memory, s->memmap[TT_ATL_PRCM_PCIE].base,
++        ac->memory, ac->memmap[TT_ATL_PRCM_PCIE].base,
+         sysbus_mmio_get_region(
+             SYS_BUS_DEVICE(&s->prcm[TT_ATLANTIS_PRCM_DOMAIN_PCIE]), 0));
+ 
+@@ -693,7 +733,7 @@ static void tt_atlantis_soc_realize(DeviceState *dev, Error **errp)
+         return;
+     }
+     memory_region_add_subregion(
+-        s->memory, s->memmap[TT_ATL_PRCM_MM].base,
++        ac->memory, ac->memmap[TT_ATL_PRCM_MM].base,
+         sysbus_mmio_get_region(
+             SYS_BUS_DEVICE(&s->prcm[TT_ATLANTIS_PRCM_DOMAIN_MM]), 0));
+ 
+@@ -707,8 +747,8 @@ static void tt_atlantis_soc_realize(DeviceState *dev, Error **errp)
+             return;
+         }
+ 
+-        memory_region_add_subregion(s->memory,
+-                                    s->memmap[TT_ATL_UART0 + i].base,
++        memory_region_add_subregion(ac->memory,
++                                    ac->memmap[TT_ATL_UART0 + i].base,
+                                     sysbus_mmio_get_region(sbd, 0));
+         sysbus_connect_irq(sbd, 0,
+                            qdev_get_gpio_in(s->irqchip, TT_ATL_UART0_IRQ + i));
+@@ -721,8 +761,8 @@ static void tt_atlantis_soc_realize(DeviceState *dev, Error **errp)
+         if (!sysbus_realize(sbd, errp)) {
+             return;
+         }
+-        memory_region_add_subregion(s->memory,
+-                                    s->memmap[TT_ATL_I2C0 + i].base,
++        memory_region_add_subregion(ac->memory,
++                                    ac->memmap[TT_ATL_I2C0 + i].base,
+                                     sysbus_mmio_get_region(sbd, 0));
+         sysbus_connect_irq(sbd, 0,
+                            qdev_get_gpio_in(s->irqchip, TT_ATL_I2C0_IRQ + i));
+@@ -730,10 +770,6 @@ static void tt_atlantis_soc_realize(DeviceState *dev, Error **errp)
+ }
+ 
+ static const Property tt_atlantis_soc_props[] = {
+-    DEFINE_PROP_STRING("cpu-type", TTAtlantisSoCState, cpu_type),
+-    DEFINE_PROP_UINT32("num-harts", TTAtlantisSoCState, num_harts, 8),
+-    DEFINE_PROP_LINK("memory", TTAtlantisSoCState, memory,
+-                     TYPE_MEMORY_REGION, MemoryRegion *),
+     DEFINE_PROP_LINK("dram", TTAtlantisSoCState, dram,
+                      TYPE_MEMORY_REGION, MemoryRegion *),
+ };
+@@ -752,6 +788,7 @@ static void tt_atlantis_machine_init(MachineState *machine)
+ {
+     TTAtlantisState *ams = TT_ATLANTIS_MACHINE(machine);
+     TTAtlantisSoCState *s = &ams->soc;
++    TTAscalonClusterState *ac = &s->ascalon;
+ 
+     memory_region_init(&ams->soc_memory, OBJECT(machine),
+                        "tt-atlantis.soc-memory", UINT64_MAX);
+@@ -759,12 +796,16 @@ static void tt_atlantis_machine_init(MachineState *machine)
+ 
+     object_initialize_child(OBJECT(machine), "soc", &ams->soc,
+                             TYPE_TT_ATLANTIS_SOC);
+-    object_property_set_str(OBJECT(&ams->soc), "cpu-type", machine->cpu_type,
++
++    /* User input machine properties, cpu_type and smp.cpus apply to Ascalon */
++    object_property_set_str(OBJECT(ac), "cpu-type",
++                            machine->cpu_type,
+                             &error_abort);
+-    object_property_set_int(OBJECT(&ams->soc), "num-harts", machine->smp.cpus,
++    object_property_set_int(OBJECT(ac), "num-harts",
++                            machine->smp.cpus,
+                             &error_abort);
+ 
+-    object_property_set_link(OBJECT(&ams->soc), "memory",
++    object_property_set_link(OBJECT(ac), "memory",
+                              OBJECT(&ams->soc_memory), &error_abort);
+     object_property_set_link(OBJECT(&ams->soc), "dram", OBJECT(machine->ram),
+                              &error_abort);
+@@ -803,6 +844,12 @@ static void tt_atlantis_machine_class_init(ObjectClass *oc, const void *data)
+ 
+ static const TypeInfo tt_atlantis_types[] = {
+     {
++        .name       = TYPE_TT_ASCALON_CLUSTER,
++        .parent     = TYPE_DEVICE,
++        .instance_size = sizeof(TTAscalonClusterState),
++        .instance_init = tt_ascalon_cluster_init,
++        .class_init = tt_ascalon_cluster_class_init,
++    }, {
+         .name       = TYPE_TT_ATLANTIS_SOC,
+         .parent     = TYPE_DEVICE,
+         .instance_size = sizeof(TTAtlantisSoCState),
+diff --git a/include/hw/riscv/tt_atlantis.h b/include/hw/riscv/tt_atlantis.h
+index f965bf23fc..4e3d5d4b5f 100644
+--- a/include/hw/riscv/tt_atlantis.h
++++ b/include/hw/riscv/tt_atlantis.h
+@@ -23,11 +23,14 @@ OBJECT_DECLARE_SIMPLE_TYPE(TTAtlantisState, TT_ATLANTIS_MACHINE)
+ #define TYPE_TT_ATLANTIS_SOC "tt-atlantis-soc"
+ OBJECT_DECLARE_SIMPLE_TYPE(TTAtlantisSoCState, TT_ATLANTIS_SOC)
+ 
++#define TYPE_TT_ASCALON_CLUSTER "riscv.tt-ascalon-cluster"
++OBJECT_DECLARE_SIMPLE_TYPE(TTAscalonClusterState, TT_ASCALON_CLUSTER)
++
+ #define TT_ATL_NUM_I2C 5
+ #define TT_ATL_NUM_PRCM 4
+ #define TT_ATL_NUM_UARTS 5
+ 
+-struct TTAtlantisSoCState {
++struct TTAscalonClusterState {
+     /*< private >*/
+     DeviceState parent;
+ 
+@@ -35,19 +38,29 @@ struct TTAtlantisSoCState {
+     const MemMapEntry *memmap;
+ 
+     MemoryRegion *memory;
++
++    RISCVHartArrayState cpus;
++    MemoryRegion bootrom;
++
++    uint32_t num_harts;
++    char *cpu_type;
++};
++
++struct TTAtlantisSoCState {
++    /*< private >*/
++    DeviceState parent;
++
++    /*< public >*/
++    TTAscalonClusterState ascalon;
++
+     MemoryRegion *dram;
+     MemoryRegion ram_hi;
+     MemoryRegion ram_lo;
+ 
+-    RISCVHartArrayState cpus;
+     DeviceState *irqchip;
+     DesignWareI2CState i2c[TT_ATL_NUM_I2C];
+     DW8250State uart[TT_ATL_NUM_UARTS];
+-    MemoryRegion bootrom;
+     TTAtlantisPRCMState prcm[TT_ATL_NUM_PRCM];
+-
+-    uint32_t num_harts;
+-    char *cpu_type;
+ };
+ 
+ struct TTAtlantisState {
 -- 
 2.43.0
 
