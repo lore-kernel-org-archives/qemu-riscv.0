@@ -1,100 +1,108 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF1F606A320
-	for <qemu-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 18:13:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADB59606A320
+	for <qemu-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 21:38:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vdz7wcnN
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sycwch23
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xYSLs-0002V2-5Y; Tue, 01 Dec 2026 13:13:16 -0500
+	id 1xYVYd-0001eI-Nw; Tue, 01 Dec 2026 16:38:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <julietmathis2004@gmail.com>)
- id 1xYSLn-0002BN-3u
- for qemu-riscv@nongnu.org; Tue, 01 Dec 2026 13:13:13 -0500
-Received: from mail-oo1-xc2c.google.com ([2607:f8b0:4864:20::c2c])
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xYTPu-0003Vv-6y
+ for qemu-riscv@nongnu.org; Tue, 01 Dec 2026 14:21:30 -0500
+Received: from mail-pj1-x102e.google.com ([2607:f8b0:4864:20::102e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <julietmathis2004@gmail.com>)
- id 1xYSLi-0004PG-Ad
- for qemu-riscv@nongnu.org; Tue, 01 Dec 2026 13:13:09 -0500
-Received: by mail-oo1-xc2c.google.com with SMTP id
- 006d021491bc7-717080a2d50so11148877eaf.0
- for <qemu-riscv@nongnu.org>; Tue, 01 Dec 2026 10:13:04 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xYTPs-0003k8-Aw
+ for qemu-riscv@nongnu.org; Tue, 01 Dec 2026 14:21:29 -0500
+Received: by mail-pj1-x102e.google.com with SMTP id
+ 98e67ed59e1d1-3b4cd193b50so4260093a91.1
+ for <qemu-riscv@nongnu.org>; Tue, 01 Dec 2026 11:21:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796148784; x=1796753584; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=5NrqNKnUjmcid6vyHbHF5XoYAVBytzRB7FLtWA4VVC0=;
- b=vdz7wcnN7OFuXDi5iRWIc4wCIxMrA6gktZ8QrsplC2L3Frb7XMJlXcdtdMFwgAZEn5
- R5BmOnpzZtBm0VOxVydM6yqfx5QP+qcuNOXHbEjC1WjEIyNPnrwxnQprv+Fc3MnEdCJV
- wjIvE89QK1o41+EbgWy0flJWHO8hWDNiniZwgDHdZ0ZyvuQeUkvCwKZlXWH/k0q2NTQm
- m5ilauV1rxY6nTTvm9xE7ltJFmM+/RpNsn2DNVrLx7AdNWjdu5xCLr4nlV5Fd6J7vFS/
- yJuOeFvk8Eq0PC+x/r1pW2hPyplVylcHQaFY0/2162ZJ5D3/U2XAFfJ7dwVcZJJtKIZM
- 5zVw==
+ d=gmail.com; s=20260707; t=1796152886; x=1796757686; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=ZReQittvX2Gm15i2BJavQa2UWo6nFvs2WLtWm3qu/3Y=;
+ b=sycwch23ZILWs5ts1Fjkyj5QVY1RrkUWWUvQI2SMMBQLdTJau4rDUDypfXli86CZ9f
+ 3CT56kzKMeabb4brSu5FYqjHPPl834IU9eRp1z36IydhkD2/kUgWMqaRPoc8maddcNLW
+ nG55wimIQjKvI+FvcOcgeDmTTMSrS4XcMm59loCMeqOv94ihIuqngO0nYjZy434VRuYO
+ IwckQxQhpSxkA//tkTwDm9QP75iXM4JL31pACUd4X1A1hKEkNmUjpeZIWi6znU9Fnr+K
+ JquOOIyIwlhF6v62mR6l7TqRxjSbgCzXXdQzZASCmvQEhAzB9QW8Qm6spS9HA8vtNsaz
+ /VvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796148784; x=1796753584;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=5NrqNKnUjmcid6vyHbHF5XoYAVBytzRB7FLtWA4VVC0=;
- b=Yn5lAgNj95bOsAb/1wEc77myz/c0S594VMs0a3YOMY/b4kG/7sI932pq9ajoUQ2cH2
- QC0gyEE7+iKybNqG718vJJpnSGPvrZSO+udP22Z1xemAz03Lmw7ZJ0PHosLUlKq6qWau
- jmSpL/ww8QzqlIlbYRujTzZYvK/fpGQ7sa5KROoUYKekZGzrldI/B7Qi0VDBndfC7qRj
- YWVOZ2fBb+FiVVdV/uvosSz8ya7hLBUMKyqk3fs8Nc5sJJDhAQV77Wbp6bISWBlKvjoC
- Ahkm+UOm5oudsrHNjvrolCzwduWa/YS2GRU6fUzNew76zw7ZLB3aG/fSOTUN0IwwmsMK
- Q7ew==
-X-Gm-Message-State: APuU4Z9Du5aoAlb7J/uDnKUtABXZbKAJHomXVK1LExZR/2UuXjsm01mm
- V/y32TMWnYfaCG+zoU0i8oHHvTa4yoREK/pj7Skd6pGQABsPlkHMBr5m
-X-Gm-Gg: AZFdTZeaED6pqHdGT/NoAL4960m1PDcjRVT36urchlpM+fgAwSM4BEXmnvH2KXdhDbO
- meIXRaR76sqIWNPBbVFbqHvDLp8tcpJS6x+JwSAARL/smvzo21sSchUEED7e8UkpyPvrqzBhA+s
- Xt50viko7y1U1rBnqa60YMdGINB3t5BmM2jR0K8M9BWaPGotM3dtqf+t5vJqcUb90TbmcLclt6z
- Q4xu/vFEgZS4tJKBHeiYRwzXzOsdnc8EGcIYH5QtjhrYV38haqEmAAyToBpzfs0rP2WU+jcQb4b
- pdaRTTfGNFd1g0/8oRrfdqIjclAyjdW/2chExKHG3oLXgxj/+rVzbogqwEgL9ysOucmZu/tUg83
- JGT+QIZjglKjiXH3De7pQJVYdzEWrk9IioaV6p0yVVKpqy/QO3gsVB8HUrKT/fp5NQYfTePrzTo
- 3UIAcoJe471FHC1LuNoJ033qribqsp2qhrJ23R/QbB2YmxNMXKWbtpHz/iT/C7LrYGYhwEUDAIE
- t4Y/fPq+vd4UDf6cMIicQ/+v6IfgpJ6rOcphh9u8gbwQHl/mjvXPqr66wuk5of0ER3okm1Srtu8
- bOpUDjSStCKZkNAELQtoRGlK1dOksgQcr62kilyNoZCWfZdqdJQOVebszL7PW+aRNTfWFlq+6i0
- ZCZzyyESAiLhTwocmc23ZMkl7vrPOjz1FG5/ixFv3lLmJIPmzkREArh8boGaQ20to
-X-Received: by 2002:a05:6820:1627:b0:71b:911c:9d67 with SMTP id
- 006d021491bc7-71bc240a4c3mr4566037eaf.42.1796148783608; 
- Tue, 01 Dec 2026 10:13:03 -0800 (PST)
-Received: from larptup (nat-128-62-96-241.public.utexas.edu. [128.62.96.241])
+ d=1e100.net; s=20260707; t=1796152886; x=1796757686;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=ZReQittvX2Gm15i2BJavQa2UWo6nFvs2WLtWm3qu/3Y=;
+ b=kkO4xHUWYiciw7+MF7NOqyzkhB/EAnM0qCPJPaCoZnIK5NEW0SQ2Yf5h/RKH8Y1ZRI
+ aXvPWwucMG1XBRhg+lGCT98hKARpvqnDMO3wsrljeyIqCAKFzdoxMk/66pIhdfPeu+rd
+ 6Ku29oTi4xWtecJvttexuP25er5H2+/aLcxVMH+TyOIeUvmrRDGZYv/pfzyj3iykj+4W
+ njR1Z+NlhKj5mMuuTPmgwpDUmnV571jDVY7soawPEffWFDzvMB/eIz4k4YBnjE0DkxgH
+ wi/qLMqWYltPwh6m5nFbVTFg7Z+nWh5P8uuAdOdpaqXh2c0tnMTjAaxgHGUXghgbp0iu
+ +Rdw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErE/QXLpFnb/6eM5Zab3RJZsWvTiwGEB5kG95uDs5n058cXs7jfsSnJGDFSj5eezGJ6cE9I7jWi7Q3Qh@nongnu.org
+X-Gm-Message-State: APuU4Z+cRvz4nnS/nBVLP2jCTjVGk5VimMMZCXdbU5mdwfhd4I9LLQ+H
+ e3CgpKc+ta1B5dyhE8h569qN+AKdRv0ZsYeKV9RX4BCp0vuPBESDV/4v
+X-Gm-Gg: AZFdTZdYn897e0h3eX5yoG88IS6dZg8IunI8SR/oLAm4LPaj8WVTjAzYQ5UpObgxJaV
+ pV4eJqV1voEeHW5eoa3AArFV7YtH2KA9zDDdttq+8YlJEsml6dl96RC4ePnd1TavMjRYkAQ7RwI
+ r8cQ8uoA05BBxKKsbSATP6XrRS8XEggWvJVBJOG36vXysxz1t5w6Dzl5dSLLWAbZNaRs0w2YtMz
+ wReizHWVZkCNAXdL2dGEc2IQyq3gudMZ8tTBilYG3Znvv3I5pyWpsUyjXb4dEOQO00gJ+H4brry
+ D1L7+RqXggFmtkYsQ/AUuKHGfmJCehIn8DtTtPKzT05rt51IKNwlNeQnOUkgUN8gJ6SLInwKZX1
+ sBcB8PvDw/yJEBAwZLG2PB52Cx4++9tqLVIbkeXY4XMDq/IaVG/1SXCcp4vgrqeGiG9RqRLaw//
+ qOQdiQHmGumfFbPE27SFQ1r4RYXRkO2MiLzZQ7YWvaEZQd1uuaZzw9C7eZ0/jmyjxXfapv7+BxM
+ nTnITGpqSUsbs0XWtGT9sjs1UiFWAQTQ9r/QF2JAfUL3mMjVZzqfKU1Wtv2VkhbOKqiSkb+IwXN
+ lfxnqYI7AGNDjICu29+TKj1MaZH9iqOcCouVfev3DzlruZjOypIpBWtzYheyuhZnMRDrZICpC38
+ FeaiJbC+ejq4JdzFbkgL3tbD1RepmzS8=
+X-Received: by 2002:a17:90a:d2c7:b0:3b3:fe22:273d with SMTP id
+ 98e67ed59e1d1-3b41c95b0cdmr35696548a91.41.1796152886440; 
+ Tue, 01 Dec 2026 11:21:26 -0800 (PST)
+Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
+ [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 006d021491bc7-71b380e5472sm27724520eaf.14.2026.12.01.10.13.02
+ 98e67ed59e1d1-3b56bb13205sm15511580a91.14.2026.12.01.11.21.24
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 10:13:03 -0800 (PST)
-From: Juliet Mathis <julietmathis2004@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li <liwei1518@gmail.com>,
- Chao Liu <chao.liu@processmission.com>,
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Juliet Mathis <julietmathis2004@gmail.com>,
- Samarth Sarda <samarthsarda@utexas.edu>,
- Dana Coates <elladana.coates@gmail.com>
-Subject: [PATCH] target/riscv: fix scountinhibit clearing non-S-mode
- mcountinhibit bits
-Date: Tue,  1 Dec 2026 12:13:01 -0600
-Message-ID: <20261201181301.2133-1-julietmathis2004@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.1
+ Tue, 01 Dec 2026 11:21:24 -0800 (PST)
+From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Subject: [PATCH 0/7] hw/rtc: Convert RTC devices to Resettable interface
+Date: Tue, 01 Dec 2026 19:21:22 +0000
+Message-Id: <20261201-rtc-resettable-v1-0-a447e795eaf6@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::c2c;
- envelope-from=julietmathis2004@gmail.com; helo=mail-oo1-xc2c.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBG4avIrBswASN4FelCJ791RGyZSUUQ7
+ 960XX6L904yqMCoq05S7GLy3Ar8rSKeh+0BJ6mYQh2iD7V3mtkpDDkP4woXJySOLafkGyrRSzH
+ J8Rv297/tPS7g/L3QdX0AT46h/3IAAAA=
+X-Change-ID: 20261201-rtc-resettable-6fedc67cdd15
+To: qemu-devel@nongnu.org
+Cc: Peter Maydell <peter.maydell@linaro.org>, 
+ Strahinja Jankovic <strahinja.p.jankovic@gmail.com>, qemu-arm@nongnu.org, 
+ Alistair Francis <Alistair.Francis@wdc.com>, qemu-riscv@nongnu.org, 
+ Song Gao <17746591750@163.com>, Bibo Mao <maobibo@loongson.cn>, 
+ Xianglai Li <lixianglai@loongson.cn>, Jiaxun Yang <jiaxun.yang@flygoat.com>, 
+ =?utf-8?q?Herv=C3=A9_Poussineau?= <hpoussin@reactos.org>, 
+ qemu-ppc@nongnu.org, Alistair Francis <alistair@alistair23.me>, 
+ "Edgar E. Iglesias" <edgar.iglesias@gmail.com>, 
+ =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+X-Mailer: b4 0.16.0
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102e;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x102e.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Tue, 01 Dec 2026 16:38:26 -0500
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -105,54 +113,45 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-According to the Smcdeleg specification, scountinhibit is a masked alias
-of mcountinhibit. mcountinhibit includes bits for counters delegated
-to S-mode and counters that are not. A write to scountinhibit should
-not change the mcountinhibit bits of counters that are not delegated
-to S-mode.
+Convert all remaining RTC devices in hw/rtc/ away from the deprecated
+device_class_set_legacy_reset() wrapper to the ResettableClass interface
+(hold phase), moving towards removing the legacy_reset callback from
+DeviceClass once all callers are migrated (as noted in
+include/hw/core/qdev.h).
 
-write_scountinhibit() calls write_mcountinhibit() with the intersection
-of the value being written and the env->mcounteren, which clears the
-mcountinhibit bits that are not delegated to S-mode.
-
-Merge the bits that are not delegated with the bits that are delegated
-from the value being written. This preserves the mcountinhibit bits
-that are not delegated to S-mode.
-
-Fixes: 6247dc2ef70b ("target/riscv: Add counter delegation/configuration support")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4831
-Signed-off-by: Samarth Sarda <samarthsarda@utexas.edu>
-Signed-off-by: Dana Coates <elladana.coates@gmail.com>
-Signed-off-by: Juliet Mathis <julietmathis2004@gmail.com>
+Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- target/riscv/tcg/csr.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Oscar Alejandro Sánchez Lucero (7):
+      hw/rtc/allwinner-rtc: Convert to Resettable interface
+      hw/rtc/exynos4210_rtc: Convert to Resettable interface
+      hw/rtc/goldfish_rtc: Convert to Resettable interface
+      hw/rtc/ls7a_rtc: Convert to Resettable interface
+      hw/rtc/m48t59-isa: Convert to Resettable interface
+      hw/rtc/m48t59: Convert to Resettable interface
+      hw/rtc/xlnx-zynqmp-rtc: Convert to Resettable interface
 
-diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
-index af444e3e6f..da2bd767c8 100644
---- a/target/riscv/tcg/csr.c
-+++ b/target/riscv/tcg/csr.c
-@@ -3164,7 +3164,10 @@ static RISCVException read_scountinhibit(CPURISCVState *env, int csrno,
- static RISCVException write_scountinhibit(CPURISCVState *env, int csrno,
-                                           target_ulong val, uintptr_t ra)
- {
--    return write_mcountinhibit(env, csrno, val & env->mcounteren, ra);
-+    target_ulong inhibit = (env->mcountinhibit & ~env->mcounteren) |
-+                           (val & env->mcounteren);
-+
-+    return write_mcountinhibit(env, csrno, inhibit, ra);
- }
- 
- static RISCVException read_mcounteren(CPURISCVState *env, int csrno,
--- 
-2.56.1.windows.1
+ hw/rtc/allwinner-rtc.c   | 7 ++++---
+ hw/rtc/exynos4210_rtc.c  | 7 ++++---
+ hw/rtc/goldfish_rtc.c    | 7 ++++---
+ hw/rtc/ls7a_rtc.c        | 9 +++++----
+ hw/rtc/m48t59-isa.c      | 7 ++++---
+ hw/rtc/m48t59.c          | 7 ++++---
+ hw/rtc/xlnx-zynqmp-rtc.c | 7 ++++---
+ 7 files changed, 29 insertions(+), 22 deletions(-)
+---
+base-commit: bbece0805c03c25f51a8cd89c39142f4f76a6567
+change-id: 20261201-rtc-resettable-6fedc67cdd15
+
+Best regards,
+--  
+Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 
