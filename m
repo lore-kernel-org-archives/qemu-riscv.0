@@ -1,158 +1,120 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70790606A338
-	for <qemu-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 09:45:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DA35606A31A
+	for <qemu-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 11:31:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iDt7nuMN;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S4OPwD8Y
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ll0e5Fl7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xYKQG-0002GJ-QY; Tue, 01 Dec 2026 04:45:16 -0500
+	id 1xYM4J-0004we-Fn; Tue, 01 Dec 2026 06:30:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xYKQD-0002F6-AV
- for qemu-riscv@nongnu.org; Tue, 01 Dec 2026 04:45:13 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xYKQ9-00063n-1w
- for qemu-riscv@nongnu.org; Tue, 01 Dec 2026 04:45:11 -0500
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B16nTcL1232512
- for <qemu-riscv@nongnu.org>; Tue, 1 Dec 2026 09:45:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- +lWaQi5LENu9tWkLsuVcJyMmn5Fi7DI2ECyLLILjH0U=; b=iDt7nuMNxCDqEZsH
- aac04fzwnZbgVK7XOrd8WCiar7/TWjjOj5h+C6xSBQQBaSFe/nb3+fzmmWlN7c5a
- tz9WzpfU96BVQEwuwA4noncbOBwl1lb+fb9fEcjHwfTXqBYjvrUexPCNCOM0PQsx
- H3lasSnAPntUGOLU+DpjZfE2hGxRASvzio3QLE/1kQ3s3qpMQLyiJZzozRccw+Zw
- 4atdNck1+W/4TZyI9TZHZz029LayGJw4xAZIU9WJ5Fu8kYTgoyf4YTa7W4R+ZK7h
- s6XH4ZwhoC2BVNnsLirIMsMqVE6CPXLEN1xAoAQS9OU2dfyT2entqX94nzhP2Pq6
- Qy5m/A==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
- [74.125.82.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9sadgr3u-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Tue, 01 Dec 2026 09:45:06 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id
- 5a478bee46e88-386a0f79047so12790975eec.1
- for <qemu-riscv@nongnu.org>; Tue, 01 Dec 2026 01:45:06 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xYM45-0004sB-B0
+ for qemu-riscv@nongnu.org; Tue, 01 Dec 2026 06:30:29 -0500
+Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xYM3p-0000Nb-2P
+ for qemu-riscv@nongnu.org; Tue, 01 Dec 2026 06:30:27 -0500
+Received: by mail-wm1-x32c.google.com with SMTP id
+ 5b1f17b1804b1-4bb64c99d2fso103907485e9.3
+ for <qemu-riscv@nongnu.org>; Tue, 01 Dec 2026 03:30:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796118305; x=1796723105; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=+lWaQi5LENu9tWkLsuVcJyMmn5Fi7DI2ECyLLILjH0U=;
- b=S4OPwD8YPkrSQccZ/VWtWEO62M5e3dP+3yyXxB38xTQVn1It4fqBCoPTFeh+jlapD6
- /am0FHOnB3b03a5/jFf4t3yIvxZujYd8eJtXVPZ+qrx5KT68q3VFDfNtMCzW2Gk/da+Y
- Jkcl6jX5obQ9GTJvu0fBCzaSl4YaSeRLnHchTpbullL7sOwcSzIDUbxZ1l6Y1dnerK6J
- MY6Sd9ewvPy/R1fOgbwjBVmiSlzORX2opBt+wDqiQlmRLMk65W6uzIKLSCUX9DtEQZHn
- YXiJRCrSY+OUfQIH9NYpgvF8PfsOUndT6ie1tCbL+Q5BdgaGY6CLf6M68lVLrWuvortY
- GyNw==
+ d=linaro.org; s=google; t=1796124611; x=1796729411; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=ky+ErrWV+gcLga0YrEuxawRIGdViYw/6rl4/pOF6lKg=;
+ b=Ll0e5Fl7thn7gLV7O+nivaemR/6Fez6ijvfw7774JW+zPrFjLU09ObL4gUai1RuSRy
+ pThmWkXFuzU4Tsa5LSZr0nJFZmDICDjMNcnGptYf8NHBJ2AklxdMwUuwV/sD9pG533wh
+ uOpvYAS1vGFqse5U6Wp0EdMaTxKiiJ/JdQaAZkIbC+e2oOMI0F2+t6HpogYfvUOG0wc2
+ R4J3+7SiYMF+1zkcfW1Vbb3tGxjLpgAsAysRntQYyh4m9PAi+lKp+f2957t7Gy15gQqz
+ jzs9y6AV6gsAs6pImL+D1hh71ldaZH+u+Qzt3Q3mX0nOmvw1/l4EgVauxM4A9PdpL5qB
+ H3NQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796118305; x=1796723105;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=+lWaQi5LENu9tWkLsuVcJyMmn5Fi7DI2ECyLLILjH0U=;
- b=zDvigBcAbhtvH02NGW06FITdhHWLtomDjoSsSK0KX7fCAYCvwNyhHAOtNn/zLIBscU
- xR15dXYAVCKjGIkPsyB429NDdRh6UeYcLxWgmfnyPob+V7GUWwkifoG5e5pOzVlOdpww
- x9B6XnuhaEzNeCtbea+z95cZNw0AHLgPV5too0lDCWz2+3sIp2im2FttpS5SFnumeBET
- xdPDlumQqSlJqLI15HoqgBa2kgIWID0gGF1b6GfagXzMIO3Wt88RfoLDFwUSCaL2cLvp
- v3WYH92vzP+EdPpH+M/nizpeh/o2C/fEYGtdq48lLOsm+qqlgTIEHrzROVWoq+Ym2MCu
- SDCA==
+ d=1e100.net; s=20260707; t=1796124611; x=1796729411;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=ky+ErrWV+gcLga0YrEuxawRIGdViYw/6rl4/pOF6lKg=;
+ b=j+ovfN7wsW3nj5fPDdFCcEoPa8O/SHdlU2UjB0jFDvJDf0qfnRfFLh29+9XBwViUz8
+ J+9GYvH2Gw2qsgnwIKgl69ocx7ys2WcQZ7/YSyVq0KkXyPwv++A4xMZF6VN8GIbXJH/K
+ v5RneC8tsux2Lau+GZWnnu/PQs3t8gy+FTn/4b3vETU+dSKu3k4HITlIeEGlFf0QMUCS
+ vIKT0lN1triqA/2HhqPDsStekVGujbs7+iVzsFwSZpfzr5bXdPmQiPsDHnpLot6hIcZx
+ QUExjYakFBvyiJP6eQc6aKRQ1AzaafYejbQtbOpXf49Aq6gWCRx/FMhY5BHYUynyUgfM
+ uvOg==
 X-Forwarded-Encrypted: i=1;
- AL+hErFDGAmIOOKizLyhpLDxC+S6wR6tT4YAM2u/U5TygraBpxTQn83PVRL0bJdSbU+b28nrqFMKDFlZgjWJ@nongnu.org
-X-Gm-Message-State: APuU4Z+j2GLCmiKw15MQ+7j2TZgkGj1St0qQxyEz5RcQT3ZQKmEZkfpF
- cGCKhMg3frWeOxvFRpqsOu5VEOTgC6ZT0BInP21dFHHfFSSxsie9sPD3hfBw+b1+X08NRMpNO2j
- S5J38MhC3g1NetnKu7jTpDp1UASXwrFYcGlDyF32xc3wNYDZGZb38so8AZA==
-X-Gm-Gg: AZFdTZcYkHhAyxVvF4ZLbubbZzeMiI9J3566pEsY41kr+iH0XXfaruoaors31RRs5uz
- O/yrrI8ojcANwmZ0wGEIHqaDWSCK+KTIM+K67o68ctjLXjk3SJU5ApKY9tjczd4R4693KrROeme
- zW+3QP97vo1CkwXBfT06enkSu/LC533bhRcJLCioBess5nr6J9r+Kyd7q386OQ0nQp0MUramSHk
- r1JnJ3b4HMkB34duVNYRN3r/PpcRY+3go6ck3ZF5xyHu1NpG1R9ha4RQ1Nu7vcFdsoj6Gb+k+bx
- HQ9jIrIdrenAUVzezYlzhHljW1dnIal8yEZWUhsNVcnYHYWj9hmxMiYMSDyYTMY4b5k5Xe0CE4n
- CwE+OUfxog0vpgjwTX38ONM3sq65dHYqGx8g+8xpVaotfNs3qsaxrngxLzq3KjAad7SluyN5gmY
- jY0Op0yTgo
-X-Received: by 2002:a05:7300:c00f:10b0:386:c3ad:dc25 with SMTP id
- 5a478bee46e88-386c3adde30mr25708812eec.34.1796118305462; 
- Tue, 01 Dec 2026 01:45:05 -0800 (PST)
-X-Received: by 2002:a05:7300:c00f:10b0:386:c3ad:dc25 with SMTP id
- 5a478bee46e88-386c3adde30mr25708784eec.34.1796118304907; 
- Tue, 01 Dec 2026 01:45:04 -0800 (PST)
-Received: from [192.168.68.101] ([187.101.184.216])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-385672ce402sm101529665eec.16.2026.12.01.01.45.01
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 01 Dec 2026 01:45:04 -0800 (PST)
-Message-ID: <5169f168-5c4c-4390-b5e4-16dc1987689b@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 06:44:59 -0300
+ AL+hErE4mewGe1Vo2JsPb6JCfCZtH4/CkpxvObE+dPt98IZlyIDnTm/ArYdjzANGNliUdPquIHloVf1Oi7X+@nongnu.org
+X-Gm-Message-State: APuU4Z/unkUHOF42weBweb1Htay5PXLSMhsu+z9WIxejvBV2OJGh33rf
+ rMtAydLIn3w1Ue9RrTN2plx2lkM84ZSxqBTIimnC8YY8g6X/WF5WFDCwM7ZHi+HJhhc=
+X-Gm-Gg: AZFdTZf1Eytdbt2ipzpxWlcuSAHFojBnRTJlJB22pzvCHeeRkSv8pldTdWYfi6+ihP+
+ zmZxmvbstgaYVqqG2AfsShtnHlw9mIPEVWZRa29kN17UOuVfKcOJNjUGxFyRTGP8MAgE3+H6PTZ
+ I9dqkBKcAbpraHuuLmS82pfjqsM5QCIIK1M1WUPCf/vgIie9Kb+khB+ujYru1N6OyifwgR1lhmt
+ +m7OCJ5jLphvEAYmJS6xa0BWzE3RyiVl2VNSEze0a/mDR5EqvBtpdrp3F3708u+g/r5r3yoOfTE
+ 4NZnA9BRrr2xN0i9rJt4AtEevQwgezDGhVMmwt8grQvuG93dbDZCJBMXj5SsJxmV5BVx2xkjhCn
+ b4ZlipHyxYQ0RYjrnjkIP8e9VYlrqYD18LQk+6eHA8aWmzRIWmrWK6rkKMe5alfoHJ+vCrKy+JW
+ 8twCsyBPOnZeqcxJjk+/gRKQsmLs0ZeF+YZGjtq5Jk8V+z0zkenhSY6l/mWz3tWz9hNDPVrv+DB
+ 66kg794IdEwHss4DSgsLvrBQi++TvFa1Zm7gJ5uhMaHYZKKqe+G0hEhz51NKbzb3NlaeyYXqU2R
+ 6PT9QLLaK/LXCd3a+hFvhiHcRjhb
+X-Received: by 2002:a05:600c:3b1a:b0:4bb:875b:3d91 with SMTP id
+ 5b1f17b1804b1-4bb88820bfamr793303955e9.30.1796124610908; 
+ Tue, 01 Dec 2026 03:30:10 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bb853c9170sm1060210405e9.14.2026.12.01.03.30.08
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 01 Dec 2026 03:30:09 -0800 (PST)
+Received: from draig.lan (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id 30D0D5FE3E;
+ Tue, 01 Dec 2026 11:30:06 +0000 (GMT)
+From: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: qemu-devel@nongnu.org
+Cc: Aurelien Jarno <aurelien@aurel32.net>,
+ =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
+ Chinmay Rath <rathc@linux.ibm.com>, Helge Deller <deller@gmx.de>,
+ Chao Liu <chao.liu@processmission.com>, Weiwei Li <liwei1518@gmail.com>,
+ David Hildenbrand <david@kernel.org>,
+ =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ qemu-riscv@nongnu.org, qemu-s390x@nongnu.org,
+ Brian Cain <brian.cain@oss.qualcomm.com>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Ilya Leoshkevich <iii@linux.ibm.com>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Song Gao <17746591750@163.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+ qemu-arm@nongnu.org, Stafford Horne <shorne@gmail.com>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ Yoshinori Sato <yoshinori.sato@nifty.com>, qemu-ppc@nongnu.org,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Bibo Mao <maobibo@loongson.cn>, Xianglai Li <lixianglai@loongson.cn>,
+ Laurent Vivier <laurent@vivier.eu>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ Nicholas Piggin <npiggin@gmail.com>, Aleksandar Rikalo <arikalo@gmail.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Glenn Miles <milesg@linux.ibm.com>
+Subject: [PATCH v2 6/6] tests/fp: add fp-test-hard
+Date: Tue,  1 Dec 2026 11:30:04 +0000
+Message-ID: <20261201113005.394788-7-alex.bennee@linaro.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201113005.394788-1-alex.bennee@linaro.org>
+References: <20261201113005.394788-1-alex.bennee@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] target/riscv: add SiFive S7-AD CPU profile
-To: Alistair Francis <Alistair.Francis@wdc.com>,
- "pierrick.bouvier@oss.qualcomm.com" <pierrick.bouvier@oss.qualcomm.com>,
- "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>
-Cc: "fea.wang@sifive.com" <fea.wang@sifive.com>,
- "frank.chang@sifive.com" <frank.chang@sifive.com>,
- "quic_gzancane@quicinc.com" <quic_gzancane@quicinc.com>,
- "jay.chang@sifive.com" <jay.chang@sifive.com>,
- "gzancane@qti.qualcomm.com" <gzancane@qti.qualcomm.com>,
- "qemu-riscv@nongnu.org" <qemu-riscv@nongnu.org>,
- "brian.cain@oss.qualcomm.com" <brian.cain@oss.qualcomm.com>,
- "mburton@qti.qualcomm.com" <mburton@qti.qualcomm.com>,
- "jim.shu@sifive.com" <jim.shu@sifive.com>,
- "max.chou@sifive.com" <max.chou@sifive.com>
-References: <20261127174640.406897-1-pierrick.bouvier@oss.qualcomm.com>
- <011f230320ee1458615f3d6a6ab40de8ef3b9125.camel@wdc.com>
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <011f230320ee1458615f3d6a6ab40de8ef3b9125.camel@wdc.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: KqGKkWw5e83O87r-bBIu9yc_6rqs5WHy
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzOCBTYWx0ZWRfX7DPtmqa+ewqn
- m9JDa4tMMfnO6I3MHTf3VZndu8hEGuoS4U1FjBDMpfJPyfc6T/CtX+LGZvt4dLzGoMTdJn1FM1N
- AMxDVEIAojuAioEO5IKqcwmARgkO9R4qnwRKO0gP6m6sMRteSQ6jH/qSJ0uWNVtZ+y6aoa1MYCx
- 1wG0F6As7+0LRQLW09FB56clvmFb0kPIGn6p+a5vAor1lWk3njseqQvnDzXaSkv9QcqQkRtGku3
- Re31LOmMYLcqatVxXC0JWMvZgtCqB965ugWWTMS7VJzYSmWRpiBMNL/T/5VAcqHuqXaAonir3/j
- WK8O/YjZj+NIrHSppWRXMmd5nY/XgVQPwH5zcdnjlZMoVfsgIjc9yERGh7a/6pjXL2sJ3I+vIaU
- WWiCrApc/Y848lsxZ/NnngH8EroCnV3lAWxjmS6wSoakMjx255Vviw1a/ggtUUdBuLtzyf1ya5P
- HHGzZYydcNqKeHlVUqg==
-X-Proofpoint-ORIG-GUID: KqGKkWw5e83O87r-bBIu9yc_6rqs5WHy
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzOCBTYWx0ZWRfX6crhgt8vzrrF
- a+9zlYR1ADmD8kXGT8HRAIIAAEBkxflNu0edYuhXyphR0+yqBFnOvSlStkwx8dCWkphBgNsg0E5
- XHfNapR2TcEEOStoY3f+QD3ZhzR0hBw=
-X-Authority-Analysis: v=2.4 cv=SpUFe/O0 c=1 sm=1 tr=0 ts=6b0e9722 cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=oV8YuB1CG/W4MzZqpn4HVQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=pFyQfRViAAAA:8 a=COk6AnOGAAAA:8 a=EUspDBNiAAAA:8 a=JF9118EUAAAA:8
- a=YA3gvu2dXrO20vuQZ48A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=bBxd6f-gb0O0v-kibOvt:22 a=oJz5jJLG1JtSoe7EL652:22 a=TjNXssC_j7lpFel5tvFf:22
- a=xVlTc564ipvMDusKsbsT:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 adultscore=0 phishscore=0 priorityscore=1501 impostorscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010038
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Received-SPF: pass client-ip=2a00:1450:4864:20::32c;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wm1-x32c.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
@@ -165,108 +127,794 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+We have had reports of hardfloat failures with various broken
+toolchains. To avoid finding this out while running a translated guest
+add a new test case to exercise the hardfloat code.
 
+It iterates through a bunch of operations with a mixture of random and
+edge case floats and runs the same operation while toggling
+force_soft_float. It also ensures the status flags are set so
+hardfloat can run. Any difference dump the output and exits with a
+failing error code.
 
-On 12/1/2026 1:54 AM, Alistair Francis wrote:
-> On Fri, 2026-11-27 at 10:46 -0700, Pierrick Bouvier wrote:
->> From: Gary Zancanelli <quic_gzancane@quicinc.com>
->>
->> We are using this cpu internally at Qualcomm. After a conversation
->> with
->> SiFive folks, we publish this in case it might interest upstream.
->>
-> 
-> It looks like you are missing Gary's Signed-off-by
+This is probably overkill at the moment as the toolchain errors tend
+to be with places with libc gets involved with fallback
+emulation (e.g. fma) rather than the raw ops themselves. However
+testing all the potential hardfloat ops at least gives us a reference
+point if enabling hardfloat ops on new host architectures.
 
+AI-used-for: initial prototype, based off fp-test/fp-bench
+Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
+---
+ tests/fp/fp-test-hard.c | 702 ++++++++++++++++++++++++++++++++++++++++
+ tests/fp/meson.build    |  30 +-
+ 2 files changed, 722 insertions(+), 10 deletions(-)
+ create mode 100644 tests/fp/fp-test-hard.c
 
-And while we're at it might as well add a doc link in the commit msg
-too:
-
-
-https://www.sifive.com/cores/automotive-s7-ad
-
-
-Thanks,
-Daniel
-
-> 
->> Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-> 
-> Otherwise:
-> 
-> Acked-by: Alistair Francis <alistair.francis@wdc.com>
-> 
-> Alistair
-> 
->> ---
->>   target/riscv/cpu-qom.h |  1 +
->>   target/riscv/cpu.c     | 24 ++++++++++++++++++++++++
->>   2 files changed, 25 insertions(+)
->>
->> diff --git a/target/riscv/cpu-qom.h b/target/riscv/cpu-qom.h
->> index 61234842e3c..0aa38544094 100644
->> --- a/target/riscv/cpu-qom.h
->> +++ b/target/riscv/cpu-qom.h
->> @@ -49,6 +49,7 @@
->>   #define TYPE_RISCV_CPU_SIFIVE_E31       RISCV_CPU_TYPE_NAME("sifive-
->> e31")
->>   #define TYPE_RISCV_CPU_SIFIVE_E34       RISCV_CPU_TYPE_NAME("sifive-
->> e34")
->>   #define TYPE_RISCV_CPU_SIFIVE_E51       RISCV_CPU_TYPE_NAME("sifive-
->> e51")
->> +#define TYPE_RISCV_CPU_SIFIVE_S7_AD     RISCV_CPU_TYPE_NAME("sifive-
->> s7-ad")
->>   #define TYPE_RISCV_CPU_SIFIVE_U         RISCV_CPU_TYPE_NAME("sifive-
->> u")
->>   #define TYPE_RISCV_CPU_SIFIVE_U34       RISCV_CPU_TYPE_NAME("sifive-
->> u34")
->>   #define TYPE_RISCV_CPU_SIFIVE_U54       RISCV_CPU_TYPE_NAME("sifive-
->> u54")
->> diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
->> index 15c27f4ce46..87b15692326 100644
->> --- a/target/riscv/cpu.c
->> +++ b/target/riscv/cpu.c
->> @@ -3608,6 +3608,30 @@ static const TypeInfo riscv_cpu_type_infos[] =
->> {
->>           .misa_mxl_max = MXL_RV64
->>       ),
->>   
->> +    DEFINE_RISCV_CPU(TYPE_RISCV_CPU_SIFIVE_S7_AD,
->> TYPE_RISCV_VENDOR_CPU,
->> +        .misa_mxl_max = MXL_RV64,
->> +        .misa_ext = RVI | RVM | RVA | RVC | RVS | RVU,
->> +        .priv_spec = PRIV_VERSION_1_12_0,
->> +
->> +        .cfg.mmu = true,
->> +        .cfg.ext_zifencei = true,
->> +        .cfg.ext_zicsr = true,
->> +        .cfg.pmp = true,
->> +        .cfg.pmp_regions = 8,
->> +        .cfg.ext_zihintpause = true,
->> +        .cfg.ext_zba = true,
->> +        .cfg.ext_zbb = true,
->> +        .cfg.ext_zkt = true,
->> +        .cfg.ext_sscofpmf = true,
->> +        .cfg.ext_svadu = false,
->> +        .cfg.pmu_mask = MAKE_64BIT_MASK(3, 29),
->> +        .cfg.max_satp_mode = VM_1_10_MBARE,
->> +
->> +        .cfg.mvendorid = 0x489,
->> +        .cfg.marchid = UINT64_C(0x8000000000000d07),
->> +        .cfg.mimpid = UINT64_C(0x0a231123),
->> +    ),
->> +
->>       DEFINE_RISCV_CPU(TYPE_RISCV_CPU_SIFIVE_U54,
->> TYPE_RISCV_CPU_SIFIVE_U,
->>           .misa_mxl_max = MXL_RV64,
->>       ),
+diff --git a/tests/fp/fp-test-hard.c b/tests/fp/fp-test-hard.c
+new file mode 100644
+index 00000000000..f863f00554b
+--- /dev/null
++++ b/tests/fp/fp-test-hard.c
+@@ -0,0 +1,702 @@
++/*
++ * fp-test-hard.c - test QEMU's hardfloat against softfloat implementation
++ *
++ * Copyright (C) 2026, Linaro, Ltd.
++ *
++ * License: GNU GPL, version 2 or later.
++ *   See the COPYING file in the top-level directory.
++ */
++#ifndef HW_POISON_H
++#error Must define HW_POISON_H to work around TARGET_* poisoning
++#endif
++
++#include "qemu/osdep.h"
++#include <float.h>
++#include "fpu/softfloat.h"
++
++#define NUM_OP_ITERATIONS     50000
++#define NUM_CONV_ITERATIONS   20000
++
++static unsigned int total_tests;
++
++typedef union {
++    float32 s;
++    float f;
++    uint32_t u;
++} ufloat32;
++
++typedef union {
++    float64 s;
++    double d;
++    uint64_t u;
++} ufloat64;
++
++static uint64_t prng_state = 0x123456789abcdef0ULL;
++
++static inline uint64_t prng_next(void)
++{
++    /* 64-bit xorshift */
++    uint64_t x = prng_state;
++    x ^= x << 13;
++    x ^= x >> 7;
++    x ^= x << 17;
++    prng_state = x;
++    return x;
++}
++
++static inline float32 prng_normal_f32(void)
++{
++    ufloat32 u;
++    do {
++        u.u = (uint32_t)prng_next();
++    } while (!float32_is_zero_or_normal(u.s));
++    return u.s;
++}
++
++static inline float64 prng_normal_f64(void)
++{
++    ufloat64 u;
++    do {
++        u.u = prng_next();
++    } while (!float64_is_zero_or_normal(u.s));
++    return u.s;
++}
++
++/* Static edge test inputs */
++static const float32 f32_edge_inputs[] = {
++    0x00000000, /* +0.0 */
++    0x80000000, /* -0.0 */
++    0x3f800000, /*  1.0 */
++    0xbf800000, /* -1.0 */
++    0x40000000, /*  2.0 */
++    0xc0000000, /* -2.0 */
++    0x3f000000, /*  0.5 */
++    0xbf000000, /* -0.5 */
++    0x40400000, /*  3.0 */
++    0x41200000, /* 10.0 */
++    0x42c80000, /* 100.0 */
++    0x00800000, /* FLT_MIN */
++    0x01000000, /* 2 * FLT_MIN */
++    0x7f7fffff, /* FLT_MAX */
++    0xff7fffff, /* -FLT_MAX */
++    0x7f7ffffe, /* nextafterf(FLT_MAX, 0) */
++    0x7effffff, /* FLT_MAX / 2 */
++    0x3eaaaaab, /* 1.0 / 3.0 */
++};
++
++static const float64 f64_edge_inputs[] = {
++    0x0000000000000000ULL, /* +0.0 */
++    0x8000000000000000ULL, /* -0.0 */
++    0x3ff0000000000000ULL, /*  1.0 */
++    0xbff0000000000000ULL, /* -1.0 */
++    0x4000000000000000ULL, /*  2.0 */
++    0xc000000000000000ULL, /* -2.0 */
++    0x3fe0000000000000ULL, /*  0.5 */
++    0xbfe0000000000000ULL, /* -0.5 */
++    0x4008000000000000ULL, /*  3.0 */
++    0x4024000000000000ULL, /* 10.0 */
++    0x4059000000000000ULL, /* 100.0 */
++    0x0010000000000000ULL, /* DBL_MIN */
++    0x0020000000000000ULL, /* 2 * DBL_MIN */
++    0x7fefffffffffffffULL, /* DBL_MAX */
++    0xffefffffffffffffULL, /* -DBL_MAX */
++    0x7feffffffffffffeULL, /* nextafter(DBL_MAX, 0) */
++    0x7fdfffffffffffffULL, /* DBL_MAX / 2 */
++    0x3fd5555555555555ULL, /* 1.0 / 3.0 */
++};
++
++/* Integer test inputs */
++static const int64_t int_edge_inputs[] = {
++    0, 1, -1, 2, -2, 3, -3, 10, -10, 100, -100,
++    INT16_MIN, INT16_MAX,
++    INT32_MIN, INT32_MAX,
++    INT64_MIN, INT64_MAX,
++    (1LL << 24) - 1, (1LL << 24), (1LL << 24) + 1,
++    (1LL << 53) - 1, (1LL << 53), (1LL << 53) + 1,
++};
++
++static const uint64_t uint_edge_inputs[] = {
++    0, 1, 2, 3, 10, 100,
++    UINT16_MAX,
++    UINT32_MAX,
++    UINT64_MAX,
++    (1ULL << 24) - 1, (1ULL << 24), (1ULL << 24) + 1,
++    (1ULL << 53) - 1, (1ULL << 53), (1ULL << 53) + 1,
++};
++
++/* Mix edge inputs with pseudo-random normal inputs */
++static inline float32 get_mixed_f32(void)
++{
++    /* 25% chance of returning an edge input */
++    if ((prng_next() & 3) == 0) {
++        size_t idx = prng_next() % ARRAY_SIZE(f32_edge_inputs);
++        return f32_edge_inputs[idx];
++    }
++    return prng_normal_f32();
++}
++
++static inline float64 get_mixed_f64(void)
++{
++    if ((prng_next() & 3) == 0) {
++        size_t idx = prng_next() % ARRAY_SIZE(f64_edge_inputs);
++        return f64_edge_inputs[idx];
++    }
++    return prng_normal_f64();
++}
++
++static inline int64_t get_mixed_int(void)
++{
++    if ((prng_next() & 3) == 0) {
++        size_t idx = prng_next() % ARRAY_SIZE(int_edge_inputs);
++        return int_edge_inputs[idx];
++    }
++    return (int64_t)prng_next();
++}
++
++static inline uint64_t get_mixed_uint(void)
++{
++    if ((prng_next() & 3) == 0) {
++        size_t idx = prng_next() % ARRAY_SIZE(uint_edge_inputs);
++        return uint_edge_inputs[idx];
++    }
++    return prng_next();
++}
++
++static inline void init_status(float_status *s)
++{
++    memset(s, 0, sizeof(*s));
++    /*
++     * can_use_fpu requires inexact flag to be already set and rounding mode
++     * to be float_round_nearest_even.
++     */
++    s->float_exception_flags = float_flag_inexact;
++    set_float_rounding_mode(float_round_nearest_even, s);
++    set_float_2nan_prop_rule(float_2nan_prop_s_ab, s);
++    set_float_3nan_prop_rule(float_3nan_prop_s_cab, s);
++    set_float_default_nan_pattern(0b01000000, s);
++    set_float_infzeronan_rule(float_infzeronan_dnan_if_qnan, s);
++}
++
++static G_NORETURN void report_fail_f32(const char *op_name,
++                                      float32 soft_res, uint8_t soft_flags,
++                                      float32 hard_res, uint8_t hard_flags,
++                                      const char *inputs_str)
++{
++    fprintf(stderr, "FAIL: %s\n", op_name);
++    fprintf(stderr, "  inputs: %s\n", inputs_str);
++    fprintf(stderr, "  soft: res=0x%08" PRIx32 " (flags=0x%02x)\n",
++            soft_res, soft_flags);
++    fprintf(stderr, "  hard: res=0x%08" PRIx32 " (flags=0x%02x)\n",
++            hard_res, hard_flags);
++    exit(EXIT_FAILURE);
++}
++
++static G_NORETURN void report_fail_f64(const char *op_name,
++                                      float64 soft_res, uint8_t soft_flags,
++                                      float64 hard_res, uint8_t hard_flags,
++                                      const char *inputs_str)
++{
++    fprintf(stderr, "FAIL: %s\n", op_name);
++    fprintf(stderr, "  inputs: %s\n", inputs_str);
++    fprintf(stderr, "  soft: res=0x%016" PRIx64 " (flags=0x%02x)\n",
++            soft_res, soft_flags);
++    fprintf(stderr, "  hard: res=0x%016" PRIx64 " (flags=0x%02x)\n",
++            hard_res, hard_flags);
++    exit(EXIT_FAILURE);
++}
++
++static inline void check_f32(const char *op_name,
++                             float32 soft_res, uint8_t soft_flags,
++                             float32 hard_res, uint8_t hard_flags,
++                             const char *inputs_str)
++{
++    total_tests++;
++    if (unlikely(soft_res != hard_res || soft_flags != hard_flags)) {
++        report_fail_f32(op_name, soft_res, soft_flags,
++                        hard_res, hard_flags, inputs_str);
++    }
++}
++
++static inline void check_f64(const char *op_name,
++                             float64 soft_res, uint8_t soft_flags,
++                             float64 hard_res, uint8_t hard_flags,
++                             const char *inputs_str)
++{
++    total_tests++;
++    if (unlikely(soft_res != hard_res || soft_flags != hard_flags)) {
++        report_fail_f64(op_name, soft_res, soft_flags,
++                        hard_res, hard_flags, inputs_str);
++    }
++}
++
++static void test_f32_op2(const char *op_name,
++                         float32 (*op)(float32, float32, float_status *),
++                         float32 a, float32 b)
++{
++    float_status status_soft, status_hard;
++    float32 res_soft, res_hard;
++    char inp[128];
++
++    init_status(&status_soft);
++    init_status(&status_hard);
++
++    force_soft_float = true;
++    res_soft = op(a, b, &status_soft);
++
++    force_soft_float = false;
++    res_hard = op(a, b, &status_hard);
++
++    snprintf(inp, sizeof(inp), "a=0x%08" PRIx32 ", b=0x%08" PRIx32, a, b);
++    check_f32(op_name, res_soft, status_soft.float_exception_flags,
++              res_hard, status_hard.float_exception_flags, inp);
++}
++
++static void test_f64_op2(const char *op_name,
++                         float64 (*op)(float64, float64, float_status *),
++                         float64 a, float64 b)
++{
++    float_status status_soft, status_hard;
++    float64 res_soft, res_hard;
++    char inp[128];
++
++    init_status(&status_soft);
++    init_status(&status_hard);
++
++    force_soft_float = true;
++    res_soft = op(a, b, &status_soft);
++
++    force_soft_float = false;
++    res_hard = op(a, b, &status_hard);
++
++    snprintf(inp, sizeof(inp), "a=0x%016" PRIx64 ", b=0x%016" PRIx64, a, b);
++    check_f64(op_name, res_soft, status_soft.float_exception_flags,
++              res_hard, status_hard.float_exception_flags, inp);
++}
++
++static void test_f32_muladd_case(float32 a, float32 b, float32 c, int flags)
++{
++    float_status status_soft, status_hard;
++    float32 res_soft, res_hard;
++    char inp[160];
++
++    init_status(&status_soft);
++    init_status(&status_hard);
++
++    force_soft_float = true;
++    res_soft = float32_muladd(a, b, c, flags, &status_soft);
++
++    force_soft_float = false;
++    res_hard = float32_muladd(a, b, c, flags, &status_hard);
++
++    snprintf(inp, sizeof(inp),
++             "a=0x%08" PRIx32 ", b=0x%08" PRIx32 ", c=0x%08" PRIx32
++             ", flags=0x%x", a, b, c, flags);
++    check_f32("f32_muladd", res_soft, status_soft.float_exception_flags,
++              res_hard, status_hard.float_exception_flags, inp);
++}
++
++static void test_f64_muladd_case(float64 a, float64 b, float64 c, int flags)
++{
++    float_status status_soft, status_hard;
++    float64 res_soft, res_hard;
++    char inp[180];
++
++    init_status(&status_soft);
++    init_status(&status_hard);
++
++    force_soft_float = true;
++    res_soft = float64_muladd(a, b, c, flags, &status_soft);
++
++    force_soft_float = false;
++    res_hard = float64_muladd(a, b, c, flags, &status_hard);
++
++    snprintf(inp, sizeof(inp),
++             "a=0x%016" PRIx64 ", b=0x%016" PRIx64 ", c=0x%016" PRIx64
++             ", flags=0x%x", a, b, c, flags);
++    check_f64("f64_muladd", res_soft, status_soft.float_exception_flags,
++              res_hard, status_hard.float_exception_flags, inp);
++}
++
++static void test_f32_sqrt_case(float32 a)
++{
++    float_status status_soft, status_hard;
++    float32 res_soft, res_hard;
++    char inp[64];
++
++    init_status(&status_soft);
++    init_status(&status_hard);
++
++    force_soft_float = true;
++    res_soft = float32_sqrt(a, &status_soft);
++
++    force_soft_float = false;
++    res_hard = float32_sqrt(a, &status_hard);
++
++    snprintf(inp, sizeof(inp), "a=0x%08" PRIx32, a);
++    check_f32("f32_sqrt", res_soft, status_soft.float_exception_flags,
++              res_hard, status_hard.float_exception_flags, inp);
++}
++
++static void test_f64_sqrt_case(float64 a)
++{
++    float_status status_soft, status_hard;
++    float64 res_soft, res_hard;
++    char inp[64];
++
++    init_status(&status_soft);
++    init_status(&status_hard);
++
++    force_soft_float = true;
++    res_soft = float64_sqrt(a, &status_soft);
++
++    force_soft_float = false;
++    res_hard = float64_sqrt(a, &status_hard);
++
++    snprintf(inp, sizeof(inp), "a=0x%016" PRIx64, a);
++    check_f64("f64_sqrt", res_soft, status_soft.float_exception_flags,
++              res_hard, status_hard.float_exception_flags, inp);
++}
++
++/* Binary FP operations runners */
++static void run_f32_binary(const char *name,
++                           float32 (*op)(float32, float32, float_status *))
++{
++    size_t n_edge = ARRAY_SIZE(f32_edge_inputs);
++    size_t i, j;
++
++    for (i = 0; i < n_edge; i++) {
++        for (j = 0; j < n_edge; j++) {
++            test_f32_op2(name, op, f32_edge_inputs[i],
++                         f32_edge_inputs[j]);
++        }
++    }
++
++    for (i = 0; i < NUM_OP_ITERATIONS; i++) {
++        float32 a = get_mixed_f32();
++        float32 b = get_mixed_f32();
++        test_f32_op2(name, op, a, b);
++    }
++}
++
++static void run_f64_binary(const char *name,
++                           float64 (*op)(float64, float64, float_status *))
++{
++    size_t n_edge = ARRAY_SIZE(f64_edge_inputs);
++    size_t i, j;
++
++    for (i = 0; i < n_edge; i++) {
++        for (j = 0; j < n_edge; j++) {
++            test_f64_op2(name, op, f64_edge_inputs[i],
++                         f64_edge_inputs[j]);
++        }
++    }
++
++    for (i = 0; i < NUM_OP_ITERATIONS; i++) {
++        float64 a = get_mixed_f64();
++        float64 b = get_mixed_f64();
++        test_f64_op2(name, op, a, b);
++    }
++}
++
++static void test_f32_add(void)
++{
++    run_f32_binary("f32_add", float32_add);
++}
++
++static void test_f32_sub(void)
++{
++    run_f32_binary("f32_sub", float32_sub);
++}
++
++static void test_f32_mul(void)
++{
++    run_f32_binary("f32_mul", float32_mul);
++}
++
++static void test_f32_div(void)
++{
++    run_f32_binary("f32_div", float32_div);
++}
++
++static void test_f64_add(void)
++{
++    run_f64_binary("f64_add", float64_add);
++}
++
++static void test_f64_sub(void)
++{
++    run_f64_binary("f64_sub", float64_sub);
++}
++
++static void test_f64_mul(void)
++{
++    run_f64_binary("f64_mul", float64_mul);
++}
++
++static void test_f64_div(void)
++{
++    run_f64_binary("f64_div", float64_div);
++}
++
++static void test_f32_muladd(void)
++{
++    static const int muladd_flags[] = {
++        0,
++        float_muladd_negate_c,
++        float_muladd_negate_product,
++        float_muladd_negate_result,
++        float_muladd_negate_c | float_muladd_negate_product,
++    };
++    size_t nf = ARRAY_SIZE(muladd_flags);
++    size_t k;
++
++    /* Test bug 5023 vector: FLT_MAX * 2.0f - FLT_MAX */
++    float32 flt_max = 0x7f7fffff;
++    float32 two = 0x40000000;
++    float32 neg_flt_max = 0xff7fffff;
++
++    for (k = 0; k < nf; k++) {
++        int flags = muladd_flags[k];
++        test_f32_muladd_case(flt_max, two, neg_flt_max, flags);
++        test_f32_muladd_case(neg_flt_max, two, flt_max, flags);
++        test_f32_muladd_case(flt_max, 0x00000000, flt_max, flags);
++        test_f32_muladd_case(0x00000000, flt_max, flt_max, flags);
++    }
++
++    for (unsigned int i = 0; i < NUM_OP_ITERATIONS; i++) {
++        float32 a = get_mixed_f32();
++        float32 b = get_mixed_f32();
++        float32 c = get_mixed_f32();
++        int flags = muladd_flags[i % nf];
++        test_f32_muladd_case(a, b, c, flags);
++    }
++}
++
++static void test_f64_muladd(void)
++{
++    static const int muladd_flags[] = {
++        0,
++        float_muladd_negate_c,
++        float_muladd_negate_product,
++        float_muladd_negate_result,
++        float_muladd_negate_c | float_muladd_negate_product,
++    };
++    size_t nf = ARRAY_SIZE(muladd_flags);
++    size_t k;
++
++    /* DBL_MAX * 2.0 - DBL_MAX */
++    float64 dbl_max = 0x7fefffffffffffffULL;
++    float64 two = 0x4000000000000000ULL;
++    float64 neg_dbl_max = 0xffefffffffffffffULL;
++
++    for (k = 0; k < nf; k++) {
++        int flags = muladd_flags[k];
++        test_f64_muladd_case(dbl_max, two, neg_dbl_max, flags);
++        test_f64_muladd_case(neg_dbl_max, two, dbl_max, flags);
++        test_f64_muladd_case(dbl_max, 0ULL, dbl_max, flags);
++        test_f64_muladd_case(0ULL, dbl_max, dbl_max, flags);
++    }
++
++    for (unsigned int i = 0; i < NUM_OP_ITERATIONS; i++) {
++        float64 a = get_mixed_f64();
++        float64 b = get_mixed_f64();
++        float64 c = get_mixed_f64();
++        int flags = muladd_flags[i % nf];
++        test_f64_muladd_case(a, b, c, flags);
++    }
++}
++
++static void test_f32_sqrt(void)
++{
++    size_t i;
++
++    for (i = 0; i < ARRAY_SIZE(f32_edge_inputs); i++) {
++        float32 val = f32_edge_inputs[i];
++        if (!float32_is_neg(val)) {
++            test_f32_sqrt_case(val);
++        }
++    }
++
++    for (i = 0; i < NUM_OP_ITERATIONS; i++) {
++        float32 a = get_mixed_f32() & 0x7fffffff; /* positive only */
++        test_f32_sqrt_case(a);
++    }
++}
++
++static void test_f64_sqrt(void)
++{
++    size_t i;
++
++    for (i = 0; i < ARRAY_SIZE(f64_edge_inputs); i++) {
++        float64 val = f64_edge_inputs[i];
++        if (!float64_is_neg(val)) {
++            test_f64_sqrt_case(val);
++        }
++    }
++
++    for (i = 0; i < NUM_OP_ITERATIONS; i++) {
++        float64 a = get_mixed_f64() & 0x7fffffffffffffffULL;
++        test_f64_sqrt_case(a);
++    }
++}
++
++#define GEN_INT_TO_FLOAT(name, in_t, out_t, func, check_fn, is_uint, fmt)     \
++static void test_##name(void)                                                 \
++{                                                                             \
++    float_status status_soft, status_hard;                                    \
++    out_t res_soft, res_hard;                                                 \
++    char inp[64];                                                             \
++    size_t i;                                                                 \
++                                                                              \
++    if (is_uint) {                                                            \
++        for (i = 0; i < ARRAY_SIZE(uint_edge_inputs); i++) {                   \
++            in_t a = (in_t)uint_edge_inputs[i];                               \
++            init_status(&status_soft);                                        \
++            init_status(&status_hard);                                        \
++            force_soft_float = true;                                          \
++            res_soft = func(a, &status_soft);                                 \
++            force_soft_float = false;                                         \
++            res_hard = func(a, &status_hard);                                 \
++            snprintf(inp, sizeof(inp), "a=" fmt, a);                          \
++            check_fn(#name, res_soft, status_soft.float_exception_flags,      \
++                     res_hard, status_hard.float_exception_flags, inp);       \
++        }                                                                     \
++    } else {                                                                  \
++        for (i = 0; i < ARRAY_SIZE(int_edge_inputs); i++) {                    \
++            in_t a = (in_t)int_edge_inputs[i];                                \
++            init_status(&status_soft);                                        \
++            init_status(&status_hard);                                        \
++            force_soft_float = true;                                          \
++            res_soft = func(a, &status_soft);                                 \
++            force_soft_float = false;                                         \
++            res_hard = func(a, &status_hard);                                 \
++            snprintf(inp, sizeof(inp), "a=" fmt, a);                          \
++            check_fn(#name, res_soft, status_soft.float_exception_flags,      \
++                     res_hard, status_hard.float_exception_flags, inp);       \
++        }                                                                     \
++    }                                                                         \
++                                                                              \
++    for (i = 0; i < NUM_CONV_ITERATIONS; i++) {                               \
++        in_t a = is_uint ? (in_t)get_mixed_uint() : (in_t)get_mixed_int();   \
++        init_status(&status_soft);                                            \
++        init_status(&status_hard);                                            \
++        force_soft_float = true;                                              \
++        res_soft = func(a, &status_soft);                                     \
++        force_soft_float = false;                                             \
++        res_hard = func(a, &status_hard);                                     \
++        snprintf(inp, sizeof(inp), "a=" fmt, a);                              \
++        check_fn(#name, res_soft, status_soft.float_exception_flags,          \
++                 res_hard, status_hard.float_exception_flags, inp);           \
++    }                                                                         \
++}
++
++GEN_INT_TO_FLOAT(i32_to_f32, int32_t, float32, int32_to_float32, \
++                 check_f32, false, "%" PRId32)
++GEN_INT_TO_FLOAT(i64_to_f32, int64_t, float32, int64_to_float32, \
++                 check_f32, false, "%" PRId64)
++GEN_INT_TO_FLOAT(ui32_to_f32, uint32_t, float32, uint32_to_float32, \
++                 check_f32, true, "%" PRIu32)
++GEN_INT_TO_FLOAT(ui64_to_f32, uint64_t, float32, uint64_to_float32, \
++                 check_f32, true, "%" PRIu64)
++GEN_INT_TO_FLOAT(i16_to_f32, int16_t, float32, int16_to_float32, \
++                 check_f32, false, "%" PRId16)
++GEN_INT_TO_FLOAT(ui16_to_f32, uint16_t, float32, uint16_to_float32, \
++                 check_f32, true, "%" PRIu16)
++
++GEN_INT_TO_FLOAT(i32_to_f64, int32_t, float64, int32_to_float64, \
++                 check_f64, false, "%" PRId32)
++GEN_INT_TO_FLOAT(i64_to_f64, int64_t, float64, int64_to_float64, \
++                 check_f64, false, "%" PRId64)
++GEN_INT_TO_FLOAT(ui32_to_f64, uint32_t, float64, uint32_to_float64, \
++                 check_f64, true, "%" PRIu32)
++GEN_INT_TO_FLOAT(ui64_to_f64, uint64_t, float64, uint64_to_float64, \
++                 check_f64, true, "%" PRIu64)
++GEN_INT_TO_FLOAT(i16_to_f64, int16_t, float64, int16_to_float64, \
++                 check_f64, false, "%" PRId16)
++GEN_INT_TO_FLOAT(ui16_to_f64, uint16_t, float64, uint16_to_float64, \
++                 check_f64, true, "%" PRIu16)
++
++#undef GEN_INT_TO_FLOAT
++
++typedef struct {
++    const char *name;
++    void (*func)(void);
++} OpTest;
++
++static const OpTest op_tests[] = {
++    { "f32_add", test_f32_add },
++    { "f32_sub", test_f32_sub },
++    { "f32_mul", test_f32_mul },
++    { "f32_div", test_f32_div },
++    { "f64_add", test_f64_add },
++    { "f64_sub", test_f64_sub },
++    { "f64_mul", test_f64_mul },
++    { "f64_div", test_f64_div },
++    { "f32_muladd", test_f32_muladd },
++    { "f64_muladd", test_f64_muladd },
++    { "f32_sqrt", test_f32_sqrt },
++    { "f64_sqrt", test_f64_sqrt },
++    { "i32_to_f32", test_i32_to_f32 },
++    { "i64_to_f32", test_i64_to_f32 },
++    { "ui32_to_f32", test_ui32_to_f32 },
++    { "ui64_to_f32", test_ui64_to_f32 },
++    { "i16_to_f32", test_i16_to_f32 },
++    { "ui16_to_f32", test_ui16_to_f32 },
++    { "i32_to_f64", test_i32_to_f64 },
++    { "i64_to_f64", test_i64_to_f64 },
++    { "ui32_to_f64", test_ui32_to_f64 },
++    { "ui64_to_f64", test_ui64_to_f64 },
++    { "i16_to_f64", test_i16_to_f64 },
++    { "ui16_to_f64", test_ui16_to_f64 },
++};
++
++static void usage(const char *prog)
++{
++    fprintf(stderr, "Usage: %s [operation ...]\n"
++            "Supported operations:\n", prog);
++    for (size_t i = 0; i < ARRAY_SIZE(op_tests); i++) {
++        fprintf(stderr, "  %s\n", op_tests[i].name);
++    }
++}
++
++int main(int argc, char *argv[])
++{
++    bool initial_force_soft = force_soft_float;
++
++    if (argc > 1 && strcmp(argv[1], "-h") == 0) {
++        usage(argv[0]);
++        return EXIT_SUCCESS;
++    }
++
++    if (initial_force_soft) {
++        printf("NOTE: softfloat_init() detected broken host FPU;\n"
++               "hardfloat was globally disabled by default.\n");
++    }
++
++    /* If specific ops were requested on CLI */
++    int n_requested = argc - 1;
++
++    for (size_t i = 0; i < ARRAY_SIZE(op_tests); i++) {
++        if (n_requested > 0) {
++            bool found = false;
++            for (int a = 1; a < argc; a++) {
++                if (strcmp(argv[a], op_tests[i].name) == 0) {
++                    found = true;
++                    break;
++                }
++            }
++            if (!found) {
++                continue;
++            }
++        }
++
++        printf(">> Testing %s...\n", op_tests[i].name);
++        op_tests[i].func();
++    }
++
++    /* Restore initial state */
++    force_soft_float = initial_force_soft;
++
++    printf("In %u tests, no errors found.\n", total_tests);
++    return EXIT_SUCCESS;
++}
+diff --git a/tests/fp/meson.build b/tests/fp/meson.build
+index 9059a247521..4e444154f78 100644
+--- a/tests/fp/meson.build
++++ b/tests/fp/meson.build
+@@ -1,6 +1,26 @@
+ if 'CONFIG_TCG' not in config_all_accel
+   subdir_done()
+ endif
++
++fpcflags = [
++  # work around TARGET_* poisoning
++  '-DHW_POISON_H',
++  # define a target to match testfloat's implementation-defined choices, such as
++  # whether to raise the invalid flag when dealing with NaNs in muladd.
++  '-DTARGET_ARM',
++  # FIXME: uiZ may be used uninitialized in this function
++  '-Wno-uninitialized',
++]
++
++fptesthard = executable(
++  'fp-test-hard',
++  ['fp-test-hard.c', '../../fpu/softfloat.c'],
++  dependencies: [qemuutil],
++  c_args: fpcflags,
++)
++test('fp-test-hard', fptesthard,
++     suite: ['softfloat', 'softfloat-hard'])
++
+ # There are namespace pollution issues on Windows, due to osdep.h
+ # bringing in Windows headers that define a FLOAT128 type.
+ if host_os == 'windows'
+@@ -44,16 +64,6 @@ libtestfloat_proj = subproject('berkeley-testfloat-3', required: true,
+ libtestfloat = libtestfloat_proj.get_variable('libtestfloat_dep')
+ libslowfloat = libtestfloat_proj.get_variable('libslowfloat_dep')
+ 
+-fpcflags = [
+-  # work around TARGET_* poisoning
+-  '-DHW_POISON_H',
+-  # define a target to match testfloat's implementation-defined choices, such as
+-  # whether to raise the invalid flag when dealing with NaNs in muladd.
+-  '-DTARGET_ARM',
+-  # FIXME: uiZ may be used uninitialized in this function
+-  '-Wno-uninitialized',
+-]
+-
+ fptest = executable(
+   'fp-test',
+   ['fp-test.c', '../../fpu/softfloat.c'],
+-- 
+2.47.3
 
 
