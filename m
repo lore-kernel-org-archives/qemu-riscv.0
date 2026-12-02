@@ -1,83 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD9D606A32A
-	for <qemu-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 08:35:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A31B606A323
+	for <qemu-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 08:35:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kdr2yKCX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iSXotkVk
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xYfml-0003ga-De; Wed, 02 Dec 2026 03:33:56 -0500
+	id 1xYfml-0003gc-Fj; Wed, 02 Dec 2026 03:33:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYflM-0002af-2T
- for qemu-riscv@nongnu.org; Wed, 02 Dec 2026 03:32:29 -0500
-Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
+ id 1xYflO-0002b8-D1
+ for qemu-riscv@nongnu.org; Wed, 02 Dec 2026 03:32:33 -0500
+Received: from mail-pg1-x534.google.com ([2607:f8b0:4864:20::534])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYflI-0001j7-Jr
- for qemu-riscv@nongnu.org; Wed, 02 Dec 2026 03:32:27 -0500
-Received: by mail-pj1-x1035.google.com with SMTP id
- 98e67ed59e1d1-3b4a93d0814so5112640a91.1
- for <qemu-riscv@nongnu.org>; Wed, 02 Dec 2026 00:32:22 -0800 (PST)
+ id 1xYflK-0001tn-5y
+ for qemu-riscv@nongnu.org; Wed, 02 Dec 2026 03:32:29 -0500
+Received: by mail-pg1-x534.google.com with SMTP id
+ 41be03b00d2f7-ccca948203aso8821608a12.3
+ for <qemu-riscv@nongnu.org>; Wed, 02 Dec 2026 00:32:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796200342; x=1796805142; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1796200345; x=1796805145; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Fl8jpNRjiAsoStHDStz8O1dxZowTgqrFL334zxtG/gY=;
- b=kdr2yKCXGLSB0B8J/tWvkdgnwOkB5WJwViSAD/908OEefpiau+6dTdRpsdGvsbmsiw
- MtE5J7jpj09zzOjlASqccFYCrVCNojPjyRhJBag63FJwAdi5/zJ+hCeNhZZVNC1AHPS5
- 2bRTgKV8yUUN6b7e41cEyovJM6pp+Q5bq0+J1v+In6BnynVG4abwH29R4YFE11Bso7p6
- puH8TFc4h6I8icyiLG+nUEQWnPSyla+zN85iouOJhb7iattSyIzdYiL/J0xensrnMFJQ
- EV5Oo/D8DCfFU+uvxRdL7k4UYoJQZ3UXWeb9a2Kiasjm53/uUwM5b6is+Bakx6EUpYj/
- bwIQ==
+ bh=5cxTVHCz3ftIPFJKLYbihk3xSL4+cJSaop06jcNaDYQ=;
+ b=iSXotkVkJ3EqHTWuZSRlmMK2Icla5lwU2naD6ns6+mQS6smokppYMXpDL8Ftc2V4kl
+ JQi9S/2St9zL+ZYxV3qwfiuQCdHhvFhhfsbQUjl8GvcB/hRcI1ADWuQ8XDK5zqC2PvnX
+ yQWZai/xjR79Cggj1qK7XwSzCllmq/OwKsz7mVlyWkeZb1MtINGQyODJ3i4n+joqbVqM
+ fh0WQL+c084RXcoxgpUExmUyqyGcu2tHazVt6oLMS4Tz1K91ecW1hND3mfJ/USpYKWNh
+ cx1z8GRsLOmVOE6XZH8/G9XUPgb5a+oqbMPDD1n6HyeTSKkgZRogf3HLMLbTCYdBgwgY
+ dz2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796200342; x=1796805142;
+ d=1e100.net; s=20260707; t=1796200345; x=1796805145;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Fl8jpNRjiAsoStHDStz8O1dxZowTgqrFL334zxtG/gY=;
- b=utnCrGyNNUD/vdqr+LM1PTv+Y74KmJrziNIsQNPcKDy1NiholDVgK3GGRMmI/A9+PH
- aKSJ/aq6Z07vsOdNc3q0sdXHyQmznfbUGdw7+xtw3UnDrFwXLxT17aHpjRGwHZcnDVWn
- 5a4HSRdFi9q3sNPtZZG4IZEij0WhiAXZtGPWsluUNyflgxcPJB+l1pBB0PxGONWrxP+B
- aRDP5LyP11QQJnh9wT/qNutVOXJ/mZlnlHgDWvk9uml8s284BuudtLGU2YP+JHFHlAqN
- vKHPwM4g6huZjZMyps68/U8FMztQs/+ZiE1dAP5T1DBiTqTqato/QzPBj7Vj4l9KXceU
- v+6g==
+ bh=5cxTVHCz3ftIPFJKLYbihk3xSL4+cJSaop06jcNaDYQ=;
+ b=OkF6a8XRQtvHBeQID9rVGOSF2aXbacU3lLsRgsvIqFvAASEEcwlTV0GRfJLUraN1/b
+ Y9EevLx82qNabmTSQdDECddmdTjdlN+ALBHrCP6jB7YZQMmK0EKGG9MC4tJztq7Bgnqh
+ NzGp5MvbdeahaCYHx/h9WwKx+JsvnabsRVsHDTmpICGrzOHc/v7F/dtNDmXLWz0R+06x
+ 9Xi8X2Hp13wE5jwclHU23ePCJROeAgf1p8Tcstq/6mx2VWrfykkxRDG1wIZS6kkWgpfE
+ fGVTXwc1K7qeAJVilnJ5IkL3K6CAZ7y3zb+01UvIUEKuKiQwgKtQT27iEEl+SMg2Hh6a
+ Rx8Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErFP1ZOrjOI57TKqfyRNFjfQhxBBtlXyboVuboeI79d2/1PpnZjHoX/GI9X49xyXSpozke5GMcwOSwnl@nongnu.org
-X-Gm-Message-State: APuU4Z8k+tyXYGwXUAFmo3v4CxWEi76JEzQx0Aa8Zl02Gna/+lS1lGJR
- j2CjmF5H+C/+GR9yGWmxADvCf3pTb0SJhaFDGnnA+Ma7Rz7NxkMUPiws
-X-Gm-Gg: AZFdTZeNZLlew1v9c0FUiNHqEmMc9A1ZIiK5+Xmf1PMWj56xM4cBphnDgNtpNBBCOdj
- 55vq2nIv2x/1+0nsaR7Y/ioETuV4AGrWGGvES6DDj26mEX6K0FomU/sO6152ZdsLQ8JjJ9w4Dky
- xwKu9uBw3cqkO+kIlN1rMS52k8R4gQxWPtMIqFHeky8NPMIOf5ki/neb8BFC3AM826DVFwir3p5
- lKryQSm1Zfjx4o4qVPqcPDY9gYKzQ55WQYwB+au/mh2NrkXXoSvqhoRDw9AGlN/8EVdi0XjAH71
- PSuLpDKWBgd0+YlZIRTpwPj2153H1geKxzR3AGRrofHj9EadtC/51F6jqqXR7VGiwcwxy1m03t1
- UIJJL+r0mq0NdRdf59vJ0rr/xDUwMrUP1P+1KD4r+KMx/6s8xbmkN4Qs1yGU+LUN5zKQU5dHA++
- OO1GpTc5Rimesd0L/IoG+dOKorEe/2XMODJK/zVUsD1ZzFtQ2c1V8J3GkPFyzq+UzdE40FespJi
- CpXQnTWnFvtG1Lpzt4DKqE8Z4G4WbvtDsKXZNZWNgdY+gjJJTEnF7NGNfuljbidP0xfgCj3rYSd
- za1a05toPI4AObPhaf0HV7RYbN2kDOUBacb0QJsBcuQqkOBVkJ/HhWlhVDScqgtXSJDUJ2nYONM
- oRNY1s3ZiXQdEjCjmx95ZsuhMviuRJoYW
-X-Received: by 2002:a17:90b:390b:b0:3b4:1336:4f6c with SMTP id
- 98e67ed59e1d1-3b41c7b6994mr37434275a91.2.1796200341672; 
- Wed, 02 Dec 2026 00:32:21 -0800 (PST)
+ AL+hErE2gr1SCMNpoGM5qjtEOJFXf5hP+ZOxueg0z70ImY1l8Vbb7gxL2VuHSJlKH8kOmeLqB709FaQwyiow@nongnu.org
+X-Gm-Message-State: APuU4Z+4WSi0cfeHjhJmvCFC5xst7NGwKK31Vcv9m4xOvFokDQJWv39i
+ mAd+3NWS5GGwyk5W626SOftUXwvVilMeFCxkGMDmtgD/qHseaEe+ir/8
+X-Gm-Gg: AZFdTZfdW7gKbmJbJrViUbIcU08r6cbXTa1ACgh+4Q6iknYMTzQjXI6e2+PqCH1O2Wz
+ ulzaaJWXC6uG1UN5GafGCTQ8vUjffaNnmvYs6QClsuVrcuBEzWQfexD7p/8vJkT1biGNRVJL076
+ mYSjzq2e/0ZS+5d0UhUH231GT9QJJOMv614BEigQp+MG1CP1eaUv2RKydqSiTr7GW46aYRedjSM
+ FMBeWr9tEalqGPT+0m2PWVRh3J0QY4dnWrsBtMxqQDnR1sKtOGYf5glQPsANhzY77ojy2+DCV2i
+ n1TralBtGPCj/P8ZK5NB/cwff9FZBi0jEv0+AnFOaa1HH0vblDzwPKd8mirGVPH67RQ5Sth74cl
+ tj19x9U1B0d/MHulr0Q1Oc9hWMrn90scsXWnfCc577r1GOBrheYyn06br2HKFi4E0/J7cTOHa7y
+ wg+Sw4JX1bU4oq+V+MR4E2cda0H4jUTzA84q4/3eB3yphRidYsU6br5qpeW/feBu1EnrwApnEuM
+ loOspXXCFSCifbY5DowzQiIXXCfCFCr6O9bioWYGAzD1iw/umWkTDI+S8VcyzSol4+jvviHyRFc
+ 2dfOqWLuL79F8Q8UypvAEeKNuNdfZ2nBlhwk1T1bV5PKMny+U3hTcYM22XtIKq6D8xBX/0RbPmo
+ 8z4pCDNDSQZaUUX/WWKhC4XKt0W59QHA=
+X-Received: by 2002:a17:90b:1c08:b0:3b3:b632:7f2b with SMTP id
+ 98e67ed59e1d1-3b41c98a3fdmr35698784a91.51.1796200344617; 
+ Wed, 02 Dec 2026 00:32:24 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b405d63728sm68560561a91.8.2026.12.02.00.32.20
+ 98e67ed59e1d1-3b405d63728sm68560561a91.8.2026.12.02.00.32.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 00:32:21 -0800 (PST)
+ Wed, 02 Dec 2026 00:32:24 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Wed, 02 Dec 2026 08:32:14 +0000
-Subject: [PATCH 06/12] hw/gpio/imx_gpio: Convert to Resettable interface
+Date: Wed, 02 Dec 2026 08:32:17 +0000
+Subject: [PATCH 09/12] hw/gpio/omap_gpio: Convert to Resettable interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261202-gpio-resettable-v1-6-9dfff1d55b1f@gmail.com>
+Message-Id: <20261202-gpio-resettable-v1-9-9dfff1d55b1f@gmail.com>
 References: <20261202-gpio-resettable-v1-0-9dfff1d55b1f@gmail.com>
 In-Reply-To: <20261202-gpio-resettable-v1-0-9dfff1d55b1f@gmail.com>
 To: qemu-devel@nongnu.org
@@ -92,8 +92,8 @@ Cc: Peter Maydell <peter.maydell@linaro.org>,
  Palmer Dabbelt <palmer@dabbelt.com>, qemu-riscv@nongnu.org, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
- envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x1035.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::534;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pg1-x534.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -122,41 +122,41 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-imx_gpio_reset_hold().
+omap_gpif_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/gpio/imx_gpio.c | 7 ++++---
+ hw/gpio/omap_gpio.c | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/gpio/imx_gpio.c b/hw/gpio/imx_gpio.c
-index 5abf208..2b7ea7e 100644
---- a/hw/gpio/imx_gpio.c
-+++ b/hw/gpio/imx_gpio.c
-@@ -290,9 +290,9 @@ static const Property imx_gpio_properties[] = {
-                      false),
- };
+diff --git a/hw/gpio/omap_gpio.c b/hw/gpio/omap_gpio.c
+index 16da9a8..3ab357f 100644
+--- a/hw/gpio/omap_gpio.c
++++ b/hw/gpio/omap_gpio.c
+@@ -192,9 +192,9 @@ static void omap_gpio_reset(struct omap_gpio_s *s)
+     s->pins = ~0;
+ }
  
--static void imx_gpio_reset(DeviceState *dev)
-+static void imx_gpio_reset_hold(Object *obj, ResetType type)
+-static void omap_gpif_reset(DeviceState *dev)
++static void omap_gpif_reset_hold(Object *obj, ResetType type)
  {
--    IMXGPIOState *s = IMX_GPIO(dev);
-+    IMXGPIOState *s = IMX_GPIO(obj);
+-    Omap1GpioState *s = OMAP1_GPIO(dev);
++    Omap1GpioState *s = OMAP1_GPIO(obj);
  
-     s->dr       = 0;
-     s->gdir     = 0;
-@@ -324,9 +324,10 @@ static void imx_gpio_realize(DeviceState *dev, Error **errp)
- static void imx_gpio_class_init(ObjectClass *klass, const void *data)
+     omap_gpio_reset(&s->omap1);
+ }
+@@ -230,9 +230,10 @@ void omap_gpio_set_clk(Omap1GpioState *gpio, omap_clk clk)
+ static void omap_gpio_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     dc->realize = imx_gpio_realize;
--    device_class_set_legacy_reset(dc, imx_gpio_reset);
-+    rc->phases.hold = imx_gpio_reset_hold;
-     device_class_set_props(dc, imx_gpio_properties);
-     dc->vmsd = &vmstate_imx_gpio;
-     dc->desc = "i.MX GPIO controller";
+     dc->realize = omap_gpio_realize;
+-    device_class_set_legacy_reset(dc, omap_gpif_reset);
++    rc->phases.hold = omap_gpif_reset_hold;
+     /* Reason: pointer property "clk" */
+     dc->user_creatable = false;
+ }
 
 -- 
 2.53.0
