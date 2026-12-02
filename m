@@ -1,167 +1,56 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95BAB606A31A
-	for <qemu-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 14:58:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jNjaW2fS;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G5My65FF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A66C8606A329
+	for <qemu-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 15:36:02 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xYln1-0007pX-Cp; Wed, 02 Dec 2026 09:58:35 -0500
+	id 1xYmN5-0007Xa-Bz; Wed, 02 Dec 2026 10:35:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xYlmq-0007mS-9R
- for qemu-riscv@nongnu.org; Wed, 02 Dec 2026 09:58:27 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xYlmm-0000Tj-Bg
- for qemu-riscv@nongnu.org; Wed, 02 Dec 2026 09:58:23 -0500
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B2EQJbT3230382
- for <qemu-riscv@nongnu.org>; Wed, 2 Dec 2026 14:58:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 1vjJ/1CUMs+DW75Vvr+NnmKINV/BvowHAgdlrjdPKqo=; b=jNjaW2fSKaPBqRdv
- 1N0sQmwV+7QDYfgoiQB+51bEIUbCfWmSN3zg+lrOfjyErhJiXN+uBlnULqBHianT
- SPy3TLgRVbEkv8h5hXwUNjtHLgdI/tbwPKxkoidfssXumkRxrVHiNDdMcSkWvaeX
- +yIRLzqbFZ2W4+gxWRip4GRvD3hVYMdcyX8zHaT/p+8XiqV5CZZOR7r/lQo8jwj4
- OOSTLOfhOY6fqqMyszhE+9TUnkRWi++TGjA7SxKXNdR+YpXJS9WiMecdRa6w/RHS
- 4RxYFbmTACewWFNRfxlFQBY13DVO8/YwHN14dX1beFwLa+dsGtFQUONOM5lNJ6aY
- RNBa8w==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com
- [209.85.214.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja7v3kdnt-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Wed, 02 Dec 2026 14:58:15 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id
- d9443c01a7336-2f08196b148so105517965ad.1
- for <qemu-riscv@nongnu.org>; Wed, 02 Dec 2026 06:58:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796223495; x=1796828295; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=1vjJ/1CUMs+DW75Vvr+NnmKINV/BvowHAgdlrjdPKqo=;
- b=G5My65FFAK2TatwznPaLqEJ/b52L4R0dI+ZI6Xwz9/Uud38w02zsFckqon2DzL3ba5
- 8SEwg/znXsXoLEfdIzm8XF99AEt7bAbiN5Ed7eY6VBiJW/MB2+lQtAN3IMMGAbB3jYdi
- CcVYsQsa2S382l6+aMaIuoz7kMkiu9ejtyngRvjuoKQ9SxEVogk6YatiwnyB/F0Mgemn
- vB66zOnh2yaHpf0mjrhrVpFllTMByIVUzBVxWFdsCXYQzpCCGfblhdVaJky+iWta9ngd
- TW9pz+gOsavQ1CYmBo9Yw2+c4ZIIqzd0kQLR14xTJ2LwlaSq+Pzd1Ob6PfMw2bfx8pIW
- KD4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796223495; x=1796828295;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=1vjJ/1CUMs+DW75Vvr+NnmKINV/BvowHAgdlrjdPKqo=;
- b=PBq8rKjjxzcAB85bUwRsYRVKxUVAXpCIzRQpzTyCwXh6Us+ahcLSuRcH3IIupQ35W+
- q2lTgYozitphycNvhKM9pqzoznRyv95xLwjBbhWI8hMbl7Yx0bcoghqtJY6ewlQ2k7SO
- O5u1iiWrTKxP144wowTGv+a+BrCK/+r3/e1vDZs/LNz1zIPmEmFM5KgFNC6bnKELwA7j
- owkEzBaEvL86dkhKlKCd+CfAl4E1NqomIqGfcE40WaUOmdlbuhbFqKyrNwpxsaFWerym
- 4vT7bQLMCp0qGM7RXWp+2Ap4hcKP2+yqP/IbFsdQYnRre3b5EBsMuPZ4ZA9gjuURjp2U
- 7LTw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFo8Bni0OelavT+NKgZlLZZgvWxYIPRvZnQbVxJG4wdVrwBD2vG2a2xPmb972oAbJnNjgE9rLJEaQT7@nongnu.org
-X-Gm-Message-State: APuU4Z/gKVMpTV/H3KfDz7cKTZYFYPcZcsjvGKO0Id5Mk/vowD8CcGVt
- FLdvnaBE/ZfsnbXElYgxXQTrBKMUejrBs7dXY0XjHmVgLQ3wds0xArRMccvZ4nJMQxtww4NKoG5
- BkLHqOXwFwOekWvarHzLkOuqXn2Uq55JAgfMqw1jSe8xy+9I9jrdFIkokEQ==
-X-Gm-Gg: AZFdTZdAvTcmYJ8JT+gK8z5enxeRxmSy339kjzPWlOTeshANi9t2/RZ+Gn3K6aEZDlI
- nco2Dk2OgsZIw+qO622/Y0qlA+KPRCIq68caE/mZrky7wyf1hDVBlOXCSVVlefhKgL01XLveves
- 95DiC1MyDLeR9vg2LzVhRY5hFTSCOOJhoNtkS9lQo1ORL/ox8Z366aMerkWDLBrJI87HqOnitbb
- miFgJdnnfa1+rxscsTf+h/TVmexBulBK0JLKdBzOwfhgCxCbPFRtb6Df8ae8unTv3+synZJBoSi
- sG07xr46Z3qqk31wVXvrouPSYQj1VUsbws4tqBySwmsGbl8/+Lf7YfcopszTEaRfmvyqgTPNE3H
- eRnvVcT6C9o9L5+N6aC5MwA2WnBQbh5hso10c7Z6QYDgytoYHHmmBIfuLIBVDeV4dqbzl3UojEV
- TEV9oJc0an
-X-Received: by 2002:a17:902:f603:b0:2ef:a639:8b2e with SMTP id
- d9443c01a7336-2f03f1aff83mr442521895ad.33.1796223494545; 
- Wed, 02 Dec 2026 06:58:14 -0800 (PST)
-X-Received: by 2002:a17:902:f603:b0:2ef:a639:8b2e with SMTP id
- d9443c01a7336-2f03f1aff83mr442521375ad.33.1796223494018; 
- Wed, 02 Dec 2026 06:58:14 -0800 (PST)
-Received: from [192.168.68.101] ([187.101.184.216])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f03ee85466sm200457255ad.4.2026.12.02.06.58.09
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 02 Dec 2026 06:58:13 -0800 (PST)
-Message-ID: <dbfeb597-3959-4d28-a9f8-9f238ee63855@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 11:58:08 -0300
+ (Exim 4.90_1) (envelope-from <mps@arvanta.net>)
+ id 1xYlxF-0002OZ-CV; Wed, 02 Dec 2026 10:09:10 -0500
+Received: from 93-87-244-166.static.isp.telekom.rs ([93.87.244.166]
+ helo=fx.arvanta.net) by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <mps@arvanta.net>)
+ id 1xYlxC-0005wg-Tn; Wed, 02 Dec 2026 10:09:08 -0500
+Received: from air (m1pro.arvanta.net [10.5.1.11])
+ by fx.arvanta.net (Postfix) with ESMTP id 59358409;
+ Wed, 02 Dec 2026 16:09:02 +0100 (CET)
+Date: Wed, 2 Dec 2026 16:09:02 +0100
+From: Milan =?utf-8?Q?P=2E_Stani=C4=87?= <mps@arvanta.net>
+To: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Cc: qemu-devel@nongnu.org, Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Weiwei Li <liwei1518@gmail.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org,
+ Jeuk Kim <jeuk20.kim@samsung.com>,
+ Alistair Francis <alistair@alistair23.me>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ tgamblin@baylibre.com, w1355457260@gmail.com
+Subject: Re: [PATCH v2 9/9] tests/functional/riscv64: Add spacemit-k3 tests
+Message-ID: <20261202150902.GA10491@air>
+References: <20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com>
+ <20261129-spacemit_k3-v2-9-462c078463e9@oss.tenstorrent.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] exec: Add RISC-V WorldGuard WID field to MemTxAttrs
-To: =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
-Cc: Jim Shu <jim.shu@sifive.com>, Peter Maydell <peter.maydell@linaro.org>,
- Richard Henderson <richard.henderson@linaro.org>,
- qemu-devel@nongnu.org, qemu-riscv@nongnu.org,
- "Michael S. Tsirkin" <mst@redhat.com>, Peter Xu <peterx@redhat.com>,
- David Hildenbrand <david@kernel.org>,
- =?UTF-8?Q?Cl=C3=A9ment_Mathieu--Drif?= <clement.mathieu--drif@eviden.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Zhao Liu <zhao1.liu@intel.com>,
- "Edgar E. Iglesias" <edgar.iglesias@gmail.com>,
- =?UTF-8?Q?Cl=C3=A9ment_Chigot?= <chigot@adacore.com>,
- Frederic Konrad <konrad.frederic@yahoo.fr>, philmd@mailo.com
-References: <20260209115846.2276651-1-jim.shu@sifive.com>
- <7be3b4f7-7516-40ab-8a95-b3b4a2aea095@linaro.org>
- <CALw707rbMvg1mf1S_3qiqDWbZ0qjzgx4UJ9pUGmQODKWttKFyQ@mail.gmail.com>
- <08c5f243-5aaa-4fe2-bc71-6a3fd9a1914e@linaro.org>
- <CALw707pP_5a_EeUQLRw51nLCoFo4vKkKPGaVtJJdWEqR8K-u-A@mail.gmail.com>
- <CAFEAcA8V-eNMTF6dmR2AHwSjWj_MWaijgG_inepf62BRLYo8DQ@mail.gmail.com>
- <CALw707pb5iKy-CAnVn-npdP8NRGwaz+yZKGi2ZbjafqNLNJtKw@mail.gmail.com>
- <CALw707ozF4se+s7CUYNHY+f7xHCc5mqMiQQf+GK8eM1WrjN1qg@mail.gmail.com>
- <CAFEAcA-O1OsvisDF9CiFXvKS-2FDG=+mrxU27w+HfyQpRiF1eQ@mail.gmail.com>
- <CALw707rzojpHmatHeP5LJqhEcvd8ZiU=a2+EC23H3nvS=yZf1Q@mail.gmail.com>
- <de3aa31c-ae07-4e6b-adad-630e7e6fd74c@oss.qualcomm.com>
- <87jylr3nv2.fsf@draig.linaro.org>
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <87jylr3nv2.fsf@draig.linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=WJ7qzXsR c=1 sm=1 tr=0 ts=6b103207 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=oV8YuB1CG/W4MzZqpn4HVQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8 a=pFyQfRViAAAA:8 a=dCZIKzRbdA-MD7N1i-YA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=1OuFwYUASf3TG4hYMiVC:22
- a=cvBusfyB2V15izCimMoJ:22 a=oJz5jJLG1JtSoe7EL652:22
-X-Proofpoint-GUID: aeFTSCyqCgV72qTAXCXYOU_n5VEK6u2T
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1OSBTYWx0ZWRfX7t7AWczSZOtx
- 79PLGvU6cjwBUbsTwLUU+8vpGpnMO3OaqO5ED5BQifhbjWPV1UgkWQeDWviDB+0pQWFd3Jwqv/q
- 22IFTLJyYlC+oRUYxX/HCfBHRXKp9T4=
-X-Proofpoint-ORIG-GUID: aeFTSCyqCgV72qTAXCXYOU_n5VEK6u2T
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1OSBTYWx0ZWRfX/FpfMAcwoiXt
- 2F2Fp9q/2C6sEDPEmJA0bMNTt5xQhjp7/aXrD4YwCLBe7UCSLl4Hp5TKtJ0vMHQ4snbHaVa6TJg
- YLKqDw3YbOl1TgP1wK/tt86ONDOUmL7a32VttUFUa7bt474N4oLHgD/v1W/l5RM6G/mwnqzGvbq
- pkQPyvCXt51y95uAJSt/XCrANUfCdqSpxIOzaMmrMgw2tbXhCJ4XmfK4/qCCoSdnRGmhp0GoY8V
- TADrl6uX17NfvUhzwh9Tk0o17Pyttw07SM62JtUM7wEJmlYjM4Ny1mexwEkPgSiN4yj18bHOrTk
- it4zL5xacooZKFpzqHl8ZEShB1HqKxgiLGMI5uVbyTXp55gSqa6uy9MWI+1V5EYliTqCM0XQ26G
- 5GIdK/fJbBJT8Vrcdug+mizcIaIhtSLn3rLCKOjgF4CjOqfvfT39ys945PE0RsqXPlCC3cUpwyK
- JWtlbZmTIrjlSSOh6Jw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 priorityscore=1501 bulkscore=0 malwarescore=0 adultscore=0
- spamscore=0 phishscore=0 impostorscore=0 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020059
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+In-Reply-To: <20261129-spacemit_k3-v2-9-462c078463e9@oss.tenstorrent.com>
+Received-SPF: pass client-ip=93.87.244.166; envelope-from=mps@arvanta.net;
+ helo=fx.arvanta.net
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, TVD_RCVD_IP=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Wed, 02 Dec 2026 10:35:36 -0500
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -172,100 +61,205 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 12/2/2026 8:48 AM, Alex Bennée wrote:
-> Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com> writes:
+On Sun, 2026-11-29 at 11:09, Anirudh Srinivasan wrote:
+> Add tests for the spacemit-k3 machine that test SD/NOR boot, Linux boot
+> with SMP and the UFS controller.
 > 
->> Hi everyone,
->>
->>
->> Sorry for arriving 5 months late.  From what I read from these discussions this
->> patch has no blockers and all we need is probably a rebase and a resend as soon
->> as the next merge window opens.  Is this a fair understanding?
+> Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+
+Applied patches on top of qemu 11.2.0 rc2 and build vendor
+opensbi-spacemit-k3-1.0.10 and u-boot-spacemit-k3-1.0.10
+(patched to have extlinux.conf).
+
+Build riscv64 UFS image (with script) and tested on Alpine Linux aarch64
+edge (development branch) host.
+
+Boots fine to the shell and can run all commands fine.
+
+Tested-by: Milan P. Stanić <mps@arvanta.net>
+
+> ---
+>  MAINTAINERS                                  |   1 +
+>  tests/functional/riscv64/meson.build         |   1 +
+>  tests/functional/riscv64/test_spacemit_k3.py | 137 +++++++++++++++++++++++++++
+>  3 files changed, 139 insertions(+)
 > 
-> I think the general idea is ok, did you get a chance to look at my
-> previous approach that I mentioned up-thread?
-
-I did.  Seems like we can use that MemTxRequesterType approach, or something
-close to it, to handle this WorldGuard requirement. Jim, care to comment?
-
-
-Cheers,
-Daniel
-
-
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 5c2ce76516..4610880857 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -1867,6 +1867,7 @@ F: include/hw/misc/spacemit_*.h
+>  F: include/hw/riscv/spacemit_*.h
+>  F: include/hw/ssi/spacemit_*.h
+>  F: target/riscv/tcg/spacemit_csr.c
+> +F: tests/functional/riscv64/test_spacemit_*.py
+>  
+>  Tenstorrent Machines
+>  M: Joel Stanley <joel@jms.id.au>
+> diff --git a/tests/functional/riscv64/meson.build b/tests/functional/riscv64/meson.build
+> index 211ea9acfc..8bb89763fe 100644
+> --- a/tests/functional/riscv64/meson.build
+> +++ b/tests/functional/riscv64/meson.build
+> @@ -18,6 +18,7 @@ tests_riscv64_system_thorough = [
+>    'k230',
+>    'server_ref',
+>    'sifive_u',
+> +  'spacemit_k3',
+>    'tt_atlantis',
+>    'tuxrun',
+>    'milkv_duo',
+> diff --git a/tests/functional/riscv64/test_spacemit_k3.py b/tests/functional/riscv64/test_spacemit_k3.py
+> new file mode 100755
+> index 0000000000..662db3d6d2
+> --- /dev/null
+> +++ b/tests/functional/riscv64/test_spacemit_k3.py
+> @@ -0,0 +1,137 @@
+> +#!/usr/bin/env python3
+> +#
+> +# Functional tests for the Spacemit K3 machine that test
+> +# boot media, linux boot and the UFS controller
+> +#
+> +# Copyright 2026 Anirudh Srinivasan
+> +# SPDX-License-Identifier: GPL-2.0-or-later
+> +
+> +from qemu_test import Asset, QemuSystemTest
+> +from qemu_test import wait_for_console_pattern
+> +from qemu_test import exec_command_and_wait_for_pattern
+> +import os
+> +
+> +
+> +class SpacemitK3Machine(QemuSystemTest):
+> +    timeout = 180
+> +
+> +    ASSET_NOR = Asset(
+> +        "https://github.com/asrinivasanTT/k3-firmware-images/releases/download/v0.0.1/nor.img",
+> +        "fec3889477304369047853a2d8a86c2104b4ee9314c810bbff738276756101b9",
+> +    )
+> +    ASSET_SD = Asset(
+> +        "https://github.com/asrinivasanTT/k3-firmware-images/releases/download/v0.0.1/sd.img",
+> +        "2bc4f2623a22fa63241ec7a9486e381484028c7d18e1ca7a58a1df1ff7e03050",
+> +    )
+> +    ASSET_UFS = Asset(
+> +        "https://github.com/asrinivasanTT/k3-firmware-images/releases/download/v0.0.1/ufs.img",
+> +        "5d31fb66468c77a8301b826b1a09c111cc6e59738b2345bbc2dbf450ad8eca01",
+> +    )
+> +    # Update Kernel and DTB to use tuxboot kernels once a newer version is
+> +    # available there
+> +    ASSET_KERNEL = Asset(
+> +        "https://github.com/asrinivasanTT/k3-firmware-images/releases/download/v0.0.1/Image",
+> +        "15afb7dec149320352a5bb5e4c6cc038f413a68f658634f501f8d17490f1f615",
+> +    )
+> +    ASSET_DTB = Asset(
+> +        "https://github.com/asrinivasanTT/k3-firmware-images/releases/download/v0.0.1/k3-pico-itx.dtb",
+> +        "44dfd45e10c42e87326654a5b3b1704da82b32bc9d93514da8b719f8859249a6",
+> +    )
+> +    ASSET_ROOTFS = Asset(
+> +        "https://storage.kernelci.org/images/rootfs/buildroot/buildroot-baseline/20260915.0/riscv/rootfs.cpio.gz",
+> +        "6c5716ac36b3bc60bcb9d933c1743c3382dde0d3b45a362776172095a4d4ffc9",
+> +    )
+> +
+> +    NOR_DRIVE = "if=mtd,format=raw,snapshot=on"
+> +    SD_DRIVE = "if=sd,format=raw,index=0,snapshot=on"
+> +
+> +    def boot_linux(self, firmware_drive):
+> +        """
+> +        Boot the firmware stack (U-Boot SPL, OpenSBI, U-Boot) from specified
+> +        boot media and then boot into Linux that has been sideloaded into
+> +        memory.
+> +        """
+> +        self.set_machine("spacemit-k3")
+> +        self.vm.set_console()
+> +        kernel_path = self.ASSET_KERNEL.fetch()
+> +        dtb_path = self.ASSET_DTB.fetch()
+> +        initrd_path = self.ASSET_ROOTFS.fetch()
+> +        initrd_size = os.path.getsize(initrd_path)
+> +
+> +        self.vm.add_args(
+> +            "-drive",
+> +            firmware_drive,
+> +            "-device",
+> +            f"loader,file={kernel_path},addr=0x180000000",
+> +            "-device",
+> +            f"loader,file={dtb_path},addr=0x160000000",
+> +            "-device",
+> +            f"loader,file={initrd_path},addr=0x170000000",
+> +        )
+> +        self.vm.launch()
+> +
+> +        wait_for_console_pattern(self, "U-Boot SPL")
+> +        wait_for_console_pattern(self, "OpenSBI")
+> +        wait_for_console_pattern(self, "U-Boot 2022")
+> +        wait_for_console_pattern(self, "=>")
+> +
+> +        exec_command_and_wait_for_pattern(
+> +            self, 'setenv bootargs "earlycon=sbi console=ttyS0,115200"', "=>"
+> +        )
+> +        exec_command_and_wait_for_pattern(
+> +            self,
+> +            f"booti 0x180000000 0x170000000:{initrd_size:#x} 0x160000000",
+> +            "Starting kernel",
+> +        )
+> +        wait_for_console_pattern(self, "Linux version")
+> +        wait_for_console_pattern(self, "smp: Brought up 1 node, 8 CPUs")
+> +        wait_for_console_pattern(self, "Run /init")
+> +        wait_for_console_pattern(self, "~ #")
+> +
+> +    def scan_ufs(self, firmware_drive):
+> +        """
+> +        Boot the firmware stack from the specified boot media up till U-Boot,
+> +        attach a UFS image, and verify that U-Boot can scan the UFS controller
+> +        and list the ext4 partition contents.
+> +        """
+> +        self.set_machine("spacemit-k3")
+> +        self.vm.set_console()
+> +        ufs_path = self.ASSET_UFS.fetch()
+> +
+> +        self.vm.add_args(
+> +            "-drive",
+> +            firmware_drive,
+> +            "-drive",
+> +            f"file={ufs_path},if=scsi,format=raw,snapshot=on",
+> +        )
+> +        self.vm.launch()
+> +
+> +        wait_for_console_pattern(self, "U-Boot SPL")
+> +        wait_for_console_pattern(self, "OpenSBI")
+> +        wait_for_console_pattern(self, "U-Boot 2022")
+> +        wait_for_console_pattern(self, "=>")
+> +
+> +        exec_command_and_wait_for_pattern(self, "scsi scan", "=>")
+> +
+> +        exec_command_and_wait_for_pattern(self, "ext4ls scsi 0:1 /",
+> +                                          "hello.txt")
+> +
+> +    def test_spacemit_k3_nor_linux(self):
+> +        nor_path = self.ASSET_NOR.fetch()
+> +        self.boot_linux(f"file={nor_path},{self.NOR_DRIVE}")
+> +
+> +    def test_spacemit_k3_sd_linux(self):
+> +        sd_path = self.ASSET_SD.fetch()
+> +        self.boot_linux(f"file={sd_path},{self.SD_DRIVE}")
+> +
+> +    def test_spacemit_k3_nor_ufs(self):
+> +        nor_path = self.ASSET_NOR.fetch()
+> +        self.scan_ufs(f"file={nor_path},{self.NOR_DRIVE}")
+> +
+> +    def test_spacemit_k3_sd_ufs(self):
+> +        sd_path = self.ASSET_SD.fetch()
+> +        self.scan_ufs(f"file={sd_path},{self.SD_DRIVE}")
+> +
+> +
+> +if __name__ == "__main__":
+> +    QemuSystemTest.main()
 > 
->>
->> Thanks,
->> Daniel
->>
->>
->> On 7/21/2026 3:36 AM, Jim Shu wrote:
->>> On Fri, Jul 17, 2026 at 4:59 PM Peter Maydell <peter.maydell@linaro.org> wrote:
->>>>
->>>> On Thu, 16 Jul 2026 at 04:12, Jim Shu <jim.shu@sifive.com> wrote:
->>>>>
->>>
->>>>>
->>>>> Thanks for mentioning it! I think re-use requester_id is better.
->>>>> Then, I think we only need a boolean flag `src_is_cpu` and we can
->>>>> rename it to `requester_is_cpu` to match the naming of `requester_id`.
->>>>
->>>> But, what do you now want it for? If we put the world ID in the
->>>> MemTxAttrs, do you still need a CPU ID? (There are some situations
->>>> where it might be useful, but if we don't need it right now we
->>>> shouldn't put doing that rework in the path of implementing
->>>> the worldguard work you want to do.)
->>> Yes, Adding the world ID to MemTxAttrs is totally enough for me and
->>> the worldguard patch series.
->>> I just explain the idea if someone still wants to use CPU ID.
->>> Sorry for the confusion.
->>> I will try to add a field that combines ARM secure/space and RISC-V
->>> World ID bits in the next series.
->>>
->>>>>>>> The whole plan is to add the following 2 fields
->>>>>>>> ::
->>>>>>>>       unsigned int src_is_cpu:1;
->>>>>>>>       uint16_t src_cpu_id;
->>>>>>>>
->>>>>>>> src_cpu_id is the CPU ID from 'CPUState->cpu_index'. src_is_cpu is a boolean flag to check if the transaction is from CPU.
->>>>>>>>
->>>>>>>> Moreover, I think this idea is extensible. DMA device
->>>>>>>> transactions can also have security attributes like world_id.
->>>>>>>> We can also add src_device field to 'MemTxAttr' to store the
->>>>>>>> 'DeviceState *', so we can get the DeviceState from MemTxAttr
->>>>>>>> to get security attributes. If 'DeviceState *' is too large to
->>>>>>>> add to 'MemTxAttr', re-use requester_id as DMA device ID is
->>>>>>>> another possible method to support this.
->>>>>>>
->>>>>>> I don't think that having the thing that receives the memory
->>>>>>> transaction get or get hold of a pointer to the source of the
->>>>>>> transaction that it then uses to get the world ID is a good idea.
->>>>>>> (Especially not putting a DeviceState* into MemTxAttrs: the
->>>>>>> size of the type needs to be kept small so we can conveniently
->>>>>>> pass it around by value: we currently assert that it is 8 bytes.)
->>>>>
->>>>> OK, I think store the DMA device ID in the `requester_id` is another
->>>>> way to keep the small size.
->>>>> However, IIUC, the current SysbusDevice doesn't have the concept of a
->>>>> device ID. We need to add an additional device ID to the device to
->>>>> support this idea.
->>>>
->>>> What exactly is it that you need a device ID for? Earlier you
->>>> suggest that you would want it to get the world ID -- but we
->>>> should just put the world ID directly in the MemTxAttrs.
->>> Same as previous responce. Adding the world ID is enough for me.
->>> Sorry for the confusion.
->>> Thanks,
->>> Jim
+> -- 
+> 2.43.0
 > 
-
 
