@@ -1,83 +1,84 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A029F606A32F
-	for <qemu-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 06:00:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A35F606A330
+	for <qemu-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 06:00:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lfsif0X2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ERXEeBaS
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xYzrI-0002y7-IM; Thu, 03 Dec 2026 00:59:56 -0500
+	id 1xYzrE-0002wg-5B; Thu, 03 Dec 2026 00:59:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xYzrG-0002xD-AA
- for qemu-riscv@nongnu.org; Thu, 03 Dec 2026 00:59:54 -0500
+ id 1xYzrB-0002wI-BT
+ for qemu-riscv@nongnu.org; Thu, 03 Dec 2026 00:59:49 -0500
 Received: from mail-pl1-x62b.google.com ([2607:f8b0:4864:20::62b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xYzrD-0008Be-6D
- for qemu-riscv@nongnu.org; Thu, 03 Dec 2026 00:59:53 -0500
+ id 1xYzr9-0007BS-9i
+ for qemu-riscv@nongnu.org; Thu, 03 Dec 2026 00:59:48 -0500
 Received: by mail-pl1-x62b.google.com with SMTP id
- d9443c01a7336-2f0414c1062so84041615ad.2
- for <qemu-riscv@nongnu.org>; Wed, 02 Dec 2026 21:59:50 -0800 (PST)
+ d9443c01a7336-2f05b465cd1so38710485ad.3
+ for <qemu-riscv@nongnu.org>; Wed, 02 Dec 2026 21:59:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796277590; x=1796882390; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=8OUSLGw4P84Dsga3gVLrpiXzZtRkgcIVWDki3wL7OMQ=;
- b=lfsif0X2xwjYrOY5ksoqMuTm8hIIP/Ll3Z0BFJdutF+ZKaeDTPaAXOUgDxsGI7td0w
- Jwt3kZPNAGnMDEE0MhemY+1VQtBIxM1zEtdRV2KpQwj0z0T/BMqKGgXcXPSggTSs1Bvo
- cD9Sm1xHCCQOV2wtdR4ReIzrt76mGJNkN/s4QYY2CEVDyZ+0NUSqguBBavtaAgPn2d6l
- U1cvfcyht8UEwgJReJXFRhbDTh+/2px+JUBZszPOYNmsF3IQBYuF505VIayMFbecoxnk
- nJX2zsVHKr44pfUa9f+QPQjWPT4a5x/B9aPRO4nx86/cznHNg/nEUwW7Dt7K10t0l4DG
- IZTA==
+ d=gmail.com; s=20260707; t=1796277585; x=1796882385; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=0ob5jz6DzsUw2cI9jjE6Z9igFWdBaR6JxG0W/nqyecM=;
+ b=ERXEeBaSQUjF4+gx/+Wz7rb005hb6Yow7GQBHGVfBvm3dar1KlJ5P8H5hTXNQXIFou
+ Wf11H6QTQ0ZngrcvDnlpdiI7CEdm6cHjaU+uLKbLxJMWohKK9WyrXmmH6ZQ/qYnq2YyJ
+ CVzI8olWWEJiz9pEWZePPRQfMGioBaaI5hv0OIwCXM7fYNTZzAKX6X+YCkb+MpuTvSko
+ RDwoRbXNUzqVk29diHdlHUUthuAooVaOu/Ry01gMQ4/f0MThio2OVSYQmCjIwalwM0QU
+ pnhhlbU8QDI1cglc21kOQfkL4mSifQ95+TQVjfvIZAmivogOIbGt3kDYX4b69+4PQbOH
+ kW+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796277590; x=1796882390;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=8OUSLGw4P84Dsga3gVLrpiXzZtRkgcIVWDki3wL7OMQ=;
- b=k9r8Smim69Tnn7RQLcVY7+KdegIqNExTe/zs0bLBbV3J8TfjgH6Gh5ZEBb9t8FMxRY
- X5ZZpgtmBYG7+3kR4KlGKVTKmiqS3Y3dh1dA919iWcuu25x4wXfwiJeXIZgAOciwYxU3
- USnKg1ujWwlIi0ln0rFmOUAqB7JDtqnKJMhz9jWzqtnLh/EsEoZNgLZ595rOBY5xAwYe
- FqYFop7hUVNGMwvn+im0s+/el5rmmbmTCC1Gh7ng7Ni6tRwZ+hE7OMbmIp4DjsdY87+C
- DZARa+pDsghXwDM0xHZ3LJebdO/LbPayVaTxoWs4ZtXhlaHc5R5z/zreQRFYk73Jse1o
- zuWA==
+ d=1e100.net; s=20260707; t=1796277585; x=1796882385;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=0ob5jz6DzsUw2cI9jjE6Z9igFWdBaR6JxG0W/nqyecM=;
+ b=oTeLK1bsOSuzgqq9YC9Sfr0HPRTlur+Xx2n4AZKk1v1oJX2mqGE63+FNjnoSgkJxHC
+ XbL9kqn8vJt+uyvyC2+O1AoDy34bowK7NRy7ssTbFGQMQnTn+bmfVZlwgf+ewfGeGwZH
+ f49CSCs+IC9B/jYdgXwM70ypx//R2qW1AD9H3SpOC7I1XfIFmgpkOSub9tLx3fmd1fh3
+ FX0+AXLQRAMoIT2KtMGSiKcQQKzCOKMultVzcKqvNjlEFy8bI8pMLaKEjdg2/bA8Wezt
+ ekJTZU4/VqmSYvRUEXYZ8EMN8pFvIa7/+g9yo3gvmoruUzW1hUm5qdBxAqF6O+qWTSmw
+ OlyA==
 X-Forwarded-Encrypted: i=1;
- AL+hErGxdM1Tbpz0xJZqsoiHhtDheAuateABuPU1FpyZZKivSo43vjpTe3BwI3GtsyE14DBcfCQ+DFXDxIr1@nongnu.org
-X-Gm-Message-State: APuU4Z9GmhhoNNAsw5Vej58mk9/+MVvWiUavmG76uSSRfFYxESYmbnqd
- LOZS/v+/ttQZwKFi5T6a8qvP0EAlpL6R/iBIVLcY6MIJN/ZEZGHEDYhm
-X-Gm-Gg: AZFdTZctvDG/2ZLYVjQUDlvRMwNSD5pe/XPRKiyD/H39hxnt+L5Yv1hjXQeJLZ/Bt4+
- Qs1YlB0QXejrctz8mKENAolsGu5dTcKTD6UO+vUVu3bJtTN0ndUWtEX19SjUR902rfMjymg+o89
- jhUxx3JPMmBgKx6pX6s7SdT+FtdzAv3Z516VrfQ9nWMt0cwFWNnXw3sJiqdXQ5iHZ0fjz6KIvC9
- ZI25HywkksBNJc0wKIcMcviTD5UupY7lf3bIp2Kszx5l2kh5sL6zWGS45Ho5N0rkDwsBxndG4j/
- PSK4jObn1jjgxYkiCDX8dvzYMvt/j5D4oIMd0VVJXWGk3xAnuSGcpJt3cYmTPZW5Nsck1eGJcIr
- jD853fbTsGNJLVF+ifjM9zMpAkuTGdCCJsbNGYv46O+v3jg5tkk1hTaXhuCtaMyb7/QuPxGV+P0
- no9o81izh6Qd1H9ld5nX3HFBFioDtOfWxuXbCVRS5LAorO8TjkroLI6WwnkEFmIv4aM99k9qm+L
- Bp4oOpCiBduVqJzkI4jOjIevShQT/3XfC6VD8aLEPcEsueWNRCmRlAUgOluoTckdw8+3u3NlhTb
- 3poG0TpjAJcbYdcC15CYB3yyQYMg
-X-Received: by 2002:a17:903:2410:b0:2ef:cf88:25e1 with SMTP id
- d9443c01a7336-2f03ef59bd9mr440868795ad.5.1796277589704; 
- Wed, 02 Dec 2026 21:59:49 -0800 (PST)
+ AL+hErES6Rd7Ljqz5hg0S1Y3XP8R+qLYE9QkAFnvC6vo+3B6JXlqSXnqoo5VMoGHOO1ilevwhE6VSDDuHpi3@nongnu.org
+X-Gm-Message-State: APuU4Z/JQ1Snw2f1RipuBJrNHPn/zcjyZgpZC+OIjTyCLDQ1mqde6+I+
+ 0hvLz0aLo4KP5hwgRXctSgzgD7CZnbdxxc5zzvqXUSdpG95TdbL60PsD
+X-Gm-Gg: AZFdTZffWrfn8sC8AO5pE6+3EFUbw5Ky4pI7jglRsibGFES6XpIorgINmrNkKuZe1Hl
+ xduyIeCJVFfGIfmus5I34l8S6bnou7pFlakysSHTF49EhyD4Q4k+KZWrhIqM7aW6Y0HYs4xU8j6
+ 55BAJt1XW7fnW/Lk4TgzE0hyvWO4+n4F595YR74jORF2rUwwa6Fwc3CjD5llIxfDEkucvNFJ5c+
+ 6U6K/kiJ+z1s2R7aM3FlpdP8vBNV4JD5AApJSmhvj1bYjXyyMscr4+KW6kLQV/WIdkoCfsKHK2t
+ 2jA1UEfQsV6yvLfc9uVgkpG7P+Q1EQBeUY6KGiqvIE0lZ2k+yknFar/gVwx8MmKOBz+IJKPeOwR
+ gGOpq5ERZHVrL0o8FojnpH2WwLNqnMr4LTTOWy3iMRu3BuWb9WjtY/eO1HNDMGxQoe/f6IERaQo
+ drktA86z0sAeFq11LStKy/hmD+lY+iiwcQU6CS5evtBGWkpKLhisj6jPXtlPhfko/7Nd/l6cw8Z
+ ODejAXgE4QknOvO6NpOOEJpTCbwwuXCDGDSApHK234dFIQImqF8hEOZusATSqT4M/p2jOG00p80
+ U2yYOQgYxAoO6zNtpbTFTsfVqDt6
+X-Received: by 2002:a17:902:d60f:b0:2f1:3a0c:3327 with SMTP id
+ d9443c01a7336-2f13a0c3389mr140821975ad.63.1796277585300; 
+ Wed, 02 Dec 2026 21:59:45 -0800 (PST)
 Received: from [127.0.1.1] ([183.6.125.102]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f0d537a522sm142086775ad.47.2026.12.02.21.59.45
+ d9443c01a7336-2f0d537a522sm142086775ad.47.2026.12.02.21.59.40
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 21:59:49 -0800 (PST)
+ Wed, 02 Dec 2026 21:59:44 -0800 (PST)
 From: WX Chen <wxchen0913@gmail.com>
-Date: Thu, 03 Dec 2026 13:59:17 +0800
-Subject: [PATCH 1/3] target/riscv: Add a macro for three-operand integer
- vector helpers
+Subject: [PATCH 0/3] target/riscv: Use GVEC for vmadd.vv, vnmsub.vv,
+ vmacc.vv and vnmsac.vv
+Date: Thu, 03 Dec 2026 13:59:16 +0800
+Message-Id: <20261203-optim-rvv_gvec-v1-0-062bda6c3495@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-optim-rvv_gvec-v1-1-062bda6c3495@gmail.com>
-References: <20261203-optim-rvv_gvec-v1-0-062bda6c3495@gmail.com>
-In-Reply-To: <20261203-optim-rvv_gvec-v1-0-062bda6c3495@gmail.com>
+X-B4-Tracking: v=1; b=H4sIADQFEWsC/x3MQQrDIBBA0auEWVfQSeKkvUopZdQxcdEkaJFCy
+ N1ru3yL/w8okpMUuHUHZKmppG1tMJcO/MLrLCqFZkCN1qDu1ba/00vlWp9zFa8GzRpjcJpNDy3
+ as8T0+Q/vj2bHRZTLvPrlt4ks02RHS26YvCW8ErEPYh3RGAIJBjRovIHz/ALwXBR2mwAAAA==
+X-Change-ID: 20261203-optim-rvv_gvec-40a02fdb0a13
 To: qemu-devel@nongnu.org
 Cc: Palmer Dabbelt <palmer@dabbelt.com>, 
  Alistair Francis <alistair.francis@wdc.com>, 
@@ -89,11 +90,11 @@ Cc: Palmer Dabbelt <palmer@dabbelt.com>,
  Richard Henderson <richard.henderson@linaro.org>, 
  WX Chen <wxchen0913@gmail.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796277580; l=2068;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796277580; l=943;
  i=wxchen0913@gmail.com; s=20260725; h=from:subject:message-id;
- bh=VSH0e3i5R6Vy5jcwVxspdt4oAf9sQhiEQIhsV+yjjgg=;
- b=5AYM/dEDzuwSVoHcZGZg1H0NmByqSK4FZcqOGHQFHQLmTI39Z4zddQ1k80jbkN5NzYATURvgs
- x7FseUfd+CHCtafTEgrpuwZrylHXE50WJNM2OOI7mnhifCSPYVm+w75
+ bh=qvsPBeOblniSPhvyO3ukjmMhsj04tbYy8XbSERvyC08=;
+ b=Q/ds6aghb7Im7bJ/NmFRMl+jTsMdXQXzwOswjCauEDCNlpQUnHgB7ad2aFeTjiqMExJWYHiyW
+ dSTOqNP1nbyAzjYhfkwPwi1o9QCJHzX18QxPf4XITFHCk3x68y1Xmbh
 X-Developer-Key: i=wxchen0913@gmail.com; a=ed25519;
  pk=FX63IRxmtz1BCNzHxOOWDPTo8L/D0YUxlIKc1WKi7wo=
 Received-SPF: pass client-ip=2607:f8b0:4864:20::62b;
@@ -125,51 +126,33 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add GEN_VEC_OPIVV3 to generate GVEC helpers that read two source
-elements and the old destination element.
-
-Here I separate the arithmetic and storage type considering that the
-type narrower than int will be promoted to signed int in C, which
-may cause undefined signed integer overflow.
-
-The following patches use this macro for single-width integer
-multiply-add and multiply-subtract instructions:
+This patch series adds GVEC support for:
 - vmadd.vv
 - vnmsub.vv
 - vmacc.vv
 - vnmsac.vv
 
+BTW, I also tried to add GVEC support for the .vx forms of these
+instructions, but GVecGen2s does not currently support loading the
+old destination value during inline expansion.
+
 Signed-off-by: WX Chen <wxchen0913@gmail.com>
 ---
- target/riscv/tcg/vector_helper.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+WX Chen (3):
+      target/riscv: Add a macro for three-operand integer vector helpers
+      target/riscv: Use GVEC for vmadd.vv and vnmsub.vv
+      target/riscv: Use GVEC for vmacc.vv and vnmsac.vv
 
-diff --git a/target/riscv/tcg/vector_helper.c b/target/riscv/tcg/vector_helper.c
-index 917a48b5106fbbafe46b7a10a5febcd4d003eb69..79908fae0b42e6e47578f98214b860bffd80d6a7 100644
---- a/target/riscv/tcg/vector_helper.c
-+++ b/target/riscv/tcg/vector_helper.c
-@@ -2012,6 +2012,19 @@ static void do_##NAME(void *vd, void *vs1, void *vs2, int i)       \
-     *((TD *)vd + HD(i)) = OP(s2, s1, d);                           \
- }
- 
-+#define GEN_VEC_OPIVV3(NAME, ETYPE, ATYPE, OP)                               \
-+void HELPER(NAME)(void *d, void *a, void *b, uint32_t desc)                  \
-+{                                                                            \
-+    intptr_t oprsz = simd_oprsz(desc);                                       \
-+    intptr_t i;                                                              \
-+                                                                             \
-+    for (i = 0; i < oprsz; i += sizeof(ETYPE)) {                             \
-+        *(ETYPE *)(d + i) = OP((ATYPE)(*(ETYPE *)(a + i)),                   \
-+                               (ATYPE)(*(ETYPE *)(b + i)),                   \
-+                               (ATYPE)(*(ETYPE *)(d + i)));                  \
-+    }                                                                        \
-+}
-+
- #define DO_MACC(N, M, D) (M * N + D)
- #define DO_NMSAC(N, M, D) (-(M * N) + D)
- #define DO_MADD(N, M, D) (M * D + N)
+ target/riscv/helper.h                       |  16 ++
+ target/riscv/tcg/insn_trans/trans_rvv.c.inc | 230 +++++++++++++++++++++++++++-
+ target/riscv/tcg/vector_helper.c            |  33 ++++
+ 3 files changed, 275 insertions(+), 4 deletions(-)
+---
+base-commit: fae886567b48c672977acde6b775dd7e2d2121c1
+change-id: 20261203-optim-rvv_gvec-40a02fdb0a13
 
+Best regards,
 -- 
-2.48.1
+WX Chen <wxchen0913@gmail.com>
 
 
