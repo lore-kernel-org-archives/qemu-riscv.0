@@ -1,151 +1,76 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36BD4606A322
-	for <qemu-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 18:34:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF776606A6A6
+	for <qemu-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 19:28:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EqF0fWok;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cwkK87kP
+	dkim=pass (2048-bit key, unprotected) header.d=univ-grenoble-alpes.fr header.i=@univ-grenoble-alpes.fr header.a=rsa-sha256 header.s=2020 header.b=NSykRMry
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xZBdf-0002zs-3D; Thu, 03 Dec 2026 13:34:39 -0500
+	id 1xZCTn-0000nb-WA; Thu, 03 Dec 2026 14:28:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xZBdd-0002xy-C2
- for qemu-riscv@nongnu.org; Thu, 03 Dec 2026 13:34:37 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ (Exim 4.90_1)
+ (envelope-from <frederic.petrot@univ-grenoble-alpes.fr>)
+ id 1xZCTl-0000l8-Fn; Thu, 03 Dec 2026 14:28:29 -0500
+Received: from zm-mta-out-3.u-ga.fr ([152.77.200.56])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xZBdZ-0008U8-JS
- for qemu-riscv@nongnu.org; Thu, 03 Dec 2026 13:34:36 -0500
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B3ILIkR4186616
- for <qemu-riscv@nongnu.org>; Thu, 3 Dec 2026 18:34:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 0EB4erZ+hjX86f8JCjHBwyvouGFYFOSnap9io42swgc=; b=EqF0fWokPJBCJr0x
- D4AlbIJf54KIFUPsMlboNHBeqdB6ZFYBNL+Cdcu2eoFlewVBcmwzO+k2zAyswXzg
- Fc/yBbcCvC2YlMW1mLDVZx5Qu39cJkE96hjojAv033TYZCykry1Kk71a/ad3QY0r
- HaOhq/voreF4NdKvQRZsU8fj+mIJYB2eR+k0UVxQeQV7gy3BVW8MaidIKuLvCFb1
- XoEG5tuGd3Em/124ikyATPPgxOZgE34iIz10zeem1osg+r9QP+yV7zOw1ho+9u/Z
- +iAf0Gohn2n/hqRUek703h2V8rZhPcBWEkH5uCNbtY3LV+Ee/wIJ1nlLGVRnko3E
- GQ5cqw==
-Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com
- [209.85.128.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb3g4337d-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Thu, 03 Dec 2026 18:34:31 +0000 (GMT)
-Received: by mail-yw1-f199.google.com with SMTP id
- 00721157ae682-8b502255651so1784677b3.1
- for <qemu-riscv@nongnu.org>; Thu, 03 Dec 2026 10:34:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796322870; x=1796927670; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=0EB4erZ+hjX86f8JCjHBwyvouGFYFOSnap9io42swgc=;
- b=cwkK87kP2IvK09L2qwyaA8ccOFEogp0Cs5pc26/god158G6BGsVbUFU0ZKSeKB6TTi
- eul0cEYmAfOFng1jn5uwZHHvtrVpCm0lPG7REg+kZ4RasonoTYFoRzwpEKuM4YGsy71z
- TT53lZNO0LRC7WvTP7FcmPbqvBkkEERJe5ByBz81hswfUvIPDtS+49AlICxR3jBV5TSR
- CsZrdL3iPsxd7B0gIaaB1tDjyiWM3nFlwlDAdLewbI4ZmvHYrDD67uIDV44LT1fzzBAa
- ZewG/chSqV/qHZMjVng/X10oyYCtv+/JYPGp8f2P53eHhFrtTnLovoYmXaRBcyexLyiA
- OY/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796322870; x=1796927670;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=0EB4erZ+hjX86f8JCjHBwyvouGFYFOSnap9io42swgc=;
- b=Sy6DSZoYAufPKQ+51rHDjBG1ZQujXdUA4GmlIVRTMf28v2rSg9Ott3sxqvhkGMyXsE
- xrGvZPqjeHXytv3zGJ1pHuWlDmogltCKm3+dfgQglDKoHHPZmwSLK20dyXbxuyiyqk8g
- 80G002Ziil77ZbbR8LUoG/NrRc1mdUlVh+ICueB1MDNgsQxrDm+kAu2kBvL5/ZMDOLH0
- H4MSQ1KGgVXlyCbogKu9xEyxID7OGduwKGLdH+vYG5sbwvilJPMbDfOHcukLTnXjq/uV
- ecs367xdXPXMyK2KfQK64BTCToWW3xopGNAW0mLUI+b0tJ5uCUnZfk1AYp4xr+B9HPpg
- YLsw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHcSnzL6WhQt/D9ezzlda4mKH0DauyL8br7lRVZGIz5WqWXiJN6XKqGlATiJWXb2rT5o3l/r/qgn9j7@nongnu.org
-X-Gm-Message-State: APuU4Z+TbY6SBDTRVhHSBGc3VBMhWTDmTNZrWu5j1Gib+tAx5wrq/b2m
- nxLHwbpqPvwNpGyzXXbCh761TR0h3uHy5X5p1ntmVuUK1ICyr9gervM+Yahhrxi1/Sw9RbTQ6v3
- F4Z5cCcVmx+HyCa6mZxmDJHOCOdryEwnRplR0StVkQ9WA/8lFmgcYcTHHFg==
-X-Gm-Gg: AZFdTZc1gUhztwIewfPilAIp1n53Bd5mUJAep8uaVkpdxHzhki3g/hfNHp91cL+QoTY
- eN+ppg4zLyQeVbP6tjA6RK+hrjWNuHEpcm89GW9zVhouzuRWguAXaBP8MR6tArDw9PI/nvMzTZZ
- ZNN/y2B2heLBI33mQErzbFdCHAvDBMpI9o0oNroi0WQgiq31T7gkBYus/u8LXWblfLc4c+KDDJN
- yW4fR1uUav5RmWx9bfwhl2gYWosCGgAE95o/ltPYizdpMJ/opRwrPidIETdHDaYzdb48TeZgfhl
- 1Fg5thVRPWodYDCtbzk7AVK0jJUq6bl+a3Q8+iVAHk0xGrKYmayVsTElFDAJe1ETpyv83CEhVvW
- 03Jm7hxuigPzh1WhlowedITccLtikEemiOd1kmSL15d8+D1zRQqGK+xRVlUcua71yctVmbIhoVk
- VyZ4b4chU=
-X-Received: by 2002:a05:690c:6604:b0:8b5:ecbf:58d0 with SMTP id
- 00721157ae682-8b5ecbf6234mr22996577b3.62.1796322869601; 
- Thu, 03 Dec 2026 10:34:29 -0800 (PST)
-X-Received: by 2002:a05:690c:6604:b0:8b5:ecbf:58d0 with SMTP id
- 00721157ae682-8b5ecbf6234mr22996477b3.62.1796322868940; 
- Thu, 03 Dec 2026 10:34:28 -0800 (PST)
-Received: from [192.168.68.101] ([179.133.98.224])
- by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b52028c7f5sm178238587b3.12.2026.12.03.10.34.25
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 03 Dec 2026 10:34:28 -0800 (PST)
-Message-ID: <2d4da962-fd3e-4f46-9609-38e6eb4eae6f@oss.qualcomm.com>
-Date: Thu, 3 Dec 2026 15:34:23 -0300
+ (Exim 4.90_1)
+ (envelope-from <frederic.petrot@univ-grenoble-alpes.fr>)
+ id 1xZCTh-0003Mw-Ni; Thu, 03 Dec 2026 14:28:28 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=univ-grenoble-alpes.fr; s=2020; t=1796326103;
+ bh=JITvaXAjAGl/BQihGVlGKy1A2JFdSpr1zcmjdEIVI6c=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=NSykRMryNsK9yb44AP2e0X62Qfopkc3d7HFjt78YHntB7g5PV9QbcVGpuvWyvsClU
+ eilSD9UaxtPVba2N2kRXjxbpzR+bJ/iPwkGEgRM7O0cAKAgZiF6WumwCaFGPDqQoDS
+ CmMjKbVd9JOdzKHr5eheltubSqtyz7Zo7YXgdJlXwjNErC3cjmJxIB7KGgxGJ3BXxs
+ 7LCEl9KxDEMQy86J1PJ3i8O544Tj4B13INAzXVJw0qK8hyzK1Tlno6mCEAvX0IGsVp
+ 3mBwIkQh0J7enkkY5fJd/D+5/0vOlY50/Sf43N/IlpjAJEjD7LSAMUeMQ8jIgDKY3d
+ Lu/h6XBoJ5jfw==
+Received: from mailhub-2.u-ga.fr (mailhub-2.u-ga.fr [129.88.178.102])
+ by zm-mta-out-3.u-ga.fr (Postfix) with ESMTP id EC38240283;
+ Thu,  3 Dec 2026 20:28:23 +0100 (CET)
+Received: from smtps.univ-grenoble-alpes.fr (smtps2.u-ga.fr [152.77.18.2])
+ by mailhub-2.u-ga.fr (Postfix) with ESMTP id E8F0EFF856;
+ Thu,  3 Dec 2026 20:28:23 +0100 (CET)
+Received: from naga.home (88-170-236-106.subs.proxad.net [88.170.236.106])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ (Authenticated sender: petrotf@univ-grenoble-alpes.fr)
+ by smtps.univ-grenoble-alpes.fr (Postfix) with ESMTPSA id 81DC0140105;
+ Thu, 03 Dec 2026 20:28:23 +0100 (CET)
+From: frederic.petrot@univ-grenoble-alpes.fr
+To: qemu-devel@nongnu.org
+Cc: daniel.barboza@oss.qualcomm.com, alistair.francis@wdc.com,
+ peter.maydell@linaro.org, palmer@dabbelt.com, liwei1518@gmail.com,
+ zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
+ qemu-riscv@nongnu.org, =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20P=C3=A9trot?=
+ <frederic.petrot@univ-grenoble-alpes.fr>
+Subject: [PATCH v6 4/4] target/riscv: [ms]cause tcg tests for x-rv128
+Date: Thu,  3 Dec 2026 20:27:59 +0100
+Message-ID: <20261203192759.470258-5-frederic.petrot@univ-grenoble-alpes.fr>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261203192759.470258-1-frederic.petrot@univ-grenoble-alpes.fr>
+References: <20261203192759.470258-1-frederic.petrot@univ-grenoble-alpes.fr>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] target/riscv: make Zicfiss CBO checks independent of
- TLB state
-To: Abhigyan Kumar <314abh@gmail.com>, qemu-riscv@nongnu.org
-Cc: qemu-devel@nongnu.org, =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?=
- <philmd@oss.qualcomm.com>,
- Zhao Liu <zhao1.liu@intel.com>, Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
- <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu.zevorn@gmail.com>
-References: <20261126182938.90428-1-314abh@gmail.com>
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <20261126182938.90428-1-314abh@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=OaENnRTY c=1 sm=1 tr=0 ts=6b11b637 cx=c_pps
- a=72HoHk1woDtn7btP4rdmlg==:117 a=MQ8T2A7RkUMw5vfm3Gk7XQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=p0WdMEafAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=XAjUojDydqz_PTj127MA:9
- a=QEXdDO2ut3YA:10 a=kA6IBgd4cpdPkAWqgNAz:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA3MyBTYWx0ZWRfX2gJyqgxn6YK5
- 7jyKkvNhjYcWnCFMP5+mMHb59VcvRDewEeRo0P52/XDvhoiHJn4F1DNr3LWones9K57etOcM+CD
- J+sAvnoI1/jfdjBE1IOnFpk7if2YwWGYNLXSJuP5MkSN6tC2sCprXG+MqwYc9/mD2uFhPEINwe/
- ZxatQzzd/h5W+GX4AusOrdUsSY+54Levu6gxPvPzjo0pBKOlX58kAuskHOkQ68K0jifyH+FPMXZ
- FWTJ0IaFAjIy/PkHCY1t2wUfyv0h53w9lbDuD/HGwW22Tcu6DNjkR8J+OhqcKwEumJTNInJQy+P
- yUcy+4VYTKRcv0dLweAaGiORjP52/gW/gvZ3qZVefrFCGEL5JLAVjT4nIjKsVneja/F0Tjnpjfv
- uoSBnYjb+CFrvYgiSkS4khOVWmoYTgqC4URZ3VaaPTc6Vz3bV7IU+tGhfA14WhhnO/cjTG8Cx/k
- X24KNwFdkZp+WzGPiEw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA3MyBTYWx0ZWRfXyo8ZLnovmFk5
- /p7vlA0xdS1p+NYcYx8xb7lm81lrh981bfegXAZ6BPldBAPKdk7VXJaaurvCHXLq5EUNaTp9R9G
- azKB5LDD3qQItrhTAjUG8rirjnFXb7w=
-X-Proofpoint-GUID: F2cDxxCIEUKiTjqv5UVSwal8l_LzsrZ-
-X-Proofpoint-ORIG-GUID: F2cDxxCIEUKiTjqv5UVSwal8l_LzsrZ-
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0 spamscore=0
- priorityscore=1501 impostorscore=0 adultscore=0 clxscore=1015 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030073
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Greylist: Whitelist-UGA SMTP Authentifie (petrotf@univ-grenoble-alpes.fr)
+ via submission-587 ACL (41)
+Received-SPF: pass client-ip=152.77.200.56;
+ envelope-from=frederic.petrot@univ-grenoble-alpes.fr;
+ helo=zm-mta-out-3.u-ga.fr
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -157,275 +82,262 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Frédéric Pétrot <frederic.petrot@univ-grenoble-alpes.fr>
 
+Add tcg tests for the rv128 mcause and scause registers.
+This mainly checks the behavior of the read and write instructions,
+as other exceptions (at least in s-mode) are catched by the
+semihosting mechanism.
 
-On 11/26/2026 3:29 PM, Abhigyan Kumar wrote:
-> The Zicfiss extension requires CBO.CLEAN/FLUSH/INVAL on a shadow stack
-> page to raise a store/AMO access fault. Citing section 15.1.2.3 ("Shadow
-> Stack Memory Protection") of the RISC-V spec:
-> 
->      "Memory mapped as an SS page cannot be written to by instructions
->      other than SSAMOSWAP.W/D, SSPUSH, and C.SSPUSH. Attempts will raise
->      a store/AMO access-fault exception. Access to a SS page using
->      cache-block operation (CBO.*) instructions is not permitted. Such
->      accesses will raise a store/AMO access-fault exception. Implicit
->      accesses, including instruction fetches to an SS page, are not
->      permitted. Such accesses will raise an access-fault exception
->      appropriate to the access type. However, the shadow stack is
->      readable by all instructions that only load from memory."
-> 
-> Currently, CBO.* instructions quietly return when operated on a shadow
-> stack page. check_zicomb_access probes pages for read with non-fault
-> set. Then, get_physical_address reports a shadow stack page as
-> unreadable when called from a probing tlb_fill. But it only works when
-> probe reaches tlb_fill. After a usual load, probe hits TLB and reports
-> the page as readable. Hence, causing CBOs to quietly return.
-> 
-> This commit introduces CPUTLBEntryFull.extra.riscv.sstack as
-> a marker for shadow stack pages inside TLB entries. When riscv.sstack is
-> set, check_zicbom_access falls through it to probe_write.
-> 
-> With this commit, the now-redundant special case in get_physical_address
-> for probe is removed. is_probe in a call to get_physical_address is
-> replaced with is_sstack_page. As a side effect non-fault probes of
-> shadow stack pages no longer see them as unreadable, matching what a
-> usual load does.
-> 
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4789
-> Fixes: 669b4867495c ("target/riscv: mmu changes for zicfiss shadow stack protection")
-> Signed-off-by: Abhigyan Kumar <314abh@gmail.com>
-> ---
+Signed-off-by: Frédéric Pétrot <frederic.petrot@univ-grenoble-alpes.fr>
+---
+ tests/tcg/riscv64/system/meson.build  |  14 ++++
+ tests/tcg/riscv64/test-rv128-mcause.S | 101 ++++++++++++++++++++++++++
+ tests/tcg/riscv64/test-rv128-scause.S |  94 ++++++++++++++++++++++++
+ 3 files changed, 209 insertions(+)
+ create mode 100644 tests/tcg/riscv64/test-rv128-mcause.S
+ create mode 100644 tests/tcg/riscv64/test-rv128-scause.S
 
-Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-
-> v2:
-> - Rebase on alistair/riscv-to-apply.next (4ac269ea5c).
-> - Declare fault_addr only for CONFIG_USER_ONLY, fixing the
->    -Werror=unused-variable failure in softmmu builds.
-> ---
->   include/hw/core/cpu.h         |  5 ++++
->   target/riscv/tcg/cpu_helper.c | 49 +++++++++++++++++++++++++----------
->   target/riscv/tcg/op_helper.c  | 19 +++++++++++++-
->   3 files changed, 59 insertions(+), 14 deletions(-)
-> 
-> diff --git a/include/hw/core/cpu.h b/include/hw/core/cpu.h
-> index 5b7c330047..71666a5497 100644
-> --- a/include/hw/core/cpu.h
-> +++ b/include/hw/core/cpu.h
-> @@ -277,6 +277,11 @@ struct CPUTLBEntryFull {
->               uint8_t shareability;
->               bool guarded;
->           } arm;
-> +
-> +        struct {
-> +            /* Zicfiss shadow stack page. */
-> +            bool sstack;
-> +        } riscv;
->       } extra;
->   };
->   
-> diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
-> index 33d6b41ceb..e13e2ec2a3 100644
-> --- a/target/riscv/tcg/cpu_helper.c
-> +++ b/target/riscv/tcg/cpu_helper.c
-> @@ -1096,7 +1096,7 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
->                                   hwaddr *fault_pte_addr,
->                                   int access_type, int mmu_idx,
->                                   bool first_stage, bool two_stage,
-> -                                bool is_debug, bool is_probe)
-> +                                bool is_debug, bool *is_sstack_page)
->   {
->       /*
->        * NOTE: the env->pc value visible here will not be
-> @@ -1254,7 +1254,7 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
->               int vbase_ret = get_physical_address(env, &vbase, &vbase_prot,
->                                                    base, NULL, MMU_DATA_LOAD,
->                                                    MMUIdx_U, false, true,
-> -                                                 is_debug, false);
-> +                                                 is_debug, NULL);
->   
->               if (vbase_ret != TRANSLATE_SUCCESS) {
->                   if (fault_pte_addr) {
-> @@ -1411,6 +1411,9 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
->           return TRANSLATE_FAIL;
->       }
->   
-> +    /* If gets stale after a goto restart. */
-> +    sstack_page = false;
-> +
->       target_ulong rwx = pte & (PTE_R | PTE_W | PTE_X);
->       /* Check for reserved combinations of RWX flags. */
->       switch (rwx) {
-> @@ -1421,10 +1424,10 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
->           if (cpu_get_bcfien(env) && first_stage) {
->               sstack_page = true;
->               /*
-> -             * if ss index, read and write allowed. else if not a probe
-> -             * then only read allowed
-> +             * If ss index, read and write allowed, else allow only reads.
-> +             * Page flagged in TLB for CBOs to be able to tell them apart.
->                */
-> -            rwx = is_sstack_idx ? (PTE_R | PTE_W) : (is_probe ? 0 :  PTE_R);
-> +            rwx = is_sstack_idx ? (PTE_R | PTE_W) : PTE_R;
->               break;
->           }
->           return TRANSLATE_FAIL;
-> @@ -1539,7 +1542,7 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
->               int gpa_ret = get_physical_address(env, &gpa_paddr, &gpa_prot,
->                                                  pte_gpa, NULL, MMU_DATA_STORE,
->                                                  MMUIdx_U, false, true,
-> -                                               is_debug, false);
-> +                                               is_debug, NULL);
->               if (gpa_ret != TRANSLATE_SUCCESS) {
->                   if (fault_pte_addr) {
->                       *fault_pte_addr = pte_gpa >> 2;
-> @@ -1612,6 +1615,10 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
->       }
->       *ret_prot = prot;
->   
-> +    if (is_sstack_page) {
-> +        *is_sstack_page = sstack_page;
-> +    }
-> +
->       return TRANSLATE_SUCCESS;
->   }
->   
-> @@ -1669,13 +1676,13 @@ bool riscv_cpu_translate_for_debug(CPUState *cs, vaddr addr,
->       int mmu_idx = riscv_env_mmu_index(&cpu->env, false);
->   
->       if (get_physical_address(env, &phys_addr, &prot, addr, NULL, 0, mmu_idx,
-> -                             true, env->virt_enabled, true, false)) {
-> +                             true, env->virt_enabled, true, NULL)) {
->           return false;
->       }
->   
->       if (env->virt_enabled) {
->           if (get_physical_address(env, &phys_addr, &prot, phys_addr, NULL,
-> -                                 0, MMUIdx_U, false, true, true, false)) {
-> +                                 0, MMUIdx_U, false, true, true, NULL)) {
->               return false;
->           }
->       }
-> @@ -1779,6 +1786,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
->       bool first_stage_error = true;
->       bool two_stage_lookup = mmuidx_2stage(mmu_idx);
->       bool two_stage_indirect_error = false;
-> +    bool sstack_page = false;
->       int ret = TRANSLATE_FAIL;
->       privilege_mode_t mode = mmuidx_priv(mmu_idx);
->       /* default TLB page size */
-> @@ -1794,7 +1802,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
->           /* Two stage lookup */
->           ret = get_physical_address(env, &pa, &prot, address,
->                                      &env->guest_phys_fault_addr, access_type,
-> -                                   mmu_idx, true, true, false, probe);
-> +                                   mmu_idx, true, true, false, &sstack_page);
->           /*
->            * A G-stage exception may be triggered during two state lookup.
->            * And the env->guest_phys_fault_addr has already been set in
-> @@ -1816,7 +1824,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
->   
->               ret = get_physical_address(env, &pa, &prot2, im_address, NULL,
->                                          access_type, MMUIdx_U, false, true,
-> -                                       false, probe);
-> +                                       false, NULL);
->   
->               qemu_log_mask(CPU_LOG_MMU,
->                             "%s 2nd-stage address=%" VADDR_PRIx
-> @@ -1854,7 +1862,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
->           /* Single stage lookup */
->           ret = get_physical_address(env, &pa, &prot, address, NULL,
->                                      access_type, mmu_idx, true, false, false,
-> -                                   probe);
-> +                                   &sstack_page);
->   
->           qemu_log_mask(CPU_LOG_MMU,
->                         "%s address=%" VADDR_PRIx " ret %d physical "
-> @@ -1880,8 +1888,23 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
->       }
->   
->       if (ret == TRANSLATE_SUCCESS) {
-> -        tlb_set_page(cs, address & ~(tlb_size - 1), pa & ~(tlb_size - 1),
-> -                     prot, mmu_idx, tlb_size);
-> +        /*
-> +         * tlb_set_page(cs, address & ~(tlb_size - 1), pa & ~(tlb_size - 1),
-> +         *           prot, mmu_idx, tlb_size);
-> +         */
-> +        CPUTLBEntryFull full = {
-> +            .phys_addr = pa & ~(tlb_size - 1),
-> +            .attrs = MEMTXATTRS_UNSPECIFIED,
-> +            .prot = prot,
-> +            .lg_page_size = ctz64(tlb_size),
-> +            /*
-> +             * Allows CBO.* to differentiate between a shadow-ss from a usual,
-> +             * readable one.
-> +             */
-> +            .extra.riscv.sstack = sstack_page,
-> +        };
-> +
-> +        tlb_set_page_full(cs, mmu_idx, address & ~(tlb_size - 1), &full);
->           return true;
->       } else if (probe) {
->           return false;
-> diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
-> index 52aa545eec..b9ca737fb7 100644
-> --- a/target/riscv/tcg/op_helper.c
-> +++ b/target/riscv/tcg/op_helper.c
-> @@ -224,6 +224,9 @@ void HELPER(cbo_zero)(CPURISCVState *env, target_ulong address)
->    * section 2.5.2 of the CMO specification) for Zicbom, raising
->    * either store page-fault (non-virtualized) or store guest-page
->    * fault (virtualized).
-> + *
-> + * Zicfiss: CBOs on a shadow stack page always raise a store/AMO access fault
-> + * even though loads are allowed.
->    */
->   static void check_zicbom_access(CPURISCVState *env,
->                                   target_ulong address,
-> @@ -231,8 +234,12 @@ static void check_zicbom_access(CPURISCVState *env,
->   {
->       uint16_t cbomlen = riscv_cpu_cfg(env)->cbom_blocksize;
->       int mmu_idx = riscv_env_mmu_index(env, false);
-> -    uint64_t fault_addr = address;
->       void *phost;
-> +#ifdef CONFIG_USER_ONLY
-> +    uint64_t fault_addr = address;
-> +#else
-> +    CPUTLBEntryFull *full;
-> +#endif
->       int ret;
->   
->       /* Mask off low-bits to align-down to the cache-block. */
-> @@ -250,6 +257,7 @@ static void check_zicbom_access(CPURISCVState *env,
->        * addresses, whether a cache-block management instruction is
->        * permitted to access the cache block is UNSPECIFIED."
->        */
-> +#ifdef CONFIG_USER_ONLY
->       ret = probe_access_flags(env, address, cbomlen, MMU_DATA_LOAD,
->                                mmu_idx, true, &phost, ra);
->       if (ret & TLB_MMIO) {
-> @@ -259,6 +267,15 @@ static void check_zicbom_access(CPURISCVState *env,
->           /* Success: readable */
->           return;
->       }
-> +#else
-> +    ret = probe_access_full(env, address, cbomlen, MMU_DATA_LOAD,
-> +            mmu_idx, true, &phost, &full, ra);
-> +    /* A shadow stack page is readable but faults after fall through. */
-> +    if (ret != TLB_INVALID_MASK && !full->extra.riscv.sstack) {
-> +        /* Success: readable */
-> +        return;
-> +    }
-> +#endif
->   
->       /*
->        * Since not readable, must be writable. On failure, store
+diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
+index 9edab1fd7a..e267fb25ab 100644
+--- a/tests/tcg/riscv64/system/meson.build
++++ b/tests/tcg/riscv64/system/meson.build
+@@ -53,6 +53,20 @@ tests += {
+   }
+ }
+ 
++tests += {
++  'test-rv128-mcause.S': {
++    'cflags': cflags,
++    'qemu_args': ['-cpu', 'x-rv128', qemu_args],
++  }
++}
++
++tests += {
++  'test-rv128-scause.S': {
++    'cflags': cflags,
++    'qemu_args': ['-cpu', 'x-rv128', qemu_args],
++  }
++}
++
+ tests += {
+   'test-vle32ff.S': {
+     'cflags': cflags + ['-march=rv64gcv'],
+diff --git a/tests/tcg/riscv64/test-rv128-mcause.S b/tests/tcg/riscv64/test-rv128-mcause.S
+new file mode 100644
+index 0000000000..5dd7b543e1
+--- /dev/null
++++ b/tests/tcg/riscv64/test-rv128-mcause.S
+@@ -0,0 +1,101 @@
++/*
++ * Test rv128 mcause update and access
++ * Author: Frédéric Pétrot <frederic.petrot@univ-grenoble-alpes.fr>
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#define slli(rd, rs1, imm) .insn i  0b0010011, 0b001, rd, rs1, imm & 0b1111111
++#define srli(rd, rs1, imm) .insn i  0b0010011, 0b101, rd, rs1, imm & 0b1111111
++
++    .option norvc
++
++    .text
++    .globl _start
++_start:
++    csrr    s0, misa
++    srli    (s1, s0, 126)
++    li      s0, 3
++    bne     s1, s0, fail
++
++    # Check UXL and SXL are set to RV128 too
++    csrr    s0, mstatus
++    srli    (s1, s0, 32)
++    andi    s1, s1, 0xf
++    li      s0, 0xf
++    bne     s1, s0, fail
++
++    # Write some values in mcause (wlrl)
++    # 13 is valid for both interruptions and exceptions
++    li      s0, 13
++    csrw    mcause, s0
++    csrr    s1, mcause
++    bne     s1, s0, fail
++
++    li      s1, 1
++    slli    (s1, s1, 127)
++    or      s1, s1, s0
++    csrw    mcause, s1
++    csrr    s0, mcause
++    bne     s1, s0, fail
++
++    # Write an illegal value, but as for the 32/64-bit versions,
++    # we keep it as it is
++    li      s1, -1
++    csrw    mcause, s1
++    csrr    s0, mcause
++    bne     s1, s0, fail
++
++    # Set the trap vector
++    la       s0, tvecall
++    csrw     mtvec, s0
++    # Do an ecall to make sure mcause is properly set
++    ecall
++    # Set the trap vector
++    la       s0, tvbreak
++    csrw     mtvec, s0
++    # Do an ecall to make sure mcause is properly set
++    ebreak
++    li      a0, 0
++    j       _exit
++
++    # mtvec bit 1:0 indicate mode, 00 is Direct, what
++    # we want in this simple test
++    .align 4
++tvecall:
++    csrr    s0, mcause
++    li      s1, 11 # ecall from m-mode
++    bne     s1, s0, fail
++    csrr    s0, mepc
++    addi    s0, s0, 4
++    csrw    mepc, s0
++    mret
++
++    .align 4
++tvbreak:
++    csrr    s0, mcause
++    li      s1, 3 # break
++    bne     s1, s0, fail
++    csrr    s0, mepc
++    addi    s0, s0, 4
++    csrw    mepc, s0
++    mret
++fail:
++    li      a0, 1
++_exit:
++    lla     a1, semiargs
++    li      t0, 0x20026 # ADP_Stopped_ApplicationExit
++    sd      t0, 0(a1)
++    sd      a0, 8(a1)
++    li      a0, 0x20    # TARGET_SYS_EXIT_EXTENDED
++
++    # Semihosting call sequence
++    .balign 16
++    slli   zero, zero, 0x1f
++    ebreak
++    srai   zero, zero, 0x7
++    j      .
++
++    .data
++    .balign 16
++semiargs:
++    .space  16
+diff --git a/tests/tcg/riscv64/test-rv128-scause.S b/tests/tcg/riscv64/test-rv128-scause.S
+new file mode 100644
+index 0000000000..823bdbac81
+--- /dev/null
++++ b/tests/tcg/riscv64/test-rv128-scause.S
+@@ -0,0 +1,94 @@
++/*
++ * Test rv128 mcause update and access
++ * Author: Frédéric Pétrot <frederic.petrot@univ-grenoble-alpes.fr>
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#define slli(rd, rs1, imm) .insn i  0b0010011, 0b001, rd, rs1, imm & 0b1111111
++#define srli(rd, rs1, imm) .insn i  0b0010011, 0b101, rd, rs1, imm & 0b1111111
++
++    .option norvc
++
++    .text
++    .globl _start
++_start:
++    # Check RV128 is running
++    csrr    s0, misa
++    srli    (s1, s0, 126)
++    li      s0, 3
++    bne     s1, s0, fail
++
++    # Minimal pmp settings
++#define PMP_NAPOT 0x18
++#define PMP_R     0x01
++#define PMP_W     0x02
++#define PMP_X     0x04
++
++    li       s0, -1
++    csrw     pmpaddr0, s0
++    li       s0, PMP_NAPOT | PMP_R | PMP_W | PMP_X
++    csrw     pmpcfg0, s0
++
++    # Set MPP to supervisor
++    csrr    s0, mstatus
++    li      s1, ~0x1800 // mask
++    and     s1, s1, s0
++    li      s0, 0x0800  // supervisor
++    or      s1, s1, s0
++    csrw    mstatus, s1
++    # Change to supervisor mode
++    la      s0, 1f
++    csrw    mepc, s0
++    mret
++1:
++    # Check UXL is set to RV128
++    csrr    s0, sstatus
++    srli    (s1, s0, 32)
++    andi    s1, s1, 0xf
++    li      s0, 0x3
++    bne     s1, s0, fail
++
++    # Write some values in scause (wlrl)
++    # 13 is valid for both interruptions and exceptions
++    li      s0, 13
++    csrw    scause, s0
++    csrr    s1, scause
++    bne     s1, s0, fail
++
++    li      s1, 1
++    slli    (s1, s1, 127)
++    or      s1, s1, s0
++    csrw    scause, s1
++    csrr    s0, scause
++    bne     s1, s0, fail
++
++    # Write an illegal value, but as for the 32/64-bit versions,
++    # we keep it as it is
++    li      s1, -1
++    csrw    scause, s1
++    csrr    s0, scause
++    bne     s1, s0, fail
++
++    li      a0, 0
++    j       _exit
++
++fail:
++    li      a0, 1
++_exit:
++    lla     a1, semiargs
++    li      t0, 0x20026 # ADP_Stopped_ApplicationExit
++    sd      t0, 0(a1)
++    sd      a0, 8(a1)
++    li      a0, 0x20    # TARGET_SYS_EXIT_EXTENDED
++
++    # Semihosting call sequence
++    .balign 16
++    slli   zero, zero, 0x1f
++    ebreak
++    srai   zero, zero, 0x7
++    j      .
++
++    .data
++    .balign 16
++semiargs:
++    .space  16
+-- 
+2.43.0
 
 
