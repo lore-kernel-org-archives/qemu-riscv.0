@@ -1,172 +1,150 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0399606A322
-	for <qemu-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 14:34:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2184606A33F
+	for <qemu-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 16:43:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oZLiFdlg;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DdJFTRz5
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cm4OJwM6;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hCDrsLn5
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xZ7sk-00033u-1M; Thu, 03 Dec 2026 09:33:58 -0500
+	id 1xZ9u4-0008Bt-4N; Thu, 03 Dec 2026 11:43:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <sunil.laxminarasimha@oss.qualcomm.com>)
- id 1xZ7sL-00031y-Cc
- for qemu-riscv@nongnu.org; Thu, 03 Dec 2026 09:33:43 -0500
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xZ9ty-0008BU-CO
+ for qemu-riscv@nongnu.org; Thu, 03 Dec 2026 11:43:23 -0500
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <sunil.laxminarasimha@oss.qualcomm.com>)
- id 1xZ7sE-0006RF-Rk
- for qemu-riscv@nongnu.org; Thu, 03 Dec 2026 09:33:29 -0500
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xZ9tu-0000we-Ho
+ for qemu-riscv@nongnu.org; Thu, 03 Dec 2026 11:43:21 -0500
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B3EB7092214363
- for <qemu-riscv@nongnu.org>; Thu, 3 Dec 2026 14:33:18 GMT
+ 6B3FmUAr953839
+ for <qemu-riscv@nongnu.org>; Thu, 3 Dec 2026 16:43:16 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:reply-to:subject:to; s=
- qcppdkim1; bh=lZxJk7frQ1a98fviJrQYNhiiJ784EyqFEhSRlo/1XRw=; b=oZ
- LiFdlgYECtcpln6Wzs99Vn1Vp1VnhUP3p9GqP4QTlFdh9NolajayUFXADnOr3JPZ
- 41EOrceL1H+U0bOVUcI+WClH2PeXBkBgu7DjU5DDG52iCA22wNbnzLrDWiDKsHJe
- Q96IGJIvJXV+SgDdEmDP8MuHDtUW39mobSg6jsRAisMOuHmg2oH9w+gvAioDpW5D
- QMRgEi/g+PdldcoXwQdVxEEKbCiEHT+hcStvkhRxvkmH+Ry77r03/DAm68L8bgmh
- bZoNzteQyFENMvhFtefA7Ed+l+lgSJCfJP/X6O9A/oXL/ARDdNBvLsw+daQgKde8
- UQNMSaYJyYzTmrf6/UbQ==
-Received: from mail-yx1-f72.google.com (mail-yx1-f72.google.com
- [74.125.224.72])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb6dus20g-1
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ KhoxWbKz+oArurW3Kx1hAVnjTYuKD0p74z9/oWyw0Xs=; b=cm4OJwM6l80YjC05
+ bRqrj/NA/+X3Q+QyTTNN/VSs3MDIqJgYlxON1/TMQ+q1+fETYT4sy1iRM66dIcQ4
+ krE5uWessG5zr0ku9SduZ9snV9Nny07U1Z3vKA/8+iY1Camb45U8TFvlDDnkFiTU
+ oLMShcsUj5rJlsZGjbHEOIrRzwdMsyJBnM+nDJpS278q+L+LtQVNDyOVUuRMLefh
+ OzpQga+hNq+BNrHWSgzIbuErAxj/gpLt+sH/AZk+tSL+KHBXquGGhhhu5A6ZSkRp
+ sCAIsZxrMO+TnaMd4tTABj/sH5T49rWCFCIEFEAZnicIv5jha25JdmOgpk9jjZeb
+ u1SSDg==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com
+ [209.85.214.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb6cnsp4k-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Thu, 03 Dec 2026 14:33:17 +0000 (GMT)
-Received: by mail-yx1-f72.google.com with SMTP id
- 956f58d0204a3-67ecf333318so1030716d50.2
- for <qemu-riscv@nongnu.org>; Thu, 03 Dec 2026 06:33:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796308397; cv=none;
- d=google.com; s=arc-20260327;
- b=pbCXw6OGxCb4OTeELYqVhnuR4Ks3F++ZtobZJWY4mZ7VCRnpkUvW/PFQtZ2iZ0jviI
- 6hycAj3jbaxFhmE55bnH7gNldWzQu6S/hGhp/JVtxarKUxoJIkOPhttm+7SJ+wJxQkgc
- TiRnFFRx2umOLisF3ioLbBVlWhQCALK+kSMXYiLtbmT4SRA4iQIekGDzOEPCED6yFQKt
- pICuw9WDQqAJJ5oXmdoUqdaRybQKHACLGa5Av75+BObq/SsepOwbVDtCTK4IiTVocfoR
- RGLbURwvtv1/eh6S0a2sSL5lYzsg7xrbqsP3mP2ocx8yLsBE0W6Sa6QlG+1IQRqB2Sh8
- q7QQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :reply-to:in-reply-to:references:mime-version:dkim-signature;
- bh=lZxJk7frQ1a98fviJrQYNhiiJ784EyqFEhSRlo/1XRw=;
- fh=kQpg/qX1d1n4M5HJE1p5z0CxFG4mmQ65kdCB9IImFtQ=;
- b=ibe0Ylbz7WBi5DitqW0YpwD6lDOm5KgHLZjKNW5MUmDzhBv5wO4PTi/C8JQvqN2hWX
- YEShUnOsbXQWk2uOzHe4obg9PCAjB4GbnAw/d9kl1RODY4o/dm81IfDHdpm7zbx+ZgCT
- bbvvGhNeK8Ml908OH7tVNMzFKVs5WWeORGFYMYVeTVcsj7MpYwuj5QayNWBITtn2t3Sn
- L92KvySPJYvdOeXHLS3Soz/W1Tp2viYZ3lkR+sprmVxLygIrfB8GZabSQdp07tLFIdjJ
- 5DCCn86UK5PYhc+oLMa9lw2o5Mgw3WOO6w/dbmvCsKX/g/hkRszzDcxxpGdjTeqNwq91
- T9ug==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ for <qemu-riscv@nongnu.org>; Thu, 03 Dec 2026 16:43:15 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id
+ d9443c01a7336-2f053f95aadso565115ad.2
+ for <qemu-riscv@nongnu.org>; Thu, 03 Dec 2026 08:43:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796308397; x=1796913197; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:reply-to:in-reply-to:references:mime-version:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=lZxJk7frQ1a98fviJrQYNhiiJ784EyqFEhSRlo/1XRw=;
- b=DdJFTRz5+Xi7Ydbny32nv3lt8uHP9uq0xTXQK5Es7AJ6bNzNKP+O1fGvgc2PduvHLe
- MKv1khkqCcSNZfjdq4G6oFZrlCyT8hjWH/zZUQd+9BmMktM8mV3YVLZsEhKsU4TTGoln
- rIO7VhgPQt2hEU4Eb7REYVEqV1tnLvHE/q0NG6P0Mx0Ovvuw3bpGudtkGiOPiPJduIg6
- PrH1sG8/B5dbgCNy3a1xrDUJZnpPgigmovjlXDRybrX+Q5Ta99q9twTQt0dbdtztamiz
- e/CndwGWNothSqQ46gOUGtZ3YUqXlpLVZr+8pExEJ8UdYRVU5H3sk3/JFRZn1jt5ofHh
- y4Fg==
+ d=oss.qualcomm.com; s=google; t=1796316195; x=1796920995; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=KhoxWbKz+oArurW3Kx1hAVnjTYuKD0p74z9/oWyw0Xs=;
+ b=hCDrsLn5iwmHDs4eDPlahBjvhg+xNhThJleBlCVrX5+RY5k5CpUBhdrMsHUZTULLkF
+ cPTt5kHlRGQiAzej3BEf2JfmYFGZnekLSBefgbN5VB+SAI6HmvwgXp7TdZZP/1YUVdFt
+ naQg4KOzwr8JCmHFhEiN9QIK2dhHgO4lzG6t9wLqR6nFpRHLgIo354VIJkYaKFOv5Ov8
+ ldfjoT+7QVC+YFSEDTeYpXrKAbnGNHiFHO+6+s59JRZnqHkpswcpczvKSBHZid4rI8Fv
+ MCvUyYoCrSryxrt++x36681TGuLm2elyX6TPpYGXf4yr0DVORe7/HkremAeuOgTrsnEx
+ BJcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796308397; x=1796913197;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=lZxJk7frQ1a98fviJrQYNhiiJ784EyqFEhSRlo/1XRw=;
- b=tBaEXp96lxAx8KhOf8PgLFi36VRDascGROdHgKPrJ1AR/BzMMH0QEyOHPj6tS+g+ir
- 2lKNbf1Jh8jr97Ou5g/zaSLpCbgEr5nlsbXiKj8OYtj88wOVFenGXltejRAyHp67/zpQ
- NJ+wp7oUnw3bQyjUiMzJR1gRn3pYU4zqQFtH2gc4g+bW4HM4Wt3meogVFvb7lyYph4vD
- EiVnit06BsiG0xiaMitDDDgizaWIIZZZrZRt/BRmoqj/ZohMZDxrOGHin1BTyyQreCdg
- RYBxoNA8UNEA7Tpb8PAuYBeH8zw9PRZqT1Lnaxg2WJsUL5ojVZ1i80EjeHwppuhSTpgX
- 9iwg==
+ d=1e100.net; s=20260707; t=1796316195; x=1796920995;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=KhoxWbKz+oArurW3Kx1hAVnjTYuKD0p74z9/oWyw0Xs=;
+ b=xNGW9i2pzdnz3GF+xI5OXAwHugLoJLP8wI7iKqAcZjEVedQydEsPeleQFLM08P/ig4
+ /3Ie3BaMvurbRU1BuE8lwwhqK7EcnNC6xLvm8f5jbCigM+RzwlfNbCpYCMIAwJdYHnip
+ pulxvqIcMH0bL5RNRsmkeEIsmZlcKmsbftgz4jo9LQwtMvyDFG3Hj1p7bhsvIO/1c1hn
+ w7rfMwVpl5GXi6jMWwdPlNX4XfpGZchBvxsrk7u3/FNRA2rMoG7RusifHZBVTnWS+at0
+ D3C3TrkRIlC1q8/tN5kaTJYt47xwhH4OJLbo0Xj7URJIUYWYhLD1lBFdlAEcCX0gw47c
+ NlJA==
 X-Forwarded-Encrypted: i=1;
- AL+hErG+RnhXxmlrsnpzKbkYXhp6mB8C6QoFcZP7uYKKtSay/zivoWOEz3XtvOMbjx5uX4LCnekMJ7CUz18h@nongnu.org
-X-Gm-Message-State: APuU4Z8mp/MhgDA8k85b6cR4q2wWwBVen/sYqsaWw0Sos/a6n0v73GcA
- awCr16vjWfoXXPd+sgAgfqdvIHL2fv97Vg5SHH3FMmml4uaWGD8H5wL6w/3V3O3dFQmZmKBy1tX
- xPonHmhSYlcV/tCg7P7cyWb11U/07t9T+HtFi2vgfb870ZzqRqyxMyZWs5/52sLt1wzX4YCS+jJ
- lYQ25I1qhk4XvY5QaZ4LNdj20TFSr1cW57
-X-Gm-Gg: AZFdTZeSKi12ANegJfs2LIcnadEA6lDk5UeaQMkeOo/GBUt6Nfd0T388oUO/+ZAVbti
- uwoSUxvZVgFh9VckipqcHrmruwgLdP+x2q0B5Hlk6GM52unW+3wTm9EJQ7176YgyVPOFeeZq8Ts
- MDkykFbkM/eFqWGNn0eNq3a5s7G3jGlxlH1GI++HTAGc25TFq+DiEvnwcUFg==
-X-Received: by 2002:a05:690e:400c:b0:67e:4603:e7c9 with SMTP id
- 956f58d0204a3-67e4603edcfmr11199006d50.74.1796308397435; 
- Thu, 03 Dec 2026 06:33:17 -0800 (PST)
-X-Received: by 2002:a05:690e:400c:b0:67e:4603:e7c9 with SMTP id
- 956f58d0204a3-67e4603edcfmr11198989d50.74.1796308396889; Thu, 03 Dec 2026
- 06:33:16 -0800 (PST)
+ AL+hErEqC76BAWX8IOLZaG5XH9w5jo246x15czo36QfopJYc2wkyyqc4MmrRkL/90Y3xrOjtl0GD+09yK4kF@nongnu.org
+X-Gm-Message-State: APuU4Z9E8etmrh2lLWK2/vaLDiKRyzmwHaSIXiA4mKv2kRkhlCrgJdI+
+ yUQg4TiJakq1PGWOBsjbi4gwFEQt9j3g6bOYZJv45QyoRL4vec953YsBQwgZP9mjCiNXEfIoL06
+ dm3IH4wBxlp41Cs4LeXQ0R1ROCa+7AX4DcGzIwVmh7qWjALZMYHEtodYVLQ==
+X-Gm-Gg: AZFdTZczy1xeo0txZiG7XMY8mnNLLm0rDj6O6c/rMaMgOJvW6CNwBAA4eYX5AZI8zPQ
+ bgd6A+UbEQi9nTVXzbgr4Tq1mwNXgw690nGa8YPrrVAag/T8r9jWvH1jx/rlsbmOZ5K2g6xRsS7
+ qvslIIrhGrJfC5zqaF3WwzFsSgPpimJG7ef025Mo/twnp2WVP4mjrHTDIojU33t1opUym1r6EUf
+ lDmFu5z0HwI1TEdK1A/ZOIyz3y+yUzEUHwg8beC9h+F0/agv9D1BpiTKl3z+BfdnsjjYfF/XCMs
+ RiC6Y5F86L4B52oJhYtWpL8JPl3IPNULTUeOoI86S0wvNh6rMVsZiefRqmpIWde5kwRQ25MFERP
+ 5+rvchokt26cSHeOjN7zP1Am8fSxdOJCGRe/qGo9TIWdOC7X7Oq6m9Z9/hA8H5SZUlF5zdLMH1Q
+ ZZTtesBYI=
+X-Received: by 2002:a17:902:e847:b0:2e9:6c15:6b2f with SMTP id
+ d9443c01a7336-2f03f117cd7mr413048225ad.25.1796316194693; 
+ Thu, 03 Dec 2026 08:43:14 -0800 (PST)
+X-Received: by 2002:a17:902:e847:b0:2e9:6c15:6b2f with SMTP id
+ d9443c01a7336-2f03f117cd7mr413047835ad.25.1796316193900; 
+ Thu, 03 Dec 2026 08:43:13 -0800 (PST)
+Received: from [192.168.68.101] ([179.133.98.224])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f0ea7aca93sm136375645ad.44.2026.12.03.08.43.11
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 03 Dec 2026 08:43:13 -0800 (PST)
+Message-ID: <1f0c75d3-f700-4577-9eef-85ed67b61c54@oss.qualcomm.com>
+Date: Thu, 3 Dec 2026 13:43:09 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261015064957.4076464-1-sunilvl@oss.qualcomm.com>
- <20261015064957.4076464-3-sunilvl@oss.qualcomm.com> <awzyiiVpRvw92PJt@thelio>
-In-Reply-To: <awzyiiVpRvw92PJt@thelio>
-From: Sunil V L <sunilvl@oss.qualcomm.com>
-Date: Thu, 3 Dec 2026 20:03:05 +0530
-X-Gm-Features: Aa3M54r8BRvwVqtXIT5-Irc1PwDca0WnByWnvlY8ObpW9EshDhYwDBfof_wW5Wc
-Message-ID: <CAB19ukH98kVAzPWnVJTH=MT8TPXLGnfDDGPbem1-99QJR9jAWA@mail.gmail.com>
-Subject: Re: [PATCH v2 2/4] hw/riscv/virt: Add ACPI PPTT table
-To: Drew Fustini <fustini@kernel.org>
-Cc: qemu-devel@nongnu.org, qemu-riscv@nongnu.org,
- Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Weiwei Li <liwei1518@gmail.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>,
- "Michael S . Tsirkin" <mst@redhat.com>,
- Igor Mammedov <imammedo@redhat.com>, Ani Sinha <anisinha@redhat.com>,
- Anup Patel <anup.patel@oss.qualcomm.com>,
- Prajwal N <prajwal.n@oss.qualcomm.com>,
- Shankar C <shankar.c@oss.qualcomm.com>,
- Sia Jee Heng <jeeheng.sia@starfivetech.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-GUID: IsZo10Sv85Vqp4yCpkIFQobAOLtCbDbV
-X-Proofpoint-ORIG-GUID: IsZo10Sv85Vqp4yCpkIFQobAOLtCbDbV
-X-Authority-Analysis: v=2.4 cv=ZsJ4uN7G c=1 sm=1 tr=0 ts=6b117dad cx=c_pps
- a=VEzVgl358Dq0xwHDEbsOzA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=Bq6zwJu1AAAA:8
- a=QGs316aN6dwDMrRK9cwA:9 a=QEXdDO2ut3YA:10 a=uujmmnXaIg8lM0-o0HFK:22
- a=KQ6X2bKhxX7Fj2iT9C4S:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1NyBTYWx0ZWRfX9AXxPzZXTC+D
- hONgjZbi25fsqO/iOSQZzplEQHAYxvPmpJ48dxoSTgXRaqA1eGPK6FmnvfwEeSA6FSPYpt3zFZT
- Rktc8dpysn33cP/469sJS4owlgw3znylBbLyF43rejY2Pu7OF8SnsvJjeBanDtf6aZqCh9OG2SN
- 90QV7e+7/Qr+7xdQK0z+4nvkCzDhuTMFttMYZ+Pv9etVNMc6Enkm9OIOllcYcNHYB+xeNi+1x68
- PvKIgURmDSCWRN7r/r/B7Hq2gpqP5+QJqtQz2iyeCylXMYcoU+aOWToqMdmuKrvrwS1mCH9ec42
- jF7hbKgmvlbpelp/m9YB/JzOTH1gJqAseC3nPiMvCi8vZkY82WXhLYXR34R7M8XYcj/wppnnjtX
- ++g+ePQcJwnP2d0oArTA+bDbuT0ntsNZyZ5TmOatpgg4hx4kvrYZxAmvFhsExoBJyLb/LWGYw+z
- cd3ufui3TRTn6m3AP4w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1NyBTYWx0ZWRfX0OXFtuRkAkCO
- PWzKTrMfvATc2kN6bv7LR0iE7j50AtqoamJi7uL6imaJMzjZlgTYewpBQv+7me6FT2i6VJ9lwBn
- zyZXox5OoVOG5H7cd0ifgrTvzSYOo3A=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 2/4] target/riscv: fix riscv_cpu_do_interrupt sanitize
+ error for x-rv128
+To: frederic.petrot@univ-grenoble-alpes.fr, qemu-devel@nongnu.org
+Cc: alistair.francis@wdc.com, peter.maydell@linaro.org, palmer@dabbelt.com,
+ liwei1518@gmail.com, zhiwei_liu@linux.alibaba.com,
+ chao.liu@processmission.com, qemu-riscv@nongnu.org
+References: <20261120122741.33727-1-frederic.petrot@univ-grenoble-alpes.fr>
+ <20261120122741.33727-3-frederic.petrot@univ-grenoble-alpes.fr>
+From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <20261120122741.33727-3-frederic.petrot@univ-grenoble-alpes.fr>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: zhq78VwZ49RePkKQtnCHZyUoWN0i97KF
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2NiBTYWx0ZWRfXzZWkDyhZcKo7
+ 1O3fFVb9VTdTYz0MR0NcZt4Ti3vjjPz8/v3pQn6Ny3s+Sef8Imzfi6btHA5dOi/Z7HgPkIbeuNC
+ ypoNXkikBzYu9rXeVZYcCX9sqnA9ywo=
+X-Authority-Analysis: v=2.4 cv=drBOmFg4 c=1 sm=1 tr=0 ts=6b119c23 cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=MQ8T2A7RkUMw5vfm3Gk7XQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=KKAkSRfTAAAA:8 a=ShWFgpHx8EnxEzzFA40A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=1OuFwYUASf3TG4hYMiVC:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2NiBTYWx0ZWRfX1ha/PWWUgKho
+ b0pycZ/zjBvw3sCuLyDgQoQCg5z4j4vGmclSb5TQ3pwiAriRgrtilpWCq/lAWRW9afmiPoJzhUs
+ Sr/yJ88onZJJZ2kVQ5MrwEViyyy1faWnBcmAuKCHkjhz5lSqJ25rLHrzDcdr7CSJDRqy921bEsh
+ hISUk1bNbwBSo6218cdAudR9OPjd22lZIni+Ep6XeaXJwrgpNasjw6H0VSm/qh38Uano5ERmMVF
+ zUGBpXFfg+/sOMpO0MhF/uH/kBByH/17f3xRhro1j9LPATq0Fa6KnODVZll4MbdT8lyF/IVA3xb
+ kwLu2it0IDOnrzOJBZYH2FtoGwcLMOv9Uz/beStUw4J8cUV9HlXuMIFj5fAisrbtrhb4i1SN/qf
+ jJJ3m/IuGf/3f5rEA9aCM8zlJ+r3wItRocRewsFawnbFni40w0IhJXoFB9Rc31S1wqyZvd0sZRN
+ P7HqMVBXs3Rp1174hQQ==
+X-Proofpoint-GUID: zhq78VwZ49RePkKQtnCHZyUoWN0i97KF
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-03_03,2025-10-01_01
+ definitions=2026-12-03_04,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 phishscore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 spamscore=0 adultscore=0 malwarescore=0 bulkscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ impostorscore=0 adultscore=0 malwarescore=0 bulkscore=0 spamscore=0
+ suspectscore=0 clxscore=1015 priorityscore=1501 lowpriorityscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030057
+ definitions=main-2612030066
 Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=sunil.laxminarasimha@oss.qualcomm.com;
- helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -14
-X-Spam_score: -1.5
-X-Spam_bar: -
-X-Spam_report: (-1.5 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_BL_SPAMCOP_NET=1.347, RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -177,78 +155,304 @@ List-Post: <mailto:qemu-riscv@nongnu.org>
 List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
-Reply-To: sunilvl@oss.qualcomm.com
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 9:20=E2=80=AFAM Drew Fustini <fustini@kernel.org> w=
-rote:
->
-> On Thu, Oct 15, 2026 at 12:19:55PM +0530, Sunil V L wrote:
-> > Generate the Processor Properties Topology Table (PPTT) for the RISC-V
-> > virt machine.
-> >
-> > Describe the machine using separate L1 data and instruction caches plus
-> > unified L2 and L3 caches, and enable the corresponding cache and cluste=
-r
-> > SMP properties.
-> >
-> > Signed-off-by: Sunil V L <sunilvl@oss.qualcomm.com>
-> > Signed-off-by: Sia Jee Heng <jeeheng.sia@starfivetech.com>
-> > ---
-> >  hw/riscv/virt-acpi-build.c |  7 ++++++
-> >  hw/riscv/virt.c            | 51 ++++++++++++++++++++++++++++++++++++++
-> >  include/hw/riscv/virt.h    |  4 +++
-> >  3 files changed, 62 insertions(+)
-> [..]
-> > diff --git a/include/hw/riscv/virt.h b/include/hw/riscv/virt.h
-> > index e516898f9ad9..1e498a4f5f6e 100644
-> > --- a/include/hw/riscv/virt.h
-> > +++ b/include/hw/riscv/virt.h
-> > @@ -121,10 +121,14 @@ enum {
-> >  #define VIRT_PLIC_SIZE(__num_context) \
-> >      (VIRT_PLIC_CONTEXT_BASE + (__num_context) * VIRT_PLIC_CONTEXT_STRI=
-DE)
-> >
-> > +#define CPU_MAX_CACHES 16
-> > +
-> >  bool virt_is_acpi_enabled(RISCVVirtState *s);
-> >  bool virt_is_iommu_sys_enabled(RISCVVirtState *s);
-> >  void virt_acpi_setup(RISCVVirtState *vms);
-> >
-> > +unsigned int virt_get_caches(CPUCoreCaches *caches);
-> > +
-> >  /*
-> >   * The virt machine physical address space used by some of the devices
-> >   * namely ACLINT, PLIC, APLIC, and IMSIC depend on number of Sockets,
->
-> This hunk no longer applies on riscv-to-apply.next. Do you plan to post
-> a v3? My RQSC series [1] depends on this series.
->
-> Thanks,
-> Drew
->
-> [1] https://lore.kernel.org/qemu-devel/20261113-riscv-rqsc-v2-0-34d47fa41=
-41e@kernel.org/
+Hi,
 
-Hi Drew,
 
-Based on Alistair's feedback, I'm considering moving the cache
-definitions to the CPU model rather than hardcoding them in the virt
-machine. This would allow vendor-specific CPUs to define their own
-cache structures. I hope Alistair is fine when such a vendor cpu is
-used with the virt machine.
+On 11/20/2026 9:27 AM, frederic.petrot@univ-grenoble-alpes.fr wrote:
+> From: Frédéric Pétrot <frederic.petrot@univ-grenoble-alpes.fr>
+> 
+> UndefinedBehaviorSanitizer reports an undefined behavior when setting
+> the Interrupt flag (msb) in the [ms]cause registers due to an out of
+> bounds shift.
+> 
+> To prevent this, we introduce fields to hold the interrupt flag in
+> all "versions" of the cause register and build the expected
+> values on the fly by oring it with the proper cause.
+> Handling of vscause assumes it has the same xlen than cause.
+> 
+> Fixes: 58597bfeab45 ("target/riscv: Correct mcause/scause bit width for RV32 in RV64 QEMU")
+> Reported-by: Peter Maydell <peter.maydell@linaro.org>
+> Signed-off-by: Frédéric Pétrot <frederic.petrot@univ-grenoble-alpes.fr>
+> ---
+>   target/riscv/cpu.c            |  1 +
+>   target/riscv/cpu.h            |  4 ++
+>   target/riscv/tcg/cpu_helper.c | 20 +++++++--
+>   target/riscv/tcg/csr.c        | 79 +++++++++++++++++++++++++++++++----
+>   4 files changed, 93 insertions(+), 11 deletions(-)
+> 
+> diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
+> index 15c27f4ce4..3e2f739c4e 100644
+> --- a/target/riscv/cpu.c
+> +++ b/target/riscv/cpu.c
+> @@ -1021,6 +1021,7 @@ static void riscv_cpu_reset_hold(Object *obj, ResetType type)
+>       env->mstatus = set_field(env->mstatus, MSTATUS_SBE, cpu->cfg.big_endian);
+>       env->mstatus = set_field(env->mstatus, MSTATUS_UBE, cpu->cfg.big_endian);
+>       env->mcause = 0;
+> +    env->mcause_int = 0;
+>       env->miclaim = MIP_SGEIP;
+>       env->pc = env->resetvec;
+>       env->bins = 0;
+> diff --git a/target/riscv/cpu.h b/target/riscv/cpu.h
+> index 49a1186bdb..e7fe1102c3 100644
+> --- a/target/riscv/cpu.h
+> +++ b/target/riscv/cpu.h
+> @@ -354,10 +354,12 @@ struct CPUArchState {
+>       uint64_t stvec;
+>       uint64_t sepc;
+>       uint64_t scause;
+> +    uint64_t scause_int;
+>   
+>       uint64_t mtvec;
+>       uint64_t mepc;
+>       uint64_t mcause;
+> +    uint64_t mcause_int;
+>       uint64_t mtval;  /* since: priv-1.10.0 */
+>   
+>       uint64_t mctrctl;
+> @@ -417,6 +419,7 @@ struct CPUArchState {
+>       uint64_t vsscratch;
+>       uint64_t vsepc;
+>       uint64_t vscause;
+> +    uint64_t vscause_int;
+>       uint64_t vstval;
+>       uint64_t vsatp;
+>   
+> @@ -431,6 +434,7 @@ struct CPUArchState {
+>       uint64_t sscratch_hs;
+>       uint64_t sepc_hs;
+>       uint64_t scause_hs;
+> +    uint64_t scause_int_hs;
+>       uint64_t stval_hs;
+>       uint64_t satp_hs;
+>       uint64_t mstatus_hs;
+> diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
+> index 58e98e975c..a3ba7e9c42 100644
+> --- a/target/riscv/tcg/cpu_helper.c
+> +++ b/target/riscv/tcg/cpu_helper.c
+> @@ -585,7 +585,9 @@ void riscv_cpu_swap_hypervisor_regs(CPURISCVState *env)
+>           env->sepc = env->sepc_hs;
+>   
+>           env->vscause = env->scause;
+> +        env->vscause_int = env->scause_int;
+>           env->scause = env->scause_hs;
+> +        env->scause_int = env->scause_int_hs;
+>   
+>           env->vstval = env->stval;
+>           env->stval = env->stval_hs;
+> @@ -608,7 +610,9 @@ void riscv_cpu_swap_hypervisor_regs(CPURISCVState *env)
+>           env->sepc = env->vsepc;
+>   
+>           env->scause_hs = env->scause;
+> +        env->scause_int_hs = env->scause_int;
+>           env->scause = env->vscause;
+> +        env->scause_int = env->vscause_int;
+>   
+>           env->stval_hs = env->stval;
+>           env->stval = env->vstval;
+> @@ -2375,7 +2379,12 @@ void riscv_cpu_do_interrupt(CPUState *cs)
+>           }
+>           env->mstatus = s;
+>           sxlen = 16 << riscv_cpu_sxl(env);
+> -        env->scause = cause | ((target_ulong)async << (sxlen - 1));
+> +        env->scause = cause;
+> +        if (riscv_cpu_sxl(env) != MXL_RV128) {
+> +            env->scause_int = (target_ulong)async << (sxlen - 1);
+> +        } else {
+> +            env->scause_int = (target_ulong)async << 63;
+> +        }
 
-For the generic CPU, cache details would need to be hardcoded
-explicitly during testing, avoiding hardcoded values upstream.
+This won't build for riscv32-softmmu:
 
-I will send v3 with this change and you can provide the feedback.
+../target/riscv/tcg/cpu_helper.c: In function ‘riscv_cpu_do_interrupt’:
+../target/riscv/tcg/cpu_helper.c:2386:51: error: left shift count >= width of type [-Werror=shift-count-overflow]
+  2386 |             env->scause_int = (target_ulong)async << 63;
+       |                                                   ^~
+
+
+include/exec/target_ulong.h defines the 'target_ulong' type as a type that varies
+with the target bit len.  Building a riscv32 target will make target_ulong become
+an uint32_t, and then we can't do a 63 lshift.
+
+env->scause_int is an uint64_t type though. A potential fix here is to use an uint64_t cast
+for 'async'.  Same thing for the env->mcause_int below.
+
 
 Thanks,
-Sunil
+Daniel
+
+
+
+>           env->sepc = env->pc;
+>           env->stval = tval;
+>           env->htval = htval;
+> @@ -2447,9 +2456,14 @@ void riscv_cpu_do_interrupt(CPUState *cs)
+>               s = set_field(s, MSTATUS_MDT, 1);
+>           }
+>           env->mstatus = s;
+> -        env->mcause = cause | ((target_ulong)async << (mxlen - 1));
+> +        env->mcause = cause;
+> +        if (riscv_cpu_mxl(env) != MXL_RV128) {
+> +            env->mcause_int = (target_ulong)async << (mxlen - 1);
+> +        } else {
+> +            env->mcause_int = (target_ulong)async << 63;
+> +        }
+>           if (smode_double_trap) {
+> -            env->mtval2 = env->mcause;
+> +            env->mtval2 = env->mcause_int | env->mcause;
+>               env->mcause = RISCV_EXCP_DOUBLE_TRAP;
+>           } else {
+>               env->mtval2 = mtval2;
+> diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
+> index c3ef16cf1a..9549f5e6c5 100644
+> --- a/target/riscv/tcg/csr.c
+> +++ b/target/riscv/tcg/csr.c
+> @@ -3234,14 +3234,37 @@ static RISCVException write_mepc(CPURISCVState *env, int csrno,
+>   static RISCVException read_mcause(CPURISCVState *env, int csrno,
+>                                     target_ulong *val)
+>   {
+> -    *val = env->mcause;
+> +    *val = env->mcause_int | env->mcause;
+>       return RISCV_EXCP_NONE;
+>   }
+>   
+> +static uint64_t cause_int_mask(RISCVMXL xl)
+> +{
+> +    g_assert(xl != MXL_RV128);
+> +    return 1ULL << ((16 << xl) - 1);
+> +}
+> +
+>   static RISCVException write_mcause(CPURISCVState *env, int csrno,
+>                                      target_ulong val, uintptr_t ra)
+>   {
+> -    env->mcause = val;
+> +    env->mcause = val & (cause_int_mask(riscv_cpu_xlen(env)) - 1);
+> +    env->mcause_int = val & cause_int_mask(riscv_cpu_xlen(env));
+> +    return RISCV_EXCP_NONE;
+> +}
+> +
+> +static RISCVException read_mcause_i128(CPURISCVState *env, int csrno,
+> +                                       Int128 *val)
+> +{
+> +    *val = int128_make128(env->mcause, env->mcause_int);
+> +
+> +    return RISCV_EXCP_NONE;
+> +}
+> +
+> +static RISCVException write_mcause_i128(CPURISCVState *env, int csrno,
+> +                                        Int128 val)
+> +{
+> +    env->mcause = int128_getlo(val);
+> +    env->mcause_int = int128_gethi(val);
+>       return RISCV_EXCP_NONE;
+>   }
+>   
+> @@ -4494,14 +4517,31 @@ static RISCVException write_sepc(CPURISCVState *env, int csrno,
+>   static RISCVException read_scause(CPURISCVState *env, int csrno,
+>                                     target_ulong *val)
+>   {
+> -    *val = env->scause;
+> +    *val = env->scause_int | env->scause;
+>       return RISCV_EXCP_NONE;
+>   }
+>   
+>   static RISCVException write_scause(CPURISCVState *env, int csrno,
+>                                      target_ulong val, uintptr_t ra)
+>   {
+> -    env->scause = val;
+> +    env->scause = val & (cause_int_mask(riscv_cpu_sxl(env)) - 1);
+> +    env->scause_int = val & cause_int_mask(riscv_cpu_sxl(env));
+> +    return RISCV_EXCP_NONE;
+> +}
+> +
+> +static RISCVException read_scause_i128(CPURISCVState *env, int csrno,
+> +                                       Int128 *val)
+> +{
+> +    *val = int128_make128(env->scause, env->scause_int);
+> +
+> +    return RISCV_EXCP_NONE;
+> +}
+> +
+> +static RISCVException write_scause_i128(CPURISCVState *env, int csrno,
+> +                                        Int128 val)
+> +{
+> +    env->scause = int128_getlo(val);
+> +    env->scause_int = int128_gethi(val);
+>       return RISCV_EXCP_NONE;
+>   }
+>   
+> @@ -5532,14 +5572,16 @@ static RISCVException write_vsepc(CPURISCVState *env, int csrno,
+>   static RISCVException read_vscause(CPURISCVState *env, int csrno,
+>                                      target_ulong *val)
+>   {
+> -    *val = env->vscause;
+> +    *val = env->vscause_int | env->vscause;
+>       return RISCV_EXCP_NONE;
+>   }
+>   
+>   static RISCVException write_vscause(CPURISCVState *env, int csrno,
+>                                       target_ulong val, uintptr_t ra)
+>   {
+> -    env->vscause = val;
+> +    /* Assumes vxlen == sxlen */
+> +    env->vscause = val & (cause_int_mask(riscv_cpu_sxl(env)) - 1);
+> +    env->vscause_int = val & cause_int_mask(riscv_cpu_sxl(env));
+>       return RISCV_EXCP_NONE;
+>   }
+>   
+> @@ -5632,6 +5674,24 @@ static RISCVException write_pmpcfg(CPURISCVState *env, int csrno,
+>       return RISCV_EXCP_NONE;
+>   }
+>   
+> +static RISCVException read_pmpcfg_i128(CPURISCVState *env, int csrno,
+> +                                       Int128 *val)
+> +{
+> +    uint32_t reg_index = csrno - CSR_PMPCFG0;
+> +
+> +    *val = pmpcfg_csr_read_i128(env, reg_index);
+> +    return RISCV_EXCP_NONE;
+> +}
+> +
+> +static RISCVException write_pmpcfg_i128(CPURISCVState *env, int csrno,
+> +                                        Int128 val)
+> +{
+> +    uint32_t reg_index = csrno - CSR_PMPCFG0;
+> +
+> +    pmpcfg_csr_write_i128(env, reg_index, val);
+> +    return RISCV_EXCP_NONE;
+> +}
+> +
+>   static RISCVException read_pmpaddr(CPURISCVState *env, int csrno,
+>                                      target_ulong *val)
+>   {
+> @@ -6227,7 +6287,8 @@ riscv_csr_operations csr_ops[CSR_TABLE_SIZE] = {
+>       [CSR_MSCRATCH] = { "mscratch", any,  read_mscratch, write_mscratch,
+>                          NULL, read_mscratch_i128, write_mscratch_i128   },
+>       [CSR_MEPC]     = { "mepc",     any,  read_mepc,     write_mepc     },
+> -    [CSR_MCAUSE]   = { "mcause",   any,  read_mcause,   write_mcause   },
+> +    [CSR_MCAUSE]   = { "mcause",   any,  read_mcause,   write_mcause,
+> +                        NULL, read_mcause_i128, write_mcause_i128      },
+>       [CSR_MTVAL]    = { "mtval",    any,  read_mtval,    write_mtval    },
+>       [CSR_MIP]      = { "mip",      any,  NULL,    NULL, rmw_mip        },
+>   
+> @@ -6362,7 +6423,9 @@ riscv_csr_operations csr_ops[CSR_TABLE_SIZE] = {
+>       [CSR_SSCRATCH] = { "sscratch", smode, read_sscratch, write_sscratch,
+>                          NULL, read_sscratch_i128, write_sscratch_i128    },
+>       [CSR_SEPC]     = { "sepc",     smode, read_sepc,     write_sepc     },
+> -    [CSR_SCAUSE]   = { "scause",   smode, read_scause,   write_scause   },
+> +    [CSR_SCAUSE]   = { "scause",   smode, read_scause,   write_scause,
+> +                       NULL, read_scause_i128, write_scause_i128        },
+> +
+>       [CSR_STVAL]    = { "stval",    smode, read_stval,    write_stval    },
+>       [CSR_SIP]      = { "sip",      smode, NULL,    NULL, rmw_sip        },
+>       [CSR_STIMECMP] = { "stimecmp", sstc, read_stimecmp, write_stimecmp,
+
 
