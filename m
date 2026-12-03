@@ -1,74 +1,104 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C468D606A68A
-	for <qemu-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 19:29:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F511606A322
+	for <qemu-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 20:17:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=univ-grenoble-alpes.fr header.i=@univ-grenoble-alpes.fr header.a=rsa-sha256 header.s=2020 header.b=AjaXV+97
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Le/Wmadx
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xZCTm-0000mJ-Em; Thu, 03 Dec 2026 14:28:30 -0500
+	id 1xZDF6-0005kX-Cy; Thu, 03 Dec 2026 15:17:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1)
- (envelope-from <frederic.petrot@univ-grenoble-alpes.fr>)
- id 1xZCTj-0000jH-D0; Thu, 03 Dec 2026 14:28:27 -0500
-Received: from zm-mta-out-3.u-ga.fr ([152.77.200.56])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1)
- (envelope-from <frederic.petrot@univ-grenoble-alpes.fr>)
- id 1xZCTg-0003MV-M0; Thu, 03 Dec 2026 14:28:27 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=univ-grenoble-alpes.fr; s=2020; t=1796326102;
- bh=cbHUoBsIYVwEBN3FBPRyFsQeRos6xOppvlf/sHruNug=;
- h=From:To:Cc:Subject:Date:From;
- b=AjaXV+97dJQZr+vINGg8dIRb2j+CZ3kucqb6sxjloaph+gCSmZQ4y2/WOfeX3/yRX
- xvrSyBpxbt459dSTlwC9uotvh/diIddMKwuYTNcEEzKcCENkgd42VyZjk1mVYP+K2i
- bMM2bdxrtJlpgjez1MBHU25w4YZ1xc6gNajzbxvjAsA0tbWGC0/7Nwck+euWxUsK5v
- vveMxMopoEI11etNP+nK+ViQht6/QvURAKETxewL4LWJIRRZ7JxxVTt3TaV4Qftay6
- tfSOvYjF8phBQCipC+fMqbZ7pIwCDHiIPvBX+j65h3Q1jhsN77K0gE2tWsR5ksOVMF
- +eZfXyVYJpLqQ==
-Received: from mailhub-1.u-ga.fr (mailhub-1.u-ga.fr [129.88.178.98])
- by zm-mta-out-3.u-ga.fr (Postfix) with ESMTP id 1274240245;
- Thu,  3 Dec 2026 20:28:22 +0100 (CET)
-Received: from smtps.univ-grenoble-alpes.fr (smtps2.u-ga.fr [152.77.18.2])
- by mailhub-1.u-ga.fr (Postfix) with ESMTP id 0E32CFF853;
- Thu,  3 Dec 2026 20:28:22 +0100 (CET)
-Received: from naga.home (88-170-236-106.subs.proxad.net [88.170.236.106])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- (Authenticated sender: petrotf@univ-grenoble-alpes.fr)
- by smtps.univ-grenoble-alpes.fr (Postfix) with ESMTPSA id 4638D140105;
- Thu, 03 Dec 2026 20:28:21 +0100 (CET)
-From: frederic.petrot@univ-grenoble-alpes.fr
-To: qemu-devel@nongnu.org
-Cc: daniel.barboza@oss.qualcomm.com, alistair.francis@wdc.com,
- peter.maydell@linaro.org, palmer@dabbelt.com, liwei1518@gmail.com,
- zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
- qemu-riscv@nongnu.org, =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20P=C3=A9trot?=
- <frederic.petrot@univ-grenoble-alpes.fr>
-Subject: [PATCH v6 0/4] target/riscv: Correct undefined behaviors in x-rv128
-Date: Thu,  3 Dec 2026 20:27:55 +0100
-Message-ID: <20261203192759.470258-1-frederic.petrot@univ-grenoble-alpes.fr>
-X-Mailer: git-send-email 2.43.0
+ (Exim 4.90_1) (envelope-from <tgamblin@baylibre.com>)
+ id 1xZDF4-0005jZ-Bk
+ for qemu-riscv@nongnu.org; Thu, 03 Dec 2026 15:17:22 -0500
+Received: from mail-vk1-xa33.google.com ([2607:f8b0:4864:20::a33])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <tgamblin@baylibre.com>)
+ id 1xZDF1-0006hh-AD
+ for qemu-riscv@nongnu.org; Thu, 03 Dec 2026 15:17:22 -0500
+Received: by mail-vk1-xa33.google.com with SMTP id
+ 71dfb90a1353d-5c9e7731b34so81893e0c.2
+ for <qemu-riscv@nongnu.org>; Thu, 03 Dec 2026 12:17:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=baylibre.com; s=google; t=1796329035; x=1796933835; darn=nongnu.org;
+ h=in-reply-to:references:from:to:cc:subject:message-id:date
+ :content-type:content-transfer-encoding:mime-version:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=ZNE7QQKdWKOawafVSyiR+KEouHLo747qNd8uKqHFBfE=;
+ b=Le/WmadxISQNtctvk90Lx25kGSa467DaEvvt5qxLdPROEsVGXQQHpqh2IZvx4pHFe+
+ Jm4NyfYYqJG8jNQ3oJkz5J72rUAfqoZeOmZ9yTAKN/zT04Hn3hXwgxdHzE/W9ze5mmq5
+ Ebl8gr8C3HjSScSNjSeIwRAcq6GumA94jmu7k6Sw1wJtqciJCagc4O7btB+YLXSfjJvS
+ 9DYdpNPXQDg/5AL76+/EzREyQt1tYmZ3+bxp67rjGlcOXbntk8B9E28ofaEzMz3TLaSR
+ NS5x3vy1tN5QTAMzQprz3aCJPYPWarh+EBW1uLkstbZdRNuKTGTR2qdpSYmGl7HjES0D
+ xapQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796329035; x=1796933835;
+ h=in-reply-to:references:from:to:cc:subject:message-id:date
+ :content-type:content-transfer-encoding:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=ZNE7QQKdWKOawafVSyiR+KEouHLo747qNd8uKqHFBfE=;
+ b=d90U876fX5i0WpAB66hWOKwu1Gdjlj9mqn4Qos8GFF8TtYUr1SFGN0PBFHUMWoDJ0h
+ SlwT+cDe/lay2v6/KE3hlIbbAJ5KV4+6UYFBlUMga89agR5dBJNywG59ToG4Z0fdDE7b
+ G0bmXMcQYQ3uggB6x7BauzRtEG9aOVshUPw4yeOwCoz5Du3Hkwpon6p80fgmuj23hILe
+ nvvJ/vOCMNIOenDcNPQgiYyHOi4Bma1zYUGn94DH8WTDU7mzsPTJzafQVX0wJ//fMHN4
+ LuU5KT2g+HT3jQhJAy/LdaRwD+htiO58Mpg893s+2QcLxSje0TqHr/Rp4x7Vu3Xcikcv
+ 2tfA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGLTJftd5vsTWDn0gZQDyuwNN9KNh09MlFsjj3dHZtt1lfjLcey83gdQcp7nDdX4rN8S8BSJJ6HoED8@nongnu.org
+X-Gm-Message-State: APuU4Z+3VNqSeDwXty9GV6OhBdRO5RdUz6vmFcpR1LlQARB72fan6JAA
+ l0c3/O5M8qlk88UOtrtYVQFsGrgepnJnIaeYupsmp4ia+E4xglIAK5W1yvxK0YmC3PQ=
+X-Gm-Gg: AZFdTZdH3f1SrqNaeTPBmlcy4OVV6ix7j6OadGcQ386hyntIv2dV3ZVSD/65108nuwa
+ WooFAeu2KK+3cVrC9dMG2xAHOGIud4rzTNZoNG6N04OsQJKGCedJSidVwto7yLuyY/U1O41mng4
+ FxC83hHBNvgV48xKdWw0XybFHMyexuwOkr71muAF2ZOsdSZRc6mMnq30k4BcFVd6lnUXJ/Zo38s
+ 0e5MtyCWqrivowLWv7B8c5sxJRVdAcuIEdusgLlcGXgqIAZqpogTjn3o4XSgtmr8Bh2+fqMdwsp
+ hF25d6KZgLeFhQjbGHpl7uMI8mu9+NReECdhB5Fd/Xk6a/0W6EDDryxSe9kISJgHWj3+pPmmDJM
+ zjtDAX3yur2U93VxsEaMhXsLFsC9Q11EMXkTxqbupZmcUazkCicZgwibwrUSgsgHJ1dQWF0JmQZ
+ qpqC1UzJTkdeQ7OpnNp1cT8QqvLqaX643wk/iy1XXdIYLUcSa2XLUQ5q0RAFdp7Wq8iAyn7NYNy
+ lGA+ZfIlHTujjHyajfazhvflQW+95HJlUN1Av5onaAJv5UeshbqI2YjH5RPhRS+igJLuLsp5gcF
+ LZ8+dK55o/zJSUfazlKcfDMvbTpVIqEvpgPZlIlwU6h58oQHg/PYEVWVuxBEGJJr
+X-Received: by 2002:a05:6122:488e:b0:5ee:415e:3f41 with SMTP id
+ 71dfb90a1353d-5ee8af0e00bmr32827078e0c.7.1796329035432; 
+ Thu, 03 Dec 2026 12:17:15 -0800 (PST)
+Received: from localhost ([2001:1970:3847:e000:1977:be2f:4a71:2892])
+ by smtp.gmail.com with ESMTPSA id
+ 71dfb90a1353d-5ee8b609bc7sm44537661e0c.12.2026.12.03.12.17.11
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 03 Dec 2026 12:17:13 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Greylist: Whitelist-UGA SMTP Authentifie (petrotf@univ-grenoble-alpes.fr)
- via submission-587 ACL (41)
-Received-SPF: pass client-ip=152.77.200.56;
- envelope-from=frederic.petrot@univ-grenoble-alpes.fr;
- helo=zm-mta-out-3.u-ga.fr
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Date: Thu, 03 Dec 2026 15:17:10 -0500
+Message-Id: <DNBDHWAJ8V6F.31O8I1N5I07TU@baylibre.com>
+Subject: Re: [PATCH v2 0/9] Add Spacemit K3 Machine
+Cc: "Palmer Dabbelt" <palmer@dabbelt.com>, "Alistair Francis"
+ <alistair.francis@wdc.com>, "Weiwei Li" <liwei1518@gmail.com>, "Daniel
+ Henrique Barboza" <daniel.barboza@oss.qualcomm.com>, "Liu Zhiwei"
+ <zhiwei_liu@linux.alibaba.com>, "Chao Liu" <chao.liu@processmission.com>,
+ <qemu-riscv@nongnu.org>, "Jeuk Kim" <jeuk20.kim@samsung.com>, "Alistair
+ Francis" <alistair@alistair23.me>, "Paolo Bonzini" <pbonzini@redhat.com>,
+ "Pierrick Bouvier" <pierrick.bouvier@oss.qualcomm.com>, <mps@arvanta.net>,
+ <tgamblin@baylibre.com>, <w1355457260@gmail.com>,
+ <qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org>
+To: "Anirudh Srinivasan" <asrinivasan@oss.tenstorrent.com>,
+ <qemu-devel@nongnu.org>
+From: "Trevor Gamblin" <tgamblin@baylibre.com>
+X-Mailer: aerc 0.22.0
+References: <20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com>
+In-Reply-To: <20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a33;
+ envelope-from=tgamblin@baylibre.com; helo=mail-vk1-xa33.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -80,72 +110,200 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Frédéric Pétrot <frederic.petrot@univ-grenoble-alpes.fr>
+On Sun Nov 29, 2026 at 12:09 PM EST, Anirudh Srinivasan wrote:
+> This series adds a spacemit-k3 machine to QEMU. The main intended usage
+> of this machine is for firmware develeopment. This series models 8 X100
+> harts, has SMP support, uart output, minimal implementation of syscons/
+> clock controllers needed to boot, 4 types of boot media (SPI NOR, SD
+> EMMC, UFS) and boot mode selection.
+>
+> The machine allows the user to boot with the bootrom dumped from real
+> spacemit k3 hardware. If the user doesn't supply this, QEMU emulates the
+> bootrom and loads the next stage from boot media in the same manner in
+> which the bootrom would.=20
+>
+> SMP support was somewhat complicated to implement because the K3 doesn't
+> have one clear way to do so. A single hart is released at reset, and the
+> remaining can be woken up by M-mode IPIs or writes to a wakeup register.
+> One of the syscons applies an overlay over the M-IMSIC to intercept IPIs
+> while in reset and wake up the non-boot harts.
+>
+> If there are better ways to implement the bootrom emultion/boot media
+> loading and the SMP support patch, please let me know.
+>
+> The model does not implement the 8 A100 harts, I2C, PCIe, networking.
+>
+> UFS doesn't work properly in linux yet, and requires some fixes to
+> QEMU's UFS implementation, which will be sent separately.
+>
+> This series[1] is needed for the SPI controller to work in EDK2
+> properly.
+>
+> A sample boot log is here[2].
+>
+> [1] https://lore.kernel.org/qemu-devel/20261123-m25p80_write_enable_fix-v=
+2-0-0ac94f99e91f@oss.tenstorrent.com/
+> [2] https://gist.github.com/asrinivasanTT/77e692e00d305051533c828fbb2d1ec=
+c
+>
+> Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 
-Peter reported undefined behaviors in x-rv128 pmp configuration
-registers accesses detected by the clang sanitizer.
-This series introduces a 128-bit version of these accesses, and
-corrects other dynamic out-of-bound shifts within the handling
-of interrupts that were triggered afterwards.
+Hi,
 
-Changes in v6:
-- Daniel reported a compilation error when compiling with gcc
-  (clang compiled fined) due to, again but statically, an out
-  of bound shift. So correct that.
+I've tested this in two ways:
 
-Changes in v5:
-- Fixe the 'Fixes:' trailer lines
-Note that patch 3 has a Medium issue reported by Sashiko AI
-regarding the state update in riscv_cpu_post_load.
-Since the correct "cause" values are computed on demand, such
-state update is not necessary.
+1. Pulling the series (along with the separate UFS one) via b4, building it=
+ on
+top of QEMU master, and booting a Yocto-built rootfs using k3-pico-itx-main=
+line
+BSP;
+2. By putting it on my development branch[1] (including rebasing onto v11.1=
+.3),
+building and booting using the runqemu helper.
 
-Changes in v4:
-- Change version_id in machine states as we are adding new fields,
-- Add Fixes: trailers in commits
-Note that Sashiko AI reports a misuse of riscv_cpu_sxl in patch 2, 
-while all calls are related to the use of scause (or vscause). 
+The vendor U-Boot (2022.10) reports several ufs errors during boot, but I d=
+on't
+think these messages are critical to the test.
 
-Changes in v3:
-- Extract the "interrupt" bitfield in the different versions of the
-  cause register in a separate field of cpu.h and build the cause
-  registers value on demand,
-- Add these new fields into the machine migration state,
-- Check that the pmp registers used in rv128 are only those allowed,
-- Add tcg tests for mcause and scause accesses.
+I ran qemu-system-riscv64 with:
 
-Changes in v2:
-- I messed up and directly assigned a 0 to an Int128, so v2 corrects
-  that.
+|tgamblin@megalith ~/workspace/git/qemu (master)$ ./build/qemu-system-riscv=
+64 \
+|    -nic none \
+|    -drive if=3Dscsi,format=3Draw,file=3D/home/tgamblin/workspace/ypbuilds=
+/riscv-maint/build/tmp/deploy/images/k3-pico-itx-mainline/core-image-minima=
+l-k3-pico-itx-mainline.rootfs-20261203165342.wic \
+|    -drive if=3Dmtd,format=3Draw,file=3D/home/tgamblin/workspace/ypbuilds/=
+riscv-maint/build/tmp/deploy/images/k3-pico-itx-mainline/core-image-minimal=
+-k3-pico-itx-mainline.rootfs.nor.bin \
+|    -machine spacemit-k3 \
+|    -smp 8 \
+|    -m 16384 \
+|    -serial mon:stdio \
+|    -serial null \
+|    -nographic
 
-Frédéric Pétrot (4):
-  target/riscv: fix pmp sanitize error for x-rv128
-  target/riscv: fix riscv_cpu_do_interrupt sanitize error for x-rv128
-  target/riscv: Update machine state
-  target/riscv: [ms]cause tcg tests for x-rv128
+login prompt and truncated /proc/cpuinfo content:
 
- target/riscv/cpu.c                    |   1 +
- target/riscv/cpu.h                    |   4 +
- target/riscv/machine.c                |  12 ++-
- target/riscv/tcg/cpu_helper.c         |  20 ++++-
- target/riscv/tcg/csr.c                |  95 ++++++++++++++++++++----
- target/riscv/tcg/csr.h                |   3 +
- target/riscv/tcg/pmp.c                |  38 ++++++++++
- tests/tcg/riscv64/system/meson.build  |  14 ++++
- tests/tcg/riscv64/test-rv128-mcause.S | 101 ++++++++++++++++++++++++++
- tests/tcg/riscv64/test-rv128-scause.S |  94 ++++++++++++++++++++++++
- 10 files changed, 362 insertions(+), 20 deletions(-)
- create mode 100644 tests/tcg/riscv64/test-rv128-mcause.S
- create mode 100644 tests/tcg/riscv64/test-rv128-scause.S
+OpenEmbedded nodistro.0 k3-pico-itx-mainline ttyS0
 
--- 
-2.43.0
+Type 'root' to login with superuser privileges (no password will be asked).
+
+|k3-pico-itx-mainline login: root
+|root@k3-pico-itx-mainline:~# cat /proc/cpuinfo | head -n 9
+|processor       : 0
+|hart            : 0
+|isa             : rv64imafdcvh_zicbom_zicbop_zicboz_ziccamoa_ziccif_ziccls=
+m_ziccrse_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_za=
+64rs_zaamo_zalrsc_zawrs_zfa_zfbfmin_zfh_zfhmin_zca_zcb_zcd_zcmop_zba_zbb_zb=
+c_zbs_zkt_zvbb_zvbc_zve32f_zve32x_zve64d_zve64f_zve64x_zvfbfmin_zvfbfwma_zv=
+fh_zvfhmin_zvkb_zvkg_zvkned_zvknha_zvknhb_zvksed_zvksh_zvkt_smaia_smstateen=
+_ssaia_sscofpmf_ssnpm_sstc_svade_svinval_svnapot_svpbmt
+|mmu             : sv39
+|uarch           : spacemit,x100
+|mvendorid       : 0x710
+|marchid         : 0x8000000058000002
+|mimpid          : 0x33d8a600
+|hart isa        : rv64imafdcvh_zicbom_zicbop_zicboz_ziccamoa_ziccif_ziccls=
+m_ziccrse_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_za=
+64rs_zaamo_zalrsc_zawrs_zfa_zfbfmin_zfh_zfhmin_zca_zcb_zcd_zcmop_zba_zbb_zb=
+c_zbs_zkt_zvbb_zvbc_zve32f_zve32x_zve64d_zve64f_zve64x_zvfbfmin_zvfbfwma_zv=
+fh_zvfhmin_zvkb_zvkg_zvkned_zvknha_zvknhb_zvksed_zvksh_zvkt_smaia_smstateen=
+_ssaia_sscofpmf_ssnpm_sstc_svade_svinval_svnapot_svpbmt
+|root@k3-pico-itx-mainline:~#
+
+For the series:
+
+Tested-by: Trevor Gamblin <tgamblin@baylibre.com>
+
+Thanks!
+Trevor
+> ---
+> Changes in v2:
+> - Fixed a bug where BOOT_DEV_FLAG_REG wasn't set properly, resulting in b=
+oot not working when bootrom wasn't supplied
+> - Improved SPI controller to support interrupts for transfer completion
+> - Add docs on how to boot linux and a linux boot test
+> - Limit memory selection to 16G as boot fw defaults to that without an EE=
+PROM to read DDR info from
+> - Added sdtrig ext to cpu definition
+> - Link to v1: https://lore.kernel.org/qemu-devel/20261126023501.460848-1-=
+w1355457260@gmail.com
+>
+> To: qemu-devel@nongnu.org
+> Cc: Palmer Dabbelt <palmer@dabbelt.com>
+> Cc: Alistair Francis <alistair.francis@wdc.com>
+> Cc: Weiwei Li <liwei1518@gmail.com>
+> Cc: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+> Cc: Liu Zhiwei <zhiwei_liu@linux.alibaba.com>
+> Cc: Chao Liu <chao.liu@processmission.com>
+> Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+> Cc: qemu-riscv@nongnu.org
+> Cc: Jeuk Kim <jeuk20.kim@samsung.com>
+> Cc: Alistair Francis <alistair@alistair23.me>
+> Cc: Paolo Bonzini <pbonzini@redhat.com>
+> Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+> Cc: mps@arvanta.net
+> Cc: tgamblin@baylibre.com
+> Cc: w1355457260@gmail.com
+>
+> ---
+> Anirudh Srinivasan (9):
+>       target/riscv: Add Spacemit X100 CPU type
+>       hw/ufs: Add Spacemit K3 UFS controller
+>       hw/ssi: Add Spacemit K3 SPI controller
+>       hw/misc: Add a model for Spacemit K3 syscons
+>       riscv: Add Spacemit K3 machine
+>       hw/riscv/spacemit-k3: Load next stage from boot media if bootrom is=
+ not supplied
+>       hw/riscv/spacemit-k3: SMP support for Spacemit K3 machine
+>       docs: Document spacemit-k3 machine
+>       tests/functional/riscv64: Add spacemit-k3 tests
+>
+>  MAINTAINERS                                  |  15 +
+>  docs/system/riscv/spacemit_k3.rst            | 283 ++++++++++
+>  docs/system/target-riscv.rst                 |   1 +
+>  hw/misc/meson.build                          |   1 +
+>  hw/misc/spacemit_k3_syscon.c                 | 530 +++++++++++++++++++
+>  hw/misc/trace-events                         |  10 +
+>  hw/riscv/Kconfig                             |  16 +
+>  hw/riscv/meson.build                         |   1 +
+>  hw/riscv/spacemit_k3.c                       | 763 +++++++++++++++++++++=
+++++++
+>  hw/ssi/meson.build                           |   1 +
+>  hw/ssi/spacemit_k3_spi.c                     | 309 +++++++++++
+>  hw/ssi/trace-events                          |   5 +
+>  hw/ufs/meson.build                           |   1 +
+>  hw/ufs/spacemit_k3_ufs.c                     | 109 ++++
+>  hw/ufs/spacemit_k3_ufs.h                     |  27 +
+>  hw/ufs/trace-events                          |   4 +
+>  include/hw/misc/spacemit_k3_syscon.h         | 104 ++++
+>  include/hw/riscv/spacemit_k3.h               | 104 ++++
+>  include/hw/ssi/spacemit_k3_spi.h             |  55 ++
+>  target/riscv/cpu-qom.h                       |   1 +
+>  target/riscv/cpu.c                           |  88 +++
+>  target/riscv/cpu_vendorid.h                  |   4 +
+>  target/riscv/tcg/csr.h                       |   3 +
+>  target/riscv/tcg/meson.build                 |   1 +
+>  target/riscv/tcg/spacemit_csr.c              |  82 +++
+>  tests/functional/riscv64/meson.build         |   1 +
+>  tests/functional/riscv64/test_spacemit_k3.py | 137 +++++
+>  27 files changed, 2656 insertions(+)
+> ---
+> base-commit: 8f66cb79044c370e3813c56ceb7a75a5ca2d0a0e
+> change-id: 20261122-spacemit_k3-6f93beeb114a
+>
+> Best regards,
+> -- =20
+> Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+
 
 
