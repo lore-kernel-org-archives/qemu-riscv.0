@@ -1,94 +1,94 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95449606A322
-	for <qemu-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 17:36:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B24606A322
+	for <qemu-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 17:36:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Chc4TXpz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EUX1yf4G
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=I6e0MVGa;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CcUr9K5M
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xZAiX-0008Lv-E8; Thu, 03 Dec 2026 12:35:39 -0500
+	id 1xZAic-0008Tg-Lj; Thu, 03 Dec 2026 12:35:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <sunilvl@oss.qualcomm.com>)
- id 1xZAhs-000809-RJ
- for qemu-riscv@nongnu.org; Thu, 03 Dec 2026 12:34:57 -0500
+ id 1xZAhM-0007xG-3w
+ for qemu-riscv@nongnu.org; Thu, 03 Dec 2026 12:34:32 -0500
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <sunilvl@oss.qualcomm.com>)
- id 1xZAhp-0007x2-Uv
- for qemu-riscv@nongnu.org; Thu, 03 Dec 2026 12:34:56 -0500
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+ id 1xZAhI-0005LO-Gs
+ for qemu-riscv@nongnu.org; Thu, 03 Dec 2026 12:34:21 -0500
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B3FmOtb165274
- for <qemu-riscv@nongnu.org>; Thu, 3 Dec 2026 17:34:47 GMT
+ 6B3FmNGX1101151
+ for <qemu-riscv@nongnu.org>; Thu, 3 Dec 2026 17:34:15 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=G0EDZOCLsGc
- 8x9iQMQctvX8Iux71Aks5MlRPCAasE/4=; b=Chc4TXpzJVJXE5jebjnug8fLAUX
- p+xP8HOFefGJNYV5+3jFBM5b9Z7wZyw7hkuxlPL53HiYXB5G5xkYNAEeUu7AlsNO
- jITWFFwgUOLPAv/Y3+XQri5XzUANEjXiuHwyec/HtomqR/38d7vVJmdrfPzkwxOg
- Iy+7dWd+2DWcjAnQiUEXeWAujFzgkVuAqXGyerftZ5Pgjk1ARMfHrxoeRw00YGR9
- 0HC3EAXRGbuJEz857eIirMIhXOjpjeD5mwMw6fICRyqUpyIvllce3gpx+CiAfmm6
- aGjldhoEnJmciC0BPgemeO2T31xiKzZkZ1AI/D6CyJje+KjsM4ikhdtRtRQ==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com
- [74.125.82.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb4c9akkf-1
+ :mime-version:references:subject:to; s=qcppdkim1; bh=N40UF6r8WKq
+ VcAJc1yQiSK6Sq4OBnOLu1s0Aa00Ubnc=; b=I6e0MVGa/Na67VpoP7S5JQRQIrK
+ OHAjHrtnN92Vh8KUxDAAvz+LTG//SZeT689ccuUqn2C89SOLzIZGboKVg1tCE4ML
+ r7X94eqaWQnvHgGcsJEiO7HcsYcpadtgbdkv+li91Aq+zDxDRt9tmbrnC4C488qN
+ BH9JIzxQ8/6WQ4adQH9/TLZjRf0BpG+hsp6NOYzU54hdXaqdOzBXnTF8ZV0tHSjV
+ 4AP2B7rkDgnmJQHY61Woh376CUB3lZ3FTMCsl9FsZKkNZdCoeDVugc8kHQ5Vgcze
+ 6YqZodt3zxPgl7Ae8cnreJuB45e975IqiMJNagtmDC7ehTCAtf3gFffnrdg==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
+ [74.125.82.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb2sqk08k-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Thu, 03 Dec 2026 17:34:47 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id
- 5a478bee46e88-341eff9e381so21829843eec.1
- for <qemu-riscv@nongnu.org>; Thu, 03 Dec 2026 09:34:46 -0800 (PST)
+ for <qemu-riscv@nongnu.org>; Thu, 03 Dec 2026 17:34:15 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id
+ 5a478bee46e88-386c3309469so13077758eec.0
+ for <qemu-riscv@nongnu.org>; Thu, 03 Dec 2026 09:34:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796319286; x=1796924086; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1796319255; x=1796924055; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=G0EDZOCLsGc8x9iQMQctvX8Iux71Aks5MlRPCAasE/4=;
- b=EUX1yf4GHEmLGfx+NrwhqFlTTcYVr+JARL9uAl0+NKj5cXsYwAUP7ONQ3XnY/yvZOe
- 5lMtYbAkibvam9FbJiQGHD9CNHCjyLxVf9cgQaRwAvJFHT1AVsbLSNwa+ZZx+pmwZtaB
- DP4g9KG/tAhakzgmUmthL+7fX3c4oddfGp8bKwPg7IudD2y0RuLgnKTFPNZCOlKnMsab
- 1/KQvh4rT+A67QsmQAsvJEFfiSq+jilcnoVTwMkmyn3XUk1+aJ/0T0DAI6a/jWyy7vjt
- t24FmGfNmMvVU8EQgj4xxJvlALseCo86OFfvz0G9xQEkfw6aI4lkKEhvNfrzxjXDHKFF
- o01Q==
+ bh=N40UF6r8WKqVcAJc1yQiSK6Sq4OBnOLu1s0Aa00Ubnc=;
+ b=CcUr9K5MvdF9DxmU+S9Y08Q9ijZGH1LEf0UEXCkapW/X7eGTfbDFoEb3tKC2YhHhs/
+ JcIkdlo0iC5o5DngQ06lymp4KGz5P5uxKeAkJRM2nm+LbCFLVHJ+wdCorNV6o8am9osN
+ /8AiULoHC9tU76IYtLFmB0lUSeEidpCU4W0LSKn01cyQzZUwsa1eMihTJ/9ifcY1gWTY
+ psBcl94Jpqc+5N85GsNj2UKL5OKdzAiPtoeXra414OW5vbnWTjPJM3xMn4GjynBnp421
+ RNCDA9pzPscQ1ndFUippsGvI/WkBbR5aaCImp8KjGR119dokiKW/mJd2y5NiIKzjcbAk
+ 8EIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796319286; x=1796924086;
+ d=1e100.net; s=20260707; t=1796319255; x=1796924055;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=G0EDZOCLsGc8x9iQMQctvX8Iux71Aks5MlRPCAasE/4=;
- b=CioWEZy8r1/ibrZJwQqyTc1m1aSRyqkqRTwuxIacAOBLs9XhJLOOfEEbas4roiZwUj
- 42aizTfwvDpXgRxozaQ8tP3uFpx+EFcwqz1FhgR40TwQ3QgepObvbnFmHZWr1u0NkueN
- 5puK0PxZw+MacYfd+hiPAKURPanuLUsjKGZDBI+SmUup9PDqGCjlvFriF3IxXNgexR1E
- 64v6aoyrIxVG4TnIIqYwTp8xaNU4U+NLO6wNCnSLPb/E8GxXYBB8xZAaGkaZOa31ALCP
- E+W+ZHV0Y7ke32L5DLbzrfNr5ZpfceornugTa9KXfuOiYOD8WgvYGqe4kRVOMKNZVNZm
- UAsQ==
+ bh=N40UF6r8WKqVcAJc1yQiSK6Sq4OBnOLu1s0Aa00Ubnc=;
+ b=FVUhZwDC8hAMtzAYvDYeDOEaJFkA8QG4+IGY8MGPqmb5K1q9kTZLFgkAM/SO7SntPK
+ cztsCeP6d7GHqSy8rBeTAHOWdswxYPjXHFfmgkVcJV/WtE0vzv8uvsdksac8ZKrBHFu0
+ QDVFKNgjdpKtatD7/uNrcmlnI4tVgtzJd/CtUyc7Pqz8D3/RR0+YTlxVafUwLvtEM23e
+ AQz6Jvv5FwLd3WeZlmHKdi1fwH9OfcuTD9ljy5oMrCTDjGBuO7FdZEo1x55OCMZQYLyB
+ kjZxqd9p9WvMkiMVX2/GQ+kqpm5jocVobuNtxX6e+ysU9ACcX1WLzATR3cUq9DhVRaKi
+ f3Hw==
 X-Forwarded-Encrypted: i=1;
- AL+hErGbpWe3Eny3QDvforz8svCrVs4FpvQq4HN8Vj8qDzqiMQN2ObaMgstzsTghx/R3JPmQqnFaV7AiD9Op@nongnu.org
-X-Gm-Message-State: APuU4Z8tF4DHmbVEt+Rmn4BURktB1qrMDr604Jc/HY/XNtplrdLofKoY
- 01nPYUTGXqSL5SNiCaPKO7WO2rKVIcMGERrjWm39nsTBPOdnWff286bJjwC2KUa2ybwI1c5XgxX
- 9qm8QcBGPB6hFPxhM0IInDvx//ryGW1rzgaicNMwU7hprrofl164BQuPU6fjxLKuDcg==
-X-Gm-Gg: AZFdTZcBoPx1bGfsZacNQ2y4pn08MoEGXzWiU7p1xg/5Ec/jfhWLjBRib9h0CUSMmCJ
- e4yntI1odbNQrGhVVjX5hwROGHdZoHOaDWaUUvP/whziFmhbCFAwWJYeR/rqN7087QKQE5K3YZH
- TcbxqwUS4aPp3er5ksVp0EirdsDvuAUIGVeIcKhx5txklu3nSm7kp1KtOjx25nlhrsKwOSP51jo
- Rnssut9mGRE4GUQaO/i+GdAs0GgOBZaQK1Fe7iBhN3KTvmDHmicW7E/ovr05GiCnpkL9ZhmkbB7
- l2arHO9qeO4y3e2kxpOYwMWv/lW5oCULHrc63BD5HkfHVpgs6qofwYGCb/Yl3oWe+/VRO/QAc7W
- Hd/Z/JFQkYqy2WSMowlz0IWj9uvwPZBk2cwcrVwX7NWGe9fFXMrxQr4wwche7VUE3uZ8EyhprB3
- MALUxHnq4xTFiBP+v2HCd9+brfLIc385j5CVz5h9yZtyx8F4r4bRrs2MHFAc5O
-X-Received: by 2002:a05:7301:42a:b0:387:1643:3897 with SMTP id
- 5a478bee46e88-3871643391dmr12692264eec.21.1796319286012; 
- Thu, 03 Dec 2026 09:34:46 -0800 (PST)
-X-Received: by 2002:a05:7301:42a:b0:387:1643:3897 with SMTP id
- 5a478bee46e88-3871643391dmr12692229eec.21.1796319285293; 
- Thu, 03 Dec 2026 09:34:45 -0800 (PST)
+ AL+hErFtX25v96ZH0SLXXbdK1dU2/nOB/6eTyE5EdCFUcvwYkINwzgDhu5ixBvwiFTrNyD1de3Zj5tK/iaSP@nongnu.org
+X-Gm-Message-State: APuU4Z9wuou6U8k6I00Bc8u4K7XzgWy3SkZ9bHweaImL03as+jzCJRpl
+ +hgNtZU7QDvt01tTk1preQBxJ1gGfDSXg5J9mlsrhDjAklt4mu8dYOW09vRCAkVOkHuw14PE6c5
+ hfWiWGkxWgMFAR++DlrrmtgdsH3k8hCzkCjKNuW+FKq4KOR64SSM8VHb2pQ==
+X-Gm-Gg: AZFdTZdz+AhxkjbBzRnHcaermd61INwbK2kJrgLbP5RBSGKYBL29npida7S7V0deP4S
+ zFTMPwsWjtazye9wWFjJ3GgRL+Jq8XRa3OSx/NHN0XpEPI7gYRoFJC+7YlNAQYIKWSmiioC/UnO
+ OhUywI2Kqa0EiDbJbNdyIM8dgGSQZ6pz6kd2Hbe3DrpOpcKfBcpxGPjUBw+lkLlX+ug1OpAtDXo
+ IVscQimblk+snG/95SoA5IFrcA8lcGoEfU06zTEtD4uNBcv5g3LPqLygYL4JYQ1OYPcWsoH/b7k
+ jCiAraAa7ho13VyvrchZ/4BHDh/2tVmfez0E7VoOEjIIXfF8vrys3rcD/j36Q/Z1WokBtxF9jYR
+ dyQW2+lGUFWk5+9eRXTZRnRou4MFvw582j4JSjpEYzoUafulU1v230WfpoiOnxAMHCoQP+JpTk/
+ 0TOAvqAo9FhcfH5J1f38fVy2KRYFUEmSxIY9A5kxKOEtfztSAuWEk12FiHOH/2
+X-Received: by 2002:a05:7300:6703:b0:387:4409:ac6 with SMTP id
+ 5a478bee46e88-38744090d28mr2868601eec.35.1796319255065; 
+ Thu, 03 Dec 2026 09:34:15 -0800 (PST)
+X-Received: by 2002:a05:7300:6703:b0:387:4409:ac6 with SMTP id
+ 5a478bee46e88-38744090d28mr2868578eec.35.1796319254566; 
+ Thu, 03 Dec 2026 09:34:14 -0800 (PST)
 Received: from hu-sunilvl-blr.qualcomm.com
  (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-385666e99fdsm149394369eec.5.2026.12.03.09.34.39
+ 5a478bee46e88-385666e99fdsm149394369eec.5.2026.12.03.09.34.08
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 09:34:45 -0800 (PST)
+ Thu, 03 Dec 2026 09:34:14 -0800 (PST)
 From: Sunil V L <sunilvl@oss.qualcomm.com>
 To: qemu-devel@nongnu.org, qemu-riscv@nongnu.org
 Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
@@ -105,42 +105,41 @@ Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Prajwal N <prajwal.n@oss.qualcomm.com>,
  Shankar C <shankar.c@oss.qualcomm.com>,
  Sunil V L <sunilvl@oss.qualcomm.com>
-Subject: [PATCH v3 5/6] docs/system/riscv/virt: Document smp-cache usage
-Date: Thu,  3 Dec 2026 23:03:57 +0530
-Message-ID: <20261203173358.992632-7-sunilvl@oss.qualcomm.com>
+Subject: [PATCH] target/riscv/cpu: Add default cache for generic cpu
+Date: Thu,  3 Dec 2026 23:03:52 +0530
+Message-ID: <20261203173358.992632-2-sunilvl@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203173358.992632-1-sunilvl@oss.qualcomm.com>
 References: <20261203173358.992632-1-sunilvl@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=HOVWhYtv c=1 sm=1 tr=0 ts=6b11a837 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2OSBTYWx0ZWRfX/LqkXcE/sHIB
+ ljPpV/CPEM75I/8m73YVBPnEKE824g/ajZAZ1HEVmfd2SWVdPTXgi8rmEcUmuNzU5TdEARWcBwG
+ NOhoHXbIh4Ex576PaN0N3euOVY3GoocBf3HUmhJ+4rUQNDDmlSNfUBueRFp7wanrP6HvH63rmPA
+ O+Por+/VLp+2279uedsLmJw1dgTvNMpWThc8xPw29FRUrib2Ev+AGf1zte5qD19bbkzmVfyOrIE
+ kGBeSL5yQkYe39wKq+knEv9lOGLoYp/dNI8Dn6U5R33McnFJR3Qy655HODKCg5W1hld+TfkYmeE
+ XopNjUCBzeIyPrST4n5nvJuxWKKh1GbkJTWZvNU6FwrIzV9Zspz657xBivsPjtqWHd+3Ax0QgCk
+ Az6o7Pf9mq6TVZNrIN0/j8Olh4/Sw7WRB/cqjrQsEcyLzwwehD+D/ZMiHJ+ETqsHsXzrgV3pGS/
+ /U5swPUovGxtmgKdb4Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2OSBTYWx0ZWRfX9n9XX/arm+oK
+ 1ydi4BDSMXECunGhyLPW8mYzrYaLHoUNOw7M1kgJ3oKB7kq59/Z4EYf8E1My0+OOTlgmsQz61zP
+ S0DZUUMNMhUYEPg/WbtNl9Sj4csAXjI=
+X-Proofpoint-GUID: NZyRYwYaWjpyot1BZgXh1KtjQGcuDMXg
+X-Authority-Analysis: v=2.4 cv=B4IsQ+tM c=1 sm=1 tr=0 ts=6b11a817 cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
- a=0hhQLLGXWTlxi0h0b8gA:9 a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-ORIG-GUID: Bn4WXh3JJuLjRi4M-OA1WnnckAjelLDN
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2OSBTYWx0ZWRfX0A4gjS/HomBt
- xAnp1tV4XqIEuWMJFPavhwZLXkfdqpffTtYOj8GGgeXPxV0W8CnQ5HjSyWyngQ7wfrK3rY9UGCi
- 2g3svOVlcoO2HJzi1oVyLEYJKW7fdeDTrEal+B0JIr520NT4eylTfu5pxCo9lJOIfy/4fDK6x8M
- Bw+9kbd42Ola9/6nEpUQUUL0kjIWMxUqwaQjwgs2dKo70DggdhfjVTptVgW6UZRqcGEi2tKCTta
- o2HncmDwWV/tMZdJDTIe87rl1wSRJxwzZo75h0XGyySp5SJ2p6XPmS2e3ycqIcQanN5a8rDi3vD
- woLVfEOdrpDxCHDonyFTRHHc4m9kgGZfhbxNpHrxk382xdaOiRbwXX5R2ZXjEa+e2gWVGwIJ+t2
- Ds0KV9KahKugO9GF0HV56jyME/DNicVMyO+1EM1+IXhn92U0yvUBR0M6Xn1L1IPZzbaKv074Fsy
- XZ9AGGjmrZGE1ZtjBbw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2OSBTYWx0ZWRfX5Y3a/UUDKy76
- jf36oswl3NUl4g7fmbAPZLaL5yZrREEigYHUBcIJR91Ar0c+SeraCqiIXYj1buYvkl8Vn1mUhi1
- ba6TULFq+AI5sFs02wJ8GfOwQC6Ak5M=
-X-Proofpoint-GUID: Bn4WXh3JJuLjRi4M-OA1WnnckAjelLDN
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
+ a=Qa2xugQeYRvmgjwBDBoA:9 a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-ORIG-GUID: NZyRYwYaWjpyot1BZgXh1KtjQGcuDMXg
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_04,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
- phishscore=0 clxscore=1015 adultscore=0 bulkscore=0 spamscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030069
+ priorityscore=1501 adultscore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ impostorscore=0 malwarescore=0 spamscore=0 phishscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030069
 Received-SPF: pass client-ip=205.220.168.131;
  envelope-from=sunilvl@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
 X-Spam_score_int: -27
@@ -169,51 +168,78 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Explain how to configure cache topology on the virt machine.
-
 Signed-off-by: Sunil V L <sunilvl@oss.qualcomm.com>
 ---
- docs/system/riscv/virt.rst | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ target/riscv/cpu.c | 42 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
 
-diff --git a/docs/system/riscv/virt.rst b/docs/system/riscv/virt.rst
-index 3c87246891a6..18b022524e3c 100644
---- a/docs/system/riscv/virt.rst
-+++ b/docs/system/riscv/virt.rst
-@@ -257,3 +257,33 @@ Then launch QEMU with some additional arguments to link a TPM device to the back
+diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
+index 176eeba67206..b60344606abf 100644
+--- a/target/riscv/cpu.c
++++ b/target/riscv/cpu.c
+@@ -18,6 +18,7 @@
+  */
  
- The TPM device can be seen in the memory tree and the generated device
- tree and should be accessible from the guest software.
+ #include "qemu/osdep.h"
++#include "qemu/units.h"
+ #include "qemu/cutils.h"
+ #include "qemu/qemu-print.h"
+ #include "qemu/ctype.h"
+@@ -3451,6 +3452,45 @@ static void riscv_cpu_instance_finalize(Object *obj)
+     g_clear_pointer(&cpu->multi_ext_user_opts, g_hash_table_destroy);
+ }
+ 
++static const CPUCoreCaches riscv_generic_caches[] = {
++    {
++        .type = DATA_CACHE,
++        .sets = 256,
++        .size = 64 * KiB,
++        .level = 1,
++        .linesize = 64,
++        .attributes = 0x0,
++        .associativity = 4,
++    },
++    {
++        .type = INSTRUCTION_CACHE,
++        .sets = 256,
++        .size = 64 * KiB,
++        .level = 1,
++        .linesize = 64,
++        .attributes = 0x0,
++        .associativity = 4,
++    },
++    {
++        .type = UNIFIED_CACHE,
++        .sets = 4096,
++        .size = 2048 * KiB,
++        .level = 2,
++        .linesize = 64,
++        .attributes = 0x0,
++        .associativity = 8,
++    },
++    {
++        .type = UNIFIED_CACHE,
++        .sets = 8192,
++        .size = 4096 * KiB,
++        .level = 3,
++        .linesize = 64,
++        .attributes = 0x0,
++        .associativity = 8,
++    },
++};
 +
-+SMP cache topology
-+------------------
-+
-+The ``virt`` machine accepts ``smp-cache`` properties to describe which CPUs
-+share each cache. Set a cache and its sharing topology using the same index:
-+
-+.. code-block:: text
-+
-+  smp-cache.<index>.cache=<cache>
-+  smp-cache.<index>.topology=<topology>
-+
-+The ``cache`` value can be ``l1d`` (L1 data), ``l1i`` (L1 instruction),
-+``l2`` (unified L2), or ``l3`` (unified L3). The ``topology`` value identifies
-+the CPU topology level whose CPUs share that cache. For ``virt``, use
-+``core``, ``cluster``, or ``socket`` as appropriate to the ``-smp``
-+configuration. Thread level cache topology is not currently accepted.
-+
-+These properties describe cache sharing; they do not set cache size or
-+geometry. The selected CPU model must provide cache descriptors for the
-+cache details to appear in the ACPI PPTT.
-+
-+For example, this configures separate L1 data and instruction caches per
-+core, and a unified L2 cache shared by the cores in each cluster:
-+
-+.. code-block:: bash
-+
-+  $ qemu-system-riscv64 \
-+      -machine virt,acpi=on,smp-cache.0.cache=l1d,smp-cache.0.topology=core,smp-cache.1.cache=l1i,smp-cache.1.topology=core,smp-cache.2.cache=l2,smp-cache.2.topology=cluster \
-+      -smp 8,sockets=1,clusters=2,cores=4
+ static const TypeInfo riscv_cpu_type_infos[] = {
+     {
+         .name = TYPE_RISCV_CPU,
+@@ -3466,6 +3506,8 @@ static const TypeInfo riscv_cpu_type_infos[] = {
+     },
+ 
+     DEFINE_ABSTRACT_RISCV_CPU(TYPE_RISCV_DYNAMIC_CPU, TYPE_RISCV_CPU,
++        .cache_desc = riscv_generic_caches,
++        .num_cache_desc = ARRAY_SIZE(riscv_generic_caches),
+         .cfg.mmu = true,
+         .cfg.pmp = true,
+         .priv_spec = PRIV_VERSION_LATEST,
 -- 
 2.43.0
 
