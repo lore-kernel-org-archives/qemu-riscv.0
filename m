@@ -1,86 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBB8F606A322
-	for <qemu-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 04:52:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BEB6606A322
+	for <qemu-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 04:52:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fStRFAmD
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0sicScDe
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xYyn4-0002cy-3N; Wed, 02 Dec 2026 23:51:30 -0500
+	id 1xYyn1-0002aK-C4; Wed, 02 Dec 2026 23:51:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYyn2-0002bB-16
- for qemu-riscv@nongnu.org; Wed, 02 Dec 2026 23:51:28 -0500
-Received: from mail-pj1-x102d.google.com ([2607:f8b0:4864:20::102d])
+ id 1xYymz-0002Zu-QU
+ for qemu-riscv@nongnu.org; Wed, 02 Dec 2026 23:51:25 -0500
+Received: from mail-pj1-x102f.google.com ([2607:f8b0:4864:20::102f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xYymz-0002Kd-Sx
- for qemu-riscv@nongnu.org; Wed, 02 Dec 2026 23:51:27 -0500
-Received: by mail-pj1-x102d.google.com with SMTP id
- 98e67ed59e1d1-3b4021b572dso8445110a91.2
- for <qemu-riscv@nongnu.org>; Wed, 02 Dec 2026 20:51:25 -0800 (PST)
+ id 1xYymy-0002AY-6C
+ for qemu-riscv@nongnu.org; Wed, 02 Dec 2026 23:51:25 -0500
+Received: by mail-pj1-x102f.google.com with SMTP id
+ 98e67ed59e1d1-3b567ae3d54so2577410a91.0
+ for <qemu-riscv@nongnu.org>; Wed, 02 Dec 2026 20:51:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796273484; x=1796878284; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=aCJGu2fOo8ffqh7JzTjkNQpywIvA4/1gjqyM3pWyDbE=;
- b=fStRFAmDDEP+Dy+w9GvdltPzGkxCjPUEMKhtlyGwa4WtJewKzGNMXHyFB9MOpjJTEs
- oZbZqDtyYF9U5DP+1QBhCG1YNUv+05lhe9XSopwSFFLr15SeE960hZkzP9m7M/LHP8Sa
- qDkiUxxjGslJQTNqUo/5m28AA2/OJ9OczUz1G5SsvnDr5AcTXMqsR+0y0gr9lFGxRjhx
- 8YPq+zGeDMHDPPwizvC5wwW6MZHLdQ2UlR/lJidDnTU10C2P5bkC4poB1W+9v7Wa7r8r
- twX/Brd0er1B7TlLDUSkDJmXGdf6iFsJj8jpHlR1WcKStZrwNcWMF6Sc/8JWpwJtioi/
- DEkw==
+ d=gmail.com; s=20260707; t=1796273483; x=1796878283; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=Xh1jitVEqCbJVJiuGeHW3IsH6CDjWiMiMRIZ1NNIps0=;
+ b=0sicScDeIWnnNjvB/ujZnf65ylSHHoFfNhVtutl5oGQ3A/fAj2/qsaqQuSA5B9JXhk
+ zs7dAu3dvTUMQfsPrqXqePjezdzLRgi7vkeEMo2J1aMiF/rGp6Wbzu6EA0fY0ON3kvSg
+ eFz7wsUDioiqQOS4EjNSglattB3HFviToohuprqJJ5BMEAab+WsQ4cssNuP3aizzEhbu
+ ppTWFgn04TV7WiExBKKpboXeHC2W/W+f+cY24wwetkTHVvemL23BFh7MtCI6sxNMPs2L
+ lv/JCv1sxAr/SRTpRMdefK/DPnADWUGHycAOPHEJRXkfF7AtLjwR1ZcZPoZ3yST4q0bv
+ D0mg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796273484; x=1796878284;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=aCJGu2fOo8ffqh7JzTjkNQpywIvA4/1gjqyM3pWyDbE=;
- b=CYkaFWe9MO2w0PvxWSxtZkJAdHJPQTlv1V3zkXmH1IipLI3GH4eqkJv5MSO5J2xXWT
- RmnD4rqiO9/N7Pl3eWcTKg10hyu+hXKrxcoJuV5vdkQ4f+fkh+jl0xZC/t59+KYlYENW
- XRM06FNVNEaTPcBS8UXGvUIQpAD+2ktLvDdl6KoapoFmpQYxeVkVWnPUuLoaGA4LOBlA
- yWjpCg+R7glK4aot5WZa6Ag7zzoTxKisZiqLz+Y5pY2+hRWccK27rXJTgkaPb/8OkRye
- mTnEjSPsClkFfVBDaihNhv+4no7dh3fEKIiqHVFpow8DNtT2wQzZxx1lQuaZI2PesClD
- 9oMw==
+ d=1e100.net; s=20260707; t=1796273483; x=1796878283;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=Xh1jitVEqCbJVJiuGeHW3IsH6CDjWiMiMRIZ1NNIps0=;
+ b=nMtQSMg+WuXxrh0MKTrxweuFz16wD4yYe1Np4F+l77fN+GSyLLYm223MEWg8ezGwys
+ TZj9FPu3G4GceXL+tdH/byjmijpsxoG176PLPpzgV0liRUHre3BTFIdRhUnFjWZ3Qd4w
+ P33CsDLmO47xjBbVjtWnNhnBhcKtjFvlUI6OLwmApIHl7puA9c4bzAEcMVH//7Ie1zlL
+ j0Ho2sPOYp3CJAIajm4W9bjrdMdmsCIBKI0GoHzMxWu9SNlq8ZOGG7FhN2/pni36bZln
+ 8Y1YpNulL90FPIZtOQYuoX2v7LteLlHCt6OQGyprCW4udIH8Q31+MPmKbzURH5OSY/k7
+ emCA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEgCKtKs/gKYLLk3pmrshl/OWZGV7pTkVNTh7/P9jhjMG50xT0aPuOz/Gi1QDDZjRCwc4jfLBcOEf42@nongnu.org
-X-Gm-Message-State: APuU4Z9OSkCSGWcCkrmeIlGh5LlMDfobnAPpdrVo6dBEPSggOZb6Yw9H
- gsLhM/XAMW3BxlWlqIxa6mN1m+VYpyZRerx3OpCIiphEawotjrw4BVDl
-X-Gm-Gg: AZFdTZfQEXV9yqaUzR4eQKzuEkFWYoDw1075BnHwr1qPNy3GBDxcWfIL0dhGplYM6kv
- ODShTcUa0hNPRfK7EeFN+oZSOICgfXXRbrqYGs0545e6jRRN5NMpIdLzPf2RdHIFqIsTaSEWkY8
- 9HQNv4aSJ3C4t67XUJY44Bpn2cyA/2LfuW1RwPBnKK3I/8o1pin9kYMzUYEfQdeIyPK86TQN5kp
- XzaiSBTIhoNRV7uqC+ceC0PHlll9+Olm0JfjiKIrvoRXeVmNQL2rl43yueY7nE5tmrc6pJD1lA9
- 8mKS+4ZdclbVK8mxkVAfO5Ku4CYpkU0rqOleGJjvnD+gVzes4IsY0nGrXGRanEiQK7SkjZatHU4
- nHly5Fela79m3C+0TtXbiQRu7uX8YdBwMnq7YXhsfKNKWwtOLVtPkUK3CvRV78FviKbulVT/tRw
- SybbaPRTOMTlOplyWiUMY5PVjCdv6D/h/6s31lrxJIRHviXtYYlYN5mBrmKwhCd03XCzlhFYRXV
- PrqSpMrImJiGwVVq9u/rHhHUT9iqZdmankZTppOuJrhqUnN/8Zi53ixVvGEmTEEBycQVxUIsqWQ
- OWE+ANCGtu/t/RAPoorbarT72V0ixCW6iQ/cNX2tD+4Evdqt99O+AA5uLg+CtNkG5NVt8kmOxC/
- ypL0njgHPkTNH9tczqmz4azQNn9HZkG4=
-X-Received: by 2002:a17:90a:d2c7:b0:3b4:a90:7f3a with SMTP id
- 98e67ed59e1d1-3b41c95da5bmr40760528a91.55.1796273484400; 
- Wed, 02 Dec 2026 20:51:24 -0800 (PST)
+ AL+hErFWkI509hbKeXpEIdyjgomaArBd9v6APsUydwozUsNoJw9VRRG7UaxRNnTmIiDGJLIz4+/FiV9PwBB+@nongnu.org
+X-Gm-Message-State: APuU4Z9S+d87u8Ad/uQDSYx3S66brnuMUQZ8nOIWIu4XuqQOzH7G7K96
+ Ylw7CUR8cICx95XAZZ+XWQs9JmjtR4N+aj+HcakDdkHzpDlkiWEE5XvC
+X-Gm-Gg: AZFdTZfAMsL1589eJPgFEqX8G08hLLJma8BkIPBAigI1SbNe2tcT04SUHg1DF91olyz
+ 5yXNJE+UKlkTlX/ohx8rcWt1gmzDBSTKMbT63al9ZTtbfaYCuwU4zgmnTnFUMJGdsyBEKfpEh6a
+ P/Md5zB0enZ5x9adSLUQ1/7T0lQQjnxc1E6BkP+sGTzmKJc7hM1tiHGqg4B7bULQald9oJDiPZd
+ YDXa9Da7U1uMyeLJkcpK1NJp54dR9TxSpFiS66WwAm7KoX5GMes3vIimX7I0ijmxQ+WSzUssQ1r
+ FR8oXklx2LtJpURfFo918xG1NV4jScrO38WMnzZloiALMGeW2rTDIA/XnEcvLhDpNR0elyBMr81
+ oi/UuDTbJncr3hK6ZTWHj7RCxbx4NB2XLeMq+JHV1cSp4/R9QXW9Dzj4HVqmlf1QK2Y0UettB38
+ rQKJGwUicdcYp5eblfsyW8CspVxnb7tBVvAjwgcx0eZrI4u1jZlFOVZDmLm8/txrtZhTt9YQ/Rt
+ GTD8lzwzPLN7fATfSQcZGUFU8g0hyfXTYZ2HG1ImvwPoaBoF5lSteQrZyKUlE5aWioxEZDelD7s
+ i7AfOeyqRt0yBx2UGFsEvRdSkklEmr9to+VlylBTDkKX4cGni5BPf79mGbsH5AthPPwokPpvFFA
+ h3aHpVgYzm+l26VnyyJAir29hdVkRX8E=
+X-Received: by 2002:a17:90b:3d4d:b0:3b3:b704:119c with SMTP id
+ 98e67ed59e1d1-3b41c938935mr40395215a91.37.1796273482563; 
+ Wed, 02 Dec 2026 20:51:22 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b5c784e6d1sm2274344a91.5.2026.12.02.20.51.23
+ 98e67ed59e1d1-3b5c784e6d1sm2274344a91.5.2026.12.02.20.51.21
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 20:51:23 -0800 (PST)
+ Wed, 02 Dec 2026 20:51:22 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Thu, 03 Dec 2026 04:51:15 +0000
-Subject: [PATCH 2/7] hw/timer/ibex_timer: Migrate from legacy_reset to
+Subject: [PATCH 0/7] hw/timer: Migrate non-ARM timers from legacy_reset to
  Resettable
+Date: Thu, 03 Dec 2026 04:51:13 +0000
+Message-Id: <20261203-reset-timer-nonarm-v1-0-67415f7726c7@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261203-reset-timer-nonarm-v1-2-67415f7726c7@gmail.com>
-References: <20261203-reset-timer-nonarm-v1-0-67415f7726c7@gmail.com>
-In-Reply-To: <20261203-reset-timer-nonarm-v1-0-67415f7726c7@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTsJLYjEqxgXtfzImFDMTDUmh
+ LtbZfkt3lvJoAKjc7WS4i0mSypwh4riFNIdLEMx+dp3ztcNKwyZs8xQTksKOnM4xrZH2zen0VE
+ Jn4pRPv/p5brbXrcHYv6daNu+9XR98nYAAAA=
+X-Change-ID: 20261203-reset-timer-nonarm-a5c48e4837f1
 To: qemu-devel@nongnu.org
 Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
  Paolo Bonzini <pbonzini@redhat.com>, 
@@ -92,15 +93,15 @@ Cc: "Michael S. Tsirkin" <mst@redhat.com>,
  Yoshinori Sato <yoshinori.sato@nifty.com>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102d;
- envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x102d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102f;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pj1-x102f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -120,43 +121,36 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Convert ibex_timer from the deprecated device_class_set_legacy_reset()
-interface to the three-phase Resettable interface, implementing the hold phase.
+This series migrates the remaining non-ARM timer devices (HPET, Ibex,
+SiFive PWM, GRLIB GPTimer, SLAVIO timer, and Renesas CMT/TMR) from the
+deprecated device_class_set_legacy_reset() interface to the three-phase
+Resettable interface, implementing the hold phase.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/timer/ibex_timer.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Oscar Alejandro Sánchez Lucero (7):
+      hw/timer/hpet: Migrate from legacy_reset to Resettable
+      hw/timer/ibex_timer: Migrate from legacy_reset to Resettable
+      hw/timer/sifive_pwm: Migrate from legacy_reset to Resettable
+      hw/timer/grlib_gptimer: Migrate from legacy_reset to Resettable
+      hw/timer/slavio_timer: Migrate from legacy_reset to Resettable
+      hw/timer/renesas_cmt: Migrate from legacy_reset to Resettable
+      hw/timer/renesas_tmr: Migrate from legacy_reset to Resettable
 
-diff --git a/hw/timer/ibex_timer.c b/hw/timer/ibex_timer.c
-index 571633803d..fe5b31923d 100644
---- a/hw/timer/ibex_timer.c
-+++ b/hw/timer/ibex_timer.c
-@@ -114,9 +114,9 @@ static void ibex_timer_cb(void *opaque)
-     }
- }
- 
--static void ibex_timer_reset(DeviceState *dev)
-+static void ibex_timer_hold_reset(Object *obj, ResetType type)
- {
--    IbexTimerState *s = IBEX_TIMER(dev);
-+    IbexTimerState *s = IBEX_TIMER(obj);
- 
-     s->mtimer = timer_new_ns(QEMU_CLOCK_VIRTUAL,
-                               &ibex_timer_cb, s);
-@@ -290,8 +290,9 @@ static void ibex_timer_realize(DeviceState *dev, Error **errp)
- static void ibex_timer_class_init(ObjectClass *klass, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
- 
--    device_class_set_legacy_reset(dc, ibex_timer_reset);
-+    rc->phases.hold = ibex_timer_hold_reset;
-     dc->vmsd = &vmstate_ibex_timer;
-     dc->realize = ibex_timer_realize;
-     device_class_set_props(dc, ibex_timer_properties);
+ hw/timer/grlib_gptimer.c | 7 ++++---
+ hw/timer/hpet.c          | 9 +++++----
+ hw/timer/ibex_timer.c    | 7 ++++---
+ hw/timer/renesas_cmt.c   | 7 ++++---
+ hw/timer/renesas_tmr.c   | 7 ++++---
+ hw/timer/sifive_pwm.c    | 7 ++++---
+ hw/timer/slavio_timer.c  | 7 ++++---
+ 7 files changed, 29 insertions(+), 22 deletions(-)
+---
+base-commit: 3c061218fcf37a98c944ecb88cff56f94f5c0a43
+change-id: 20261203-reset-timer-nonarm-a5c48e4837f1
 
--- 
-2.53.0
+Best regards,
+--  
+Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 
