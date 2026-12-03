@@ -1,47 +1,47 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 681FF606A697
-	for <qemu-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 19:29:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BEB5606A698
+	for <qemu-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 19:29:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=univ-grenoble-alpes.fr header.i=@univ-grenoble-alpes.fr header.a=rsa-sha256 header.s=2020 header.b=ul+a53A/
+	dkim=pass (2048-bit key) header.d=univ-grenoble-alpes.fr header.i=@univ-grenoble-alpes.fr header.a=rsa-sha256 header.s=2020 header.b=s0OtzX8t
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xZCTm-0000n3-VC; Thu, 03 Dec 2026 14:28:30 -0500
+	id 1xZCTq-0000pM-7K; Thu, 03 Dec 2026 14:28:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
  (envelope-from <frederic.petrot@univ-grenoble-alpes.fr>)
- id 1xZCTj-0000jX-H1; Thu, 03 Dec 2026 14:28:28 -0500
+ id 1xZCTl-0000lB-GL; Thu, 03 Dec 2026 14:28:29 -0500
 Received: from zm-mta-out-3.u-ga.fr ([152.77.200.56])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
  (envelope-from <frederic.petrot@univ-grenoble-alpes.fr>)
- id 1xZCTg-0003Ma-HZ; Thu, 03 Dec 2026 14:28:27 -0500
+ id 1xZCTh-0003Mm-NW; Thu, 03 Dec 2026 14:28:28 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=univ-grenoble-alpes.fr; s=2020; t=1796326102;
- bh=HpEAwMAk+BNDyv+85ccpf+d6FYmp6oK9imFWf9dSmAM=;
+ d=univ-grenoble-alpes.fr; s=2020; t=1796326103;
+ bh=S3CjdskYwdxbQq790YTMSLiPZExQwpLBCndgFohtgas=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=ul+a53A/aLvTmrSnokiNS4Xt30V46V3EJ+2JKgzle5ZuDgX12ffUN21GXHIycTVNI
- W38j+6rRW0dOlahJvNk3KetZzbB+3omM9vpOKgVP0dadA7w1iEqo+ASgDu8i6CySxN
- eqcaemKlj2AONonmZ0dFXklFjQdXx7ix/M4ogTfmgXlB02k61TIRvaxIAk+bn/H+U4
- nyODWAYE60TBJ1Hf6h2Vt5OMOIbN9o00iupFh6lssRrZld61gg9CHqFA+vft/t7DuZ
- PfULBMBHBJ87EEvDi8y1f9SxNus4pwiMSo60UeBneICvUcNhfv26tqPaqtUKtzugGX
- 6u0ebdDseGfIg==
-Received: from mailhub-2.u-ga.fr (mailhub-2.u-ga.fr [129.88.178.102])
- by zm-mta-out-3.u-ga.fr (Postfix) with ESMTP id 871AC40279;
- Thu,  3 Dec 2026 20:28:22 +0100 (CET)
+ b=s0OtzX8tEL/yFrUkUMe80JhhrvDLijV2K4ppWVIRXi5HzDc30KDEviEDjEsEpCAJG
+ ie+kGJzwY/ciYUeo+pUctqcDyNuqAkpHIdm6M7olokIIyn90prbrDDT7YC7MHbJmvm
+ YSMHhT/Kp0wPVTq6cbdP8PSbsrSyH9qnKMbJM2A4xix6GEdFG6mRm2PeYai7BjoFQg
+ Eo8phjpHP7PurpRBbzoi9uQuG06ZJ3IKumk2PeT3xpo5l9ucgWMpxfo4ltVOfmqDpd
+ Kv352weOC6Xn7xJfvSRA6DuMsSMCW4nYNxd74mVu0+2Oax5Otv24uqUUMBBhDzPhyI
+ 8arxKCkJrdlZQ==
+Received: from mailhub-1.u-ga.fr (mailhub-1.u-ga.fr [129.88.178.98])
+ by zm-mta-out-3.u-ga.fr (Postfix) with ESMTP id 78CEF40282;
+ Thu,  3 Dec 2026 20:28:23 +0100 (CET)
 Received: from smtps.univ-grenoble-alpes.fr (smtps2.u-ga.fr [152.77.18.2])
- by mailhub-2.u-ga.fr (Postfix) with ESMTP id 82E57FF856;
- Thu,  3 Dec 2026 20:28:22 +0100 (CET)
+ by mailhub-1.u-ga.fr (Postfix) with ESMTP id 74F85FF853;
+ Thu,  3 Dec 2026 20:28:23 +0100 (CET)
 Received: from naga.home (88-170-236-106.subs.proxad.net [88.170.236.106])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
  (Authenticated sender: petrotf@univ-grenoble-alpes.fr)
- by smtps.univ-grenoble-alpes.fr (Postfix) with ESMTPSA id 1EF61140105;
- Thu, 03 Dec 2026 20:28:22 +0100 (CET)
+ by smtps.univ-grenoble-alpes.fr (Postfix) with ESMTPSA id 0EA89140105;
+ Thu, 03 Dec 2026 20:28:23 +0100 (CET)
 From: frederic.petrot@univ-grenoble-alpes.fr
 To: qemu-devel@nongnu.org
 Cc: daniel.barboza@oss.qualcomm.com, alistair.francis@wdc.com,
@@ -49,9 +49,9 @@ Cc: daniel.barboza@oss.qualcomm.com, alistair.francis@wdc.com,
  zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
  qemu-riscv@nongnu.org, =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20P=C3=A9trot?=
  <frederic.petrot@univ-grenoble-alpes.fr>
-Subject: [PATCH v6 1/4] target/riscv: fix pmp sanitize error for x-rv128
-Date: Thu,  3 Dec 2026 20:27:56 +0100
-Message-ID: <20261203192759.470258-2-frederic.petrot@univ-grenoble-alpes.fr>
+Subject: [PATCH v6 3/4] target/riscv: Update machine state
+Date: Thu,  3 Dec 2026 20:27:58 +0100
+Message-ID: <20261203192759.470258-4-frederic.petrot@univ-grenoble-alpes.fr>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203192759.470258-1-frederic.petrot@univ-grenoble-alpes.fr>
 References: <20261203192759.470258-1-frederic.petrot@univ-grenoble-alpes.fr>
@@ -85,152 +85,75 @@ Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Frédéric Pétrot <frederic.petrot@univ-grenoble-alpes.fr>
 
-UndefinedBehaviorSanitizer reports an undefined behavior due to shifts
-larger than type in the handling of the pmp configuration registers for the
-x-rv128 cpu.
-Adding an "i128" version for the functions accessing the pmpcfg registers
-to properly handle the 128-bit case, and make sure only legal accesses to
-these pmp registers can take place.
+Addition of the interrupt flags of the cause registers into
+machine migration state.
 
-Fixes: 444cffd37b69 ("target/riscv: Extend PMP region up to 64")
-Reported-by: Peter Maydell <peter.maydell@linaro.org>
 Signed-off-by: Frédéric Pétrot <frederic.petrot@univ-grenoble-alpes.fr>
 ---
- target/riscv/tcg/csr.c | 16 +++++++++++-----
- target/riscv/tcg/csr.h |  3 +++
- target/riscv/tcg/pmp.c | 38 ++++++++++++++++++++++++++++++++++++++
- 3 files changed, 52 insertions(+), 5 deletions(-)
+ target/riscv/machine.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
-index af444e3e6f..c3ef16cf1a 100644
---- a/target/riscv/tcg/csr.c
-+++ b/target/riscv/tcg/csr.c
-@@ -775,10 +775,12 @@ static RISCVException pmp(CPURISCVState *env, int csrno)
-         if (csrno <= max_pmpcfg) {
-             uint32_t reg_index = csrno - CSR_PMPCFG0;
+diff --git a/target/riscv/machine.c b/target/riscv/machine.c
+index 0de06e9588..0443841ec4 100644
+--- a/target/riscv/machine.c
++++ b/target/riscv/machine.c
+@@ -88,8 +88,8 @@ static bool hyper_needed(void *opaque)
  
--            /* TODO: RV128 restriction check */
-             if ((reg_index & 1) && (riscv_cpu_mxl(env) == MXL_RV64)) {
-                 return RISCV_EXCP_ILLEGAL_INST;
-             }
-+            if ((reg_index & 3) && (riscv_cpu_mxl(env) == MXL_RV128)) {
-+                return RISCV_EXCP_ILLEGAL_INST;
-+            }
-         }
+ static const VMStateDescription vmstate_hyper = {
+     .name = "cpu/hyper",
+-    .version_id = 5,
+-    .minimum_version_id = 5,
++    .version_id = 6,
++    .minimum_version_id = 6,
+     .needed = hyper_needed,
+     .fields = (const VMStateField[]) {
+         VMSTATE_UINT64(env.hstatus, RISCVCPU),
+@@ -114,6 +114,7 @@ static const VMStateDescription vmstate_hyper = {
+         VMSTATE_UINT64(env.vsscratch, RISCVCPU),
+         VMSTATE_UINT64(env.vsepc, RISCVCPU),
+         VMSTATE_UINT64(env.vscause, RISCVCPU),
++        VMSTATE_UINT64(env.vscause_int, RISCVCPU),
+         VMSTATE_UINT64(env.vstval, RISCVCPU),
+         VMSTATE_UINT64(env.vsatp, RISCVCPU),
+         VMSTATE_UINT16(env.vsiselect, RISCVCPU),
+@@ -126,6 +127,7 @@ static const VMStateDescription vmstate_hyper = {
+         VMSTATE_UINT64(env.sscratch_hs, RISCVCPU),
+         VMSTATE_UINT64(env.sepc_hs, RISCVCPU),
+         VMSTATE_UINT64(env.scause_hs, RISCVCPU),
++        VMSTATE_UINT64(env.scause_int_hs, RISCVCPU),
+         VMSTATE_UINT64(env.stval_hs, RISCVCPU),
+         VMSTATE_UINT64(env.satp_hs, RISCVCPU),
+         VMSTATE_UINT64(env.mstatus_hs, RISCVCPU),
+@@ -574,8 +576,8 @@ static const VMStateDescription vmstate_mseccfg = {
  
-         return RISCV_EXCP_NONE;
-@@ -6508,11 +6510,13 @@ riscv_csr_operations csr_ops[CSR_TABLE_SIZE] = {
-     /* Physical Memory Protection */
-     [CSR_MSECCFG]    = { "mseccfg",   have_mseccfg, read_mseccfg, write_mseccfg,
-                          .min_priv_ver = PRIV_VERSION_1_11_0           },
--    [CSR_PMPCFG0]    = { "pmpcfg0",   pmp, read_pmpcfg,  write_pmpcfg  },
-+    [CSR_PMPCFG0]    = { "pmpcfg0",   pmp, read_pmpcfg,  write_pmpcfg, NULL,
-+                          read_pmpcfg_i128,  write_pmpcfg_i128 },
-     [CSR_PMPCFG1]    = { "pmpcfg1",   pmp, read_pmpcfg,  write_pmpcfg  },
-     [CSR_PMPCFG2]    = { "pmpcfg2",   pmp, read_pmpcfg,  write_pmpcfg  },
-     [CSR_PMPCFG3]    = { "pmpcfg3",   pmp, read_pmpcfg,  write_pmpcfg  },
--    [CSR_PMPCFG4]    = { "pmpcfg4",   pmp, read_pmpcfg,  write_pmpcfg,
-+    [CSR_PMPCFG4]    = { "pmpcfg4",   pmp, read_pmpcfg,  write_pmpcfg, NULL,
-+                          read_pmpcfg_i128,  write_pmpcfg_i128,
-                          .min_priv_ver = PRIV_VERSION_1_12_0           },
-     [CSR_PMPCFG5]    = { "pmpcfg5",   pmp, read_pmpcfg,  write_pmpcfg,
-                          .min_priv_ver = PRIV_VERSION_1_12_0           },
-@@ -6520,7 +6524,8 @@ riscv_csr_operations csr_ops[CSR_TABLE_SIZE] = {
-                          .min_priv_ver = PRIV_VERSION_1_12_0           },
-     [CSR_PMPCFG7]    = { "pmpcfg7",   pmp, read_pmpcfg,  write_pmpcfg,
-                          .min_priv_ver = PRIV_VERSION_1_12_0           },
--    [CSR_PMPCFG8]    = { "pmpcfg8",   pmp, read_pmpcfg,  write_pmpcfg,
-+    [CSR_PMPCFG8]    = { "pmpcfg8",   pmp, read_pmpcfg,  write_pmpcfg, NULL,
-+                         read_pmpcfg_i128,  write_pmpcfg_i128,
-                          .min_priv_ver = PRIV_VERSION_1_12_0           },
-     [CSR_PMPCFG9]    = { "pmpcfg9",   pmp, read_pmpcfg,  write_pmpcfg,
-                          .min_priv_ver = PRIV_VERSION_1_12_0           },
-@@ -6528,7 +6533,8 @@ riscv_csr_operations csr_ops[CSR_TABLE_SIZE] = {
-                          .min_priv_ver = PRIV_VERSION_1_12_0           },
-     [CSR_PMPCFG11]   = { "pmpcfg11",  pmp, read_pmpcfg,  write_pmpcfg,
-                          .min_priv_ver = PRIV_VERSION_1_12_0           },
--    [CSR_PMPCFG12]   = { "pmpcfg12",  pmp, read_pmpcfg,  write_pmpcfg,
-+    [CSR_PMPCFG12]   = { "pmpcfg12",  pmp, read_pmpcfg,  write_pmpcfg, NULL,
-+                         read_pmpcfg_i128,  write_pmpcfg_i128,
-                          .min_priv_ver = PRIV_VERSION_1_12_0           },
-     [CSR_PMPCFG13]   = { "pmpcfg13",  pmp, read_pmpcfg,  write_pmpcfg,
-                          .min_priv_ver = PRIV_VERSION_1_12_0           },
-diff --git a/target/riscv/tcg/csr.h b/target/riscv/tcg/csr.h
-index 53ba3b4a4d..40396bafdb 100644
---- a/target/riscv/tcg/csr.h
-+++ b/target/riscv/tcg/csr.h
-@@ -91,6 +91,9 @@ extern const RISCVCSR mips_csr_list[];
- void pmpcfg_csr_write(CPURISCVState *env, uint32_t reg_index,
-                       target_ulong val);
- target_ulong pmpcfg_csr_read(CPURISCVState *env, uint32_t reg_index);
-+void pmpcfg_csr_write_i128(CPURISCVState *env, uint32_t reg_index,
-+                           Int128 val);
-+Int128 pmpcfg_csr_read_i128(CPURISCVState *env, uint32_t reg_index);
- 
- void mseccfg_csr_write(CPURISCVState *env, uint64_t val);
- uint64_t mseccfg_csr_read(CPURISCVState *env);
-diff --git a/target/riscv/tcg/pmp.c b/target/riscv/tcg/pmp.c
-index 04df53c234..7ca60bf854 100644
---- a/target/riscv/tcg/pmp.c
-+++ b/target/riscv/tcg/pmp.c
-@@ -564,6 +564,28 @@ void pmpcfg_csr_write(CPURISCVState *env, uint32_t reg_index,
-     }
- }
- 
-+void pmpcfg_csr_write_i128(CPURISCVState *env, uint32_t reg_index,
-+                           Int128 val)
-+{
-+    int i;
-+    uint8_t cfg_val;
-+    int pmpcfg_nums = 2 << riscv_cpu_mxl(env);
-+    bool modified = false;
-+
-+    trace_pmpcfg_csr_write(env->mhartid, reg_index, int128_getlo(val));
-+    trace_pmpcfg_csr_write(env->mhartid, reg_index, int128_gethi(val));
-+
-+    for (i = 0; i < pmpcfg_nums; i++) {
-+        cfg_val = int128_getlo(int128_rshift(val, 8 * i)) & 0xff;
-+        modified |= pmp_write_cfg(env, (reg_index * 4) + i, cfg_val);
-+    }
-+
-+    /* If PMP permission of any addr has been changed, flush TLB pages. */
-+    if (modified) {
-+        pmp_update_rule_nums(env);
-+        tlb_flush(env_cpu(env));
-+    }
-+}
- 
- /*
-  * Handle a read from a pmpcfg CSR
-@@ -584,6 +606,22 @@ target_ulong pmpcfg_csr_read(CPURISCVState *env, uint32_t reg_index)
-     return cfg_val;
- }
- 
-+Int128 pmpcfg_csr_read_i128(CPURISCVState *env, uint32_t reg_index)
-+{
-+    int i;
-+    Int128 cfg_val = int128_zero();
-+    target_ulong val = 0;
-+    int pmpcfg_nums = 2 << riscv_cpu_mxl(env);
-+
-+    for (i = 0; i < pmpcfg_nums; i++) {
-+        val = pmp_read_cfg(env, (reg_index * 4) + i);
-+        cfg_val = int128_or(cfg_val, int128_lshift(int128_make64(val), i * 8));
-+    }
-+    trace_pmpcfg_csr_read(env->mhartid, reg_index, int128_getlo(cfg_val));
-+    trace_pmpcfg_csr_read(env->mhartid, reg_index, int128_gethi(cfg_val));
-+
-+    return cfg_val;
-+}
- 
- /*
-  * Handle a write to a pmpaddr CSR
+ const VMStateDescription vmstate_riscv_cpu = {
+     .name = "cpu",
+-    .version_id = 12,
+-    .minimum_version_id = 12,
++    .version_id = 13,
++    .minimum_version_id = 13,
+ #ifdef CONFIG_KVM
+     .pre_load = riscv_cpu_kvm_pre_load,
+ #endif
+@@ -615,9 +617,11 @@ const VMStateDescription vmstate_riscv_cpu = {
+         VMSTATE_UINT64(env.stvec, RISCVCPU),
+         VMSTATE_UINT64(env.sepc, RISCVCPU),
+         VMSTATE_UINT64(env.scause, RISCVCPU),
++        VMSTATE_UINT64(env.scause_int, RISCVCPU),
+         VMSTATE_UINT64(env.mtvec, RISCVCPU),
+         VMSTATE_UINT64(env.mepc, RISCVCPU),
+         VMSTATE_UINT64(env.mcause, RISCVCPU),
++        VMSTATE_UINT64(env.mcause_int, RISCVCPU),
+         VMSTATE_UINT64(env.mtval, RISCVCPU),
+         VMSTATE_UINT16(env.miselect, RISCVCPU),
+         VMSTATE_UINT16(env.siselect, RISCVCPU),
 -- 
 2.43.0
 
