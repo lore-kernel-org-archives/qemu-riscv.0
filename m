@@ -1,157 +1,59 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 596A4606A322
-	for <qemu-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 20:10:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 858F7606A322
+	for <qemu-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 20:18:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DUi0C32w;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=khK5vjf7
+	dkim=pass (2048-bit key, unprotected) header.d=rispop.dev header.i=@rispop.dev header.a=rsa-sha256 header.s=protonmail header.b=sZWv+E9z
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xZZbl-0003iD-Ud; Fri, 04 Dec 2026 15:10:18 -0500
+	id 1xZZjK-00075Q-4x; Fri, 04 Dec 2026 15:18:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xZZbV-0003e5-Dv
- for qemu-riscv@nongnu.org; Fri, 04 Dec 2026 15:10:06 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ (Exim 4.90_1) (envelope-from <rishab@rispop.dev>) id 1xZZj6-00074P-KC
+ for qemu-riscv@nongnu.org; Fri, 04 Dec 2026 15:17:56 -0500
+Received: from mail-244107.protonmail.ch ([109.224.244.107])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xZZbR-0006qx-Qc
- for qemu-riscv@nongnu.org; Fri, 04 Dec 2026 15:10:00 -0500
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B4JaiKJ3300316
- for <qemu-riscv@nongnu.org>; Fri, 4 Dec 2026 20:09:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- RV1ICPOC470ILmIn61YFN+T8takDENi2Gm/9/0QufnI=; b=DUi0C32w5wES8/t2
- mPs+2yiOPJKUEqEgxb5w+NDmxWZ5mXtej0lB94zNTNiDY+bPdnRFyc039T5mCnHi
- z3OfwU/UxW899IsI9QngJ+rih5mtxKutYRqVy2NZ5ppCuvSTGmqEtCLkopIYnRvE
- 7Wx9oObU/TigG5qN/aG+8ppUaexkl1/p7nEntefBaXlVt6EeooUkZAfv/P96ydBO
- l1bzQKD3dltlNPf58rKBMybcb2J9dGTWtKHuNKe5OJxFE7AU2pE/Sc56+npeAUvD
- 9tYSWUOoxN3DDXAbJbdUTxsctTg5eWqnMR9ou79Fku9oYYKTpi+2EpkQrl6h+ly6
- 1600qw==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com
- [74.125.82.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jc3tvr364-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Fri, 04 Dec 2026 20:09:55 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id
- 5a478bee46e88-382af5cfc58so3621560eec.0
- for <qemu-riscv@nongnu.org>; Fri, 04 Dec 2026 12:09:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796414995; x=1797019795; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=RV1ICPOC470ILmIn61YFN+T8takDENi2Gm/9/0QufnI=;
- b=khK5vjf7yIuavxOkk9/21ADT//WlrDAsm5TVl2cVBJ1CKWaIv0UgusKsNCqH1zqkXK
- hqOU645VwcsVRmxsXjJBCsIiJmYyuCNn9XiAGSUDByXVtzIwuJRqLRfl5uxaHH8TdUFf
- nM0NJYdPPyXvW3DBbZkRcf+KDRjWqsHznER655eiUE0gNYwiseazPXvt/1OO3RBk7HW8
- Cuesl7Q8VBT1tVuWg9HdcOcUFjW9wTenQwpmW5ovkdOirF6nnwsJStorbJlBvFk6Qcyv
- uU7wqQJ8DuwVsw4mWX6cieEEGOZeuo/9YhP2w6rO+mD3xPczkrktcAir8hik8V3CghGX
- xLkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796414995; x=1797019795;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=RV1ICPOC470ILmIn61YFN+T8takDENi2Gm/9/0QufnI=;
- b=Nx9zj0uw2WM2H9uP0QX54DtoLGiS9H10KtpmVvigCBuLPpbzy/0Vv0QBllLVsQ0okL
- UPuKObqNXgjLJNNvw3VCf3KZ/CbR8Brffw3WE5R5nzuBolq0YDXOYusWdrtc5AjVsy1s
- b00R4kuMd0Pl/natuL3GDld89SiQG69SbqFvhSiomV0eq4FKL/78THpKnwsefmXjD7X1
- OOC9UCgU7Qlqr9t8kypqYbAKf2DwYycFwsxmgpBOKuSlg0zBrYbhS2YXqqPlKQa9EdBe
- DGW8+AhQOgYvspeGEy8i9rcp2lZVsFwmqi8MtkaV++I6etQptARF7pgel1m22Cj/is+F
- q2VA==
-X-Forwarded-Encrypted: i=1;
- AL+hErHHk7au3AiF7JNB/reuMZgp4Hizwt86M7nSShJQBl6UFcUBJORxS6iSTXpXFTk6kbaLv2Jjkb7PjVNH@nongnu.org
-X-Gm-Message-State: APuU4Z/VqjD7n+rGkOu+oMpJaB9nic/Sr9EeKshZ+rCXxuiaOOKGHLLo
- Tz9OMmd2LzTFFjEOM006d7b7qWLbK4xgIwL+uiFRB+RjAYxvc0GsPGwyUGuQbXfTTWoC5U1p9m3
- TePFaTjrA2hdqlYcrKokeQmBfIfqTA0ZXv7vegCoHYYOggSkOgafzUsX/mg==
-X-Gm-Gg: AZFdTZf5+Oo+mxQ2XL87hB6iWb0EqKwKrO22FRSCGwUpedHmUw5/MVFH5AXjoZ+z8QF
- PXyp6auYV5SjmvxyXxOxNJ9BkESj42hV+JiTafjIuK3v0twXcqU2I8fTSoPJ6TkvqDwmJyTtDV6
- osxEio93aQY1rfwFA+xG3t7zB2UFW4CnGE3k89XA5fKxF0NwD9p8skQCNmxxhA7yGy2RP+F7d0G
- Ow6Tr7evpJQ9CjDXYgQB7Stprh8AMBLwWq7jIY1r0WJTOmurpVgkHCnShzzVEkfQR8cLWSJ159Q
- fTfp7Pe/q31elHcNrPwq352eK3TS5dSHAuDtYaq40K3Ku8yEc3eigepqVGHswaIcUgDmgbQM096
- syOJy3t0j/Qjxq5luQRWaGiRuWHB9Ev4T82SvoqDsFn2UB+4U0Xnxl4linw5kR224G81D9FQZu9
- SGogh78PA=
-X-Received: by 2002:a05:701b:2704:b0:167:d73a:e994 with SMTP id
- a92af1059eb24-1b5d70e916fmr2922080c88.24.1796414994647; 
- Fri, 04 Dec 2026 12:09:54 -0800 (PST)
-X-Received: by 2002:a05:701b:2704:b0:167:d73a:e994 with SMTP id
- a92af1059eb24-1b5d70e916fmr2922060c88.24.1796414994106; 
- Fri, 04 Dec 2026 12:09:54 -0800 (PST)
-Received: from [192.168.68.101] ([179.133.98.224])
- by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b5d646ce0fsm8824788c88.12.2026.12.04.12.09.50
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 04 Dec 2026 12:09:53 -0800 (PST)
-Message-ID: <9286b052-0ec4-407b-ae79-4c7420fb4730@oss.qualcomm.com>
-Date: Fri, 4 Dec 2026 17:09:47 -0300
+ (Exim 4.90_1) (envelope-from <rishab@rispop.dev>) id 1xZZj1-0003fC-A9
+ for qemu-riscv@nongnu.org; Fri, 04 Dec 2026 15:17:50 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rispop.dev;
+ s=protonmail; t=1796415463; x=1796674663;
+ bh=ozJKjCvED0A1Y1xQ259HBri9/ZLaFFBJLNk58e3xlWU=;
+ h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
+ Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+ b=sZWv+E9zcV0Ocd3dqJvthSqmIYSre01rC/rfGiBQZPLPHC8bAY/BC01keFRDYjEaD
+ jQ9jLpbiIn5k5txuPilKjCE02iI0tcSHnor2enWYaJQPERD+qF2EcKC/JT1bzXcamL
+ 47w5EwIATYBZJcLv+eESiaGqQ57H0pNl/v9kdavMuLZbjW1mTexAXryxDBT/aHKyoa
+ 8DhfHj3/Pv/y4tCw/RvlflT0YZ62A+N9efHzknDTOAJsPqRADfn9Ptrn9D5HEe6eOW
+ OD7LJ3Ixk6K+zH+4OOkyC2Yone3Tmz9bu34KV0dipOv+5fP3gIfYdgGHUOStl93SLE
+ z0AES1NsxssNg==
+X-Pm-Submission-Id: 4jh2q61mx9z1DDXP
+From: Rishab Pradeep <rishab@rispop.dev>
+To: qemu-devel@nongnu.org
+Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
+ liwei1518@gmail.com, daniel.barboza@oss.qualcomm.com,
+ zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
+ Rishab Pradeep <rishab@rispop.dev>,
+ Tarun Patanjali <tarun.patanjali@utexas.edu>,
+ Christopher Elwood <christopher.elwood2024@gmail.com>
+Subject: [PATCH 1/2] target/riscv: apply pointer masking to flh/fsh
+Date: Fri,  4 Dec 2026 14:17:31 -0600
+Message-ID: <20261204201732.254081-2-rishab@rispop.dev>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261204201732.254081-1-rishab@rispop.dev>
+References: <20261204201732.254081-1-rishab@rispop.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] target/riscv/cpu: Add default cache for generic cpu
-To: Sunil V L <sunilvl@oss.qualcomm.com>, qemu-devel@nongnu.org,
- qemu-riscv@nongnu.org
-Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
- <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>, "Michael S . Tsirkin"
- <mst@redhat.com>,
- Igor Mammedov <imammedo@redhat.com>, Ani Sinha <anisinha@redhat.com>,
- Drew Fustini <fustini@kernel.org>,
- Anup Patel <anup.patel@oss.qualcomm.com>,
- Prajwal N <prajwal.n@oss.qualcomm.com>,
- Shankar C <shankar.c@oss.qualcomm.com>
-References: <20261203173358.992632-1-sunilvl@oss.qualcomm.com>
- <20261203173358.992632-2-sunilvl@oss.qualcomm.com>
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <20261203173358.992632-2-sunilvl@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: 6qTH5nbsMg_hHmWgKYLcxgZDH6kEVN-O
-X-Proofpoint-GUID: 6qTH5nbsMg_hHmWgKYLcxgZDH6kEVN-O
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA4MCBTYWx0ZWRfX0cmNOu15n5Pf
- npXKrrBDoDBWfAEc0FH3Snfe6LJdldAlq0XQ7kdZv1T5yGXYW+1YZ7yBGxfMKqAJcxgLLaWCDzk
- fJxeojiI585P276Ta+yYyIiDiq7TtS0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA4MCBTYWx0ZWRfXyz8ibWoW9dvm
- KsUVMFhdMa4ylBbyUbDoU22Ul7pBA1E3WA2+/jTkKdLgE+nlfkQGcDSLIgzmiNj0Cu2q5Bg9kcY
- mBRQ0pcRCl6+3dUPVx9YWB4m/ayrjV9KUEc3Lt5LFpTIXTkg7/LXLuNOQQpt98LcpuCKl8AKII8
- s/mq4JbmBkx3gSCXEo3k23E0sZyZRH8OqWb8LDnvvpzMPdt3QTb72LJR7qe2Y0HvgBEV70fOiOE
- xOiCDPTrTxdppUt7bCD6vnWUnMfbWfWUm/wu68xONJwMkSUktDPOVQwHuydzpB91z9vsne8e3DB
- fOjoPxzL/3ao0Y+oO95wr8zI5Yy1MLvlIxMMu8pOAoRXG0/bXD/Qv4jawCkspnRzpmfmoVwjqjZ
- VIn7u6tIqVxaVJn0w55L/mkMbiczWk55p559cmThN3VS+XKIHuOiKjAsZDnT1L3UUKEgTJW6ata
- R2Yb2H3OUdHUkPCb3KQ==
-X-Authority-Analysis: v=2.4 cv=KKnPn1Fo c=1 sm=1 tr=0 ts=6b131e13 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=MQ8T2A7RkUMw5vfm3Gk7XQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=2U-IeG8y7wXCp_hYcNQA:9 a=QEXdDO2ut3YA:10
- a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_04,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 lowpriorityscore=0 suspectscore=0 phishscore=0
- priorityscore=1501 impostorscore=0 adultscore=0 spamscore=0 clxscore=1015
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612040080
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=109.224.244.107; envelope-from=rishab@rispop.dev;
+ helo=mail-244107.protonmail.ch
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
@@ -164,98 +66,65 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+trans_flh() and trans_fsh() used the base register directly as the
+effective address, without get_address(), so with pointer masking
+enabled a tagged pointer was used unmasked and raised an access
+fault.
 
+Use get_address(), as flw/fsw and fld/fsd do, so the mask is applied
+to every explicit memory access.
 
-On 12/3/2026 2:33 PM, Sunil V L wrote:
-> Signed-off-by: Sunil V L <sunilvl@oss.qualcomm.com>
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4967
+Co-developed-by: Tarun Patanjali <tarun.patanjali@utexas.edu>
+Signed-off-by: Tarun Patanjali <tarun.patanjali@utexas.edu>
+Co-developed-by: Christopher Elwood <christopher.elwood2024@gmail.com>
+Signed-off-by: Christopher Elwood <christopher.elwood2024@gmail.com>
+Signed-off-by: Rishab Pradeep <rishab@rispop.dev>
+---
+ target/riscv/tcg/insn_trans/trans_rvzfh.c.inc | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-Patch LGTM but can you please add more info in the commit msg, in particular
-what's the intended purpose of adding a default cache?  This cache structure
-added here is an abstraction intended to facilitate the ACPI PPTT work.  We're
-not going to add an actual TCG instruction cache.
-
-
-Thanks,
-Daniel
-
-> ---
->   target/riscv/cpu.c | 42 ++++++++++++++++++++++++++++++++++++++++++
->   1 file changed, 42 insertions(+)
-> 
-> diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
-> index 176eeba67206..b60344606abf 100644
-> --- a/target/riscv/cpu.c
-> +++ b/target/riscv/cpu.c
-> @@ -18,6 +18,7 @@
->    */
->   
->   #include "qemu/osdep.h"
-> +#include "qemu/units.h"
->   #include "qemu/cutils.h"
->   #include "qemu/qemu-print.h"
->   #include "qemu/ctype.h"
-> @@ -3451,6 +3452,45 @@ static void riscv_cpu_instance_finalize(Object *obj)
->       g_clear_pointer(&cpu->multi_ext_user_opts, g_hash_table_destroy);
->   }
->   
-> +static const CPUCoreCaches riscv_generic_caches[] = {
-> +    {
-> +        .type = DATA_CACHE,
-> +        .sets = 256,
-> +        .size = 64 * KiB,
-> +        .level = 1,
-> +        .linesize = 64,
-> +        .attributes = 0x0,
-> +        .associativity = 4,
-> +    },
-> +    {
-> +        .type = INSTRUCTION_CACHE,
-> +        .sets = 256,
-> +        .size = 64 * KiB,
-> +        .level = 1,
-> +        .linesize = 64,
-> +        .attributes = 0x0,
-> +        .associativity = 4,
-> +    },
-> +    {
-> +        .type = UNIFIED_CACHE,
-> +        .sets = 4096,
-> +        .size = 2048 * KiB,
-> +        .level = 2,
-> +        .linesize = 64,
-> +        .attributes = 0x0,
-> +        .associativity = 8,
-> +    },
-> +    {
-> +        .type = UNIFIED_CACHE,
-> +        .sets = 8192,
-> +        .size = 4096 * KiB,
-> +        .level = 3,
-> +        .linesize = 64,
-> +        .attributes = 0x0,
-> +        .associativity = 8,
-> +    },
-> +};
-> +
->   static const TypeInfo riscv_cpu_type_infos[] = {
->       {
->           .name = TYPE_RISCV_CPU,
-> @@ -3466,6 +3506,8 @@ static const TypeInfo riscv_cpu_type_infos[] = {
->       },
->   
->       DEFINE_ABSTRACT_RISCV_CPU(TYPE_RISCV_DYNAMIC_CPU, TYPE_RISCV_CPU,
-> +        .cache_desc = riscv_generic_caches,
-> +        .num_cache_desc = ARRAY_SIZE(riscv_generic_caches),
->           .cfg.mmu = true,
->           .cfg.pmp = true,
->           .priv_spec = PRIV_VERSION_LATEST,
+diff --git a/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc b/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc
+index 4af717ce54..229299ad2b 100644
+--- a/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc
++++ b/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc
+@@ -54,12 +54,7 @@ static bool trans_flh(DisasContext *ctx, arg_flh *a)
+         memop |= MO_ALIGN;
+     }
+     decode_save_opc(ctx, 0);
+-    t0 = get_gpr(ctx, a->rs1, EXT_NONE);
+-    if (a->imm) {
+-        TCGv temp = tcg_temp_new();
+-        tcg_gen_addi_tl(temp, t0, a->imm);
+-        t0 = temp;
+-    }
++    t0 = get_address(ctx, a->rs1, a->imm);
+ 
+     dest = cpu_fpr[a->rd];
+     tcg_gen_qemu_ld_i64(dest, t0, ctx->mem_idx, memop);
+@@ -82,12 +77,7 @@ static bool trans_fsh(DisasContext *ctx, arg_fsh *a)
+         memop |= MO_ALIGN;
+     }
+     decode_save_opc(ctx, 0);
+-    t0 = get_gpr(ctx, a->rs1, EXT_NONE);
+-    if (a->imm) {
+-        TCGv temp = tcg_temp_new();
+-        tcg_gen_addi_tl(temp, t0, a->imm);
+-        t0 = temp;
+-    }
++    t0 = get_address(ctx, a->rs1, a->imm);
+ 
+     tcg_gen_qemu_st_i64(cpu_fpr[a->rs2], t0, ctx->mem_idx, memop);
+ 
+-- 
+2.56.0
 
 
