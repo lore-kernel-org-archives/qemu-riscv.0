@@ -1,72 +1,76 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C97606A322
-	for <qemu-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 13:36:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF3AD606A322
+	for <qemu-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 14:06:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nifty.com header.i=@nifty.com header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=XjdQsZdM
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=PpgQgG13
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xZTSR-0000HJ-PY; Fri, 04 Dec 2026 08:36:15 -0500
+	id 1xZTvK-0007kj-0L; Fri, 04 Dec 2026 09:06:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <yoshinori.sato@nifty.com>)
- id 1xZTSP-0000Cf-V1; Fri, 04 Dec 2026 08:36:13 -0500
-Received: from mta-snd-w05.mail.nifty.com ([106.153.227.37])
+ (Exim 4.90_1) (envelope-from <junhui.liu@pigmoral.tech>)
+ id 1xZPbR-0003Pz-TK; Fri, 04 Dec 2026 04:29:18 -0500
+Received: from sender5-op-o15.zoho.com ([165.173.182.15])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <yoshinori.sato@nifty.com>)
- id 1xZTSM-0001dL-Ox; Fri, 04 Dec 2026 08:36:13 -0500
-Received: from sakura.ysato.name by mta-snd-w05.mail.nifty.com with ESMTP
- id <20261204133606214.KUUV.117312.sakura.ysato.name@nifty.com>;
- Fri, 4 Dec 2026 22:36:06 +0900
-Received: from SIOS1075.ysato.ml (ZM005235.ppp.dion.ne.jp [222.8.5.235])
- by sakura.ysato.name (Postfix) with ESMTPSA id 3B3DF1C0368;
- Fri,  4 Dec 2026 22:36:05 +0900 (JST)
-Date: Fri, 04 Dec 2026 22:36:04 +0900
-Message-ID: <87a4mlxj5n.wl-yoshinori.sato@nifty.com>
-From: yoshinori.sato@nifty.com
-To: Oscar Alejandro =?ISO-8859-1?Q?S=E1nchez?= Lucero <aleszlucero@gmail.com>
-Cc: qemu-devel@nongnu.org,	Conor Dooley <conor@kernel.org>,	Sebastian Huber
- <sebastian.huber@embedded-brains.de>,	=?ISO-8859-1?Q?Marc-Andr=E9?= Lureau
- <marcandre.lureau@redhat.com>,	Paolo Bonzini <pbonzini@redhat.com>,
- qemu-riscv@nongnu.org,	Joel Stanley <joel@jms.id.au>,	Peter Maydell
- <peter.maydell@linaro.org>,	qemu-arm@nongnu.org,	Cornelia Huck
- <cohuck@redhat.com>,	Eric Farman <farman@linux.ibm.com>,	Matthew Rosato
- <mjrosato@linux.ibm.com>,	Halil Pasic <pasic@linux.ibm.com>,	Christian
- Borntraeger <borntraeger@linux.ibm.com>,	Jason Herne
- <jjherne@linux.ibm.com>,	qemu-s390x@nongnu.org,	Alistair Francis
- <alistair@alistair23.me>,	"Edgar E. Iglesias" <edgar.iglesias@gmail.com>
-Subject: Re: [PATCH 07/10] hw/char/sh_serial: Convert to Resettable interface
-In-Reply-To: <20261202-char-resettable-2-v1-7-5e5744748015@gmail.com>
-References: <20261202-char-resettable-2-v1-0-5e5744748015@gmail.com>
- <20261202-char-resettable-2-v1-7-5e5744748015@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?ISO-8859-4?Q?Goj=F2?=) APEL-LB/10.8 EasyPG/1.0.0
- Emacs/30.1 (x86_64-pc-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+ (Exim 4.90_1) (envelope-from <junhui.liu@pigmoral.tech>)
+ id 1xZPbP-0004lJ-EX; Fri, 04 Dec 2026 04:29:17 -0500
+ARC-Seal: i=1; a=rsa-sha256; t=1796376519; cv=none; 
+ d=zohomail.com; s=zohoarc; 
+ b=j4u99IzoHylmYVZAS53nBqLJBylkX5NAp7nnBkIjb/MeTrQt8bJcND/9gfIkddWrwagyKAAO8l/56Xia7BGyAc0L39yLZHaYfW4O0YjBYV5MPjYe6+nEjJ7nKmq282iTBfChAu3Iok33n4+ixLUNnG8nIRrS3y2vG1YYa/e+GAA=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
+ s=zohoarc; t=1796376519;
+ h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
+ bh=TsO+8XqXqFS/E1MyZev430e7x2jrv6Z99MY3vcqbWiQ=; 
+ b=bWjb0TUkVqwio7EhnZK8/fcWV0EwcV6+gdCww9lRq5yKlaMRcoi0hzcneRnIxEf0DjL3FzIkUPaqHmhre58EEM4iMM7bRD2EcaEJBB07j2H4O8YJ+OD7P+F6kgcuNmcoTg4bEvxn9SC4M8C/FEuCl9XJgeC1OviYYvvNRSz2U9c=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+ dkim=pass  header.i=pigmoral.tech;
+ spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
+ dmarc=pass header.from=<junhui.liu@pigmoral.tech>
+DKIM-Signature: a=rsa-sha256;
+ b=PpgQgG13X0FmhYAlEdZ3FQN4nnhDVt55Rdu3GzQLpSpJ15kGbxGdsL3KNA1qqr1JBOH/2QAx2HrxT6K/U6eSEt4q8X/GqHH2bZ0INbmm8sUg6UDEWW17oF/JWOrHA+fIQPbfwawpcgaIcb+PPO5WLJBr9qU5zluzXM8fFdCozGQ=;
+ c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1;
+ bh=TsO+8XqXqFS/E1MyZev430e7x2jrv6Z99MY3vcqbWiQ=;
+ h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796376516330460.51914946337206; 
+ Fri, 4 Dec 2026 01:28:36 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=ISO-8859-1
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.com;
- s=default-1th84yt82rvi; t=1796391366; 
- bh=Cp1RrYr1A2d55R2OuLb9OeeZiDJ/V87o5X+y652I9rg=;
- h=Date:From:To:Cc:Subject:In-Reply-To;
- b=XjdQsZdMnKlsnmd1QlIyeLM9yVdnR252GELxUlJC0tz/zQFmSUYgjznhxA0xDdV8kpXuEgwB
- 5Xsm8vnoy0ZepJqLXAj/qeCkOkXUvc1X7byS/m7eUdlz5zROSJjcw3wzpSPT994C96ojDYFFxx
- bh+3+xyr3d803XMQK6ko0muhoZBa+AOkv298wnW3uLs1S7e8JsXogXannnD5OnbgjPUiuf/H8E
- 68Ieq86cF4jvcewouQx7+BlpcxLi0Os5QTEdhI073sDj4jLpV9I8xL1t4PL0kfsO4Jge/FZyCJ
- bvFJlIycLpjl/W8IsuUqA15gPr1ktWN91IwH9LKgAkGyvhUQ==
-Received-SPF: pass client-ip=106.153.227.37;
- envelope-from=yoshinori.sato@nifty.com; helo=mta-snd-w05.mail.nifty.com
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 17:28:29 +0800
+Message-Id: <DNBUBRQPFITP.A72LJV6DRZ92@pigmoral.tech>
+Cc: "Palmer Dabbelt" <palmer@dabbelt.com>, "Alistair Francis"
+ <alistair.francis@wdc.com>, "Weiwei Li" <liwei1518@gmail.com>, "Daniel
+ Henrique Barboza" <daniel.barboza@oss.qualcomm.com>, "Liu Zhiwei"
+ <zhiwei_liu@linux.alibaba.com>, "Chao Liu" <chao.liu@processmission.com>,
+ <qemu-riscv@nongnu.org>, "Jeuk Kim" <jeuk20.kim@samsung.com>, "Alistair
+ Francis" <alistair@alistair23.me>, "Paolo Bonzini" <pbonzini@redhat.com>,
+ "Pierrick Bouvier" <pierrick.bouvier@oss.qualcomm.com>, <mps@arvanta.net>,
+ <tgamblin@baylibre.com>, <w1355457260@gmail.com>,
+ <qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org>
+Subject: Re: [PATCH v2 1/9] target/riscv: Add Spacemit X100 CPU type
+From: "Junhui Liu" <junhui.liu@pigmoral.tech>
+To: "Anirudh Srinivasan" <asrinivasan@oss.tenstorrent.com>,
+ <qemu-devel@nongnu.org>
+X-Mailer: aerc 0.22.0
+References: <20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com>
+ <20261129-spacemit_k3-v2-1-462c078463e9@oss.tenstorrent.com>
+In-Reply-To: <20261129-spacemit_k3-v2-1-462c078463e9@oss.tenstorrent.com>
+X-ZohoMailClient: External
+Received-SPF: pass client-ip=165.173.182.15;
+ envelope-from=junhui.liu@pigmoral.tech; helo=sender5-op-o15.zoho.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Fri, 04 Dec 2026 09:06:04 -0500
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -77,62 +81,103 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 02 Dec 2026 18:55:19 +0900,
-Oscar Alejandro S=E1nchez Lucero wrote:
->=20
-> Replace the deprecated device_class_set_legacy_reset() with the
-> Resettable interface by implementing the hold phase in
-> sh_serial_reset_hold().
->=20
-> Signed-off-by: Oscar Alejandro S=E1nchez Lucero <aleszlucero@gmail.com>
-> ---
->  hw/char/sh_serial.c | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
->=20
-> diff --git a/hw/char/sh_serial.c b/hw/char/sh_serial.c
-> index 8933af2..9e53204 100644
-> --- a/hw/char/sh_serial.c
-> +++ b/hw/char/sh_serial.c
-> @@ -384,9 +384,9 @@ static const MemoryRegionOps sh_serial_ops =3D {
->      .endianness =3D DEVICE_NATIVE_ENDIAN,
->  };
-> =20
-> -static void sh_serial_reset(DeviceState *dev)
-> +static void sh_serial_reset_hold(Object *obj, ResetType type)
->  {
-> -    SHSerialState *s =3D SH_SERIAL(dev);
-> +    SHSerialState *s =3D SH_SERIAL(obj);
-> =20
->      s->flags =3D SH_SERIAL_FLAG_TEND | SH_SERIAL_FLAG_TDE;
->      s->rtrg =3D 1;
-> @@ -445,11 +445,12 @@ static const Property sh_serial_properties[] =3D {
->  static void sh_serial_class_init(ObjectClass *oc, const void *data)
->  {
->      DeviceClass *dc =3D DEVICE_CLASS(oc);
-> +    ResettableClass *rc =3D RESETTABLE_CLASS(oc);
-> =20
->      device_class_set_props(dc, sh_serial_properties);
->      dc->realize =3D sh_serial_realize;
->      dc->unrealize =3D sh_serial_unrealize;
-> -    device_class_set_legacy_reset(dc, sh_serial_reset);
-> +    rc->phases.hold =3D sh_serial_reset_hold;
->      /* Reason: part of SuperH CPU/SoC, needs to be wired up */
->      dc->user_creatable =3D false;
->  }
->=20
-> --=20
-> 2.53.0
->=20
+Hi Anirudh,
 
-Reviewed-by: Yoshinori Sato <yoshinori.sato@nifty.com>
+Thanks for your work.
+
+On Mon Nov 30, 2026 at 1:09 AM CST, Anirudh Srinivasan wrote:
+> Adds a CPU definition for the X100 cores present in the Spacemit K3 SoC.
+> The CPU definition is based on information from datasheet[1] and Linux
+> device tree. The custom CSRs are based on what the Spacemit K3 bootrom,
+> U-Boot SPL and OpenSBI write to during the boot process.
+>
+> [1] https://github.com/spacemit-com/docs-chip/tree/main/en/key_stone/k3
+>
+> Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+
+[...]
+
+> +
+> +        /* ISA extensions */
+> +        .cfg.mmu =3D true,
+> +        .cfg.vlenb =3D 256 >> 3,
+> +        .cfg.elen =3D 64,
+> +        .cfg.pmp =3D true,
+> +        .cfg.pmp_regions =3D 16,
+> +        .cfg.cbom_blocksize =3D 64,
+> +        .cfg.cbop_blocksize =3D 64,
+> +        .cfg.cboz_blocksize =3D 64,
+> +        .cfg.ext_zic64b =3D true,
+> +        .cfg.ext_zicbom =3D true,
+> +        .cfg.ext_zicbop =3D true,
+> +        .cfg.ext_zicboz =3D true,
+> +        .cfg.ext_zicntr =3D true,
+> +        .cfg.ext_zicond =3D true,
+> +        .cfg.ext_zicsr =3D true,
+> +        .cfg.ext_zifencei =3D true,
+> +        .cfg.ext_zihintntl =3D true,
+> +        .cfg.ext_zihintpause =3D true,
+> +        .cfg.ext_zihpm =3D true,
+> +        .cfg.ext_zimop =3D true,
+> +        .cfg.ext_zawrs =3D true,
+> +        .cfg.ext_zfa =3D true,
+> +        .cfg.ext_zfbfmin =3D true,
+> +        .cfg.ext_zfh =3D true,
+> +        .cfg.ext_zfhmin =3D true,
+> +        .cfg.ext_zcb =3D true,
+> +        .cfg.ext_zcmop =3D true,
+> +        .cfg.ext_zba =3D true,
+> +        .cfg.ext_zbb =3D true,
+> +        .cfg.ext_zbc =3D true,
+> +        .cfg.ext_zbs =3D true,
+> +        .cfg.ext_zkt =3D true,
+> +        .cfg.ext_zvbb =3D true,
+> +        .cfg.ext_zvbc =3D true,
+> +        .cfg.ext_zvfbfmin =3D true,
+> +        .cfg.ext_zvfbfwma =3D true,
+> +        .cfg.ext_zvfh =3D true,
+> +        .cfg.ext_zvfhmin =3D true,
+> +        .cfg.ext_zvkb =3D true,
+> +        .cfg.ext_zvkg =3D true,
+> +        .cfg.ext_zvkn =3D true,
+> +        .cfg.ext_zvknc =3D true,
+> +        .cfg.ext_zvkned =3D true,
+> +        .cfg.ext_zvkng =3D true,
+> +        .cfg.ext_zvknha =3D true,
+> +        .cfg.ext_zvknhb =3D true,
+> +        .cfg.ext_zvks =3D true,
+> +        .cfg.ext_zvksc =3D true,
+> +        .cfg.ext_zvksed =3D true,
+> +        .cfg.ext_zvksg =3D true,
+> +        .cfg.ext_zvksh =3D true,
+> +        .cfg.ext_zvkt =3D true,
+> +        .cfg.ext_smaia =3D true,
+> +        .cfg.ext_smcntrpmf =3D true,
+> +        .cfg.ext_smstateen =3D true,
+> +        .cfg.ext_ssaia =3D true,
+> +        .cfg.ext_sscofpmf =3D true,
+> +        .cfg.ext_sstc =3D true,
+> +        .cfg.ext_svinval =3D true,
+> +        .cfg.ext_svnapot =3D true,
+> +        .cfg.ext_svpbmt =3D true,
+
+While testing U-Boot SPL with this series, I encountered a Load address
+misaligned exception when reading the DDR PHY firmware with lhu. The
+same binary runs successfully on K3 hardware. Enabling ext_zicclsm
+resolves the issue in QEMU. I think Zicclsm should be enabled here.
+
+Comparing this list with the K3 DTS in upstream kernel, ssnpm and svade
+also appear to be missing.
 
 --=20
-Yosinori Sato
+Best regards,
+Junhui Liu
+
 
