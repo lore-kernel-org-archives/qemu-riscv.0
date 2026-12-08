@@ -1,135 +1,132 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D425606A32D
-	for <qemu-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 08:59:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D710C606A31D
+	for <qemu-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 08:59:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=G2/9pi5c;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AVG6DyVF
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BH1vjjoI;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IHL0j2f7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xar1s-0000gT-Bz; Tue, 08 Dec 2026 03:58:32 -0500
+	id 1xar1r-0000fv-Hs; Tue, 08 Dec 2026 03:58:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <subrahmanya.lingappa@oss.qualcomm.com>)
- id 1xar1Y-0000am-VJ
- for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 03:58:14 -0500
+ id 1xar1p-0000ei-2C
+ for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 03:58:29 -0500
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <subrahmanya.lingappa@oss.qualcomm.com>)
- id 1xar1W-0007Kp-5z
- for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 03:58:12 -0500
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+ id 1xar1m-0007tm-Kh
+ for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 03:58:28 -0500
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B887GLB2872397
- for <qemu-riscv@nongnu.org>; Tue, 8 Dec 2026 08:58:09 GMT
+ 6B862PgB956263
+ for <qemu-riscv@nongnu.org>; Tue, 8 Dec 2026 08:58:15 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=i+pNPnpwGSV
- xOvvUYid1gFsggI7aKjZp6ugtBbqey3U=; b=G2/9pi5cFdXD+O4mn31rRuPbg4G
- OXm1BV/58J9huvdsRtWEgUPenoefR3rXk6cx29zS/ao4VlzHWWOjVCUnEYm3VXkg
- N1bWpxkbg1JszbDfJLbHlddzInPkviqutaEukxRs933k1bTUp74BCJyNH5uzdE6C
- ki6phJPqqDYz2y59FzZSZclobNT5izEOBX2KsQNEW4v7Cm9J/8oGAhtqVHku41LC
- OY7H9V2193rbUE7fLbgFZnI4EWW7mW7YB6bn6oDelNkPp5RIzFcwwBA15lel8HMM
- MEohL80A9AjU5xmz030ut7YMG21Il2HLpjdrtNycHhN6TP1dSEkYsXA4+Cw==
+ :mime-version:references:subject:to; s=qcppdkim1; bh=YQ3a6YzWin6
+ c75gf2k3K48xHDYOP/DcYQ/r/eC9+j/k=; b=BH1vjjoI0meWq8Qfa6vvfirtWJh
+ ukO/11dv9E8ll/Ytl0mNc+/ybUVYebGy802iaZx62ZC2FH9S+hRSiJbLX3nQFfbV
+ FOriIgowpyKyp8Ge2rAnthUi39sRj2Uf+JhT+Tditi62Gu4s1FIUmOOKML65haeQ
+ 7nQM+H54cP19styNLLZ1Qoj+/7rx8IPlzJ5ek1luNA2BD9s3V8PaSFXjz6EaQriE
+ c/DSwemVveBPeZXjeOyIMJJ/7okHBnBX9b0HV1YUGDfwWvCVO5/3r8kYK91jGHFf
+ zevWYLxiBH34YZvkRHquXOTDLYC/foX0zlaYiasL5p2VQJe4s9/Y/j0Ltmw==
 Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com
  [74.125.82.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee3n86cs-1
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hctbrs-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Tue, 08 Dec 2026 08:58:09 +0000 (GMT)
+ for <qemu-riscv@nongnu.org>; Tue, 08 Dec 2026 08:58:15 +0000 (GMT)
 Received: by mail-dy1-f199.google.com with SMTP id
- 5a478bee46e88-3838b531addso441939eec.2
- for <qemu-riscv@nongnu.org>; Tue, 08 Dec 2026 00:58:08 -0800 (PST)
+ 5a478bee46e88-3875074b532so354597eec.3
+ for <qemu-riscv@nongnu.org>; Tue, 08 Dec 2026 00:58:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796720288; x=1797325088; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1796720295; x=1797325095; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=i+pNPnpwGSVxOvvUYid1gFsggI7aKjZp6ugtBbqey3U=;
- b=AVG6DyVFQ0/7gxIqWRIsxnvik7a74IuSs0nB84MKolMxCgAiyuTwuJoWcN1vRBK2wx
- xkyuP8Pm93iVBbonRTFX1gdE34a+eCDAPidpFu7Vxaf+WQkIRMsk7bbeeGviybzojy9z
- TnlEnD8WblaOTHeg8IVAoJbDuMuKUDuioVhSFebCr6vDok3rAIMoLz04epnVQGq81J5Z
- 15J6HmXBEfmo/8z02kqs5HEZ1r8HB7Gnjquxf/D3atFuFef9pTWWHnWQpTRY/iXaiUb2
- +BhrqX6ExK8vIf/W+sMn9kkg+vnWHE3yziPs8110aw2nF9rry8uwbaOpt3EL50imhDdJ
- cGrQ==
+ bh=YQ3a6YzWin6c75gf2k3K48xHDYOP/DcYQ/r/eC9+j/k=;
+ b=IHL0j2f7ltH6ZOO4/UoEmiI1amiUuGH6Lvmpw+TPObNmfXFVndFtwuBxOQHNApYtcl
+ BB3KPZm7S+ENtujoQUcSUNi2WGFrdJ4cl3GfOpjCGOvQWmOe7E+/yqrBXMG9e+i0Ce8+
+ z2A/ajZjJyrFKyWpoWnhngiI1xZVtefV3k0JavAqQOVPO3SlGVQ7LUo6iRx5SxFExJVs
+ ARjktOS577kWtAzNk3fXQyKzLFUZE3MmeAOwkfjDa47RbHjtk99efS371ebmWVSGavB8
+ fXC4JSQOHfvTJNaA2Oh4eeG6jr1KwS+zKwkIMfcpCtFmN38HFU5DgX2VD5lWYpX1y2Wd
+ zrDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796720288; x=1797325088;
+ d=1e100.net; s=20260707; t=1796720295; x=1797325095;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=i+pNPnpwGSVxOvvUYid1gFsggI7aKjZp6ugtBbqey3U=;
- b=lGlr/gwgWgLnFPHjz6oQK8Co1zRscu2Yo6LAbEoRgFwGzktHJdJP1pg3sP/YZha7Qk
- xjnQiOjFDYyk+uVM1BlNx9K5GIxw9+19yfEo1nJpauTh2/E3IssazQXIr2q2wO1yaXWR
- KAnDdIHYErvjLmQcv4IdfLFql+BCb4+6/MTOZJam6FOhmItzN6v9wj7AZrzyZaxGb1BT
- iloAw2ZYxj9OVAddTb61UqEpF7EBCHevUZhkmG50raeDbjbib4ylVkj53Mt2gXMrFutz
- VM8T8re92tFvoDDSLP/HYRSc/abzU6D2YLkkJXQc1b6vnOs+RHf5sncmEW+NYGb8EBQo
- iErw==
-X-Gm-Message-State: AB4q+uG5/7Xvpr1Q3BaAM29MS1gbmJhLRciTfGhdG2A5o3nFE8Z+p8lR
- RlWqGITtUDX2F6BEvf7AW1VlMCZVQugxbYDoMTWQNmdSsopZJKsdOfQExTKrN64W8CSLHhwZCEi
- IE3Q2t/usUi1cM4TRI26V9tRSBbyrEpKIWLJSauVbISV/bMwXF5KR7SaRzYDsOFDR1A==
-X-Gm-Gg: AZFdTZcQmDq9PLChoVOKDhFYrLD9z7oarF79updPjKWtVXWbWzgmhfBSgwxy5qe7NG5
- YRGk6zcDocnVqPqSg6G82z2Kca/Ta4O5BsEtSYJunpSqQAOpR3gO7TwkZkZmfPH/O5/M1ZPZr5r
- di9d8eBKAgXKYN/wR4PxEqAd+pTOFivFWWMDQydBo0w2/YBrw+SyrahYKyscinofRefkaIJMMw2
- oARYodmoW/17iGh4VAEpvrO/9fyhDysK8GhdedPERoS9jM4OP9RGDM4Mw+xlsUw92inpu3Ui9QI
- v6s/5NuPDijztjWoDzm8w3Zlr/eCr017+hmbrEYhAcfY6jYCHtrTO2hIHJ3OlxKUptP7V3KJ+hk
- FJUNEwfGGg2gcfpbphqmed/r2Yy4KuxY1CxXomisTXA1gH9eIVI+k/vBRlJZcA04VNTV7SN1rML
- zsEvi4HLf5XKT4PsDI2+nBaD6/XrsjRnC1xSY3yg/J+hcMIJfRhqs9s97sNvfkCIkvqQB8ExisK
- /CrTPJIyLbw79am9wVw4P4t7R8l6Ds5CvfN3vnwIWMtevE2Jh3NG0Pjnv1yEmzpMQ==
-X-Received: by 2002:a05:7300:4f26:b0:381:6297:8f99 with SMTP id
- 5a478bee46e88-38760849819mr16745901eec.2.1796720287808; 
- Tue, 08 Dec 2026 00:58:07 -0800 (PST)
-X-Received: by 2002:a05:7300:4f26:b0:381:6297:8f99 with SMTP id
- 5a478bee46e88-38760849819mr16745857eec.2.1796720286898; 
- Tue, 08 Dec 2026 00:58:06 -0800 (PST)
+ bh=YQ3a6YzWin6c75gf2k3K48xHDYOP/DcYQ/r/eC9+j/k=;
+ b=0rsULrVNLyLRMQ1Tp/MpdTCjkx0OZctNs2yMuz6NSDwsoyc6Htb2acjC+UAsPfzHFR
+ SfQTf50j1g8VSRsfQA/THatrWqYJhONa9iT2vcPMJgG49Mi3T+AbzSxRLzZBkUbgbGv0
+ 3dG6iNszN0XCgj3PLEduPPfhwry+UBcKGvYbU8m3ZQDqz5DNtA2YfLfsxcF2CuLhpXSW
+ o/MdIOTK6eSo6drGxRixZlu6w+ZKrswi+NDJ4OCzoq42uf6Kq7DHu4jASNc2Rh/PJEPw
+ JP5pMLjbAPvJEaL+P5d55qWky6WXgCCZO2IL2zJevW+MEFg2myGI9/0Hc2aWdUmbjBse
+ h/5Q==
+X-Gm-Message-State: AB4q+uHvTa6Y0iLc3tqWxMvbiGC18pBq1fCxsMkx9sVKh6lL9uCYTPrM
+ jBsp61mkwIJ5xsWC/PCkFdVrwETzlTN7iciLZty8ldIEzjfLH9ubm7wmvVTZT0y5o9mdoml4BaH
+ kx38yUHPngnI19UT1BYgNXGWMkJIBT4xBc0m/KeXMVmkGAmjEmBRVEM/VEA==
+X-Gm-Gg: AZFdTZfBjhxSTW1+S3d4MdXG5zncuefP4Ci3x4Q6+NFzo6yQq2amnpmrPF4AFUMT0sa
+ 1X9yDx3IKn+NpY33eVo0OCIeS2lO4VDPui056g5l1WmXF359N31frzxshmA+33Z5anxf8ECdjZj
+ FQcWucJ0QE+HXCDy3GZ7fctS20KVwHSgYwQ8zG9Hz/tXHi9onG7nTrofgefXWaLUr3nIQhSUBJ0
+ JUtGXHFg7trSeM+hYppIrdMM6v2hA2jyIwvw6BagNQzjDCmT/c0BqU9rVW6OjTFNQ+pVVfX1tLZ
+ YvKyQiNYWEog2bwZgV+bKuDeblU+/74+Zt6BSCF0hBrE5oKxnGlBGtOEfIw1Jnh2OpqXaC6zDSY
+ qmxTMRrmtGCTenIXEKzjTh66d9iGtzUEiRaVM+OArKouwYMgZVft38Kj23UiHBQ61ILiB0+WTbe
+ IKSituUJgYZ1sGnj2wC63aoKDWmXMWHS+OIGj+sYAogtQarxR9BBG1OxacezxXBLGraETU9PKfT
+ TCG75BsQ2kVYjFRQwSmbSolDulIl9WPjqet2byq0RmDi7V0hNHIoAxzlGkv6c3xPg==
+X-Received: by 2002:a05:693c:41db:20b0:384:cea9:a109 with SMTP id
+ 5a478bee46e88-387604622f5mr16052413eec.0.1796720294315; 
+ Tue, 08 Dec 2026 00:58:14 -0800 (PST)
+X-Received: by 2002:a05:693c:41db:20b0:384:cea9:a109 with SMTP id
+ 5a478bee46e88-387604622f5mr16052346eec.0.1796720293426; 
+ Tue, 08 Dec 2026 00:58:13 -0800 (PST)
 Received: from hu-slingapp-blr.qualcomm.com
  (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-3875218c602sm77716390eec.7.2026.12.08.00.58.04
+ 5a478bee46e88-3875218c602sm77716390eec.7.2026.12.08.00.58.11
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 00:58:06 -0800 (PST)
+ Tue, 08 Dec 2026 00:58:13 -0800 (PST)
 From: Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org,
  Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>,
- Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Weiwei Li <liwei1518@gmail.com>,
- Daniel Henrique Barboza <dbarboza@ventanamicro.com>,
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>
-Subject: [PATCH 3/7] riscv: add RPMI clock service
-Date: Tue,  8 Dec 2026 14:27:40 +0530
-Message-ID: <20261208085744.1072270-4-subrahmanya.lingappa@oss.qualcomm.com>
+ Pierrick Bouvier <pierrick.bouvier@linaro.org>
+Subject: [PATCH 5/7] docs/system/riscv: document virt RPMI support
+Date: Tue,  8 Dec 2026 14:27:42 +0530
+Message-ID: <20261208085744.1072270-6-subrahmanya.lingappa@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208085744.1072270-1-subrahmanya.lingappa@oss.qualcomm.com>
 References: <20261208085744.1072270-1-subrahmanya.lingappa@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: xO7aIdYkOlaLrGxwzylMrVv4ZJ6cTovd
-X-Authority-Analysis: v=2.4 cv=WZ+Z+EhX c=1 sm=1 tr=0 ts=6b17c6a1 cx=c_pps
+X-Authority-Analysis: v=2.4 cv=VeFir1p9 c=1 sm=1 tr=0 ts=6b17c6a7 cx=c_pps
  a=cFYjgdjTJScbgFmBucgdfQ==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=-l9hIhfpwei2CP-IdrkA:9 a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfXy+2NkOhkeLyu
- pBY8zsuSuNXbtXFT1D9wZ330wP7lL6glWIgDKOeMgBuxZa8Vb+vJkYx9Bs3HEpOYgjavJSu+gUX
- fglvlzqjnF5Pjw5tvx0f87XXkYXZWMQ=
-X-Proofpoint-GUID: xO7aIdYkOlaLrGxwzylMrVv4ZJ6cTovd
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX2+L/TPdeak4k
- pNSsqNZhRMUAwGXSwseuWxgrUtzvLcxA6QAqJ9M948n4cR6weGLoPexB9grzJ949+AkxBSVvwrn
- 2SxskKkMf9YoT3ypNjjpPJtSxr1YlCG479YM0bg4cFo9tuW9t1fU30elmk247rOeU0xS+9bO7+v
- +WIBBFLD0oAjHMYGBTj3N/LiPBKM8vijyhShhdR+eg2gow3XUKDd4WURkQSl2Tr6CkF2q50ze0U
- BqTg3ONigjmWpaFWAJTD+Awv01WF2Mca7syNdw/Y5fRnx1oSmiqGo1X0XTlulfk1gnAiVb5zsYE
- j5gXZFYSNBXw85ov9tt1Ut1SW8rlFfV1RO3puvdVj0qRYTN164ZYboUI2Arld5IIx6ahmgqFcam
- 8a9baXkYHkWpGtg3LI4pD5s5j6NEUjGfUU6kyyPvJYg3hilfMcz+0v3VV2jekHyFhHBWn0IGj3s
- d0DLdb+CnjfXFqDaEFg==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=V1jnuoLLAAAA:20
+ a=NEAV23lmAAAA:8 a=EUspDBNiAAAA:8 a=vvdodEX_BIl5Vb8b-nwA:9
+ a=scEy_gLbYbu1JhEsrz4S:22 a=bA3UWDv6hWIuX7UZL3qL:22
+X-Proofpoint-ORIG-GUID: AmdH9rR1WF1IybN7p6OYMmJztMAtIgn5
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfXytfTDG/rs/4r
+ jwCvLUOixgRzrl27/+uSmgdhkio+IQVPjARS+wvRqg9VY6/imD819BsMb8z47KqRDCw01+H/37d
+ BqmC3eEq9NqkV44B+7opNeYoD+GNw91eJtze74dCUr/z/3okrBTFFNrjRTMT6++5uJLNRlzoZwU
+ syVlKNw8F1tyQMoJQaLdelDgZLq1L+yRbfszrK5D3hHbuHrRSlK/veHJqg1YXCrSS3DfWj0CDPv
+ fzbejMFKkWePFcGXPvwIekdgwJ1DRCEU4zBJDIGx+zkdmg8rp4PEJgp9bV1/UXedgECc1XHUH6w
+ 4o4Wx8sOE3WS+9Awfx7O0zx+eIDz8y0mDEcoTum9PjI3L4fX+T5dor1OgHR0JH0GC/4otge2XM6
+ uFzUD7T5id79Nu1IfZB5Fm3JObI43lgaIvrD0xcJmU5v0R/9cWiAdrbDqBLgMt+l3DHg6Ndfjdr
+ DYvw7VQcdCL/QDAxedw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX0eoMaEj28KQM
+ RyCJ5bj/nNfNBdYwg1elFKxaHqdlzI0Ns2J3yjwBJoXfslja3EBGfHYjxQY4Sz3YwOglZPa4/yO
+ gg35onwNjhuHJBY9bkQnGt7ageNmz08=
+X-Proofpoint-GUID: AmdH9rR1WF1IybN7p6OYMmJztMAtIgn5
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 spamscore=0 priorityscore=1501 bulkscore=0
- lowpriorityscore=0 clxscore=1015 adultscore=0 malwarescore=0 suspectscore=0
+ spamscore=0 bulkscore=0 impostorscore=0 suspectscore=0 malwarescore=0
+ clxscore=1015 adultscore=0 lowpriorityscore=0 priorityscore=1501 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080030
 Received-SPF: pass client-ip=205.220.180.131;
@@ -141,7 +138,7 @@ X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -153,643 +150,118 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNWANTED_LANGUAGE_BODY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the RPMI Clock service group for RISC-V virt.
+Document the RISC-V virt RPMI machine option, supported service groups,
+FDT policy, TCG-only policy, and guest smoke flow.
 
-The service exposes a synthetic clock topology with fixed parent/rate
-data and keeps per-clock state in the RPMI device. Set-state and
-set-rate requests update that virtual state so firmware can discover and
-exercise RPMI clock services without tying the model to host clock
-hardware.
+The updated text describes QEMU-visible RPMI behavior without using
+firmware-internal SBI MPXY terminology or a distribution-specific rootfs
+example.
 
 Signed-off-by: Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>
 ---
- hw/misc/meson.build            |   1 +
- hw/misc/riscv_rpmi.c           |   4 +
- hw/misc/riscv_rpmi_clock.c     | 372 +++++++++++++++++++++++++++++++++
- hw/misc/riscv_rpmi_internal.h  |   4 +
- hw/riscv/rpmi-fdt-stub.c       |   7 +
- hw/riscv/rpmi-fdt.c            |  18 +-
- hw/riscv/server_platform_ref.c |   8 +
- hw/riscv/virt.c                |  13 +-
- include/hw/misc/riscv_rpmi.h   |   9 +
- include/hw/riscv/rpmi-fdt.h    |   4 +
- 10 files changed, 437 insertions(+), 3 deletions(-)
- create mode 100644 hw/misc/riscv_rpmi_clock.c
+ docs/system/riscv/virt.rst | 43 +++++++++++++++++++++++++++-----------
+ 1 file changed, 31 insertions(+), 12 deletions(-)
 
-diff --git a/hw/misc/meson.build b/hw/misc/meson.build
-index 351b011b51..4df10e1d39 100644
---- a/hw/misc/meson.build
-+++ b/hw/misc/meson.build
-@@ -189,6 +189,7 @@ system_ss.add(when: 'CONFIG_RISCV_RPMI', if_true: [files(
-   'riscv_rpmi_hsm.c',
-   'riscv_rpmi_cppc.c',
-   'riscv_rpmi_sysmsi.c',
-+  'riscv_rpmi_clock.c',
- ), librpmi], if_false: files('riscv_rpmi-stub.c'))
- specific_ss.add(when: 'CONFIG_RISCV_RPMI',
-                 if_true: [files('riscv_rpmi_syssusp.c'), librpmi])
-diff --git a/hw/misc/riscv_rpmi.c b/hw/misc/riscv_rpmi.c
-index 3d11360ac8..fd44beaf25 100644
---- a/hw/misc/riscv_rpmi.c
-+++ b/hw/misc/riscv_rpmi.c
-@@ -237,6 +237,10 @@ static const RiscvRpmiServiceOps riscv_rpmi_service_ops[] = {
-         .service_group = RPMI_SRVGRP_SYSTEM_MSI,
-         .add = riscv_rpmi_sysmsi_add,
-         .remove = riscv_rpmi_sysmsi_remove,
-+    }, {
-+        .service_group = RPMI_SRVGRP_CLOCK,
-+        .add = riscv_rpmi_clock_add,
-+        .remove = riscv_rpmi_clock_remove,
-     },
- };
+diff --git a/docs/system/riscv/virt.rst b/docs/system/riscv/virt.rst
+index 5b48ca0ccb..39d78286af 100644
+--- a/docs/system/riscv/virt.rst
++++ b/docs/system/riscv/virt.rst
+@@ -21,6 +21,7 @@ The ``virt`` machine supports the following devices:
+ * 1 SiFive Test device
+ * 8 virtio-mmio transport devices
+ * 1 generic PCIe host bridge
++* Optional RISC-V RPMI shared-memory transport
+ * The fw_cfg device that allows a guest to obtain data from QEMU
  
-diff --git a/hw/misc/riscv_rpmi_clock.c b/hw/misc/riscv_rpmi_clock.c
-new file mode 100644
-index 0000000000..338373396f
---- /dev/null
-+++ b/hw/misc/riscv_rpmi_clock.c
-@@ -0,0 +1,372 @@
-+/*
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ *
-+ * RISC-V RPMI Clock service.
-+ *
-+ * Copyright (c) 2026 Qualcomm Technologies, Inc.
-+ * Author:
-+ *  Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>
-+ */
-+
-+#include "qemu/osdep.h"
-+#include "riscv_rpmi_internal.h"
-+
-+static const uint64_t riscv_rpmi_clock_rate_linear[] = {
-+    0x1111111122222222ULL, 0xbbbbbbbbccccccccULL, 0x2222222222222222ULL,
-+};
-+
-+static const uint64_t riscv_rpmi_clock_rate_discrete[] = {
-+    0x1111111122222222ULL, 0x2222222233333333ULL,
-+    0x3333333344444444ULL, 0x4444444455555555ULL,
-+    0x5555555566666666ULL, 0x6666666677777777ULL,
-+};
-+
-+static const struct rpmi_clock_data riscv_rpmi_clock_data[] = {
-+    {
-+        .name = "clock0",
-+        .parent_id = -1U,
-+        .transition_latency_ms = 100,
-+        .rate_count = ARRAY_SIZE(riscv_rpmi_clock_rate_linear),
-+        .clock_type = RPMI_CLK_TYPE_LINEAR,
-+        .clock_rate_array = riscv_rpmi_clock_rate_linear,
-+    }, {
-+        .name = "clock1",
-+        .parent_id = 0,
-+        .transition_latency_ms = 100,
-+        .rate_count = ARRAY_SIZE(riscv_rpmi_clock_rate_linear),
-+        .clock_type = RPMI_CLK_TYPE_LINEAR,
-+        .clock_rate_array = riscv_rpmi_clock_rate_linear,
-+    }, {
-+        .name = "clock2",
-+        .parent_id = 0,
-+        .transition_latency_ms = 50,
-+        .rate_count = ARRAY_SIZE(riscv_rpmi_clock_rate_discrete),
-+        .clock_type = RPMI_CLK_TYPE_DISCRETE,
-+        .clock_rate_array = riscv_rpmi_clock_rate_discrete,
-+    }, {
-+        .name = "clock3",
-+        .parent_id = 1,
-+        .transition_latency_ms = 50,
-+        .rate_count = ARRAY_SIZE(riscv_rpmi_clock_rate_discrete),
-+        .clock_type = RPMI_CLK_TYPE_DISCRETE,
-+        .clock_rate_array = riscv_rpmi_clock_rate_discrete,
-+    }, {
-+        .name = "clock4",
-+        .parent_id = 1,
-+        .transition_latency_ms = 100,
-+        .rate_count = ARRAY_SIZE(riscv_rpmi_clock_rate_linear),
-+        .clock_type = RPMI_CLK_TYPE_LINEAR,
-+        .clock_rate_array = riscv_rpmi_clock_rate_linear,
-+    }, {
-+        .name = "clock5",
-+        .parent_id = 4,
-+        .transition_latency_ms = 50,
-+        .rate_count = ARRAY_SIZE(riscv_rpmi_clock_rate_discrete),
-+        .clock_type = RPMI_CLK_TYPE_DISCRETE,
-+        .clock_rate_array = riscv_rpmi_clock_rate_discrete,
-+    },
-+};
-+
-+static const RiscvRpmiClockState riscv_rpmi_clock_reset_state[] = {
-+    [0] = { RPMI_CLK_STATE_ENABLED, 0x1111111122222222ULL },
-+    [1] = { RPMI_CLK_STATE_ENABLED, 0xbbbbbbbbccccccccULL },
-+    [2] = { RPMI_CLK_STATE_ENABLED, 0x2222222233333333ULL },
-+    [3] = { RPMI_CLK_STATE_ENABLED, 0x3333333344444444ULL },
-+    [4] = { RPMI_CLK_STATE_ENABLED, 0x1111111122222222ULL },
-+    [5] = { RPMI_CLK_STATE_ENABLED, 0x5555555566666666ULL },
-+};
-+
-+static enum rpmi_error riscv_rpmi_clock_pick_discrete_rate(
-+    const struct rpmi_clock_data *data, enum rpmi_clock_rate_match match,
-+    uint64_t rate, uint64_t *new_rate)
-+{
-+    const uint64_t *rates = data->clock_rate_array;
-+    uint64_t candidate = 0;
-+    bool found = false;
-+
-+    for (uint32_t i = 0; i < data->rate_count; i++) {
-+        if (match == RPMI_CLK_RATE_MATCH_ROUND_DOWN && rates[i] <= rate) {
-+            candidate = rates[i];
-+            found = true;
-+        } else if (match == RPMI_CLK_RATE_MATCH_ROUND_UP &&
-+                   rates[i] >= rate) {
-+            candidate = rates[i];
-+            found = true;
-+            break;
-+        } else if (match == RPMI_CLK_RATE_MATCH_PLATFORM) {
-+            if (!found ||
-+                (rates[i] > rate ? rates[i] - rate : rate - rates[i]) <
-+                (candidate > rate ? candidate - rate : rate - candidate)) {
-+                candidate = rates[i];
-+                found = true;
-+            }
-+        }
-+    }
-+
-+    if (!found) {
-+        return RPMI_ERR_INVALID_PARAM;
-+    }
-+
-+    *new_rate = candidate;
-+    return RPMI_SUCCESS;
-+}
-+
-+static enum rpmi_error riscv_rpmi_clock_pick_linear_rate(
-+    const struct rpmi_clock_data *data, enum rpmi_clock_rate_match match,
-+    uint64_t rate, uint64_t *new_rate)
-+{
-+    const uint64_t min = data->clock_rate_array[0];
-+    const uint64_t max = data->clock_rate_array[1];
-+    const uint64_t step = data->clock_rate_array[2];
-+    uint64_t lower;
-+    uint64_t upper;
-+
-+    if (!step || min > max || (max - min) % step) {
-+        return RPMI_ERR_INVALID_PARAM;
-+    }
-+
-+    if (rate < min) {
-+        if (match == RPMI_CLK_RATE_MATCH_ROUND_DOWN) {
-+            return RPMI_ERR_INVALID_PARAM;
-+        }
-+        *new_rate = min;
-+        return RPMI_SUCCESS;
-+    }
-+    if (rate > max) {
-+        if (match == RPMI_CLK_RATE_MATCH_ROUND_UP) {
-+            return RPMI_ERR_INVALID_PARAM;
-+        }
-+        *new_rate = max;
-+        return RPMI_SUCCESS;
-+    }
-+
-+    lower = min + ((rate - min) / step) * step;
-+    if (lower == rate || match == RPMI_CLK_RATE_MATCH_ROUND_DOWN) {
-+        *new_rate = lower;
-+        return RPMI_SUCCESS;
-+    }
-+
-+    upper = lower + step;
-+    if (match == RPMI_CLK_RATE_MATCH_ROUND_UP) {
-+        *new_rate = upper;
-+    } else if (rate - lower <= upper - rate) {
-+        *new_rate = lower;
-+    } else {
-+        *new_rate = upper;
-+    }
-+    return RPMI_SUCCESS;
-+}
-+
-+static enum rpmi_error riscv_rpmi_clock_pick_rate(
-+    uint32_t clock_id, enum rpmi_clock_rate_match match, uint64_t rate,
-+    uint64_t *new_rate)
-+{
-+    const struct rpmi_clock_data *data = &riscv_rpmi_clock_data[clock_id];
-+
-+    if (match >= RPMI_CLK_RATE_MATCH_MAX) {
-+        return RPMI_ERR_INVALID_PARAM;
-+    }
-+
-+    if (data->clock_type == RPMI_CLK_TYPE_DISCRETE) {
-+        return riscv_rpmi_clock_pick_discrete_rate(data, match, rate,
-+                                                   new_rate);
-+    }
-+    if (data->clock_type == RPMI_CLK_TYPE_LINEAR && data->rate_count == 3) {
-+        return riscv_rpmi_clock_pick_linear_rate(data, match, rate,
-+                                                 new_rate);
-+    }
-+
-+    return RPMI_ERR_INVALID_PARAM;
-+}
-+
-+static enum rpmi_error riscv_rpmi_clock_set_state(
-+    void *priv, uint32_t clock_id, enum rpmi_clock_state state)
-+{
-+    RiscvRpmiState *s = priv;
-+
-+    if (clock_id >= RISCV_RPMI_CLOCK_COUNT || !s->clock_state ||
-+        state >= RPMI_CLK_STATE_MAX) {
-+        return RPMI_ERR_INVALID_PARAM;
-+    }
-+
-+    s->clock_state[clock_id].state = state;
-+    return RPMI_SUCCESS;
-+}
-+
-+static enum rpmi_error riscv_rpmi_clock_get_state_rate(
-+    void *priv, uint32_t clock_id, enum rpmi_clock_state *state,
-+    uint64_t *rate)
-+{
-+    RiscvRpmiState *s = priv;
-+
-+    if (clock_id >= RISCV_RPMI_CLOCK_COUNT || !s->clock_state ||
-+        (!state && !rate)) {
-+        return RPMI_ERR_INVALID_PARAM;
-+    }
-+
-+    if (state) {
-+        *state = s->clock_state[clock_id].state;
-+    }
-+    if (rate) {
-+        *rate = s->clock_state[clock_id].rate;
-+    }
-+
-+    return RPMI_SUCCESS;
-+}
-+
-+static rpmi_bool_t riscv_rpmi_clock_rate_change_match(void *priv,
-+                                                      uint32_t clock_id,
-+                                                      uint64_t rate)
-+{
-+    RiscvRpmiState *s = priv;
-+    uint64_t current_rate;
-+
-+    if (clock_id >= RISCV_RPMI_CLOCK_COUNT || !s->clock_state) {
-+        return false;
-+    }
-+
-+    current_rate = s->clock_state[clock_id].rate;
-+    if (rate > current_rate && rate - current_rate > 0x100) {
-+        return true;
-+    }
-+    if (rate < current_rate && current_rate - rate > 0x100) {
-+        return true;
-+    }
-+
-+    return false;
-+}
-+
-+static enum rpmi_error riscv_rpmi_clock_set_rate(
-+    void *priv, uint32_t clock_id, enum rpmi_clock_rate_match match,
-+    uint64_t rate, uint64_t *new_rate)
-+{
-+    RiscvRpmiState *s = priv;
-+    enum rpmi_error ret;
-+
-+    if (clock_id >= RISCV_RPMI_CLOCK_COUNT || !s->clock_state ||
-+        !new_rate) {
-+        return RPMI_ERR_INVALID_PARAM;
-+    }
-+
-+    if (!riscv_rpmi_clock_rate_change_match(priv, clock_id, rate)) {
-+        return RPMI_ERR_ALREADY;
-+    }
-+
-+    ret = riscv_rpmi_clock_pick_rate(clock_id, match, rate, new_rate);
-+    if (ret) {
-+        return ret;
-+    }
-+
-+    s->clock_state[clock_id].rate = *new_rate;
-+    return RPMI_SUCCESS;
-+}
-+
-+static enum rpmi_error riscv_rpmi_clock_set_rate_recalc(
-+    void *priv, uint32_t clock_id, uint64_t parent_rate, uint64_t *new_rate)
-+{
-+    RiscvRpmiState *s = priv;
-+    uint32_t parent_id;
-+    uint64_t old_parent_rate;
-+    uint64_t low;
-+    uint64_t high;
-+    uint64_t rate;
-+    enum rpmi_error ret;
-+
-+    if (clock_id >= RISCV_RPMI_CLOCK_COUNT || !s->clock_state ||
-+        !parent_rate || !new_rate) {
-+        return RPMI_ERR_INVALID_PARAM;
-+    }
-+
-+    parent_id = riscv_rpmi_clock_data[clock_id].parent_id;
-+    old_parent_rate = s->clock_state[clock_id].parent_rate;
-+    if (parent_id >= RISCV_RPMI_CLOCK_COUNT || !old_parent_rate) {
-+        return RPMI_ERR_INVALID_PARAM;
-+    }
-+
-+    mulu64(&low, &high, s->clock_state[clock_id].rate, parent_rate);
-+    divu128(&low, &high, old_parent_rate);
-+    rate = high ? (parent_rate > old_parent_rate ? UINT64_MAX : 0) : low;
-+
-+    ret = riscv_rpmi_clock_pick_rate(clock_id,
-+                                     RPMI_CLK_RATE_MATCH_PLATFORM,
-+                                     rate, new_rate);
-+    if (ret) {
-+        return ret;
-+    }
-+
-+    s->clock_state[clock_id].rate = *new_rate;
-+    s->clock_state[clock_id].parent_rate = parent_rate;
-+    return RPMI_SUCCESS;
-+}
-+
-+static const struct rpmi_clock_platform_ops riscv_rpmi_clock_ops = {
-+    .set_state = riscv_rpmi_clock_set_state,
-+    .get_state_and_rate = riscv_rpmi_clock_get_state_rate,
-+    .rate_change_match = riscv_rpmi_clock_rate_change_match,
-+    .set_rate = riscv_rpmi_clock_set_rate,
-+    .set_rate_recalc = riscv_rpmi_clock_set_rate_recalc,
-+};
-+
-+static bool riscv_rpmi_clock_create(RiscvRpmiState *s,
-+                                    struct rpmi_service_group **group,
-+                                    Error **errp)
-+{
-+    s->clock_state = g_memdup2(riscv_rpmi_clock_reset_state,
-+                               sizeof(riscv_rpmi_clock_reset_state));
-+    for (uint32_t i = 0; i < RISCV_RPMI_CLOCK_COUNT; i++) {
-+        uint32_t parent_id = riscv_rpmi_clock_data[i].parent_id;
-+
-+        if (parent_id < RISCV_RPMI_CLOCK_COUNT) {
-+            s->clock_state[i].parent_rate = s->clock_state[parent_id].rate;
-+        }
-+    }
-+    *group = rpmi_service_group_clock_create(
-+        ARRAY_SIZE(riscv_rpmi_clock_data), riscv_rpmi_clock_data,
-+        &riscv_rpmi_clock_ops, s);
-+    if (!*group) {
-+        g_clear_pointer(&s->clock_state, g_free);
-+        error_setg(errp, "failed to create RPMI clock service group");
-+        return false;
-+    }
-+
-+    return true;
-+}
-+
-+static void riscv_rpmi_clock_destroy(RiscvRpmiState *s)
-+{
-+    if (s->clock_group) {
-+        rpmi_service_group_clock_destroy(s->clock_group);
-+        s->clock_group = NULL;
-+    }
-+
-+    g_clear_pointer(&s->clock_state, g_free);
-+}
-+
-+bool riscv_rpmi_clock_add(RiscvRpmiState *s, Error **errp)
-+{
-+    struct rpmi_service_group *group;
-+
-+    if (s->clock_group) {
-+        error_setg(errp, "duplicate RPMI clock service descriptor");
-+        return false;
-+    }
-+
-+    if (!riscv_rpmi_clock_create(s, &group, errp)) {
-+        return false;
-+    }
-+
-+    if (!riscv_rpmi_context_add_group(s, group, "clock", errp)) {
-+        s->clock_group = group;
-+        riscv_rpmi_clock_destroy(s);
-+        return false;
-+    }
-+
-+    s->clock_group = group;
-+    return true;
-+}
-+
-+void riscv_rpmi_clock_remove(RiscvRpmiState *s)
-+{
-+    riscv_rpmi_context_remove_group(s, s->clock_group);
-+    riscv_rpmi_clock_destroy(s);
-+}
-diff --git a/hw/misc/riscv_rpmi_internal.h b/hw/misc/riscv_rpmi_internal.h
-index 4ead6f001c..0148900b39 100644
---- a/hw/misc/riscv_rpmi_internal.h
-+++ b/hw/misc/riscv_rpmi_internal.h
-@@ -17,6 +17,7 @@
+ The hypervisor extension has been enabled for the default CPU, so virtual
+@@ -154,13 +155,13 @@ The following machine-specific options are supported:
+   Enables the RISC-V RPMI shared-memory transport. This option defaults to
+   "off", is TCG-only, and is available only when QEMU is built with librpmi
+   support. This support targets the RISC-V Platform Management Interface
+-  (RPMI) Specification v1.0 Ratified (`RPMI v1.0 specification`_). The initial
+-  ``virt`` implementation exposes RPMI system reset, system suspend, and HSM
+-  service groups. System reset can request shutdown or cold reboot through
+-  RPMI. HSM uses the ``virt`` hart IDs and supports hart discovery, status,
+-  start, stop, and suspend commands. System suspend uses QEMU's suspend and
+-  wakeup path. Migration is currently blocked while RPMI transport and service
+-  VMState support is being designed.
++  (RPMI) Specification v1.0 Ratified (`RPMI v1.0 specification`_). The
++  ``virt`` implementation exposes RPMI system reset, system suspend, HSM,
++  CPPC, and clock service groups. System reset can request shutdown or cold
++  reboot through RPMI. HSM uses the ``virt`` hart IDs and supports hart
++  discovery, status, start, stop, and suspend commands across all configured
++  sockets through one SoC-wide RPMI transport. System suspend uses QEMU's
++  suspend and wakeup path.
  
- #define RPMI_PLAT_INFO "QEMU RISC-V RPMI"
- #define RPMI_CPPC_FREQ_MHZ_TO_HZ 1000000ULL
-+#define RISCV_RPMI_CLOCK_COUNT 6
+   The build dependency is provided by `librpmi`_. QEMU requires librpmi 1.0.0
+   or newer. If the host distribution does not provide a librpmi development
+@@ -181,6 +182,19 @@ The following machine-specific options are supported:
+   ``make rpm-pkg``. After installing librpmi, configure QEMU with
+   ``--enable-librpmi`` or ``-Dlibrpmi=enabled``.
  
- extern const struct rpmi_shmem_platform_ops rpmi_shmem_qemu_ops;
- bool riscv_rpmi_service_enabled(RiscvRpmiState *s,
-@@ -56,4 +57,7 @@ void riscv_rpmi_sysmsi_configure(RiscvRpmiState *s,
- bool riscv_rpmi_sysmsi_add(RiscvRpmiState *s, Error **errp);
- void riscv_rpmi_sysmsi_remove(RiscvRpmiState *s);
- 
-+bool riscv_rpmi_clock_add(RiscvRpmiState *s, Error **errp);
-+void riscv_rpmi_clock_remove(RiscvRpmiState *s);
++  CPPC exposes fixed virtual performance capability values and a fast-channel
++  shared-memory region for guest-visible feedback counters. These values are
++  synthetic and do not model host CPU frequency scaling. When
++  ``aia=aplic-imsic`` is selected, ``virt`` also exposes the RPMI System MSI
++  service. System MSI targets are accepted only inside the S-mode IMSIC MMIO
++  window. QEMU ``system_powerdown``, ``system_reset``, and system suspend
++  inject the shutdown, reboot, and suspend System MSIs respectively when
++  enabled by the guest. The clock service exposes a synthetic RPMI clock table
++  for firmware compatibility. Migration is currently blocked while RPMI
++  transport and service VMState support is being designed. RPMI logging is
++  exposed when QEMU is built with a librpmi version that provides the logging
++  service group API.
 +
- #endif
-diff --git a/hw/riscv/rpmi-fdt-stub.c b/hw/riscv/rpmi-fdt-stub.c
-index 1a32011677..cc4c47fa64 100644
---- a/hw/riscv/rpmi-fdt-stub.c
-+++ b/hw/riscv/rpmi-fdt-stub.c
-@@ -41,3 +41,10 @@ void riscv_rpmi_fdt_add_sbi_mpxy_sysmsi(void *fdt G_GNUC_UNUSED,
- {
-     g_assert_not_reached();
- }
-+
-+void riscv_rpmi_fdt_add_sbi_mpxy_clock(void *fdt G_GNUC_UNUSED,
-+                                       uint32_t mpxy_mbox_phandle
-+                                       G_GNUC_UNUSED)
-+{
-+    g_assert_not_reached();
-+}
-diff --git a/hw/riscv/rpmi-fdt.c b/hw/riscv/rpmi-fdt.c
-index 1ec2147929..9ec04238d0 100644
---- a/hw/riscv/rpmi-fdt.c
-+++ b/hw/riscv/rpmi-fdt.c
-@@ -42,8 +42,10 @@ void riscv_rpmi_fdt_add_mbox(void *fdt,
-     qemu_fdt_add_subnode(fdt, name);
-     qemu_fdt_setprop_string(fdt, name, "compatible", "riscv,rpmi-shmem-mbox");
-     qemu_fdt_setprop_cell(fdt, name, "riscv,slot-size", RPMI_QUEUE_SLOT_SIZE);
--    qemu_fdt_setprop_cell(fdt, name, "riscv,p2a-doorbell-sysmsi-index",
--                          RPMI_SYS_MSI_P2A_DB_INDEX);
-+    if (cfg->has_p2a_doorbell_sysmsi) {
-+        qemu_fdt_setprop_cell(fdt, name, "riscv,p2a-doorbell-sysmsi-index",
-+                              RPMI_SYS_MSI_P2A_DB_INDEX);
-+    }
-     qemu_fdt_setprop_cell(fdt, name, "#mbox-cells", 1);
+ .. _RPMI v1.0 specification: https://github.com/riscv-non-isa/riscv-rpmi/releases/download/v1.0/riscv-rpmi.pdf
+ .. _librpmi: https://github.com/riscv-software-src/librpmi
  
-     if (cfg->p2a_req_size) {
-@@ -159,3 +161,15 @@ void riscv_rpmi_fdt_add_sbi_mpxy_sysmsi(void *fdt, uint32_t *phandle,
-                            sysmsi_phandle, RPMI_SYS_MSI_SUSPEND_INDEX);
-     g_free(name);
- }
-+
-+void riscv_rpmi_fdt_add_sbi_mpxy_clock(void *fdt,
-+                                       uint32_t mpxy_mbox_phandle)
-+{
-+    g_autofree char *name = g_strdup("/rpmi-clk");
-+
-+    qemu_fdt_add_subnode(fdt, name);
-+    qemu_fdt_setprop_string(fdt, name, "compatible", "riscv,rpmi-clock");
-+    qemu_fdt_setprop_cell(fdt, name, "#clock-cells", 1);
-+    qemu_fdt_setprop_cells(fdt, name, "mboxes", mpxy_mbox_phandle,
-+                           RISCV_RPMI_SBI_MPXY_CLOCK_CHANNEL, 0x0);
-+}
-diff --git a/hw/riscv/server_platform_ref.c b/hw/riscv/server_platform_ref.c
-index 50c0e9ccec..88b1fbb390 100644
---- a/hw/riscv/server_platform_ref.c
-+++ b/hw/riscv/server_platform_ref.c
-@@ -331,6 +331,13 @@ static const RiscvRpmiServiceConfig rvserver_ref_rpmi_services[] = {
-         .compatible = "riscv,rpmi-cppc",
-         .service_group = RPMI_SRVGRP_CPPC,
-     },
-+    {
-+        .node_name = "clock",
-+        .compatible = "riscv,rpmi-mpxy-clock",
-+        .service_group = RPMI_SRVGRP_CLOCK,
-+        .has_mpxy_channel = true,
-+        .mpxy_channel = RISCV_RPMI_SBI_MPXY_CLOCK_CHANNEL,
-+    },
-     {
-         .node_name = "sysmsi",
-         .compatible = "riscv,rpmi-mpxy-system-msi",
-@@ -402,6 +409,7 @@ static void create_fdt_rpmi(RISCVServerRefMachineState *s, uint32_t *phandle,
-                                      msi_phandle, &mpxy_mbox_handle);
-     riscv_rpmi_fdt_add_sbi_mpxy_sysmsi(MACHINE(s)->fdt, phandle,
-                                        msi_phandle, mpxy_mbox_handle);
-+    riscv_rpmi_fdt_add_sbi_mpxy_clock(MACHINE(s)->fdt, mpxy_mbox_handle);
+@@ -203,21 +217,24 @@ RPMI firmware and guest smoke
+ -----------------------------
  
-     for (uint32_t i = 0; i < ARRAY_SIZE(rvserver_ref_rpmi_services); i++) {
-         riscv_rpmi_fdt_add_service_node(MACHINE(s)->fdt,
-diff --git a/hw/riscv/virt.c b/hw/riscv/virt.c
-index 9762b70db7..be48092c51 100644
---- a/hw/riscv/virt.c
-+++ b/hw/riscv/virt.c
-@@ -514,6 +514,13 @@ static const RiscvRpmiServiceConfig virt_rpmi_services[] = {
-         .compatible = "riscv,rpmi-cppc",
-         .service_group = RPMI_SRVGRP_CPPC,
-     },
-+    {
-+        .node_name = "clock",
-+        .compatible = "riscv,rpmi-mpxy-clock",
-+        .service_group = RPMI_SRVGRP_CLOCK,
-+        .has_mpxy_channel = true,
-+        .mpxy_channel = RISCV_RPMI_SBI_MPXY_CLOCK_CHANNEL,
-+    },
-     {
-         .node_name = "sysmsi",
-         .compatible = "riscv,rpmi-mpxy-system-msi",
-@@ -526,7 +533,7 @@ static const RiscvRpmiServiceConfig virt_rpmi_services[] = {
- static uint32_t virt_rpmi_service_count(RISCVVirtState *s)
- {
-     return s->aia_type == VIRT_AIA_TYPE_APLIC_IMSIC ?
--           ARRAY_SIZE(virt_rpmi_services) : ARRAY_SIZE(virt_rpmi_services) - 1;
-+           ARRAY_SIZE(virt_rpmi_services) : ARRAY_SIZE(virt_rpmi_services) - 2;
- }
+ A firmware-level RPMI smoke test can be run with OpenSBI, a Linux kernel, and a
+-RISC-V disk image:
++RISC-V disk image. The example below enables the full ``virt`` RPMI topology,
++including System MSI through AIA IMSIC:
  
- static void virt_rpmi_system_reset(void)
-@@ -583,6 +590,8 @@ static void create_fdt_rpmi(RISCVVirtState *s, uint32_t *phandle,
-         .a2p_req_size = VIRT_RPMI_A2P_REQ_SIZE,
-         .p2a_req_size = VIRT_RPMI_P2A_REQ_SIZE,
-         .doorbell_size = s->memmap[VIRT_RPMI_DOORBELL].size,
-+        .has_p2a_doorbell_sysmsi =
-+            s->aia_type == VIRT_AIA_TYPE_APLIC_IMSIC,
-     };
+ .. code-block:: bash
  
-     riscv_rpmi_fdt_add_mbox(MACHINE(s)->fdt, &cfg, phandle,
-@@ -593,6 +602,8 @@ static void create_fdt_rpmi(RISCVVirtState *s, uint32_t *phandle,
-                                          msi_phandle, &mpxy_mbox_handle);
-         riscv_rpmi_fdt_add_sbi_mpxy_sysmsi(MACHINE(s)->fdt, phandle,
-                                            msi_phandle, mpxy_mbox_handle);
-+        riscv_rpmi_fdt_add_sbi_mpxy_clock(MACHINE(s)->fdt,
-+                                          mpxy_mbox_handle);
-     }
+   $ qemu-system-riscv64 \
+-      -machine virt,rpmi=on \
++      -machine virt,rpmi=on,aia=aplic-imsic \
+       -cpu rv64 -smp 4 -m 4G -nographic \
+       -bios /path/to/fw_jump.bin \
+       -kernel /path/to/Image \
+       -append "root=/dev/vda rw console=ttyS0 earlycon=sbi" \
+       -drive file=/path/to/rootfs.img,format=raw,if=virtio,snapshot=on
  
-     for (i = 0; i < virt_rpmi_service_count(s); i++) {
-diff --git a/include/hw/misc/riscv_rpmi.h b/include/hw/misc/riscv_rpmi.h
-index cf81133f62..c45f5833e3 100644
---- a/include/hw/misc/riscv_rpmi.h
-+++ b/include/hw/misc/riscv_rpmi.h
-@@ -26,6 +26,7 @@ enum rpmi_servicegroup_id {
-     RPMI_SRVGRP_SYSTEM_SUSPEND = 0x0004,
-     RPMI_SRVGRP_HSM = 0x0005,
-     RPMI_SRVGRP_CPPC = 0x0006,
-+    RPMI_SRVGRP_CLOCK = 0x0008,
- };
- #endif
+-The OpenSBI banner should report RPMI-backed HSM and system suspend support.
+-After the guest reaches a shell, normal guest reboot/poweroff commands exercise
+-the RPMI system reset path.
++The OpenSBI banner should report RPMI-backed HSM, system suspend, and CPPC
++support. After the guest reaches a shell, use guest-side RPMI/SBI probes to
++validate service groups, for example checking ``dmesg`` for RPMI/SBI messages,
++reading CPPC sysfs entries when the guest kernel exposes them, and issuing
++normal guest reboot/poweroff commands to exercise RPMI system reset paths.
  
-@@ -65,6 +66,12 @@ typedef struct RiscvRpmiCppcProfile {
-     uint32_t nominal_freq;
-     uint32_t transition_latency;
- } RiscvRpmiCppcProfile;
-+
-+typedef struct RiscvRpmiClockState {
-+    uint32_t state;
-+    uint64_t rate;
-+    uint64_t parent_rate;
-+} RiscvRpmiClockState;
- typedef struct RiscvRpmiMachineOps {
-     void (*system_reset)(void);
-     void (*system_shutdown)(void);
-@@ -133,6 +140,8 @@ struct RiscvRpmiState {
-     int64_t cppc_counter_base_ns;
-     struct rpmi_service_group *cppc_group;
-     struct rpmi_service_group *sysmsi_group;
-+    RiscvRpmiClockState *clock_state;
-+    struct rpmi_service_group *clock_group;
-     Notifier powerdown_notifier;
-     Notifier suspend_notifier;
-     bool powerdown_notifier_registered;
-diff --git a/include/hw/riscv/rpmi-fdt.h b/include/hw/riscv/rpmi-fdt.h
-index ba07fb77be..20ab976e03 100644
---- a/include/hw/riscv/rpmi-fdt.h
-+++ b/include/hw/riscv/rpmi-fdt.h
-@@ -16,6 +16,7 @@
- typedef struct RiscvRpmiServiceConfig RiscvRpmiServiceConfig;
+ The functional RPMI test requires an OpenSBI ``fw_jump.bin`` built with the
+ RPMI mailbox, HSM, reset and suspend drivers. For example, the following
+@@ -247,6 +264,8 @@ for the RPMI transport or service groups. The ``virt`` machine uses the
+ ``riscv,rpmi-shmem-mbox`` shared-memory mailbox node plus sibling service nodes
+ with ``riscv,rpmi-*`` compatible strings. Each service node references the
+ mailbox with an ``mboxes`` property containing the RPMI service-group ID.
++Services that require an RPMI channel identifier record that identifier in the
++corresponding service node.
  
- #define RISCV_RPMI_SBI_MPXY_SYSMSI_CHANNEL 0x1000
-+#define RISCV_RPMI_SBI_MPXY_CLOCK_CHANNEL  0x1001
- 
- typedef struct RiscvRpmiFdtMboxConfig {
-     hwaddr shmem_base;
-@@ -23,6 +24,7 @@ typedef struct RiscvRpmiFdtMboxConfig {
-     uint32_t a2p_req_size;
-     uint32_t p2a_req_size;
-     uint32_t doorbell_size;
-+    bool has_p2a_doorbell_sysmsi;
- } RiscvRpmiFdtMboxConfig;
- 
- void riscv_rpmi_fdt_add_mbox(void *fdt,
-@@ -39,5 +41,7 @@ void riscv_rpmi_fdt_add_sbi_mpxy_mbox(void *fdt, uint32_t *phandle,
- void riscv_rpmi_fdt_add_sbi_mpxy_sysmsi(void *fdt, uint32_t *phandle,
-                                         uint32_t msi_phandle,
-                                         uint32_t mpxy_mbox_phandle);
-+void riscv_rpmi_fdt_add_sbi_mpxy_clock(void *fdt,
-+                                       uint32_t mpxy_mbox_phandle);
- 
- #endif
+ Running Linux kernel
+ --------------------
 -- 
 2.43.0
 
