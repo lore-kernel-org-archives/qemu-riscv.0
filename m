@@ -1,93 +1,93 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2089606A31D
-	for <qemu-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 08:59:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD43606A32D
+	for <qemu-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 08:59:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hyAH969L;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T17Ud1Tw
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=K7hl8op9;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SHfd/Mq8
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xar22-0000n3-I8; Tue, 08 Dec 2026 03:58:42 -0500
+	id 1xar1o-0000eO-S3; Tue, 08 Dec 2026 03:58:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <subrahmanya.lingappa@oss.qualcomm.com>)
- id 1xar1x-0000hr-Ek
- for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 03:58:37 -0500
+ id 1xar1W-0000aP-Ev
+ for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 03:58:11 -0500
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <subrahmanya.lingappa@oss.qualcomm.com>)
- id 1xar1t-0008DG-Gg
- for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 03:58:37 -0500
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+ id 1xar1T-000745-Go
+ for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 03:58:10 -0500
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B86L6RI2547740
- for <qemu-riscv@nongnu.org>; Tue, 8 Dec 2026 08:58:22 GMT
+ 6B88Gbs8135826
+ for <qemu-riscv@nongnu.org>; Tue, 8 Dec 2026 08:58:06 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=BRT7zd4aQef
- lXPrZV9s0mRDCDbGhB3B2MiTPlaA7bH0=; b=hyAH969LVAiZ6p02otlxQjBLqWu
- erbAjqHVn+9X/8C658Nqlc7Vx6W3xdYkHTbGnhcj4l6u4nxZSY2QVrx6Pf7/Bv7G
- zdl2cAUal2DDz8lmt5MbvD8LGEHXxgMNMN08/SkMlHV06DeiAU1PwfXkWNSAmcCG
- UeRcEd65YEsCA4zl95CH6vdftgveMrOfgPSX6RiwvLJFSR1m/qBoTkozL+oGt4VA
- xEscxMpO0znIboGd9BNz3USJyqCwUF1r0vkDwklI+1KILJAdRmDxdj71J0U6N62Q
- LttsZRq+XgPOi/1CxT1gxOPi8MJI0+TBJxlhuyTgqsRRQVLz6upZwQ9ca0Q==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
- [74.125.82.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je2j3avmk-1
+ :mime-version:references:subject:to; s=qcppdkim1; bh=M4uumWYTPS7
+ IgwrKtvhTdf1mlrVTd2AkXlyBVszFigE=; b=K7hl8op9wbEWQGqXedIPH2TPsv9
+ 11aG6t5X5wfaguOcj8YbUkqjyFDfJj/blA8b1AVRPS1vLoMNy5mIuNGFLcwRGsTf
+ EvbYTKzjtQyXnqbtFbywN67sfFB+6SldVh4/3gIXeHbrVeAHSvxitCu/xwNkFonH
+ RqBECsxm9NfAhuJH5hMh4fQzz82GzB7VU0VVNlrsBJj7FXhHs15wiDsZoA2JxsGH
+ 1nL7yVJeyl4wi9IeFfX5U9sHor/tyE+s0cmuofWaBQws4VOJgWs08yQzjkHUpNDa
+ D6RgRoaIefaIXlhuiepcDeUlscD11uP+vO3nPtg3zhGiRtIlLz7Vgz4Z6Ng==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
+ [74.125.82.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee8904un-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Tue, 08 Dec 2026 08:58:21 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id
- 5a478bee46e88-386a603517dso604081eec.0
- for <qemu-riscv@nongnu.org>; Tue, 08 Dec 2026 00:58:21 -0800 (PST)
+ for <qemu-riscv@nongnu.org>; Tue, 08 Dec 2026 08:58:05 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id
+ 5a478bee46e88-3869c59c491so445863eec.0
+ for <qemu-riscv@nongnu.org>; Tue, 08 Dec 2026 00:58:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796720301; x=1797325101; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1796720285; x=1797325085; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=BRT7zd4aQeflXPrZV9s0mRDCDbGhB3B2MiTPlaA7bH0=;
- b=T17Ud1TwJNi9h1pyBUN+HBvuxwoPRx7XzvgG5mfQS+hHuA3V/gbfo/SM7JgBOo/YYA
- Thpkt/3N2MG7CcO7wTbwngzNUVzr4vmlacSG8bHLQDFRRxqD2+UCMXXkgLpu8IT/vVwi
- ATC2JCW0q/vob66QKp8qiOtZ1MxCfxupxBGx0mY0QkZYtukLAAB8U6DTRa0gw0xh/WWr
- o09GMcCLsEiDZIR3yUL/V+8mlKdrT/PaEqMAAWVLjk9BMop14l91HGshPrdrdAosbBC4
- gkbrM4O0Au9tR0QhAXmviNbN0y1ugD7Da+INeEqJBJjG70kEXwjC5dtVO7aYtWW7Tg63
- 7w+w==
+ bh=M4uumWYTPS7IgwrKtvhTdf1mlrVTd2AkXlyBVszFigE=;
+ b=SHfd/Mq8FK1BmfoBfj03dP5bLhBj/qS6j9Yiwt6nEQwsyGx/0uJg+YjGS3d6IqsCrK
+ KFuq0CS8p1iBkzI6kgf5atSmiwR8J8x3m3tuFqIRyf5cdADZjwl/hy89Bh1TtOyQYOnp
+ eV/H04H9+D929+vF8D9LLw+pV0tKm2hEXM5hyWdCJNuokAvX9HulYed0TTGvp+bMmiVY
+ 91S8sZwihuH+qKiXHDP0u56yHWU9J6gz0aUSZATc+1pKK9w+2BArsNIjhsE0q5mQ9xrp
+ oBF9XwyjN+FLeLQc8hWDLnBuoLy/e9u1IVDjpjCHXiFF8cbB0vKshaqogzrooUmnfYTD
+ ZLfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796720301; x=1797325101;
+ d=1e100.net; s=20260707; t=1796720285; x=1797325085;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=BRT7zd4aQeflXPrZV9s0mRDCDbGhB3B2MiTPlaA7bH0=;
- b=TZw66g5N0wGnh+J0uZzKXiWNph23pSARXDVAL4W6Gxi6TfnZqzzgYmWQbhZeQ8A/li
- 4wYD7BNBeLLwM+867fKImdeKuNEf9MZtBIQ9T/mMLRmt0hx4+SmCqOmGNojcwr0TnyPg
- +LSdyiU7Rr2PLUkS3wPKT7790un1nP1cT1J2h1L74ElS0gauo9NKTjJFaPTmtmDaiHBG
- 8Y3r93l0B24Z3bA4Kpqx+yem50mGDeZoQwybLheaiPEpfoswC8YZcJHwN1wxP/hR87Mi
- Y+O2uhAy0fNHtGhsVKRBsqroHng43Hu2ljD4npIRb9WRAdF+7BizsaxIULKD8xEXu7a5
- /Mrg==
-X-Gm-Message-State: AB4q+uFPcyD36qpaZ6RZs+slLW+5cIMH5ISxTc86H1SNSwwMFz7RmLbY
- YYPKtudzIGQxTc7QoSv5YmgZ2LQp9zr1NQrl8DvCzoG/oGFXE8DHdCKyVfl3yMVdiD/nRQW9npK
- W2pVrqkyZ80L2Ba2kP5EkWZIygY0yawKJ46QFcTjTFMdMaVe7FUJV/9rDJA==
-X-Gm-Gg: AZFdTZdrKRB2T1Bkhzj2HPoelZA7XsPISzTvFteye/R3XFxpIqD7G425agDi5+Yvwmz
- y1C5S/vbttd45udYUBDNFFpk8Jpi90SY4XLpuAWrXDrNt3s11EpVMO8niqNWriQNn/C+W+gSWI+
- LCJIrOwwEMP0rLH9Ae9EaeAGY4Ro3vLrYMDN00QA2nTqWxfyPRFgNNb7vs8W2aYo9prCPwL1mTC
- fxbXdwUOOUq5z3t8o2PCZvc3AxPZTwFjgwtilZzZASjMr83sWA9LwGGhOAh/dn1Thir38APUq0W
- SsqRGDQDOMm8ekPA/sQdBSMU5zrYS9fRxDS5SP2XB25NyEwTcp8YULy/+zxV9HTViJbdyNnHByg
- GJbxBV9kjlpq+9an0jEL095Br1MpG8MXVfp0hLqTqFli8dKOeiA+sOMkZ5GvqGnNvAI97Ixjsws
- vtvaNwCHakhSDCh4m+dqkXrRa2bsh24AwyBsG77AJAW2G89PMfGjuMeZ++L23kkHIwv6errvQ97
- AdZht2WmrgFHKPSRqkiRwmjItv5je+8DwgZs56lzO5E0FhFbJ6PbBwq/nUWLZCE8g==
-X-Received: by 2002:a05:693c:83c4:10b0:386:a8e0:ac22 with SMTP id
- 5a478bee46e88-3876045daebmr17845675eec.0.1796720300347; 
- Tue, 08 Dec 2026 00:58:20 -0800 (PST)
-X-Received: by 2002:a05:693c:83c4:10b0:386:a8e0:ac22 with SMTP id
- 5a478bee46e88-3876045daebmr17845644eec.0.1796720299617; 
- Tue, 08 Dec 2026 00:58:19 -0800 (PST)
+ bh=M4uumWYTPS7IgwrKtvhTdf1mlrVTd2AkXlyBVszFigE=;
+ b=r3mGkoo2fa9WR4h7khKRWrmhS1FNN6pgzaeNTnDnU5WhEUiMOUWDWViZWF2YkmD1+y
+ 0grQV3nYxdoNXg8BcPNzaw6LBc4fC7wSWYl5e/4fkGaNaOJsG5Fap1/mKVGAHXGOwMjm
+ nsa0VMHP46bjiNve2bYxsQRsyveecfnae/AIFZNnUpjyOtxDfWKpF3SoFlF/lptPyaYO
+ dNMaNqsUyi0gtpXLdOC0NWjITleWLfeANo6SU14eOAvnyjlBsvwy9mkkHQH6n5pgwPd4
+ hq/iS6eh1ixawP98uRX5CShB5KFAKUSaLH7Ffe2Bhe0d08YDpYNg9G3E6E6IKNPgv/KX
+ qxsw==
+X-Gm-Message-State: AB4q+uEW0KZJbbKHNkpiX37cIEKBZJYSna3gU7w+VAxR42KIH1YE+zev
+ VQApIZP2KMSz67IFkduVB/CrKHSv1BZqXamqtKxR1rTLSnGkoZGodo04Kbv1wvXWII/cDp7Zw0C
+ fcyvsi6ze/o4XdIGiiiudXgogbVD+5HiJSehu/ltC5A7EwfGhe2rLLFO3rw==
+X-Gm-Gg: AZFdTZdCamxcwGx9/XlqUj6H++UjxUmiZPFYK8W4RVkBLuvkoNkhsPBl7mzU00ZCUja
+ i7+4VtvDKwNoZgVsiRHy76+DS3JVtKtqjD/6ORIzwZ7N5Tenklt9QH01E73d+ZoehoPlAtsP2q/
+ AN4qhdlJPM+gPCiUnOn1rHzNAnzcDCarN+wSwkXGrKRMSwTzzAk26Ulikg+30Kg+GDio8Z3RHa7
+ 27SLvuDObnl/ye7xROSeioTEIaPicqYKN/lCk9ibt7kTGQ9m1NsIyzK0GrKykiQYA38HNJDG6ok
+ hezZAEnj0YuMPjDKREmRUjwRvsTlWKiYStazXePNO9Kw+LPnwJ6ja1bkGMQl16Eo77FuHxHH2y/
+ Qk7Vm3M4t5tpmmxckY4qhfIB3+LqhvZrBTnacU2w17Jh1Tmjk+f9ctl50ob7qHSOSi1ZdUBo/HT
+ +ICoQhKxy0s7xKwYN5kHhkLncd5g3uUvj908FD3Y0Uqv9hzl6IepmZoTqzAwQhyFnMzUUmCJ4AW
+ R7r9KXe2Uz54G6oIduEYUhFXtYYQNOfotRyh0hAsJhXsnAOgWJ8JqBepIsLss2eHw==
+X-Received: by 2002:a05:693c:8808:10b0:389:9ecb:135c with SMTP id
+ 5a478bee46e88-3899ecb177cmr7156565eec.0.1796720284629; 
+ Tue, 08 Dec 2026 00:58:04 -0800 (PST)
+X-Received: by 2002:a05:693c:8808:10b0:389:9ecb:135c with SMTP id
+ 5a478bee46e88-3899ecb177cmr7156510eec.0.1796720283526; 
+ Tue, 08 Dec 2026 00:58:03 -0800 (PST)
 Received: from hu-slingapp-blr.qualcomm.com
  (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-3875218c602sm77716390eec.7.2026.12.08.00.58.16
+ 5a478bee46e88-3875218c602sm77716390eec.7.2026.12.08.00.58.00
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 00:58:19 -0800 (PST)
+ Tue, 08 Dec 2026 00:58:03 -0800 (PST)
 From: Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org,
@@ -97,42 +97,42 @@ Cc: qemu-riscv@nongnu.org,
  Weiwei Li <liwei1518@gmail.com>,
  Daniel Henrique Barboza <dbarboza@ventanamicro.com>,
  Liu Zhiwei <zhiwei_liu@linux.alibaba.com>
-Subject: [PATCH 7/7] tests/functional: add RISC-V RPMI virt guest smoke
-Date: Tue,  8 Dec 2026 14:27:44 +0530
-Message-ID: <20261208085744.1072270-8-subrahmanya.lingappa@oss.qualcomm.com>
+Subject: [PATCH 2/7] riscv: add RPMI SysMSI service
+Date: Tue,  8 Dec 2026 14:27:39 +0530
+Message-ID: <20261208085744.1072270-3-subrahmanya.lingappa@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208085744.1072270-1-subrahmanya.lingappa@oss.qualcomm.com>
 References: <20261208085744.1072270-1-subrahmanya.lingappa@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX817gxIEAu4OG
- AgTPIBKSCrKAHO0vzYzYSvWVQ+eStXeWaXnL4J8QwjO4agVy9HcPdvS6Rq5q4P3POBZNFgQWY7G
- ZfhQXmoknEnM/4rebXNwCo6xH+VGxoNp9IR/tZhWOR4AFGRHt2/U18y3h4MFdCEOaJjLuFRX0hF
- Srr4OzlVILedGMnzdz8NH/QXp4OmSuasGN+qzc6qRPXmm95usWRYuyIf7Jr/AMe5OxwaLm5zdoi
- hVSeSkfdtRSygJleSktcGFmQvC2RZuWAPDRJGXc5YkFTgSPCZkAOZapdC+fADU4iP0vx5AL0M6U
- /pXD9xlkkruFXHmVbcf2PBCSACplCRqXs+syJmhBux0g1Lg9L9+1lnrTKSq6hWGD+mwbVpdcsQQ
- 9n2+helnJbFUBj/s5aXu7x7H8mwzde8sliojab39njqM8LxKYV2O8g6JhKLG+DiVnBpKZeYwTKr
- 3mhWIh3CKm1AScG/8rw==
-X-Authority-Analysis: v=2.4 cv=JdspPkKV c=1 sm=1 tr=0 ts=6b17c6ad cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+X-Proofpoint-GUID: QYK1TIemghPZrXKZOcOApzJVsizTL96i
+X-Proofpoint-ORIG-GUID: QYK1TIemghPZrXKZOcOApzJVsizTL96i
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfXy8DwC+YrbRcH
+ G4o0ueH85dqcN1oIniqG/DSa1pAf0m2/VHGsj0g3W/4JJmh2Yt4pZEERwZvx0zUTlqy7OGvrh5t
+ CYOk4rfZOJYCVpYtlHAgrnLUAjwSXS4EZh/i40LJ9BRkrv0J8HhnwcuguGtTYTMql76wkpbDfKA
+ oeA4J56ijSMfm0pHchYR4+UYrwpyx+aRL9crUEkbtVG6f5yjvgbFfZ9rY+UnxBDVTENFd+8aL2k
+ ywMxPUoupX6qkTDZmFQVS969Ok3IYn2slMEJ6v/d8seDtsaTBaISoUMfOCZJU+gDauqMZJjJCd2
+ E5MwWA60zeTPLQkHe/BuCsd+k72NYvdhWDPCzxo4dsQenOk92iXlp3Z1tQS2a8f3QjkzqW8A8hg
+ elGG4Dq8+KuAgmLWxPg7TqhaTZ0qMeHX9BqSSlMvx2fesWggH5zWtvq4V8PsYtwoEyCeh5K78Yv
+ N3V0stD5goEop16CMkg==
+X-Authority-Analysis: v=2.4 cv=KIvPn1Fo c=1 sm=1 tr=0 ts=6b17c69e cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=tZD6s3AVAAAA:8
- a=EUspDBNiAAAA:8 a=b8BcLu6d6gQNBYGB1_oA:9 a=PxkB5W3o20Ba91AHUih5:22
- a=DklORoM8RNzucgFJxVk_:22
-X-Proofpoint-ORIG-GUID: 3AvzLr6S_K55CkdBlA2SgE7k09bulxU5
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfXx3fkpIP9WTJb
- wLf6CHIX1HaBhAYL9VqH6Dav4B471GepiLlEATk0EOR7WVe3yoE+iuLL0wmDiSOPN+TdhK8tfA0
- zTE9hCHIkHZ+k/JXimUTJDogIC/WWxU=
-X-Proofpoint-GUID: 3AvzLr6S_K55CkdBlA2SgE7k09bulxU5
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
+ a=4AoWAeyhZj0Rw4IT4q4A:9 a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX0I+gufvXjMq0
+ +D8qgU0QX9veH9klhsQaMheC4yyVCfDAcjP+Jb+aTvXopBP8UpJAejSpHupRXfNxVa1rWjzheyb
+ NOKvRCwwQ5s30ApbwnpwW/Roa7xi5aY=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 suspectscore=0 adultscore=0 malwarescore=0 impostorscore=0
- priorityscore=1501 spamscore=0 bulkscore=0 phishscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080030
+ impostorscore=0 adultscore=0 bulkscore=0 suspectscore=0 spamscore=0
+ lowpriorityscore=0 malwarescore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612080030
 Received-SPF: pass client-ip=205.220.180.131;
  envelope-from=subrahmanya.lingappa@oss.qualcomm.com;
  helo=mx0b-0031df01.pphosted.com
@@ -161,144 +161,584 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add an opt-in RISC-V virt RPMI functional test that boots RPMI-aware
-OpenSBI with external Linux/rootfs artifacts. The test is registered in
-the thorough suite and skips unless QEMU_TEST_RPMI_OPENSBI,
-QEMU_TEST_RPMI_KERNEL and QEMU_TEST_RPMI_ROOTFS are provided.
+Add the RPMI System MSI service group for RISC-V virt.
 
-The guest smoke validates firmware/Linux integration for service
-enumeration, HSM CPU start/stop visibility, System Suspend QMP events,
-SysMSI interrupt registration after QMP powerdown, CPPC sysfs visibility,
-Clock/MM device-tree exposure, optional Logging visibility and SysReset
-poweroff.
+The service validates guest-programmed MSI target addresses against the
+S-mode IMSIC window and names the standard shutdown, reboot, suspend,
+and P2A doorbell MSI slots. QEMU powerdown and suspend notifications
+inject the corresponding System MSIs through librpmi after the guest
+enables them.
 
 Signed-off-by: Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>
 ---
- tests/functional/riscv64/test_rpmi_virt.py | 77 +++++++++++++++++++++-
- 1 file changed, 74 insertions(+), 3 deletions(-)
+ hw/misc/meson.build            |   1 +
+ hw/misc/riscv_rpmi.c           |   7 ++
+ hw/misc/riscv_rpmi_internal.h  |   5 +
+ hw/misc/riscv_rpmi_sysmsi.c    | 165 +++++++++++++++++++++++++++++++++
+ hw/riscv/rpmi-fdt-stub.c       |  19 ++++
+ hw/riscv/rpmi-fdt.c            |  69 ++++++++++++++
+ hw/riscv/server_platform_ref.c |  20 +++-
+ hw/riscv/virt.c                |  31 +++++--
+ include/hw/misc/riscv_rpmi.h   |  15 +++
+ include/hw/riscv/rpmi-fdt.h    |   9 ++
+ 10 files changed, 333 insertions(+), 8 deletions(-)
+ create mode 100644 hw/misc/riscv_rpmi_sysmsi.c
 
-diff --git a/tests/functional/riscv64/test_rpmi_virt.py b/tests/functional/riscv64/test_rpmi_virt.py
-index 0b349a1803..6b40f6b0d5 100644
---- a/tests/functional/riscv64/test_rpmi_virt.py
-+++ b/tests/functional/riscv64/test_rpmi_virt.py
-@@ -42,6 +42,7 @@ class RiscvVirtRpmiGuestTest(QemuSystemTest):
-         'https://storage.tuxboot.com/buildroot/20241119/riscv64/rootfs.ext4.zst',
-         'aa4736a9872651dfc0d95e709465eedf1134fd19d42b8cb305bfd776f9801004')
-     PROMPT = 'root@tuxtest:~#'
-+    RPMI_SHMEM_BASE = '10200000'
+diff --git a/hw/misc/meson.build b/hw/misc/meson.build
+index 8cc692b7c6..351b011b51 100644
+--- a/hw/misc/meson.build
++++ b/hw/misc/meson.build
+@@ -188,6 +188,7 @@ system_ss.add(when: 'CONFIG_RISCV_RPMI', if_true: [files(
+   'riscv_rpmi_sysreset.c',
+   'riscv_rpmi_hsm.c',
+   'riscv_rpmi_cppc.c',
++  'riscv_rpmi_sysmsi.c',
+ ), librpmi], if_false: files('riscv_rpmi-stub.c'))
+ specific_ss.add(when: 'CONFIG_RISCV_RPMI',
+                 if_true: [files('riscv_rpmi_syssusp.c'), librpmi])
+diff --git a/hw/misc/riscv_rpmi.c b/hw/misc/riscv_rpmi.c
+index b151b6d2ce..3d11360ac8 100644
+--- a/hw/misc/riscv_rpmi.c
++++ b/hw/misc/riscv_rpmi.c
+@@ -233,6 +233,10 @@ static const RiscvRpmiServiceOps riscv_rpmi_service_ops[] = {
+         .service_group = RPMI_SRVGRP_CPPC,
+         .add = riscv_rpmi_cppc_add,
+         .remove = riscv_rpmi_cppc_remove,
++    }, {
++        .service_group = RPMI_SRVGRP_SYSTEM_MSI,
++        .add = riscv_rpmi_sysmsi_add,
++        .remove = riscv_rpmi_sysmsi_remove,
+     },
+ };
  
-     def _require_path(self, env_name, required=True):
-         value = os.getenv(env_name)
-@@ -114,8 +115,12 @@ def _expect_rpmi_firmware_and_linux(self):
-             'Platform Reboot Device      : rpmi-system-reset',
-             'Platform Shutdown Device    : rpmi-system-reset',
-             'Platform Suspend Device     : rpmi-system-suspend',
-+            'Platform CPPC Device        : rpmi-cppc',
-             'Standard SBI Extensions',
-             'susp',
-+            'mpxy',
-+            'riscv-sbi-mpxy-mbox sbi-mpxy-mbox: mailbox registered',
-+            'rpmi-sysmsi rpmi-system-msi: 4 system MSIs registered',
-             'tuxtest login:',
-         ]
-         for pattern in patterns:
-@@ -158,13 +163,15 @@ def _validate_hsm_boot_start(self, online_cpus):
-             'RPMI_LINUX_HSM_START_PASS', 'RPMI_LINUX_HSM_START_FAIL')
+@@ -265,6 +269,9 @@ static void riscv_rpmi_configure_base(RiscvRpmiState *s,
+     if (riscv_rpmi_service_enabled(s, RPMI_SRVGRP_CPPC)) {
+         riscv_rpmi_cppc_configure(s, cfg);
+     }
++    if (riscv_rpmi_service_enabled(s, RPMI_SRVGRP_SYSTEM_MSI)) {
++        riscv_rpmi_sysmsi_configure(s, cfg);
++    }
+ }
  
-     def _validate_fdt_service_layout(self):
-+        mailbox = f'mailbox@{self.RPMI_SHMEM_BASE}'
-+
-         self._run_marker_command(
-             'base=/sys/firmware/devicetree/base/soc; '
-             'if [ -d "$base/sysreset" ] && '
-             '[ -d "$base/hsm" ] && [ -d "$base/suspend" ] && '
--            '[ ! -d "$base/mailbox@10200000/sysreset" ] && '
--            '[ ! -d "$base/mailbox@10200000/hsm" ] && '
--            '[ ! -d "$base/mailbox@10200000/suspend" ]; then '
-+            f'[ ! -d "$base/{mailbox}/sysreset" ] && '
-+            f'[ ! -d "$base/{mailbox}/hsm" ] && '
-+            f'[ ! -d "$base/{mailbox}/suspend" ]; then '
-             f'{self._marker("RPMI_FDT_SERVICE_SIBLINGS_PASS")}; '
-             f'else {self._marker("RPMI_FDT_SERVICE_SIBLINGS_FAIL")}; fi',
-             'RPMI_FDT_SERVICE_SIBLINGS_PASS',
-@@ -231,6 +238,66 @@ def _validate_system_suspend(self):
-             'marker=RPMI_LINUX_WAKEUP; echo ${marker}_PASS',
-             'RPMI_LINUX_WAKEUP_PASS')
+ static void riscv_rpmi_init(Object *obj)
+diff --git a/hw/misc/riscv_rpmi_internal.h b/hw/misc/riscv_rpmi_internal.h
+index bab44f88ff..4ead6f001c 100644
+--- a/hw/misc/riscv_rpmi_internal.h
++++ b/hw/misc/riscv_rpmi_internal.h
+@@ -51,4 +51,9 @@ void riscv_rpmi_cppc_unrealize_fastchan(RiscvRpmiState *s);
+ void riscv_rpmi_cppc_reset_fastchan(RiscvRpmiState *s);
+ bool riscv_rpmi_validate_cppc_config(RiscvRpmiState *s, Error **errp);
  
-+    def _validate_sysmsi_powerdown_irq(self):
-+        self._run_marker_command(
-+            'echo RPMI_LINUX_SYSMSI_BEGIN; '
-+            'if before=$(awk \'/Poweroff Request/ { found = 1; '
-+            'for (i = 2; i <= 5; i++) total += $i; } '
-+            'END { if (!found) exit 1; print total }\' /proc/interrupts); then '
-+            'echo "$before" > '
-+            '/tmp/rpmi-sysmsi-before; '
-+            f'{self._marker("RPMI_LINUX_SYSMSI_BEFORE_PASS")}; '
-+            f'else {self._marker("RPMI_LINUX_SYSMSI_BEFORE_FAIL")}; fi',
-+            'RPMI_LINUX_SYSMSI_BEFORE_PASS',
-+            'RPMI_LINUX_SYSMSI_BEFORE_FAIL')
-+        self.vm.qmp('system_powerdown')
-+        self._run_marker_command(
-+            'before=$(cat /tmp/rpmi-sysmsi-before); '
-+            'deadline=$(( $(date +%s) + 10 )); '
-+            'while :; do '
-+            'after=$(awk \'/Poweroff Request/ { found = 1; '
-+            'for (i = 2; i <= 5; i++) total += $i; } '
-+            'END { if (!found) exit 1; print total }\' /proc/interrupts) || '
-+            'after=0; '
-+            'if [ "$after" -gt "$before" ]; then '
-+            f'{self._marker("RPMI_LINUX_SYSMSI_AFTER_PASS")}; break; fi; '
-+            'if [ "$(date +%s)" -ge "$deadline" ]; then '
-+            f'{self._marker("RPMI_LINUX_SYSMSI_AFTER_FAIL")}; break; fi; '
-+            'sleep 1; '
-+            'done',
-+            'RPMI_LINUX_SYSMSI_AFTER_PASS',
-+            'RPMI_LINUX_SYSMSI_AFTER_FAIL')
++void riscv_rpmi_sysmsi_configure(RiscvRpmiState *s,
++                                  const RiscvRpmiConfig *cfg);
++bool riscv_rpmi_sysmsi_add(RiscvRpmiState *s, Error **errp);
++void riscv_rpmi_sysmsi_remove(RiscvRpmiState *s);
 +
-+    def _validate_cppc_dt(self):
-+        self._run_marker_command(
-+            'echo RPMI_LINUX_CPPC_BEGIN; '
-+            'dt=/sys/firmware/devicetree/base/soc/cppc/compatible; '
-+            "if [ -r \"$dt\" ] && tr '\\0' '\\n' < \"$dt\" | "
-+            "grep -Fxq 'riscv,rpmi-cppc'; then "
-+            f'{self._marker("RPMI_LINUX_CPPC_PASS")}; '
-+            f'else {self._marker("RPMI_LINUX_CPPC_FAIL")}; fi',
-+            'RPMI_LINUX_CPPC_PASS', 'RPMI_LINUX_CPPC_FAIL')
+ #endif
+diff --git a/hw/misc/riscv_rpmi_sysmsi.c b/hw/misc/riscv_rpmi_sysmsi.c
+new file mode 100644
+index 0000000000..a4dceefe8a
+--- /dev/null
++++ b/hw/misc/riscv_rpmi_sysmsi.c
+@@ -0,0 +1,165 @@
++/*
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ *
++ * RISC-V RPMI System MSI service.
++ *
++ * Copyright (c) 2026 Qualcomm Technologies, Inc.
++ * Author:
++ *  Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>
++ */
 +
-+    def _validate_clock_dt(self):
-+        self._run_marker_command(
-+            'echo RPMI_LINUX_CLOCK_BEGIN; '
-+            'dt=/sys/firmware/devicetree/base/rpmi-clk/compatible; '
-+            "if [ -r \"$dt\" ] && tr '\\0' '\\n' < \"$dt\" | "
-+            "grep -Fxq 'riscv,rpmi-clock'; then "
-+            f'{self._marker("RPMI_LINUX_CLOCK_PASS")}; '
-+            f'else {self._marker("RPMI_LINUX_CLOCK_FAIL")}; fi',
-+            'RPMI_LINUX_CLOCK_PASS', 'RPMI_LINUX_CLOCK_FAIL')
++#include "qemu/osdep.h"
++#include "riscv_rpmi_internal.h"
++#include "system/runstate.h"
 +
-+    def _validate_logging_dt(self):
-+        self._run_marker_command(
-+            'echo RPMI_LINUX_LOGGING_BEGIN; '
-+            'dt=/sys/firmware/devicetree/base/soc/logging/compatible; '
-+            "if [ -r \"$dt\" ] && tr '\\0' '\\n' < \"$dt\" | "
-+            "grep -Fxq 'riscv,rpmi-logging'; then "
-+            f'{self._marker("RPMI_LINUX_LOGGING_PASS")}; '
-+            f'else {self._marker("RPMI_LINUX_LOGGING_FAIL")}; fi',
-+            'RPMI_LINUX_LOGGING_PASS', 'RPMI_LINUX_LOGGING_FAIL')
++void riscv_rpmi_sysmsi_configure(RiscvRpmiState *s,
++                                  const RiscvRpmiConfig *cfg)
++{
++    s->sysmsi_msi_base = cfg->sysmsi_msi_base;
++    s->sysmsi_msi_size = cfg->sysmsi_msi_size;
++}
 +
-     def _validate_reset_poweroff(self):
-         exec_command(self, 'echo RPMI_LINUX_RESET_POWEROFF_BEGIN; poweroff -f')
-         wait_for_console_pattern(self, 'RPMI_LINUX_RESET_POWEROFF_BEGIN')
-@@ -248,6 +315,10 @@ def test_linux_guest_service_enumeration(self):
-         self._expect_rpmi_firmware_and_linux()
-         self._validate_fdt_service_layout()
-         self._validate_hsm_boot_start('0-3')
-+        self._validate_sysmsi_powerdown_irq()
-+        self._validate_cppc_dt()
-+        self._validate_clock_dt()
-+        self._validate_logging_dt()
++static rpmi_bool_t riscv_rpmi_sysmsi_validate_addr(void *priv,
++                                                     rpmi_uint64_t msi_addr)
++{
++    RiscvRpmiState *s = priv;
++
++    if (!s->sysmsi_msi_size || msi_addr & 0x3) {
++        return false;
++    }
++
++    return msi_addr >= s->sysmsi_msi_base &&
++           msi_addr < s->sysmsi_msi_base + s->sysmsi_msi_size;
++}
++
++static rpmi_bool_t riscv_rpmi_sysmsi_mmode_preferred(void *priv,
++                                                     rpmi_uint32_t msi_index)
++{
++    return false;
++}
++
++static void riscv_rpmi_sysmsi_get_name(void *priv, rpmi_uint32_t msi_index,
++                                       char *out_name,
++                                       rpmi_uint32_t out_name_sz)
++{
++    static const char * const names[RPMI_SYS_NUM_MSI] = {
++        [RPMI_SYS_MSI_SHUTDOWN_INDEX] = "shutdown",
++        [RPMI_SYS_MSI_REBOOT_INDEX] = "reboot",
++        [RPMI_SYS_MSI_SUSPEND_INDEX] = "suspend",
++        [RPMI_SYS_MSI_P2A_DB_INDEX] = "p2a-db",
++    };
++
++    if (msi_index < ARRAY_SIZE(names)) {
++        g_strlcpy(out_name, names[msi_index], out_name_sz);
++    }
++}
++
++static const struct rpmi_sysmsi_platform_ops riscv_rpmi_sysmsi_ops = {
++    .validate_msi_addr = riscv_rpmi_sysmsi_validate_addr,
++    .mmode_preferred = riscv_rpmi_sysmsi_mmode_preferred,
++    .get_name = riscv_rpmi_sysmsi_get_name,
++};
++
++static void riscv_rpmi_powerdown_notify(Notifier *notifier, void *data)
++{
++    RiscvRpmiState *s = container_of(notifier, RiscvRpmiState,
++                                     powerdown_notifier);
++
++    if (s->sysmsi_group) {
++        rpmi_service_group_sysmsi_inject(s->sysmsi_group,
++                                         RPMI_SYS_MSI_SHUTDOWN_INDEX);
++    }
++}
++
++static void riscv_rpmi_suspend_notify(Notifier *notifier, void *data)
++{
++    RiscvRpmiState *s = container_of(notifier, RiscvRpmiState,
++                                     suspend_notifier);
++
++    if (s->sysmsi_group) {
++        rpmi_service_group_sysmsi_inject(s->sysmsi_group,
++                                         RPMI_SYS_MSI_SUSPEND_INDEX);
++    }
++}
++
++static bool riscv_rpmi_sysmsi_create(RiscvRpmiState *s,
++                              struct rpmi_service_group **group,
++                              Error **errp)
++{
++    *group = rpmi_service_group_sysmsi_create(RPMI_SYS_NUM_MSI,
++                                              RPMI_SYS_MSI_P2A_DB_INDEX,
++                                              &riscv_rpmi_sysmsi_ops, s);
++    if (!*group) {
++        error_setg(errp, "failed to create RPMI sysmsi service group");
++        return false;
++    }
++
++    return true;
++}
++
++static void riscv_rpmi_sysmsi_attach(RiscvRpmiState *s,
++                              struct rpmi_service_group *group)
++{
++    s->sysmsi_group = group;
++    if (!s->powerdown_notifier_registered) {
++        s->powerdown_notifier.notify = riscv_rpmi_powerdown_notify;
++        qemu_register_powerdown_notifier(&s->powerdown_notifier);
++        s->powerdown_notifier_registered = true;
++    }
++    if (!s->suspend_notifier_registered) {
++        s->suspend_notifier.notify = riscv_rpmi_suspend_notify;
++        qemu_register_suspend_notifier(&s->suspend_notifier);
++        s->suspend_notifier_registered = true;
++    }
++}
++
++static void riscv_rpmi_sysmsi_destroy_group(struct rpmi_service_group *group)
++{
++    rpmi_service_group_sysmsi_destroy(group);
++}
++
++static void riscv_rpmi_sysmsi_destroy(RiscvRpmiState *s)
++{
++    if (s->powerdown_notifier_registered) {
++        notifier_remove(&s->powerdown_notifier);
++        s->powerdown_notifier_registered = false;
++    }
++
++    if (s->suspend_notifier_registered) {
++        notifier_remove(&s->suspend_notifier);
++        s->suspend_notifier_registered = false;
++    }
++
++    if (s->sysmsi_group) {
++        rpmi_service_group_sysmsi_destroy(s->sysmsi_group);
++        s->sysmsi_group = NULL;
++    }
++}
++
++bool riscv_rpmi_sysmsi_add(RiscvRpmiState *s, Error **errp)
++{
++    struct rpmi_service_group *group;
++
++    if (s->sysmsi_group) {
++        error_setg(errp, "duplicate RPMI sysmsi service descriptor");
++        return false;
++    }
++
++    if (!riscv_rpmi_sysmsi_create(s, &group, errp)) {
++        return false;
++    }
++
++    if (!riscv_rpmi_context_add_group(s, group, "sysmsi", errp)) {
++        riscv_rpmi_sysmsi_destroy_group(group);
++        return false;
++    }
++
++    riscv_rpmi_sysmsi_attach(s, group);
++    return true;
++}
++
++void riscv_rpmi_sysmsi_remove(RiscvRpmiState *s)
++{
++    riscv_rpmi_context_remove_group(s, s->sysmsi_group);
++    riscv_rpmi_sysmsi_destroy(s);
++}
+diff --git a/hw/riscv/rpmi-fdt-stub.c b/hw/riscv/rpmi-fdt-stub.c
+index 0de006bd47..1a32011677 100644
+--- a/hw/riscv/rpmi-fdt-stub.c
++++ b/hw/riscv/rpmi-fdt-stub.c
+@@ -22,3 +22,22 @@ void riscv_rpmi_fdt_add_service_node(void *fdt G_GNUC_UNUSED,
+ {
+     g_assert_not_reached();
+ }
++
++void riscv_rpmi_fdt_add_sbi_mpxy_mbox(void *fdt G_GNUC_UNUSED,
++                                      uint32_t *phandle G_GNUC_UNUSED,
++                                      bool has_msi_parent G_GNUC_UNUSED,
++                                      uint32_t msi_phandle G_GNUC_UNUSED,
++                                      uint32_t *mpxy_mbox_phandle
++                                      G_GNUC_UNUSED)
++{
++    g_assert_not_reached();
++}
++
++void riscv_rpmi_fdt_add_sbi_mpxy_sysmsi(void *fdt G_GNUC_UNUSED,
++                                        uint32_t *phandle G_GNUC_UNUSED,
++                                        uint32_t msi_phandle G_GNUC_UNUSED,
++                                        uint32_t mpxy_mbox_phandle
++                                        G_GNUC_UNUSED)
++{
++    g_assert_not_reached();
++}
+diff --git a/hw/riscv/rpmi-fdt.c b/hw/riscv/rpmi-fdt.c
+index 0ca1f69546..1ec2147929 100644
+--- a/hw/riscv/rpmi-fdt.c
++++ b/hw/riscv/rpmi-fdt.c
+@@ -42,6 +42,8 @@ void riscv_rpmi_fdt_add_mbox(void *fdt,
+     qemu_fdt_add_subnode(fdt, name);
+     qemu_fdt_setprop_string(fdt, name, "compatible", "riscv,rpmi-shmem-mbox");
+     qemu_fdt_setprop_cell(fdt, name, "riscv,slot-size", RPMI_QUEUE_SLOT_SIZE);
++    qemu_fdt_setprop_cell(fdt, name, "riscv,p2a-doorbell-sysmsi-index",
++                          RPMI_SYS_MSI_P2A_DB_INDEX);
+     qemu_fdt_setprop_cell(fdt, name, "#mbox-cells", 1);
  
-     def test_linux_guest_hsm_stop(self):
-         self._boot_guest(smp=2)
+     if (cfg->p2a_req_size) {
+@@ -90,3 +92,70 @@ void riscv_rpmi_fdt_add_service_node(void *fdt,
+                               service->mpxy_channel);
+     }
+ }
++
++void riscv_rpmi_fdt_add_sbi_mpxy_mbox(void *fdt, uint32_t *phandle,
++                                      bool has_msi_parent,
++                                      uint32_t msi_phandle,
++                                      uint32_t *mpxy_mbox_phandle)
++{
++    g_autofree char *name = g_strdup("/sbi-mpxy-mbox");
++    uint32_t mbox_phandle = (*phandle)++;
++
++    qemu_fdt_add_subnode(fdt, name);
++    qemu_fdt_setprop_string(fdt, name, "compatible", "riscv,sbi-mpxy-mbox");
++    qemu_fdt_setprop_cell(fdt, name, "#mbox-cells", 2);
++    if (has_msi_parent) {
++        qemu_fdt_setprop_cell(fdt, name, "msi-parent", msi_phandle);
++    }
++    qemu_fdt_setprop_cell(fdt, name, "phandle", mbox_phandle);
++    *mpxy_mbox_phandle = mbox_phandle;
++}
++
++void riscv_rpmi_fdt_add_sbi_mpxy_sysmsi(void *fdt, uint32_t *phandle,
++                                        uint32_t msi_phandle,
++                                        uint32_t mpxy_mbox_phandle)
++{
++    char *name;
++    uint32_t sysmsi_phandle = (*phandle)++;
++
++    name = g_strdup("/rpmi-system-msi");
++    qemu_fdt_add_subnode(fdt, name);
++    qemu_fdt_setprop_string(fdt, name, "compatible", "riscv,rpmi-system-msi");
++    qemu_fdt_setprop_cells(fdt, name, "mboxes", mpxy_mbox_phandle,
++                           RISCV_RPMI_SBI_MPXY_SYSMSI_CHANNEL, 0x0);
++    qemu_fdt_setprop_cell(fdt, name, "msi-parent", msi_phandle);
++    qemu_fdt_setprop(fdt, name, "interrupt-controller", NULL, 0);
++    qemu_fdt_setprop_cell(fdt, name, "#interrupt-cells", 1);
++    qemu_fdt_setprop_cell(fdt, name, "#address-cells", 0);
++    qemu_fdt_setprop_cell(fdt, name, "phandle", sysmsi_phandle);
++    g_free(name);
++
++    name = g_strdup("/gpio-keys");
++    qemu_fdt_add_subnode(fdt, name);
++    qemu_fdt_setprop_string(fdt, name, "compatible", "gpio-keys");
++    g_free(name);
++
++    name = g_strdup("/gpio-keys/key-power");
++    qemu_fdt_add_subnode(fdt, name);
++    qemu_fdt_setprop_string(fdt, name, "label", "Poweroff Request");
++    qemu_fdt_setprop_cell(fdt, name, "linux,code", 116);
++    qemu_fdt_setprop_cells(fdt, name, "interrupts-extended",
++                           sysmsi_phandle, RPMI_SYS_MSI_SHUTDOWN_INDEX);
++    g_free(name);
++
++    name = g_strdup("/gpio-keys/key-restart");
++    qemu_fdt_add_subnode(fdt, name);
++    qemu_fdt_setprop_string(fdt, name, "label", "Restart Request");
++    qemu_fdt_setprop_cell(fdt, name, "linux,code", 0x198);
++    qemu_fdt_setprop_cells(fdt, name, "interrupts-extended",
++                           sysmsi_phandle, RPMI_SYS_MSI_REBOOT_INDEX);
++    g_free(name);
++
++    name = g_strdup("/gpio-keys/key-suspend");
++    qemu_fdt_add_subnode(fdt, name);
++    qemu_fdt_setprop_string(fdt, name, "label", "Suspend Request");
++    qemu_fdt_setprop_cell(fdt, name, "linux,code", 205);
++    qemu_fdt_setprop_cells(fdt, name, "interrupts-extended",
++                           sysmsi_phandle, RPMI_SYS_MSI_SUSPEND_INDEX);
++    g_free(name);
++}
+diff --git a/hw/riscv/server_platform_ref.c b/hw/riscv/server_platform_ref.c
+index d49c88f6eb..50c0e9ccec 100644
+--- a/hw/riscv/server_platform_ref.c
++++ b/hw/riscv/server_platform_ref.c
+@@ -331,6 +331,13 @@ static const RiscvRpmiServiceConfig rvserver_ref_rpmi_services[] = {
+         .compatible = "riscv,rpmi-cppc",
+         .service_group = RPMI_SRVGRP_CPPC,
+     },
++    {
++        .node_name = "sysmsi",
++        .compatible = "riscv,rpmi-mpxy-system-msi",
++        .service_group = RPMI_SRVGRP_SYSTEM_MSI,
++        .has_mpxy_channel = true,
++        .mpxy_channel = RISCV_RPMI_SBI_MPXY_SYSMSI_CHANNEL,
++    },
+ };
+ 
+ static void rvserver_ref_rpmi_system_reset(void)
+@@ -362,6 +369,8 @@ static RiscvRpmiConfig rvserver_ref_rpmi_config(
+         .machine_ops = &rvserver_ref_rpmi_machine_ops,
+         .hart_ids = hart_ids,
+         .hart_count = hart_count,
++        .sysmsi_msi_base = s->memmap[RVSERVER_IMSIC_S].base,
++        .sysmsi_msi_size = s->memmap[RVSERVER_IMSIC_S].size,
+         .cppc_fastchan_base = s->memmap[RVSERVER_RPMI_CPPC_FASTCHAN].base,
+         .cppc_fastchan_size = s->memmap[RVSERVER_RPMI_CPPC_FASTCHAN].size,
+         .cppc_perf_request_offset = 0,
+@@ -373,19 +382,26 @@ static RiscvRpmiConfig rvserver_ref_rpmi_config(
+     };
+ }
+ 
+-static void create_fdt_rpmi(RISCVServerRefMachineState *s, uint32_t *phandle)
++static void create_fdt_rpmi(RISCVServerRefMachineState *s, uint32_t *phandle,
++                            uint32_t msi_phandle)
+ {
+     uint32_t rpmi_mbox_handle;
++    uint32_t mpxy_mbox_handle;
+     RiscvRpmiFdtMboxConfig cfg = {
+         .shmem_base = s->memmap[RVSERVER_RPMI_SHMEM].base,
+         .doorbell_base = s->memmap[RVSERVER_RPMI_DOORBELL].base,
+         .a2p_req_size = RVSERVER_RPMI_A2P_REQ_SIZE,
+         .p2a_req_size = RVSERVER_RPMI_P2A_REQ_SIZE,
+         .doorbell_size = s->memmap[RVSERVER_RPMI_DOORBELL].size,
++        .has_p2a_doorbell_sysmsi = true,
+     };
+ 
+     riscv_rpmi_fdt_add_mbox(MACHINE(s)->fdt, &cfg, phandle,
+                             &rpmi_mbox_handle);
++    riscv_rpmi_fdt_add_sbi_mpxy_mbox(MACHINE(s)->fdt, phandle, true,
++                                     msi_phandle, &mpxy_mbox_handle);
++    riscv_rpmi_fdt_add_sbi_mpxy_sysmsi(MACHINE(s)->fdt, phandle,
++                                       msi_phandle, mpxy_mbox_handle);
+ 
+     for (uint32_t i = 0; i < ARRAY_SIZE(rvserver_ref_rpmi_services); i++) {
+         riscv_rpmi_fdt_add_service_node(MACHINE(s)->fdt,
+@@ -421,7 +437,7 @@ static void finalize_fdt(RISCVServerRefMachineState *s)
+ 
+ #ifdef CONFIG_LIBRPMI
+     if (s->have_rpmi) {
+-        create_fdt_rpmi(s, &phandle);
++        create_fdt_rpmi(s, &phandle, msi_pcie_phandle);
+     }
+ #endif
+     riscv_create_fdt_syscon(ms->fdt, &phandle,
+diff --git a/hw/riscv/virt.c b/hw/riscv/virt.c
+index ba34739d7f..9762b70db7 100644
+--- a/hw/riscv/virt.c
++++ b/hw/riscv/virt.c
+@@ -514,11 +514,19 @@ static const RiscvRpmiServiceConfig virt_rpmi_services[] = {
+         .compatible = "riscv,rpmi-cppc",
+         .service_group = RPMI_SRVGRP_CPPC,
+     },
++    {
++        .node_name = "sysmsi",
++        .compatible = "riscv,rpmi-mpxy-system-msi",
++        .service_group = RPMI_SRVGRP_SYSTEM_MSI,
++        .has_mpxy_channel = true,
++        .mpxy_channel = RISCV_RPMI_SBI_MPXY_SYSMSI_CHANNEL,
++    },
+ };
+ 
+-static uint32_t virt_rpmi_service_count(void)
++static uint32_t virt_rpmi_service_count(RISCVVirtState *s)
+ {
+-    return ARRAY_SIZE(virt_rpmi_services);
++    return s->aia_type == VIRT_AIA_TYPE_APLIC_IMSIC ?
++           ARRAY_SIZE(virt_rpmi_services) : ARRAY_SIZE(virt_rpmi_services) - 1;
+ }
+ 
+ static void virt_rpmi_system_reset(void)
+@@ -550,6 +558,8 @@ static RiscvRpmiConfig virt_rpmi_config(RISCVVirtState *s,
+         .machine_ops = &virt_rpmi_machine_ops,
+         .hart_ids = hart_ids,
+         .hart_count = hart_count,
++        .sysmsi_msi_base = s->memmap[VIRT_IMSIC_S].base,
++        .sysmsi_msi_size = s->memmap[VIRT_IMSIC_S].size,
+         .cppc_fastchan_base = s->memmap[VIRT_RPMI_CPPC_FASTCHAN].base,
+         .cppc_fastchan_size = s->memmap[VIRT_RPMI_CPPC_FASTCHAN].size,
+         .cppc_perf_request_offset = 0,
+@@ -557,13 +567,15 @@ static RiscvRpmiConfig virt_rpmi_config(RISCVVirtState *s,
+             VIRT_RPMI_CPPC_FASTCHAN_FEEDBACK_OFFSET,
+         .cppc_profile = &virt_rpmi_cppc_profile,
+         .services = virt_rpmi_services,
+-        .service_count = virt_rpmi_service_count(),
++        .service_count = virt_rpmi_service_count(s),
+     };
+ }
+ 
+-static void create_fdt_rpmi(RISCVVirtState *s, uint32_t *phandle)
++static void create_fdt_rpmi(RISCVVirtState *s, uint32_t *phandle,
++                            uint32_t msi_phandle)
+ {
+     uint32_t rpmi_mbox_handle;
++    uint32_t mpxy_mbox_handle;
+     uint32_t i;
+     RiscvRpmiFdtMboxConfig cfg = {
+         .shmem_base = s->memmap[VIRT_RPMI_SHMEM].base,
+@@ -576,7 +588,14 @@ static void create_fdt_rpmi(RISCVVirtState *s, uint32_t *phandle)
+     riscv_rpmi_fdt_add_mbox(MACHINE(s)->fdt, &cfg, phandle,
+                             &rpmi_mbox_handle);
+ 
+-    for (i = 0; i < virt_rpmi_service_count(); i++) {
++    if (s->aia_type == VIRT_AIA_TYPE_APLIC_IMSIC) {
++        riscv_rpmi_fdt_add_sbi_mpxy_mbox(MACHINE(s)->fdt, phandle, true,
++                                         msi_phandle, &mpxy_mbox_handle);
++        riscv_rpmi_fdt_add_sbi_mpxy_sysmsi(MACHINE(s)->fdt, phandle,
++                                           msi_phandle, mpxy_mbox_handle);
++    }
++
++    for (i = 0; i < virt_rpmi_service_count(s); i++) {
+         riscv_rpmi_fdt_add_service_node(MACHINE(s)->fdt,
+                                         &virt_rpmi_services[i],
+                                         rpmi_mbox_handle);
+@@ -621,7 +640,7 @@ static void finalize_fdt(RISCVVirtState *s)
+                             FINISHER_RESET, FINISHER_PASS, true,
+                             !s->have_rpmi);
+     if (s->have_rpmi) {
+-        create_fdt_rpmi(s, &phandle);
++        create_fdt_rpmi(s, &phandle, msi_pcie_phandle);
+     }
+ 
+     create_fdt_uarts(s, irq_mmio_phandle);
+diff --git a/include/hw/misc/riscv_rpmi.h b/include/hw/misc/riscv_rpmi.h
+index 5bd6992e9c..cf81133f62 100644
+--- a/include/hw/misc/riscv_rpmi.h
++++ b/include/hw/misc/riscv_rpmi.h
+@@ -21,6 +21,7 @@
+ #include "librpmi.h"
+ #else
+ enum rpmi_servicegroup_id {
++    RPMI_SRVGRP_SYSTEM_MSI = 0x0002,
+     RPMI_SRVGRP_SYSTEM_RESET = 0x0003,
+     RPMI_SRVGRP_SYSTEM_SUSPEND = 0x0004,
+     RPMI_SRVGRP_HSM = 0x0005,
+@@ -38,6 +39,11 @@ enum rpmi_servicegroup_id {
+ #define RPMI_ALL_NUM_REGS   (RPMI_ALL_NUM_QUEUES + 1)
+ #define RPMI_A2P_NUM_REGS   (RPMI_A2P_NUM_QUEUES + 1)
+ 
++#define RPMI_SYS_MSI_SHUTDOWN_INDEX 0
++#define RPMI_SYS_MSI_REBOOT_INDEX   1
++#define RPMI_SYS_MSI_SUSPEND_INDEX  2
++#define RPMI_SYS_MSI_P2A_DB_INDEX   3
++#define RPMI_SYS_NUM_MSI            4
+ #define TYPE_RISCV_RPMI "riscv-rpmi"
+ OBJECT_DECLARE_SIMPLE_TYPE(RiscvRpmiState, RISCV_RPMI)
+ 
+@@ -80,6 +86,8 @@ typedef struct RiscvRpmiConfig {
+     uint32_t p2a_req_size;
+     const char *platform_info;
+     const RiscvRpmiMachineOps *machine_ops;
++    hwaddr sysmsi_msi_base;
++    hwaddr sysmsi_msi_size;
+     hwaddr cppc_fastchan_base;
+     hwaddr cppc_fastchan_size;
+     uint64_t cppc_perf_request_offset;
+@@ -102,6 +110,8 @@ struct RiscvRpmiState {
+     uint32_t p2a_req_size;
+     char *platform_info;
+     const RiscvRpmiMachineOps *machine_ops;
++    hwaddr sysmsi_msi_base;
++    hwaddr sysmsi_msi_size;
+     hwaddr cppc_fastchan_base;
+     hwaddr cppc_fastchan_size;
+     uint64_t cppc_perf_request_offset;
+@@ -122,6 +132,11 @@ struct RiscvRpmiState {
+     int64_t *cppc_delivered_perf_base_ns;
+     int64_t cppc_counter_base_ns;
+     struct rpmi_service_group *cppc_group;
++    struct rpmi_service_group *sysmsi_group;
++    Notifier powerdown_notifier;
++    Notifier suspend_notifier;
++    bool powerdown_notifier_registered;
++    bool suspend_notifier_registered;
+     Notifier wakeup_notifier;
+     QEMUTimer *wakeup_timer;
+     bool syssusp_resume_pending;
+diff --git a/include/hw/riscv/rpmi-fdt.h b/include/hw/riscv/rpmi-fdt.h
+index e74115108e..ba07fb77be 100644
+--- a/include/hw/riscv/rpmi-fdt.h
++++ b/include/hw/riscv/rpmi-fdt.h
+@@ -15,6 +15,8 @@
+ 
+ typedef struct RiscvRpmiServiceConfig RiscvRpmiServiceConfig;
+ 
++#define RISCV_RPMI_SBI_MPXY_SYSMSI_CHANNEL 0x1000
++
+ typedef struct RiscvRpmiFdtMboxConfig {
+     hwaddr shmem_base;
+     hwaddr doorbell_base;
+@@ -30,5 +32,12 @@ void riscv_rpmi_fdt_add_mbox(void *fdt,
+ void riscv_rpmi_fdt_add_service_node(void *fdt,
+                                      const RiscvRpmiServiceConfig *service,
+                                      uint32_t mbox_handle);
++void riscv_rpmi_fdt_add_sbi_mpxy_mbox(void *fdt, uint32_t *phandle,
++                                      bool has_msi_parent,
++                                      uint32_t msi_phandle,
++                                      uint32_t *mpxy_mbox_phandle);
++void riscv_rpmi_fdt_add_sbi_mpxy_sysmsi(void *fdt, uint32_t *phandle,
++                                        uint32_t msi_phandle,
++                                        uint32_t mpxy_mbox_phandle);
+ 
+ #endif
 -- 
 2.43.0
 
