@@ -1,93 +1,93 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02C7E606A31D
-	for <qemu-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 08:58:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2089606A31D
+	for <qemu-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 08:59:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i+YDAR5W;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ajxHcDZt
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hyAH969L;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T17Ud1Tw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xar1q-0000f9-SP; Tue, 08 Dec 2026 03:58:30 -0500
+	id 1xar22-0000n3-I8; Tue, 08 Dec 2026 03:58:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <subrahmanya.lingappa@oss.qualcomm.com>)
- id 1xar1c-0000bY-7Y
- for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 03:58:18 -0500
+ id 1xar1x-0000hr-Ek
+ for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 03:58:37 -0500
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <subrahmanya.lingappa@oss.qualcomm.com>)
- id 1xar1a-0007gx-BE
- for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 03:58:15 -0500
+ id 1xar1t-0008DG-Gg
+ for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 03:58:37 -0500
 Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B86IHaa2548187
- for <qemu-riscv@nongnu.org>; Tue, 8 Dec 2026 08:58:13 GMT
+ 6B86L6RI2547740
+ for <qemu-riscv@nongnu.org>; Tue, 8 Dec 2026 08:58:22 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=A25a1tquyEn
- sGdOZ2SyDDy9KKsKog8lfL+CEFGZryBk=; b=i+YDAR5W+K46HJruPfj9nyOWgve
- 8owMkemfa0zFW/c1T+QKDx2NspZTjpsfI8u9USilzxm+Mm78yBS8WjXHbf1JHwMF
- E/Xxrw6WopR+DOnbpiTCQo0DeFpNbKFDE2UYSZGiUcpwInSi8ahCvVU26sM+ff1n
- sW3YPRM9QJORgqQ9tZjw/uRoSykaoOPH/ftNw6qhMEZ6XehN9y0TIwkgNE14rKJd
- /rhZLcEisQBsOqeXBs++qNseivs9ig1jfqtuodsn6Bb1erq339zrMnH7MTPl0AH+
- zaLx2B5gCZ7qdivyV1cJIJ5gzjRjjJZFHz6WIpmYhF0jAYyhewRDS+3ZSOA==
+ :mime-version:references:subject:to; s=qcppdkim1; bh=BRT7zd4aQef
+ lXPrZV9s0mRDCDbGhB3B2MiTPlaA7bH0=; b=hyAH969LVAiZ6p02otlxQjBLqWu
+ erbAjqHVn+9X/8C658Nqlc7Vx6W3xdYkHTbGnhcj4l6u4nxZSY2QVrx6Pf7/Bv7G
+ zdl2cAUal2DDz8lmt5MbvD8LGEHXxgMNMN08/SkMlHV06DeiAU1PwfXkWNSAmcCG
+ UeRcEd65YEsCA4zl95CH6vdftgveMrOfgPSX6RiwvLJFSR1m/qBoTkozL+oGt4VA
+ xEscxMpO0znIboGd9BNz3USJyqCwUF1r0vkDwklI+1KILJAdRmDxdj71J0U6N62Q
+ LttsZRq+XgPOi/1CxT1gxOPi8MJI0+TBJxlhuyTgqsRRQVLz6upZwQ9ca0Q==
 Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
  [74.125.82.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je2j3avkt-1
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je2j3avmk-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Tue, 08 Dec 2026 08:58:13 +0000 (GMT)
+ for <qemu-riscv@nongnu.org>; Tue, 08 Dec 2026 08:58:21 +0000 (GMT)
 Received: by mail-dy1-f197.google.com with SMTP id
- 5a478bee46e88-30c58d35c0aso588822eec.0
- for <qemu-riscv@nongnu.org>; Tue, 08 Dec 2026 00:58:12 -0800 (PST)
+ 5a478bee46e88-386a603517dso604081eec.0
+ for <qemu-riscv@nongnu.org>; Tue, 08 Dec 2026 00:58:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796720292; x=1797325092; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1796720301; x=1797325101; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=A25a1tquyEnsGdOZ2SyDDy9KKsKog8lfL+CEFGZryBk=;
- b=ajxHcDZtRjr6/rniMtVIx5bscXpM2nFPLChr4g3nVv3pU0/3u1cEfIKN6KiAVfdslG
- YYO544Gi6ig0FStb51wOQbyhG+6Rp88OI9/6kTwCABeDPOGtzuroRob3OCIiSOa+5Ua/
- TWw8DVqv11pZ+bcRDuh5yJxdi7DAF8yyChwjsevM70m9S9RAfyos43LX4k/7Z5itZ3ns
- 8JqyMvohNXZR4rsHIo739yofYzdafzRUEjK8AQI2D6CoQqpPbDWqLVQyuI4y/D5vmYfC
- xkFlOXvyGxrJ0QCqwvQXbF827OgEKiav0Pl+1sgUS3MDKKEgMnkpcdUAiwgPTpTdestD
- iB5Q==
+ bh=BRT7zd4aQeflXPrZV9s0mRDCDbGhB3B2MiTPlaA7bH0=;
+ b=T17Ud1TwJNi9h1pyBUN+HBvuxwoPRx7XzvgG5mfQS+hHuA3V/gbfo/SM7JgBOo/YYA
+ Thpkt/3N2MG7CcO7wTbwngzNUVzr4vmlacSG8bHLQDFRRxqD2+UCMXXkgLpu8IT/vVwi
+ ATC2JCW0q/vob66QKp8qiOtZ1MxCfxupxBGx0mY0QkZYtukLAAB8U6DTRa0gw0xh/WWr
+ o09GMcCLsEiDZIR3yUL/V+8mlKdrT/PaEqMAAWVLjk9BMop14l91HGshPrdrdAosbBC4
+ gkbrM4O0Au9tR0QhAXmviNbN0y1ugD7Da+INeEqJBJjG70kEXwjC5dtVO7aYtWW7Tg63
+ 7w+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796720292; x=1797325092;
+ d=1e100.net; s=20260707; t=1796720301; x=1797325101;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=A25a1tquyEnsGdOZ2SyDDy9KKsKog8lfL+CEFGZryBk=;
- b=QO5gYbUC2nQ0j0eBxKOLv6udwrdYFhZSVD7qOd+LE6QvxYQb/y+wKY8kRoXRaK1V9c
- GrkGKYeqGyDyPUBpBt0dI9qjF947iI5mWCHiEWvfN/a5YyyOz2AvOwija3T+QqZnQQ1z
- wW+hQlyf9pgM5eNjHCuNQoGgq5IMXDbhk/yMOcyfOofCvmJWzzJJlgxHf1bg8sCWKmfA
- nmcTSRR48T3x9Tj09xaOC0J3FdHYEKuzRPKkB728C7q6BwulOdN+sGcD9CosQAjGvPL9
- qlOtpa3T7Eos+2TyLedn6zhD4cFyV61ZaMnitkulybegpv6kMpuJJ5nlXuaVfMFZdtJC
- 94XQ==
-X-Gm-Message-State: AB4q+uEuQe86s4/XfUlwKMcFk70nYFquu51ZoaY7DvPFRDbdoAdCqDJl
- /CbBsSyif7T5j0uqvGl59Mkh2tkOpy8e5g6jRjme0Wa9eWzWzTNGaoOdD/FllglxhgtCjRPTJDN
- +QKbfmB1n+qr5jL9xx4UPnpsbiwFbtxtJhb0lQLPXmF2d1bTfiuRzeYOY1Q==
-X-Gm-Gg: AZFdTZd5ubWgw15eu9ts5TxFiGcJ5t5IXBERgg0X/WD9d5x4R8YcUqE+3ztn3PggO2d
- i0/m4tMrdaj6Src6fibBryMgOUcqW72trbQCSYvpPv0eCQNGeCqf05HXCXtKTjZzXotUv2Wi3UA
- Vni73SGca65U0ROmQhCIQqZbvkdFcz1M1RakAT1lDEGsZSDeWRI9m5oZ1ybTCLM3lobK+5C1zVF
- kTPvj9ADCfthB+aNn9oDd1SNZVWgYQorkl0iTAgf0SB5jdFEShJr9vxW3pLUPKab5Wgos6Q4Slx
- S5N4xGLXOEyZ9n6BZ5OhJKoLh+Jwlitt6lPWjEGrNmJlrZ7Ix4AzaX3z2JPCVHl07mj4EK/Whio
- GUB9ypUY4uU7bzymWHdohOQpfV01Ijom/enJXfjNkDHdrvl5DEIzE6X7vlS2SLwdeQOMDgKC9Th
- pxEM1mCENyK8OrDWiTvGFS0rtbQDvKTANXHxlZ20Vy8o1V2QzdwI0nuNwCgJdOnqk108rU7W2XO
- cd8GitDZD/mf9JDcWzJiTx9Z+i6bjOCDflHIimvg3JzLVBZntfTyuDHd+/pmRrXlw==
-X-Received: by 2002:a05:7300:2a9c:b0:387:556f:93a6 with SMTP id
- 5a478bee46e88-38760710bf2mr15530111eec.1.1796720291900; 
- Tue, 08 Dec 2026 00:58:11 -0800 (PST)
-X-Received: by 2002:a05:7300:2a9c:b0:387:556f:93a6 with SMTP id
- 5a478bee46e88-38760710bf2mr15530072eec.1.1796720291190; 
- Tue, 08 Dec 2026 00:58:11 -0800 (PST)
+ bh=BRT7zd4aQeflXPrZV9s0mRDCDbGhB3B2MiTPlaA7bH0=;
+ b=TZw66g5N0wGnh+J0uZzKXiWNph23pSARXDVAL4W6Gxi6TfnZqzzgYmWQbhZeQ8A/li
+ 4wYD7BNBeLLwM+867fKImdeKuNEf9MZtBIQ9T/mMLRmt0hx4+SmCqOmGNojcwr0TnyPg
+ +LSdyiU7Rr2PLUkS3wPKT7790un1nP1cT1J2h1L74ElS0gauo9NKTjJFaPTmtmDaiHBG
+ 8Y3r93l0B24Z3bA4Kpqx+yem50mGDeZoQwybLheaiPEpfoswC8YZcJHwN1wxP/hR87Mi
+ Y+O2uhAy0fNHtGhsVKRBsqroHng43Hu2ljD4npIRb9WRAdF+7BizsaxIULKD8xEXu7a5
+ /Mrg==
+X-Gm-Message-State: AB4q+uFPcyD36qpaZ6RZs+slLW+5cIMH5ISxTc86H1SNSwwMFz7RmLbY
+ YYPKtudzIGQxTc7QoSv5YmgZ2LQp9zr1NQrl8DvCzoG/oGFXE8DHdCKyVfl3yMVdiD/nRQW9npK
+ W2pVrqkyZ80L2Ba2kP5EkWZIygY0yawKJ46QFcTjTFMdMaVe7FUJV/9rDJA==
+X-Gm-Gg: AZFdTZdrKRB2T1Bkhzj2HPoelZA7XsPISzTvFteye/R3XFxpIqD7G425agDi5+Yvwmz
+ y1C5S/vbttd45udYUBDNFFpk8Jpi90SY4XLpuAWrXDrNt3s11EpVMO8niqNWriQNn/C+W+gSWI+
+ LCJIrOwwEMP0rLH9Ae9EaeAGY4Ro3vLrYMDN00QA2nTqWxfyPRFgNNb7vs8W2aYo9prCPwL1mTC
+ fxbXdwUOOUq5z3t8o2PCZvc3AxPZTwFjgwtilZzZASjMr83sWA9LwGGhOAh/dn1Thir38APUq0W
+ SsqRGDQDOMm8ekPA/sQdBSMU5zrYS9fRxDS5SP2XB25NyEwTcp8YULy/+zxV9HTViJbdyNnHByg
+ GJbxBV9kjlpq+9an0jEL095Br1MpG8MXVfp0hLqTqFli8dKOeiA+sOMkZ5GvqGnNvAI97Ixjsws
+ vtvaNwCHakhSDCh4m+dqkXrRa2bsh24AwyBsG77AJAW2G89PMfGjuMeZ++L23kkHIwv6errvQ97
+ AdZht2WmrgFHKPSRqkiRwmjItv5je+8DwgZs56lzO5E0FhFbJ6PbBwq/nUWLZCE8g==
+X-Received: by 2002:a05:693c:83c4:10b0:386:a8e0:ac22 with SMTP id
+ 5a478bee46e88-3876045daebmr17845675eec.0.1796720300347; 
+ Tue, 08 Dec 2026 00:58:20 -0800 (PST)
+X-Received: by 2002:a05:693c:83c4:10b0:386:a8e0:ac22 with SMTP id
+ 5a478bee46e88-3876045daebmr17845644eec.0.1796720299617; 
+ Tue, 08 Dec 2026 00:58:19 -0800 (PST)
 Received: from hu-slingapp-blr.qualcomm.com
  (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-3875218c602sm77716390eec.7.2026.12.08.00.58.07
+ 5a478bee46e88-3875218c602sm77716390eec.7.2026.12.08.00.58.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 00:58:10 -0800 (PST)
+ Tue, 08 Dec 2026 00:58:19 -0800 (PST)
 From: Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org,
@@ -96,38 +96,35 @@ Cc: qemu-riscv@nongnu.org,
  Alistair Francis <alistair.francis@wdc.com>,
  Weiwei Li <liwei1518@gmail.com>,
  Daniel Henrique Barboza <dbarboza@ventanamicro.com>,
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
- =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@linaro.org>
-Subject: [PATCH 4/7] hw/misc: add RISC-V RPMI logging service
-Date: Tue,  8 Dec 2026 14:27:41 +0530
-Message-ID: <20261208085744.1072270-5-subrahmanya.lingappa@oss.qualcomm.com>
+ Liu Zhiwei <zhiwei_liu@linux.alibaba.com>
+Subject: [PATCH 7/7] tests/functional: add RISC-V RPMI virt guest smoke
+Date: Tue,  8 Dec 2026 14:27:44 +0530
+Message-ID: <20261208085744.1072270-8-subrahmanya.lingappa@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208085744.1072270-1-subrahmanya.lingappa@oss.qualcomm.com>
 References: <20261208085744.1072270-1-subrahmanya.lingappa@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfXzAvuFIpVvkiV
- 1vvRQOUgyxXbBlkAjHQEnXBp78PZcxTSzbMUQUeeggm6NqKQRYZcdOCEZF+09Vq6zPLoXdr5MDt
- a9t3nMi7+HWJtks90bu7OJKqG3W2qzJSfC9EqXAHtST5BZ01f7u7ZWj93ZrnV85P1tpFPOy5zDW
- 7KLQmpdktECg0BVZE1tI7y5qZDaoq0S0ZYllml83+5XcA4VWrRHN6LKh06mNfHqy/bXRgdWxxAy
- ZCg72ygXyDmYqqOPSk4Eoxx7Y1/63X20sbl0mlM7S0NJunnfOnkXQsivY0lsEWo6dwpxiWdx6hs
- k8cNNOIQJjwDmbmx8sre1cPtsxV76Dk/AYt6zbIkk9MhQfQlzA5Kf7T/3ZzYpF9RcmwteZRX0Sr
- cFdt1qSQmr9yLvirzDskBNsg8JKD55j30nWzrQmgYRX+uJXDHL3znoSpBpo2OGEVlTLcWC4kBsA
- 1cqqr3NBaxoun1WD4DQ==
-X-Authority-Analysis: v=2.4 cv=JdspPkKV c=1 sm=1 tr=0 ts=6b17c6a5 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX817gxIEAu4OG
+ AgTPIBKSCrKAHO0vzYzYSvWVQ+eStXeWaXnL4J8QwjO4agVy9HcPdvS6Rq5q4P3POBZNFgQWY7G
+ ZfhQXmoknEnM/4rebXNwCo6xH+VGxoNp9IR/tZhWOR4AFGRHt2/U18y3h4MFdCEOaJjLuFRX0hF
+ Srr4OzlVILedGMnzdz8NH/QXp4OmSuasGN+qzc6qRPXmm95usWRYuyIf7Jr/AMe5OxwaLm5zdoi
+ hVSeSkfdtRSygJleSktcGFmQvC2RZuWAPDRJGXc5YkFTgSPCZkAOZapdC+fADU4iP0vx5AL0M6U
+ /pXD9xlkkruFXHmVbcf2PBCSACplCRqXs+syJmhBux0g1Lg9L9+1lnrTKSq6hWGD+mwbVpdcsQQ
+ 9n2+helnJbFUBj/s5aXu7x7H8mwzde8sliojab39njqM8LxKYV2O8g6JhKLG+DiVnBpKZeYwTKr
+ 3mhWIh3CKm1AScG/8rw==
+X-Authority-Analysis: v=2.4 cv=JdspPkKV c=1 sm=1 tr=0 ts=6b17c6ad cx=c_pps
  a=Uww141gWH0fZj/3QKPojxA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
- a=7zI0c2rJ_v--7RnB85AA:9 a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-ORIG-GUID: PQKfFYIMkLBTUdgiXc1ecGGzY33h1Mil
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX9VJqvMPMiAKD
- L7aYYBvCz3a7iJ2frSnqkjgVW0dSkluxJL0YX2kBquybD+fh5op775178W+bEQo5MATBIaX/mX3
- yMOFR0uN4BLq6K3zbaVLNshMNcRFm3s=
-X-Proofpoint-GUID: PQKfFYIMkLBTUdgiXc1ecGGzY33h1Mil
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=tZD6s3AVAAAA:8
+ a=EUspDBNiAAAA:8 a=b8BcLu6d6gQNBYGB1_oA:9 a=PxkB5W3o20Ba91AHUih5:22
+ a=DklORoM8RNzucgFJxVk_:22
+X-Proofpoint-ORIG-GUID: 3AvzLr6S_K55CkdBlA2SgE7k09bulxU5
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfXx3fkpIP9WTJb
+ wLf6CHIX1HaBhAYL9VqH6Dav4B471GepiLlEATk0EOR7WVe3yoE+iuLL0wmDiSOPN+TdhK8tfA0
+ zTE9hCHIkHZ+k/JXimUTJDogIC/WWxU=
+X-Proofpoint-GUID: 3AvzLr6S_K55CkdBlA2SgE7k09bulxU5
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
@@ -164,243 +161,144 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the RPMI Logging service group to the virt RPMI backend.
+Add an opt-in RISC-V virt RPMI functional test that boots RPMI-aware
+OpenSBI with external Linux/rootfs artifacts. The test is registered in
+the thorough suite and skips unless QEMU_TEST_RPMI_OPENSBI,
+QEMU_TEST_RPMI_KERNEL and QEMU_TEST_RPMI_ROOTFS are provided.
 
-The service creates a librpmi logging group, wires it into the RPMI
-context, and records the latest LOG_DATA request in device-owned state.
-This lets firmware exercise the RPMI logging service while keeping the
-implementation self-contained in QEMU.
-
-Advertise the service in the virt RPMI service topology when rpmi=on.
+The guest smoke validates firmware/Linux integration for service
+enumeration, HSM CPU start/stop visibility, System Suspend QMP events,
+SysMSI interrupt registration after QMP powerdown, CPPC sysfs visibility,
+Clock/MM device-tree exposure, optional Logging visibility and SysReset
+poweroff.
 
 Signed-off-by: Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>
 ---
- hw/misc/meson.build            |  1 +
- hw/misc/riscv_rpmi.c           |  4 ++
- hw/misc/riscv_rpmi_internal.h  |  3 ++
- hw/misc/riscv_rpmi_logging.c   | 86 ++++++++++++++++++++++++++++++++++
- hw/riscv/server_platform_ref.c |  5 ++
- hw/riscv/virt.c                |  5 ++
- include/hw/misc/riscv_rpmi.h   |  6 +++
- meson.build                    |  6 +--
- 8 files changed, 113 insertions(+), 3 deletions(-)
- create mode 100644 hw/misc/riscv_rpmi_logging.c
+ tests/functional/riscv64/test_rpmi_virt.py | 77 +++++++++++++++++++++-
+ 1 file changed, 74 insertions(+), 3 deletions(-)
 
-diff --git a/hw/misc/meson.build b/hw/misc/meson.build
-index 4df10e1d39..d7d55fdf63 100644
---- a/hw/misc/meson.build
-+++ b/hw/misc/meson.build
-@@ -190,6 +190,7 @@ system_ss.add(when: 'CONFIG_RISCV_RPMI', if_true: [files(
-   'riscv_rpmi_cppc.c',
-   'riscv_rpmi_sysmsi.c',
-   'riscv_rpmi_clock.c',
-+  'riscv_rpmi_logging.c',
- ), librpmi], if_false: files('riscv_rpmi-stub.c'))
- specific_ss.add(when: 'CONFIG_RISCV_RPMI',
-                 if_true: [files('riscv_rpmi_syssusp.c'), librpmi])
-diff --git a/hw/misc/riscv_rpmi.c b/hw/misc/riscv_rpmi.c
-index fd44beaf25..2f89e4bdf7 100644
---- a/hw/misc/riscv_rpmi.c
-+++ b/hw/misc/riscv_rpmi.c
-@@ -241,6 +241,10 @@ static const RiscvRpmiServiceOps riscv_rpmi_service_ops[] = {
-         .service_group = RPMI_SRVGRP_CLOCK,
-         .add = riscv_rpmi_clock_add,
-         .remove = riscv_rpmi_clock_remove,
-+    }, {
-+        .service_group = RPMI_SRVGRP_LOGGING,
-+        .add = riscv_rpmi_logging_add,
-+        .remove = riscv_rpmi_logging_remove,
-     },
- };
+diff --git a/tests/functional/riscv64/test_rpmi_virt.py b/tests/functional/riscv64/test_rpmi_virt.py
+index 0b349a1803..6b40f6b0d5 100644
+--- a/tests/functional/riscv64/test_rpmi_virt.py
++++ b/tests/functional/riscv64/test_rpmi_virt.py
+@@ -42,6 +42,7 @@ class RiscvVirtRpmiGuestTest(QemuSystemTest):
+         'https://storage.tuxboot.com/buildroot/20241119/riscv64/rootfs.ext4.zst',
+         'aa4736a9872651dfc0d95e709465eedf1134fd19d42b8cb305bfd776f9801004')
+     PROMPT = 'root@tuxtest:~#'
++    RPMI_SHMEM_BASE = '10200000'
  
-diff --git a/hw/misc/riscv_rpmi_internal.h b/hw/misc/riscv_rpmi_internal.h
-index 0148900b39..428eed0c4b 100644
---- a/hw/misc/riscv_rpmi_internal.h
-+++ b/hw/misc/riscv_rpmi_internal.h
-@@ -60,4 +60,7 @@ void riscv_rpmi_sysmsi_remove(RiscvRpmiState *s);
- bool riscv_rpmi_clock_add(RiscvRpmiState *s, Error **errp);
- void riscv_rpmi_clock_remove(RiscvRpmiState *s);
+     def _require_path(self, env_name, required=True):
+         value = os.getenv(env_name)
+@@ -114,8 +115,12 @@ def _expect_rpmi_firmware_and_linux(self):
+             'Platform Reboot Device      : rpmi-system-reset',
+             'Platform Shutdown Device    : rpmi-system-reset',
+             'Platform Suspend Device     : rpmi-system-suspend',
++            'Platform CPPC Device        : rpmi-cppc',
+             'Standard SBI Extensions',
+             'susp',
++            'mpxy',
++            'riscv-sbi-mpxy-mbox sbi-mpxy-mbox: mailbox registered',
++            'rpmi-sysmsi rpmi-system-msi: 4 system MSIs registered',
+             'tuxtest login:',
+         ]
+         for pattern in patterns:
+@@ -158,13 +163,15 @@ def _validate_hsm_boot_start(self, online_cpus):
+             'RPMI_LINUX_HSM_START_PASS', 'RPMI_LINUX_HSM_START_FAIL')
  
-+bool riscv_rpmi_logging_add(RiscvRpmiState *s, Error **errp);
-+void riscv_rpmi_logging_remove(RiscvRpmiState *s);
+     def _validate_fdt_service_layout(self):
++        mailbox = f'mailbox@{self.RPMI_SHMEM_BASE}'
 +
- #endif
-diff --git a/hw/misc/riscv_rpmi_logging.c b/hw/misc/riscv_rpmi_logging.c
-new file mode 100644
-index 0000000000..2e76673cf7
---- /dev/null
-+++ b/hw/misc/riscv_rpmi_logging.c
-@@ -0,0 +1,86 @@
-+/*
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ *
-+ * RISC-V RPMI Logging service.
-+ *
-+ * Copyright (c) 2026 Qualcomm Technologies, Inc.
-+ * Author:
-+ *  Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>
-+ */
-+
-+#include "qemu/osdep.h"
-+#include "riscv_rpmi_internal.h"
-+
-+static enum rpmi_error riscv_rpmi_logging_log_data(
-+    void *priv, rpmi_uint32_t log_type, rpmi_uint32_t num_words,
-+    const rpmi_uint32_t *words)
-+{
-+    RiscvRpmiState *s = priv;
-+    size_t data_len = num_words * sizeof(*words);
-+
-+    if (num_words > sizeof(s->logging_data) / sizeof(*words)) {
-+        return RPMI_ERR_INVALID_PARAM;
-+    }
-+
-+    s->logging_type = log_type;
-+    s->logging_data_len = data_len;
-+    memset(s->logging_data, 0, sizeof(s->logging_data));
-+    if (data_len) {
-+        memcpy(s->logging_data, words, data_len);
-+    }
-+
-+    return RPMI_SUCCESS;
-+}
-+
-+static const struct rpmi_logging_platform_ops riscv_rpmi_logging_ops = {
-+    .log_data = riscv_rpmi_logging_log_data,
-+};
-+
-+static bool riscv_rpmi_logging_create(RiscvRpmiState *s,
-+                               struct rpmi_service_group **group,
-+                               Error **errp)
-+{
-+    *group = rpmi_service_group_logging_create(&riscv_rpmi_logging_ops, s);
-+    if (!*group) {
-+        error_setg(errp, "failed to create RPMI logging service group");
-+        return false;
-+    }
-+
-+    return true;
-+}
-+
-+static void riscv_rpmi_logging_destroy(RiscvRpmiState *s)
-+{
-+    if (s->logging_group) {
-+        rpmi_service_group_logging_destroy(s->logging_group);
-+        s->logging_group = NULL;
-+    }
-+}
-+
-+bool riscv_rpmi_logging_add(RiscvRpmiState *s, Error **errp)
-+{
-+    struct rpmi_service_group *group;
-+
-+    if (s->logging_group) {
-+        error_setg(errp, "duplicate RPMI logging service descriptor");
-+        return false;
-+    }
-+
-+    if (!riscv_rpmi_logging_create(s, &group, errp)) {
-+        return false;
-+    }
-+
-+    s->logging_group = group;
-+    if (!riscv_rpmi_context_add_group(s, group, "logging", errp)) {
-+        riscv_rpmi_logging_destroy(s);
-+        return false;
-+    }
-+
-+    return true;
-+}
-+
-+void riscv_rpmi_logging_remove(RiscvRpmiState *s)
-+{
-+    riscv_rpmi_context_remove_group(s, s->logging_group);
-+    riscv_rpmi_logging_destroy(s);
-+}
-diff --git a/hw/riscv/server_platform_ref.c b/hw/riscv/server_platform_ref.c
-index 88b1fbb390..d55e84ed4a 100644
---- a/hw/riscv/server_platform_ref.c
-+++ b/hw/riscv/server_platform_ref.c
-@@ -338,6 +338,11 @@ static const RiscvRpmiServiceConfig rvserver_ref_rpmi_services[] = {
-         .has_mpxy_channel = true,
-         .mpxy_channel = RISCV_RPMI_SBI_MPXY_CLOCK_CHANNEL,
-     },
-+    {
-+        .node_name = "logging",
-+        .compatible = "riscv,rpmi-logging",
-+        .service_group = RPMI_SRVGRP_LOGGING,
-+    },
-     {
-         .node_name = "sysmsi",
-         .compatible = "riscv,rpmi-mpxy-system-msi",
-diff --git a/hw/riscv/virt.c b/hw/riscv/virt.c
-index be48092c51..dbf1789a5c 100644
---- a/hw/riscv/virt.c
-+++ b/hw/riscv/virt.c
-@@ -514,6 +514,11 @@ static const RiscvRpmiServiceConfig virt_rpmi_services[] = {
-         .compatible = "riscv,rpmi-cppc",
-         .service_group = RPMI_SRVGRP_CPPC,
-     },
-+    {
-+        .node_name = "logging",
-+        .compatible = "riscv,rpmi-logging",
-+        .service_group = RPMI_SRVGRP_LOGGING,
-+    },
-     {
-         .node_name = "clock",
-         .compatible = "riscv,rpmi-mpxy-clock",
-diff --git a/include/hw/misc/riscv_rpmi.h b/include/hw/misc/riscv_rpmi.h
-index c45f5833e3..f7a04fbe8c 100644
---- a/include/hw/misc/riscv_rpmi.h
-+++ b/include/hw/misc/riscv_rpmi.h
-@@ -27,6 +27,7 @@ enum rpmi_servicegroup_id {
-     RPMI_SRVGRP_HSM = 0x0005,
-     RPMI_SRVGRP_CPPC = 0x0006,
-     RPMI_SRVGRP_CLOCK = 0x0008,
-+    RPMI_SRVGRP_LOGGING = 0x000e,
- };
- #endif
+         self._run_marker_command(
+             'base=/sys/firmware/devicetree/base/soc; '
+             'if [ -d "$base/sysreset" ] && '
+             '[ -d "$base/hsm" ] && [ -d "$base/suspend" ] && '
+-            '[ ! -d "$base/mailbox@10200000/sysreset" ] && '
+-            '[ ! -d "$base/mailbox@10200000/hsm" ] && '
+-            '[ ! -d "$base/mailbox@10200000/suspend" ]; then '
++            f'[ ! -d "$base/{mailbox}/sysreset" ] && '
++            f'[ ! -d "$base/{mailbox}/hsm" ] && '
++            f'[ ! -d "$base/{mailbox}/suspend" ]; then '
+             f'{self._marker("RPMI_FDT_SERVICE_SIBLINGS_PASS")}; '
+             f'else {self._marker("RPMI_FDT_SERVICE_SIBLINGS_FAIL")}; fi',
+             'RPMI_FDT_SERVICE_SIBLINGS_PASS',
+@@ -231,6 +238,66 @@ def _validate_system_suspend(self):
+             'marker=RPMI_LINUX_WAKEUP; echo ${marker}_PASS',
+             'RPMI_LINUX_WAKEUP_PASS')
  
-@@ -45,6 +46,7 @@ enum rpmi_servicegroup_id {
- #define RPMI_SYS_MSI_SUSPEND_INDEX  2
- #define RPMI_SYS_MSI_P2A_DB_INDEX   3
- #define RPMI_SYS_NUM_MSI            4
-+#define RISCV_RPMI_LOGGING_DATA_MAX 64
- #define TYPE_RISCV_RPMI "riscv-rpmi"
- OBJECT_DECLARE_SIMPLE_TYPE(RiscvRpmiState, RISCV_RPMI)
++    def _validate_sysmsi_powerdown_irq(self):
++        self._run_marker_command(
++            'echo RPMI_LINUX_SYSMSI_BEGIN; '
++            'if before=$(awk \'/Poweroff Request/ { found = 1; '
++            'for (i = 2; i <= 5; i++) total += $i; } '
++            'END { if (!found) exit 1; print total }\' /proc/interrupts); then '
++            'echo "$before" > '
++            '/tmp/rpmi-sysmsi-before; '
++            f'{self._marker("RPMI_LINUX_SYSMSI_BEFORE_PASS")}; '
++            f'else {self._marker("RPMI_LINUX_SYSMSI_BEFORE_FAIL")}; fi',
++            'RPMI_LINUX_SYSMSI_BEFORE_PASS',
++            'RPMI_LINUX_SYSMSI_BEFORE_FAIL')
++        self.vm.qmp('system_powerdown')
++        self._run_marker_command(
++            'before=$(cat /tmp/rpmi-sysmsi-before); '
++            'deadline=$(( $(date +%s) + 10 )); '
++            'while :; do '
++            'after=$(awk \'/Poweroff Request/ { found = 1; '
++            'for (i = 2; i <= 5; i++) total += $i; } '
++            'END { if (!found) exit 1; print total }\' /proc/interrupts) || '
++            'after=0; '
++            'if [ "$after" -gt "$before" ]; then '
++            f'{self._marker("RPMI_LINUX_SYSMSI_AFTER_PASS")}; break; fi; '
++            'if [ "$(date +%s)" -ge "$deadline" ]; then '
++            f'{self._marker("RPMI_LINUX_SYSMSI_AFTER_FAIL")}; break; fi; '
++            'sleep 1; '
++            'done',
++            'RPMI_LINUX_SYSMSI_AFTER_PASS',
++            'RPMI_LINUX_SYSMSI_AFTER_FAIL')
++
++    def _validate_cppc_dt(self):
++        self._run_marker_command(
++            'echo RPMI_LINUX_CPPC_BEGIN; '
++            'dt=/sys/firmware/devicetree/base/soc/cppc/compatible; '
++            "if [ -r \"$dt\" ] && tr '\\0' '\\n' < \"$dt\" | "
++            "grep -Fxq 'riscv,rpmi-cppc'; then "
++            f'{self._marker("RPMI_LINUX_CPPC_PASS")}; '
++            f'else {self._marker("RPMI_LINUX_CPPC_FAIL")}; fi',
++            'RPMI_LINUX_CPPC_PASS', 'RPMI_LINUX_CPPC_FAIL')
++
++    def _validate_clock_dt(self):
++        self._run_marker_command(
++            'echo RPMI_LINUX_CLOCK_BEGIN; '
++            'dt=/sys/firmware/devicetree/base/rpmi-clk/compatible; '
++            "if [ -r \"$dt\" ] && tr '\\0' '\\n' < \"$dt\" | "
++            "grep -Fxq 'riscv,rpmi-clock'; then "
++            f'{self._marker("RPMI_LINUX_CLOCK_PASS")}; '
++            f'else {self._marker("RPMI_LINUX_CLOCK_FAIL")}; fi',
++            'RPMI_LINUX_CLOCK_PASS', 'RPMI_LINUX_CLOCK_FAIL')
++
++    def _validate_logging_dt(self):
++        self._run_marker_command(
++            'echo RPMI_LINUX_LOGGING_BEGIN; '
++            'dt=/sys/firmware/devicetree/base/soc/logging/compatible; '
++            "if [ -r \"$dt\" ] && tr '\\0' '\\n' < \"$dt\" | "
++            "grep -Fxq 'riscv,rpmi-logging'; then "
++            f'{self._marker("RPMI_LINUX_LOGGING_PASS")}; '
++            f'else {self._marker("RPMI_LINUX_LOGGING_FAIL")}; fi',
++            'RPMI_LINUX_LOGGING_PASS', 'RPMI_LINUX_LOGGING_FAIL')
++
+     def _validate_reset_poweroff(self):
+         exec_command(self, 'echo RPMI_LINUX_RESET_POWEROFF_BEGIN; poweroff -f')
+         wait_for_console_pattern(self, 'RPMI_LINUX_RESET_POWEROFF_BEGIN')
+@@ -248,6 +315,10 @@ def test_linux_guest_service_enumeration(self):
+         self._expect_rpmi_firmware_and_linux()
+         self._validate_fdt_service_layout()
+         self._validate_hsm_boot_start('0-3')
++        self._validate_sysmsi_powerdown_irq()
++        self._validate_cppc_dt()
++        self._validate_clock_dt()
++        self._validate_logging_dt()
  
-@@ -142,6 +144,10 @@ struct RiscvRpmiState {
-     struct rpmi_service_group *sysmsi_group;
-     RiscvRpmiClockState *clock_state;
-     struct rpmi_service_group *clock_group;
-+    struct rpmi_service_group *logging_group;
-+    uint32_t logging_type;
-+    uint32_t logging_data_len;
-+    uint8_t logging_data[RISCV_RPMI_LOGGING_DATA_MAX];
-     Notifier powerdown_notifier;
-     Notifier suspend_notifier;
-     bool powerdown_notifier_registered;
-diff --git a/meson.build b/meson.build
-index 0049a36986..b73ab9fa5d 100644
---- a/meson.build
-+++ b/meson.build
-@@ -2031,13 +2031,13 @@ if not get_option('librpmi').auto() or have_system
-   librpmi = dependency('librpmi', required: get_option('librpmi'),
-                        method: 'pkg-config')
-   if librpmi.found() and not cc.has_header_symbol('librpmi.h',
--                                                  'rpmi_service_group_syssusp_create',
-+                                                  'rpmi_service_group_logging_create',
-                                                   dependencies: librpmi)
-     librpmi = not_found
-     if get_option('librpmi').enabled()
--      error('librpmi support requires the RPMI system suspend service group API')
-+      error('librpmi support requires the RPMI logging service group API')
-     else
--      warning('librpmi lacks the system suspend service group API, disabling')
-+      warning('librpmi lacks the logging service group API, disabling')
-     endif
-   endif
- endif
+     def test_linux_guest_hsm_stop(self):
+         self._boot_guest(smp=2)
 -- 
 2.43.0
 
