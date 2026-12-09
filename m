@@ -1,66 +1,66 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F41606A32D
-	for <qemu-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 23:44:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32095606A686
+	for <qemu-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 00:05:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=aFr866DS;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3zSgNmA7
+	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=eK61C6IO;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=f3E6M/V/
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xb4qp-0000Gx-VW; Tue, 08 Dec 2026 18:44:03 -0500
+	id 1xb5BJ-0004Zy-VG; Tue, 08 Dec 2026 19:05:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
- id 1xb4ql-00008F-8f
- for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 18:43:59 -0500
-Received: from fout-b3-smtp.messagingengine.com ([202.12.124.146])
+ id 1xb5BG-0004Yi-5d
+ for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 19:05:11 -0500
+Received: from fout-a3-smtp.messagingengine.com ([103.168.172.146])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
- id 1xb4qj-00031D-Cr
- for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 18:43:59 -0500
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
- by mailfout.stl.internal (Postfix) with ESMTP id 98C321D002A8
- for <qemu-riscv@nongnu.org>; Tue,  8 Dec 2026 18:43:50 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
- by phl-compute-09.internal (MEProxy); Tue, 08 Dec 2026 18:43:50 -0500
+ id 1xb5BD-0003oz-FR
+ for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 19:05:09 -0500
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+ by mailfout.phl.internal (Postfix) with ESMTP id 25922EC032B
+ for <qemu-riscv@nongnu.org>; Tue,  8 Dec 2026 19:05:06 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+ by phl-compute-05.internal (MEProxy); Tue, 08 Dec 2026 19:05:06 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alistair23.me;
  h=cc:cc:content-transfer-encoding:content-type:content-type
  :date:date:from:from:in-reply-to:in-reply-to:message-id
  :mime-version:references:reply-to:subject:subject:to:to; s=fm1;
- t=1796773429; x=1796859829; bh=Dn12upVqPoZ6AYsYnXR0YfKp1XOjsqay
- o5NgHGY+g6M=; b=aFr866DS2GUENwvuK3Lff5nw6H6iwuXeyTY2a2tVHOS5p2De
- FcM0Zqq6TbcGbo/GArzB5xkDeO03pWD+z+CnlRkkIqJA7pvrvq3ot0PDbrY8lS97
- P4uXDbp80/zzOhabhzpwbQIW4Cho0lU7+fh/tHF+vQtpScv0Z0JHZ5uXYHlyQ1Eq
- hb3Hw7bcAQb5FqPmcISTldfcK/FikcZmnQrWIuQdIUPkjSK+AlFQhTHaS9cQCVIG
- 5LG83bvKD212ucZJv//Rgxa0NxA79tpLyFV/myfwylQPSy0lLzyDt0XN2CX3aSpQ
- JDJ2EK2Ew59NXdp89S4qrpfTa+7EVaHYg7EWbA==
+ t=1796774706; x=1796861106; bh=IpkE9Ft1R3yb1VRfYsUDBGL77c5pamUM
+ nA71MAIOS6I=; b=eK61C6IOvHYS7yZp+6KDemnx0Nb1i2N4Ynv4gLW21O2g9ljX
+ wkj/v+yPGzUjyVZy+n0jUDAjdip71KIn+c48yYYiVdemo4JBE8NhRfJ5pcS498T0
+ zdEA+jJ6XUO45/4LfYsLJRY2YNlyspmV43LEGhWljzhBMbnhaZPWhLUgHi2drPjf
+ f1tVEBUaweDf1M7DTGB58Im9G7JJ3vwkUH+3f49jlq0UPSwBA+JIKqKboQ+eUf5z
+ /zfyVkezFj4vBJCyfv08d9P9ne1Q4VxLHTO4tI6TM2TU0NLqofGg0hBScmJ26Mb2
+ jA9CzwYpigPdLWd6nk3WxmYDVIZtHDFnDpEyBQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:cc:content-transfer-encoding
  :content-type:content-type:date:date:feedback-id:feedback-id
  :from:from:in-reply-to:in-reply-to:message-id:mime-version
  :references:reply-to:subject:subject:to:to:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796773429; x=
- 1796859829; bh=Dn12upVqPoZ6AYsYnXR0YfKp1XOjsqayo5NgHGY+g6M=; b=3
- zSgNmA7Ep5fWdWbmhe2VGGf9HwZ4/aaQ10s69MTJ6TJU+Np5mKQfwTxmqMcwxwTx
- QY2/1rESGIJMRwdL2n1CpAvvtFE+g2D+uMhi4QgOVofn1rIlyhD6lMwV9CE63Lm4
- riwXIovhOh3gCWvAXKmCfrI7IA4dl+JHMyDBEh8xkMm8vwVaU3QTMLGUJf7p9uUX
- xCZ6uITELTepH8OgO/YNk16QFjAZz3csed7pE5gcXeqeE3ZK4eCkla2zrqBITO4t
- o11L3h6Yzxok36cd5c1qdFWix551/H+6A7UjLvGX8AD/IQKp6mmmUnYr6iKwwLML
- ypHaCh4Mp3lOOFLBPAnEw==
+ :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796774706; x=
+ 1796861106; bh=IpkE9Ft1R3yb1VRfYsUDBGL77c5pamUMnA71MAIOS6I=; b=f
+ 3E6M/V/gI3UCzFld1nvfGjBhCO8LjXqY3qvlCr90p4oLGdOu7aR44rBq//pF6o0d
+ JIVs3SU04FXSQSuL15b31U2IXptMk8C+YvO+Aqr+ggbcbkx2ShZBSVBOrdsTBt0G
+ BCbUqR3O7rXCq2XncysEKfY0XZ/YQ0L5CFmGoTrw5BB1oYWBVI6tNett54NreYnT
+ alfYvDF3UjHx7Raf1cy0RYx87F6/xb+Cv4jdp6ObbdgeZxndQ0ZGHynJqMyBULDz
+ dWNQ+3FwYrRuJ/TyCtJmHqFQJ0W5HL58wPzgGEfO2R8ySlHex4EN8Y3mxN4FOGRH
+ RRcCR+WkZvICauxXEQIIw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
  action=sign d=alistair23.me a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796773429; d=alistair23.me;
+DKIM2-Signature: i=1; m=1; t=1796774706; d=alistair23.me;
  mf=PGFsaXN0YWlyQGFsaXN0YWlyMjMubWU+;
  rt=PHFlbXUtcmlzY3ZAbm9uZ251Lm9yZz4=;
- s=fm1:rsa-sha256:D98MNnov+r1Yy16Hh7hODabY0q4+cw5NDfiVnpaoqOGQpPu
- mTORDZpfgx32mSWqnDgSBJnZHgusNkyBv8xXCmfNWxEisvikrEb9E/U1U3LK9Y/x
- 4ePCeslbACVIQG4xBdkj91XtHNakrnt+tWlRESFImzdywbw9iJH/3TVMnv3jFHeR
- cBa1NRa3x1gOerqSLSX17cLh34GnYH+AE59tPWfHvUrdA0JSvfe/f/VnOD4KWCZn
- hpyi7440dkxxZgNBBa+t9lyXuc6S6PY0I8Xdu8rs49zYQnGhQUNzg6sAhZ/a/1cf
- DW0O0N/FZTSpcKL4UJ4rGpiOs4PES39hIziXKnw==;
+ s=fm1:rsa-sha256:Qi4M+eWC+TfgrGQLjZzo7DiVuq4zKatKQlbRdpv5KIPUp39
+ p5JhYr+wkQ0Rh9BuTHMrtr0LhhMk1KedZx3vnhScfF0sLkxLS4SnWkNLCuf72L/k
+ pc4yvyX3hwEiwcmcz1ZrVI0gdr18TAOlB16/wp2DlLANtRygCVzlg4yD12TBo67P
+ vQ13YqTgyRWf/HWLd4kXKufCNZZ9nJgDBxUhGZLsJGDhe37Gq3Pwq0GuCmhgeeFd
+ MDJvwmCIWf+AtB9vliNiXL/nBVQwWAtFt35rzZvXFuxvFU1kOze2hTagIiRK2az6
+ Cy0s2lPYnkmj2qoAiV09oNfkn6p1hDZdAcSA53A==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
  action=mi-m=1; hc=13;
@@ -68,47 +68,49 @@ X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  from,in-reply-to,message-id,mime-version,references,subject,to,
  user-agent;
 Message-Instance: m=1;
- h=sha256:OvjuO/ClF8X6csNeHFoNuvbVCZu7ZMEzzHv8pW3CPJc=:Dn12upVqPoZ6AYsYnXR0YfKp1XOjsqayo5NgHGY+g6M=;
-X-ME-Sender: <xms:NJYYa4XAI-53dxNgyfMQFUQqwnoV90UGBOXHZsach3M3M-Ei4nrrqQ>
- <xme:NJYYa2mUtcmn71skdWe1SS8hZIfv1agzCEdGfYEGQF-wtwkxNWODAaamekdwb0Znz
- 02MhZ9ZRUbOfvEetMe3NeHm5CQfoClQjDitFfpwqpAvZIpMYjEoqDNz>
-X-ME-Received: <xmr:NJYYazAVsQw-70qRof6P1c1FwlFpJIQZN0nJrrVBioQGeI-Vt4zOGwmbTy8MhA7hvlfeY0_pVcQiZr-DufeMUCwnsXE>
-X-ME-Proxy-Cause: dmFkZTGg3ZB69vk/jVre36z3ImqKDI79xK6W5yDkDUrOsUGd1nCdoIW8tCwXyfcKS1u0bA
- YB+4HRR7QWciSBbswUXUse11kyV4GgSUTtSuzpDxYdWHsaFEV/cXnCHQi7KjNenIBxC2Bd
- 1EFklDUxzsrXRXPQgO7dfYGuA1hQCJTZGbQSr5RzqywI+G4wyoe7pkBWG9gy/FIWzCe/yU
- MH3xQ4dtkDFTgxB5mOEUZc4A/DGvofgi8lU60lgsUjJiYG7QMcDy9Uu4pVvZs/K3kNJDiX
- DS6D7uwXeGmTTtPtFk9SJV7nhPfB6Wl1JAQC8b/sRB8U0fajQxCosui2rs90ecZwq4dNC4
- wwzqleaYT2i/lblXwx+kE2EX7O1iEgJAFkUYmYAAFc1jTw9an4s0DR+U6jJ5/BTZXoysfy
- uHBkbyY49nuAbGkRrfTgJkosGyyC51Bot3tSidqoPUvvEyaBJCfq9baJEUxpKXhuEC3CYZ
- XvBaSQ+DSax3EKq5dgjjDQ7IBEkGC4OZ7eKliBTblV8rVPmy79GWXT7mu/eyW16ZwWQzJv
- CcCRpp3i1/19f3nZ7n0OxRC0Df5GghagYYMl1k/VOO0xCOhNfIq7crkgZK3NVTKsZo84d+
- K5Wovge9pdgk45wsf9aifAH5/tH2tVDt3FRLPBCE/tnWssD8xImUyWnx9Lyw
-X-ME-Proxy: <xmx:NJYYa1gjZ4mfqxal1F-Y8K1wD9EblMQdf2d9ktYr-fX-QODK6uxZkg>
- <xmx:NJYYawxtjpIuH1qR33-Cznmm9HfozF3CPgCdTlr1oKbBZRbmTLQPVw>
- <xmx:NJYYa20WYX4BlkjyECUzbcL_S5pJU_HZUnMWxExef1veeAQwsxmSiw>
- <xmx:NJYYa19PFsO2kMowVnmg5KW_J-sax8EvDNmmMgIuBk1G6ND5CaJBfw>
- <xmx:NZYYawkNJdziCH07BhZBpSJ2fqZgUjdeL6WNvg-nfPapiB218mBuSQHK>
+ h=sha256:f7buNkENNYFWBVDN2r4bYhVreW4QStN5OXXaAzXqczQ=:IpkE9Ft1R3yb1VRfYsUDBGL77c5pamUMnA71MAIOS6I=;
+X-ME-Sender: <xms:MZsYa0NxTrYqhFJTu2QnOhgEHUy6NjZhRKKB91Y-Vx4r7ZISOX0NSQ>
+ <xme:MZsYa7Yhjq70rGRv9zvicl6t5WpWcwh8s95nlf_Xk_epq0_w6rx8uRV43krocIw08
+ Se3XMa9_-mdaeMLD3rkyo-Zjax-4vM974yz_z8HwCPqWWl4VmBO-duP>
+X-ME-Received: <xmr:MZsYa7_anLUtotbHaQpu5eVaNy_nlRpozEYjhnED7btg44SXNG8zU9XY-O8F-R2mhb4UookN_VrwCEkiOEN3yeOkpsg>
+X-ME-Proxy-Cause: dmFkZTEdqj91EqPITrvoIouyq714+hJtInPlb/dqPm4obXlTtk9H0oY0NQNl2uKCV8XZ+E
+ l7cB0v5ou8tuup9LVGk4PFp/q1MNJo/iq8HixbTh4PSE8hYWRI/Gn9b2RNTxx4sZ5FHt2h
+ TK6mmk1qjvGh9l/wrfBhDiqaHqZz52PI1BkcUWiNKlB1IoL/NVtW9nwphu1rYrI8D9/eOo
+ 7wetk6dLhbFJ4wBCJXAq9jYwpyHxmn91ZuZx+d1cVknY5fteChonL+/4BYtWZZKKho5mlq
+ XOaPkTj/A98tXztE3GCPp/f8dxIrWnSVtcWHVIw38ustDGD+tACqVWCJs1ZXJ4e4p0zBtN
+ srgLng94BWkyHeo0WPyaeQwwWmY80M0XVeSXaCZwzvtkLsbCeCVcILyR8IQ1dlh3aoAMsl
+ tUWoWqY1tp6dJ1jC1UJqJ7AmiKdilvxXCh6Yg5uyRsLhBjILxj2mNr8HutRfP5rnSTR4K9
+ AuyOngpa750QbJkj2G6Hp3FZn4U66GNytrS2WUH3JYCepDqrZXe4G9QGO5S3KgJWKRT+qA
+ AlDx+E9TEgew8OSOi7SEAt3PWQZnhB3WjNfhK7NOPgmz6O8tpXiRXEXK6DIjkNAeNjcHcT
+ CTsfiam12R1FtPM1u2vxrRrItWzYdjR6JJLxd2hpaVld1aLc6vvjV6HQxJ4Q
+X-ME-Proxy: <xmx:MZsYa0SkMAKYRwlfswYKHklnACTE1mLlMHz4jkk6_t7ra47VyHX4FA>
+ <xmx:MZsYa9dBoXy8OXN-WpTlmyXYJ5tA_tq6wpXrWViVxgbwvrQ3Z-BV7w>
+ <xmx:MZsYa-QzeUaF1zKxeduE5g1sawRusOiiQ9he7TfdDHYImuleoj_k9g>
+ <xmx:MZsYaxLIh9A9F8IjeHBYAUY10MWjbIVCSt40e9oKY7TAi1ZNDdqBaw>
+ <xmx:MpsYa_IALMJCU7V9f-0kG0rXCASjC7-9Xej4Yh2KwkOFMZP_vMfbYCgO>
 Feedback-ID: ifd214418:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 18:43:45 -0500 (EST)
-Message-ID: <67453712122e4272de1e46b38ab9c2324655c296.camel@alistair23.me>
-Subject: Re: [PATCH 0/2] target/riscv: preserve interrupt-pending state
- under qtest
+ 8 Dec 2026 19:05:01 -0500 (EST)
+Message-ID: <a55a681aeba02defa8a4b3792ea1aaa7a45f4738.camel@alistair23.me>
+Subject: Re: [PATCH] target/riscv: Only save vmstate_debug when TCG is enabled
 From: Alistair <alistair@alistair23.me>
-To: Zixin Wang <w1355457260@gmail.com>, qemu-devel@nongnu.org
-Cc: palmer@dabbelt.com, daniel.barboza@oss.qualcomm.com,
- liwei1518@gmail.com, 	zhiwei_liu@linux.alibaba.com,
- chao.liu@processmission.com, qemu-riscv@nongnu.org
-Date: Wed, 09 Dec 2026 09:43:43 +1000
-In-Reply-To: <20261123104909.197758-1-w1355457260@gmail.com>
-References: <20261123104909.197758-1-w1355457260@gmail.com>
+To: Wang Yechao <wang.yechao255@zte.com.cn>, Palmer Dabbelt
+ <palmer@dabbelt.com>
+Cc: Weiwei Li <liwei1518@gmail.com>, Daniel Henrique Barboza	
+ <daniel.barboza@oss.qualcomm.com>, Liu Zhiwei
+ <zhiwei_liu@linux.alibaba.com>,  Chao Liu <chao.liu@processmission.com>,
+ qemu-riscv@nongnu.org, qemu-devel@nongnu.org, Nutty Liu	
+ <nutty.liu@hotmail.com>
+Date: Wed, 09 Dec 2026 10:04:59 +1000
+In-Reply-To: <20261117012204.3591024-1-wang.yechao255@zte.com.cn>
+References: <20261117012204.3591024-1-wang.yechao255@zte.com.cn>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.62.2 (by Flathub.org) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=202.12.124.146;
- envelope-from=alistair@alistair23.me; helo=fout-b3-smtp.messagingengine.com
+Received-SPF: pass client-ip=103.168.172.146;
+ envelope-from=alistair@alistair23.me; helo=fout-a3-smtp.messagingengine.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -128,86 +130,39 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 2026-11-23 at 10:49 +0000, Zixin Wang wrote:
-> Commit 6c91b423a9a4 ("target/riscv: gate riscv_cpu_update_mip with
-> tcg_enabled()") gated the architectural mip updates with
-> tcg_enabled().
-> The qtest accelerator is neither TCG nor KVM, so device models still
-> inject interrupts but mip is never updated.=C2=A0 qtests that drive
-> ACLINT,
-> APLIC or IMSIC inputs therefore observe stale mip values.
+On Tue, 2026-11-17 at 09:21 +0800, Wang Yechao wrote:
+> Commit d45b9bc65515 ("target/riscv: move TCG only files to tcg
+> subdir")
+> moved the TCG-only files into the tcg/ subdirectory, so env->tdataX
+> is
+> now only allocated and valid when TCG is enabled.
 >=20
-> Patch 1/2 updates the call sites in riscv_cpu_set_irq() and
-> riscv_accel_set_irq() to use "tcg_enabled() || qtest_enabled()",
-> matching
-> the existing virt_aclint_allowed() logic.=C2=A0 The update blocks are
-> wrapped
-> in "#ifdef CONFIG_TCG" because riscv_cpu_update_mip() is only built
-> with
-> TCG; without this compile-time guard, the new qtest_enabled() runtime
-> check keeps the call in the link and breaks --disable-tcg builds.=C2=A0 I=
-n
-> --disable-tcg builds the update remains compiled out; the qtest "csr"
-> command is unavailable there as well, so those builds keep their
-> previous behavior.
+> However, cfg.debug is always true in riscv_cpu_properties, so
+> debug_needed() unconditionally returned true and the debug vmstate
+> subsection was always considered needed. On --disable-tcg builds the
+> corresponding fields are uninitialized, and attempting to save them
+> triggers an assertion failure in vmstate_save_state_v:
 >=20
-> Patch 2/2 adds a qtest regression that drives the ACLINT MSIP and
-> MTIMER
-> inputs and checks mip through the qtest "csr" command.=C2=A0 It fails wit=
-h
-> mip =3D=3D 0 without patch 1/2 and passes with it.=C2=A0 The "csr" comman=
-d is
-> only
-> registered in TCG-enabled builds, so the test is only registered when
-> TCG is enabled.
+> =C2=A0 qemu-system-riscv64: ../migration/vmstate.c:727:
+> =C2=A0 vmstate_save_state_v: Assertion `first_elem || !n_elems || !size'
+> failed.
 >=20
-> Validation on 08c9bbb825 (v11.2.0-rc1):
+> Fix this by making debug_needed() also require tcg_enabled(), so the
+> debug subsection is only saved when the TCG-only state actually
+> exists.
 >=20
-> - TCG build, qtest reproducers from the report:
-> =C2=A0 MSIP: OK / OK / OK 0 8
-> =C2=A0 MTIP: OK / OK 1000000 / OK 0 80
-> =C2=A0 (both read mip as 0 without patch 1/2)
->=20
-> - TCG build, new regression test:
-> =C2=A0 /riscv64/riscv/mip/msip and /riscv64/riscv/mip/mtip pass with
-> =C2=A0 patch 1/2; without it, the MSIP assertion fails with mip =3D=3D 0.
->=20
-> - Full riscv64 qtest suite:
-> =C2=A0 18 tests passed, 1 skipped (cdrom-test, registers no subtests in
-> this
-> =C2=A0 configuration), 0 failed; 375 subtests passed in total.=C2=A0 This
-> includes
-> =C2=A0 the K230, MilkV Duo, IOMMU, riscv-csr, ACPI and virt device tests.
->=20
-> - --disable-tcg build:
-> =C2=A0 without the CONFIG_TCG guard, the link fails with undefined
-> references
-> =C2=A0 to riscv_cpu_update_mip from target/riscv/cpu.c and
-> =C2=A0 target/riscv/time_helper.c;
-> =C2=A0 with the guard, qemu-system-riscv64 links successfully.
->=20
-> =C2=A0 The test host is x86_64, where KVM cannot be enabled for riscv64,
-> so
-> =C2=A0 the link test used a local no-accelerator configure; the compile-
-> time
-> =C2=A0 condition (CONFIG_TCG undefined, target/riscv/tcg/ excluded) is th=
-e
-> =C2=A0 same as in a RISC-V KVM-only build.=C2=A0 I can re-test on a RISC-=
-V host
-> if
-> =C2=A0 that is preferred.
->=20
-> Reported as: https://gitlab.com/qemu-project/qemu/-/issues/4929
->=20
-> Zixin Wang (2):
-> =C2=A0 target/riscv: preserve interrupt-pending state under qtest
-> =C2=A0 tests/qtest: add a RISC-V mip regression test
+> Fixes: d45b9bc65515 ("target/riscv: move TCG only files to tcg
+> subdir")
+> Signed-off-by: Wang Yechao <wang.yechao255@zte.com.cn>
+> Reviewed-by: Daniel Henrique Barboza
+> <daniel.barboza@oss.qualcomm.com>
+> Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
 
 Thanks!
 
@@ -215,13 +170,22 @@ Applied to riscv-to-apply.next
 
 Alistair
 
+> ---
+> =C2=A0target/riscv/machine.c | 2 +-
+> =C2=A01 file changed, 1 insertion(+), 1 deletion(-)
 >=20
-> =C2=A0target/riscv/cpu.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 | 13 +++++--
-> =C2=A0target/riscv/time_helper.c=C2=A0=C2=A0 |=C2=A0 5 ++-
-> =C2=A0tests/qtest/meson.build=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 1 +
-> =C2=A0tests/qtest/riscv-mip-test.c | 71
-> ++++++++++++++++++++++++++++++++++++
-> =C2=A04 files changed, 86 insertions(+), 4 deletions(-)
-> =C2=A0create mode 100644 tests/qtest/riscv-mip-test.c
+> diff --git a/target/riscv/machine.c b/target/riscv/machine.c
+> index 0de06e9588..c5f0261ba7 100644
+> --- a/target/riscv/machine.c
+> +++ b/target/riscv/machine.c
+> @@ -324,7 +324,7 @@ static bool debug_needed(void *opaque)
+> =C2=A0{
+> =C2=A0=C2=A0=C2=A0=C2=A0 RISCVCPU *cpu =3D opaque;
+> =C2=A0
+> -=C2=A0=C2=A0=C2=A0 return cpu->cfg.debug || cpu->cfg.ext_sdtrig;
+> +=C2=A0=C2=A0=C2=A0 return tcg_enabled() && (cpu->cfg.debug || cpu->cfg.e=
+xt_sdtrig);
+> =C2=A0}
+> =C2=A0
+> =C2=A0static bool sdext_needed(void *opaque)
 
