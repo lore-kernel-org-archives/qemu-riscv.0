@@ -1,114 +1,63 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C25F606A31D
-	for <qemu-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 14:47:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BlV+2aVN
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D8F0606A696
+	for <qemu-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 16:38:59 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xbItX-0002s6-MQ; Wed, 09 Dec 2026 09:43:47 -0500
+	id 1xbKgn-000835-Ig; Wed, 09 Dec 2026 11:38:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbIsH-0001GO-Uv
- for qemu-riscv@nongnu.org; Wed, 09 Dec 2026 09:42:31 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbIsF-00026y-7N
- for qemu-riscv@nongnu.org; Wed, 09 Dec 2026 09:42:28 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796827347;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=836IZgtMia4U20ab8SUznyBpShnfAMq3wvHNPc4t9SA=;
- b=BlV+2aVN/wJQhzW3JPcG3pnAAGZ6f6BvGFU+FdmqnVIgiRFOXJOs7JniLiDsMqk5WDJYay
- I/5JtbCOuStEzP3vRwthMxwnBeBEULEOfqWMm/O20jcQ8u95LyRievYyOpk+zT2gDnHDbM
- YanBF/sHwKeM42d16uHu41SIlYrWLBg=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-447-42egKWtvN6mY0tOX7nzoyA-1; Wed,
- 9 Dec 2026 14:42:18 +0000
-X-MC-Unique: 42egKWtvN6mY0tOX7nzoyA-1
-X-Mimecast-MFC-AGG-ID: 42egKWtvN6mY0tOX7nzoyA_1796827335
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 5597B1850FF5; Wed,  9 Dec 2026 14:42:15 +0000 (UTC)
-Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
- [10.4.224.30])
- by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 63AE419560B8; Wed,  9 Dec 2026 14:42:14 +0000 (UTC)
-From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-Date: Wed, 09 Dec 2026 17:58:05 +0400
-Subject: [PATCH v4 12/17] target/sparc64: expose system registers to
- monitors via gdbstub
+ (Exim 4.90_1) (envelope-from <wangyang25@otcaix.iscas.ac.cn>)
+ id 1xbKgi-0007zi-Oj; Wed, 09 Dec 2026 11:38:40 -0500
+Received: from smtp25.cstnet.cn ([159.226.251.25] helo=cstnet.cn)
+ by eggs.gnu.org with esmtps (TLS1.2:DHE_RSA_AES_256_CBC_SHA1:256)
+ (Exim 4.90_1) (envelope-from <wangyang25@otcaix.iscas.ac.cn>)
+ id 1xbKge-00025H-0u; Wed, 09 Dec 2026 11:38:40 -0500
+Received: from rvdata-ThinkSystem-ST558-7Y16CTO1WW.. (unknown [124.16.137.194])
+ by APP-05 (Coremail) with SMTP id zQCowAC3TbP3gxlrmJDrAg--.15205S4;
+ Thu, 10 Dec 2026 00:38:23 +0800 (CST)
+From: wangyang <wangyang25@otcaix.iscas.ac.cn>
+To: qemu-devel@nongnu.org
+Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
+ liwei1518@gmail.com, daniel.barboza@oss.qualcomm.com,
+ zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
+ christoph.muellner@vrull.eu
+Subject: [PATCH v6 2/5] target/riscv: mask RV32 XTheadBb th.srri shift amount
+Date: Thu, 10 Dec 2026 00:38:12 +0800
+Message-ID: <20261209163815.2987831-3-wangyang25@otcaix.iscas.ac.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261209163815.2987831-1-wangyang25@otcaix.iscas.ac.cn>
+References: <20261209163815.2987831-1-wangyang25@otcaix.iscas.ac.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261209-query-reg-v4-12-ede1d5c5856c@redhat.com>
-References: <20261209-query-reg-v4-0-ede1d5c5856c@redhat.com>
-In-Reply-To: <20261209-query-reg-v4-0-ede1d5c5856c@redhat.com>
-To: qemu-devel@nongnu.org
-Cc: "Dr. David Alan Gilbert" <dave@treblig.org>, 
- =?utf-8?q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>, 
- =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
- Zhao Liu <zhao1.liu@intel.com>, Peter Maydell <peter.maydell@linaro.org>, 
- Chinmay Rath <rathc@linux.ibm.com>, Nicholas Piggin <npiggin@gmail.com>, 
- Glenn Miles <milesg@linux.ibm.com>, 
- Harsh Prateek Bora <harshpb@linux.ibm.com>, 
- Palmer Dabbelt <palmer@dabbelt.com>, 
- Alistair Francis <alistair.francis@wdc.com>, 
- Weiwei Li <liwei1518@gmail.com>, 
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Chao Liu <chao.liu@processmission.com>, Max Filippov <jcmvbkbc@gmail.com>, 
- qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org, 
- Paolo Bonzini <pbonzini@redhat.com>, Laurent Vivier <laurent@vivier.eu>, 
- Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>, 
- Artyom Tarasenko <atar4qemu@gmail.com>, Helge Deller <deller@gmx.de>, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
- Warner Losh <imp@bsdimp.com>, Kyle Evans <kevans@freebsd.org>, 
- =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5423;
- i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=YkLkiQaSB5irlAsqYL1C0EMtE1RnbBZ5qVpr5VcL5VE=;
- b=kA0DAAoB2ujhCXWWnOUByyZiAGsZaJigcN/zFz5Q4f6ccNfS4E4dFhwIRHGFRcuid+Ur7KvAn
- IkCMwQAAQoAHRYhBIepvZM/h8YG0nb2Ldro4Ql1lpzlBQJrGWiYAAoJENro4Ql1lpzlSEkP/2fE
- dyfH8+CjlTHB9+iJqcd7YSJEqSAvNByvpICU/f/aOL9AJQ3NttvNNpVU9Q76ELtMq+mOz9Ogd/U
- Is5i9goXe1/uOXOe020PabvlH6vjEy5iGFBHCccECpyH03WAKc6PQFYKtBu+gbPjXQEb5SQitep
- jQI2qkB8MLkqDOgWFMeQkXrBr4wxAt1eAwF5ycJnhl/1mVxmqtfYPoyKk306Q34BUxUbWX+wKO7
- kExZ6nPMcy/ADWTUVAfINAqBz8d+39MaxuugWKcTJ+igSUoeTpz8K8oisg9gaba7ZP/ZQi0IQEQ
- +1dS8Y++Khl5TXRsUdprMKilUJ58De+mrGIfnK5HHDlAgHuZvKVt4Ss7+eYZd3kvARRAhxX+C0/
- 1i7hWyenJ0VwoZSaaOioG838G/UuUFGfcWiQmub1kKZINkhbEBo1WJMCWHRQRXC/VvB4AbrP6SH
- YmKQsqGiXaeD58ytZQkQjjKuAiHGAAE9cGKGGQ+3RK5yPudVhZJJL5r2ilZs8dKUriUbcVzcuW7
- 1UaDtk4MfrHTIB9c7XciA7m/DGABdnJutpX+rUTaRmTBEy2EbzYOIdsORnJmvX+X7KHQ/NfgP8Z
- GiJzipP+XiEPXHTCSZFh7t2jN1bcz4RgPDewSNx0mayJnTmLhFfOos3+UkEkdRg39v4KA1eTlUW
- bTjUC
-X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
- fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-X-Mimecast-MFC-PROC-ID: fUKBxSNQ9WTUuAeFcYZyCEqMaXN0ZIvT_EgUWl-ovMU_1796827335
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=170.10.129.124;
- envelope-from=marcandre.lureau@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+X-CM-TRANSID: zQCowAC3TbP3gxlrmJDrAg--.15205S4
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZFW5Xr4rKw43Xw47Xr4DXFb_yoW8JFyxpr
+ 47Gr4jkFZYgFy0yws3ta1UJF4fJF45Jw42q3Wvvwn3ZrWYvrW7JFW2krWagF17AF4qqr10
+ 9F1vyry3uayDJa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUm2b7Iv0xC_KF4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+ 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+ 8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
+ 64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
+ CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r1j6r4UM28EF7xvwVC2z280aVCY
+ 1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2
+ xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2
+ jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY1x0262
+ kKe7AKxVWUtVW8ZwCY02Avz4vE14v_JwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkE
+ bVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67
+ AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI
+ 42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMI
+ IF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVF
+ xhVjvjDU0xZFpf9x07jqjgcUUUUU=
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
+Received-SPF: pass client-ip=159.226.251.25;
+ envelope-from=wangyang25@otcaix.iscas.ac.cn; helo=cstnet.cn
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
  SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
@@ -121,160 +70,40 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the HMP-specific MonitorDef with a GDB feature that exposes
-asi, pstate, cansave, canrestore, otherwin, wstate, and cleanwin as
-read-only system registers through the internal GDB coprocessor
-interface.
+The XTheadBb th.srri instruction uses the low log2(XLEN) bits of
+imm6. The generic shift helper rejects values greater than or equal to
+XLEN, which incorrectly rejects imm6 values 32 through 63 on RV32.
+Normalize the operand in the translator before calling the helper.
 
-Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+Tested: RV32 imm6 0, 31, 32, and 63 test cases with XTheadBb enabled
+and disabled; RV64 imm6 63 with XTheadBb enabled and disabled.
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4413
+Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
 ---
- configs/targets/sparc64-softmmu.mak |  2 +-
- gdbstub/gdb-xml/sparc64-system.xml  | 22 +++++++++++++++++++++
- target/sparc/cpu.c                  | 19 -------------------
- target/sparc/gdbstub.c              | 38 +++++++++++++++++++++++++++++++++++++
- 4 files changed, 61 insertions(+), 20 deletions(-)
+ target/riscv/tcg/insn_trans/trans_xthead.c.inc | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/configs/targets/sparc64-softmmu.mak b/configs/targets/sparc64-softmmu.mak
-index 4e621fb8e39e..7f2789136653 100644
---- a/configs/targets/sparc64-softmmu.mak
-+++ b/configs/targets/sparc64-softmmu.mak
-@@ -1,7 +1,7 @@
- TARGET_ARCH=sparc64
- TARGET_BASE_ARCH=sparc
- TARGET_BIG_ENDIAN=y
--TARGET_XML_FILES=sparc64-cpu.xml sparc64-fpu.xml sparc64-cp0.xml
-+TARGET_XML_FILES=sparc64-cpu.xml sparc64-fpu.xml sparc64-cp0.xml sparc64-system.xml
- TARGET_LONG_BITS=64
- TARGET_NOT_USING_LEGACY_LDST_PHYS_API=y
- TARGET_NOT_USING_LEGACY_NATIVE_ENDIAN_API=y
-diff --git a/gdbstub/gdb-xml/sparc64-system.xml b/gdbstub/gdb-xml/sparc64-system.xml
-new file mode 100644
-index 000000000000..e00baedb467e
---- /dev/null
-+++ b/gdbstub/gdb-xml/sparc64-system.xml
-@@ -0,0 +1,22 @@
-+<?xml version="1.0"?>
-+<!--
-+  SPDX-License-Identifier: GPL-2.0-or-later
-+-->
-+<!DOCTYPE feature SYSTEM "gdb-target.dtd">
-+<!-- System-register values are read-only; writes are ignored. -->
-+<feature name="org.qemu.gdb.sparc.system">
-+  <reg name="asi" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="pstate" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="cansave" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="canrestore" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="otherwin" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="wstate" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+  <reg name="cleanwin" bitsize="32" type="uint32"
-+       group="qemu-debug" save-restore="no"/>
-+</feature>
-diff --git a/target/sparc/cpu.c b/target/sparc/cpu.c
-index 77294136988b..b59ba886b277 100644
---- a/target/sparc/cpu.c
-+++ b/target/sparc/cpu.c
-@@ -1000,31 +1000,12 @@ static const Property sparc_cpu_properties[] = {
- 
- #ifndef CONFIG_USER_ONLY
- 
--#ifdef TARGET_SPARC64
--#include "monitor/hmp.h"
--#ifdef CONFIG_HMP
--static const MonitorDef sparc64_monitor_defs[] = {
--    { "asi", offsetof(CPUSPARCState, asi) },
--    { "pstate", offsetof(CPUSPARCState, pstate) },
--    { "cansave", offsetof(CPUSPARCState, cansave) },
--    { "canrestore", offsetof(CPUSPARCState, canrestore) },
--    { "otherwin", offsetof(CPUSPARCState, otherwin) },
--    { "wstate", offsetof(CPUSPARCState, wstate) },
--    { "cleanwin", offsetof(CPUSPARCState, cleanwin) },
--    { NULL },
--};
--#endif
--#endif
--
- #include "hw/core/sysemu-cpu-ops.h"
- 
- static const struct SysemuCPUOps sparc_sysemu_ops = {
-     .has_work = sparc_cpu_has_work,
-     .get_phys_addr_debug = sparc_cpu_get_phys_addr_debug,
-     .legacy_vmsd = &vmstate_sparc_cpu,
--#if defined(TARGET_SPARC64) && defined(CONFIG_HMP)
--    .monitor_defs = sparc64_monitor_defs,
--#endif
- };
- #endif
- 
-diff --git a/target/sparc/gdbstub.c b/target/sparc/gdbstub.c
-index d3ccf533839c..56367507ec8a 100644
---- a/target/sparc/gdbstub.c
-+++ b/target/sparc/gdbstub.c
-@@ -267,6 +267,39 @@ static int sparc_cp0_gdb_write_register(CPUState *cs, uint8_t *mem_buf, int n)
- #endif
- }
- 
-+#if defined(TARGET_SPARC64) && !defined(CONFIG_USER_ONLY)
-+static int sparc64_gdb_read_system_register(CPUState *cs, GByteArray *buf,
-+                                            int n)
-+{
-+    CPUSPARCState *env = cpu_env(cs);
-+
-+    switch (n) {
-+    case 0:
-+        return gdb_get_reg32(buf, env->asi);
-+    case 1:
-+        return gdb_get_reg32(buf, env->pstate);
-+    case 2:
-+        return gdb_get_reg32(buf, env->cansave);
-+    case 3:
-+        return gdb_get_reg32(buf, env->canrestore);
-+    case 4:
-+        return gdb_get_reg32(buf, env->otherwin);
-+    case 5:
-+        return gdb_get_reg32(buf, env->wstate);
-+    case 6:
-+        return gdb_get_reg32(buf, env->cleanwin);
-+    default:
-+        return 0;
-+    }
-+}
-+
-+static int sparc64_gdb_write_system_register(CPUState *cs, uint8_t *buf, int n)
-+{
-+    /* These registers are exposed for inspection only. Ignore writes. */
-+    return 4;
-+}
-+#endif
-+
- void sparc_cpu_register_gdb_regs(CPUState *cs)
+diff --git a/target/riscv/tcg/insn_trans/trans_xthead.c.inc b/target/riscv/tcg/insn_trans/trans_xthead.c.inc
+index 9345102fd4..cfd1cbd26c 100644
+--- a/target/riscv/tcg/insn_trans/trans_xthead.c.inc
++++ b/target/riscv/tcg/insn_trans/trans_xthead.c.inc
+@@ -141,6 +141,7 @@ GEN_TRANS_TH_ADDSL(3)
+ static bool trans_th_srri(DisasContext *ctx, arg_th_srri * a)
  {
- #if defined(TARGET_ABI32) || !defined(TARGET_SPARC64)
-@@ -283,5 +316,10 @@ void sparc_cpu_register_gdb_regs(CPUState *cs)
-     gdb_register_coprocessor(cs, sparc_cp0_gdb_read_register,
-                              sparc_cp0_gdb_write_register,
-                              gdb_find_static_feature("sparc64-cp0.xml"));
-+#ifndef CONFIG_USER_ONLY
-+    gdb_register_internal_coprocessor(cs, sparc64_gdb_read_system_register,
-+                                      sparc64_gdb_write_system_register,
-+                                      gdb_find_static_feature("sparc64-system.xml"));
-+#endif
- #endif
+     REQUIRE_XTHEADBB(ctx);
++    a->shamt &= get_olen(ctx) - 1;
+     return gen_shift_imm_fn_per_ol(ctx, a, EXT_NONE,
+                                    tcg_gen_rotri_tl, gen_roriw, NULL);
  }
-
 -- 
-2.56.1.663.g77904e546de3
+2.43.0
 
 
