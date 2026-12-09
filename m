@@ -1,106 +1,108 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD57B606A31D
-	for <qemu-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 00:06:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE50606A330
+	for <qemu-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 00:06:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=og6xOxHv;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XNCIWY1a
+	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=2cRSH1r0;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1LE9v63R
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xb5By-0004pl-Rn; Tue, 08 Dec 2026 19:05:54 -0500
+	id 1xb5Bz-0004rW-Ku; Tue, 08 Dec 2026 19:05:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
- id 1xb5Bc-0004jB-OH
- for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 19:05:34 -0500
+ id 1xb5Bh-0004lT-U0
+ for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 19:05:39 -0500
 Received: from fout-a3-smtp.messagingengine.com ([103.168.172.146])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
- id 1xb5Ba-0005PD-IO
- for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 19:05:32 -0500
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
- by mailfout.phl.internal (Postfix) with ESMTP id 89F8DEC032D
- for <qemu-riscv@nongnu.org>; Tue,  8 Dec 2026 19:05:29 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
- by phl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 19:05:29 -0500
+ id 1xb5Bg-0005Vt-4b
+ for qemu-riscv@nongnu.org; Tue, 08 Dec 2026 19:05:37 -0500
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+ by mailfout.phl.internal (Postfix) with ESMTP id 9945CEC032B
+ for <qemu-riscv@nongnu.org>; Tue,  8 Dec 2026 19:05:35 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+ by phl-compute-09.internal (MEProxy); Tue, 08 Dec 2026 19:05:35 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alistair23.me;
- h=cc:cc:content-transfer-encoding:content-type:content-type
- :date:date:from:from:in-reply-to:in-reply-to:message-id
- :mime-version:references:reply-to:subject:subject:to:to; s=fm1;
- t=1796774729; x=1796861129; bh=edphWWU8sL/xehnNHwFfJzFMt4CuBtbw
- X136G+LDB2Y=; b=og6xOxHvIka7u3KYHXNobeTXAcDt6mOOx1CWXAdJn4Wt9G07
- DMWwZSPLvkAwo9YKzJQFa1pIbe1SprAzQkVylWfh2aouLzSPUd+khGxNLCzZYZz8
- XdQtyHka6Vdq0gtxk+kXhXtbsgFIgTx6LgJFarHhYMRe9ySmT/GYezyzNYMlAUqu
- Y0KG+H3sRB8227ezubTGwqzoEDcJZ/U1XgQl+h8O4wKNQQEVSXLNHP6stYWZcqm6
- Y4+CZLmZLchsRJ5ESDBG59QLo5vE1p/APeT8FdU7O9Z1ZjDocoJy0D2u7o1DOz5q
- vnFqJ7KUe2Qyu2ozgC4D7ty4XZw30zm/0bjmoA==
+ h=cc:content-transfer-encoding:content-type:content-type:date
+ :date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+ :references:reply-to:subject:subject:to:to; s=fm1; t=1796774735;
+ x=1796861135; bh=srsVPLhDKSEoeAW7FtnzHYzZWCk5M4ZSlaSB39NZ9ds=; b=
+ 2cRSH1r0CoUgc4RTNOasBNuvo6kiQ+//PvXQoqI3vIox6ESesuOkVdCVVuAdDAEd
+ it3fSFYxNc9QxsNXWKCbVKUkdUgi4rPoSUV0/YAjozM/Hp2Sd3sUlzxNrsD+DuQQ
+ c8/zItYsIoMOi2NyN0Sl6U+HmaT04kG7TffG2R3yXKmBoCX/XMGBh0NY8VrEHq5F
+ H35uqulQUwPSgnpZzed1/8xDACvpQuV7onORvfmbT3wRUoPcpMTJ6anAQ0+ris8A
+ ptvmP1UdHPR8yYhcj9O3drGI5TQKB0e5EpV86fRLwndA7jcHPblvmBeSU2BEkD4R
+ tCXYUBuhkKsBSb8JT7a00w==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-transfer-encoding
- :content-type:content-type:date:date:feedback-id:feedback-id
- :from:from:in-reply-to:in-reply-to:message-id:mime-version
- :references:reply-to:subject:subject:to:to:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796774729; x=
- 1796861129; bh=edphWWU8sL/xehnNHwFfJzFMt4CuBtbwX136G+LDB2Y=; b=X
- NCIWY1ao7dP+XtsJulggd7e5F0EjutxIUaTUkH/ffTd27KoN/m4x1eO4b+KTCpLX
- lEy4iegSSGJkMvsEhXe0GIJgvSolNcEBFiyr30x/QsUYpCmJ28Rnn4yIqO9ahSnZ
- SeY7Rt0Q0ASE/Zzxi3s0SbsBRD3ouZM+o2ird7AmA81gXrVVJWyN2xz4Kzjzv13e
- 6PE0LgZm3twIVbuA7WqdLQYW0kFbHF345GDFXYiVuBemxPWtZJjehKnTn2qWk48E
- cSxyM/4GbyX6D59L2cjOhp6EuZgzybAPpglZieeJR+nhoyeHVE9V6jvU/kLXlopq
- OdzviWVGWKAlhnuk6aOqA==
+ messagingengine.com; h=cc:content-transfer-encoding:content-type
+ :content-type:date:date:feedback-id:feedback-id:from:from
+ :in-reply-to:in-reply-to:message-id:mime-version:references
+ :reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+ :x-me-sender:x-sasl-enc; s=fm1; t=1796774735; x=1796861135; bh=s
+ rsVPLhDKSEoeAW7FtnzHYzZWCk5M4ZSlaSB39NZ9ds=; b=1LE9v63Rf8we1bPL/
+ wsJoAfEwjSacPp8jbC83OtMHzRvaxyfZUzDsJWr1deq73QVuOUwtEAN41pyj3urf
+ cpVeHR+Lrj2Sbz8zwoq9OMOkLIC8hDFh3X0V19by/U+p7DaY0ZzfDZfhnDLhkHmg
+ 2xLHJM/OIwIvBKyBRxK9SOavoNbYJJWSdmQ3DHn5X0aFFJ06t6iH1LPG1W0cfPnv
+ Tim01b60T3Fpf+wbtHQEXrBvrGNC15idpIzHnGPiLz/eeL0WU99Xo0k0ciYBuyQT
+ UFHX3Pogij5RiygzKQ11e3M+hgf1WkEeIW3WG/i86qMvn8Kcv66FsH3MbReX5lc7
+ ZvoOQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
  action=sign d=alistair23.me a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796774729; d=alistair23.me;
+DKIM2-Signature: i=1; m=1; t=1796774735; d=alistair23.me;
  mf=PGFsaXN0YWlyQGFsaXN0YWlyMjMubWU+;
  rt=PHFlbXUtcmlzY3ZAbm9uZ251Lm9yZz4=;
- s=fm1:rsa-sha256:z3cEY7IlX10qkYVPQAp31mGu3PoPfbpnGSNDotys7mKu0H6
- pgl/1ofNdozD/rkLBhQVGBVYi78RaLupHSTCDVbn59SXqBUdWkyko0/5JIXF2qD+
- MMUBoJ4tOuI3pO9Q65rZTw/VU+JJmBR5kjUFJQcrr/d44oXs6u2IoKReTCc8P7vz
- Jn5j9VKrrqcdlP1/3+7+1Gd6FyKpRHOM7zzzspt0+gnDOxnJT/MJwBzkdouj7i1w
- cYke+Gb2lyVszMH8C/lubjlyj6LUr2QGuKuuVG4dLy8KnVGeASs5Aaft6Qr2UB4n
- 3GQZs13UmjwA06vqYdMxcbPdWu28wYAwi7NGGHw==;
+ s=fm1:rsa-sha256:dxxrICRAEPUw2R+QN0MWjKSpLjBEgkOP1mdfk3bdmchSuJX
+ X7brqsiuWB1HqESbSduGZedlI293JlaO0InD+85sFuq67Ntt9HnrYL7UvRAqQQTM
+ tz7AJS00U/KcR3NDu32Xh314rkZDqDbQH5hXJq6WJX2T4V6S8StwxWtgcm2aZlse
+ WGkcL/bQgxpa3uf6IqKusYIAZdXWuh1KignreRVT5bF2eLDYp8bwy7O7I+ItlrsR
+ EoAKNdvorddQ5HxxpCgxSoZbG/xQk7+6Hr81m4ZU3+cqbWh6pbFlrlKaJmhlgqda
+ 6H6czOLXjD/c2TxeN9N0yPuSXnXWN+k0xxEeC5A==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=mi-m=1; hc=13;
- hn=cc,content-transfer-encoding,content-type,date,feedback-id,
- from,in-reply-to,message-id,mime-version,references,subject,to,
+ action=mi-m=1; hc=12;
+ hn=content-transfer-encoding,content-type,date,feedback-id,from,
+ in-reply-to,message-id,mime-version,references,subject,to,
  user-agent;
 Message-Instance: m=1;
- h=sha256:Mtz8CMkt88yFjXqWltx6Ey1fVPKhuSRZx3T4qcI4jTs=:edphWWU8sL/xehnNHwFfJzFMt4CuBtbwX136G+LDB2Y=;
-X-ME-Sender: <xms:SZsYa2W3460QnVHSeWQkp-Nu-OeyeAOfmMCHHrpFT-JUlU2JIjCsQg>
- <xme:SZsYa6zkRwp1zzbTufGlne_VNESA6vQNSe4zUvfAaPQdih23GEwcu4lA3iFKZpOse
- f_1ZJtoaBPj6SEKxl1IpdouNkzandM-mFl_SJ6DmEL6AWvLF98buZf->
-X-ME-Received: <xmr:SZsYa1-nGXgLelvtuBQER0AdcQxIPUrF3HTSWfUhH0rtEmd3sYgKOlrhCwwGzLIiDmcmer8HHD-Sd-48DA_CgRXq1nY>
-X-ME-Proxy-Cause: dmFkZTF9yt59y0gEYsfSPI+R3Kyz0xjPG/4JKRQs1EywCP5B9yeMef8DPaLFdwedP9WyS8
- a8jFN7IXSqjvXg5b0QWghJwqZ+lWhDu+u+TWie5MYAqV7HUAF1PRsRO+1mvJcNSXJRP4aE
- MuEXje/poDseno4qGlnleMnIYIydiz1iWmum4Ej/AuenyqG5+JalZiCdu9mhjtL7k9ynAZ
- sNKYiAims1i0K+4mA5i60etPn9dEjJYrI1zSuMdcklE8G7+epFl51HSdsxuJSs3AWgwuLO
- QWj1m5A4K/CDsn2vVqAjDN5QXSDGiON8SHvsZCLbo3jCLY7IdDTV+Od3oqBU+RMku3qVBs
- cX33Hf0mhex++31UT2uZDmeEbMgGMy3Y1V8ZdpOuAUNllEcMXsNISFzlYtic5RZZGE1890
- pMnDCo64feliA2Yh88dMbd4u2qHb0vNgrleqJaexo3aoJJyabEAXj8Sj44k/aMc36Km01r
- PFNG1APgXVKahVuEVJk53iTc3B6tdwaB9m2ikmn8tRD4VuqqRs6+d8c5KA1qw4Jf05mcCp
- HDWuffZhLpfHiNr07R7Az3RiQDZktvXHtX3i2yLvXcAS+IVmoacZAQSkfK4kJpoDzr6bRW
- viXq6UbzGftbuvbR0iADH3hrO1NIoNx4GvLUHCLGPSQL9fMQnxEKHXXfPE0w
-X-ME-Proxy: <xmx:SZsYa38jWD8ArSLTRiA_SC_5V9k7FOg7qzRZOzem7Q-VhjOAeNtBXw>
- <xmx:SZsYa8V6zfpMefW6ZKtCYIoGMyYu_OeYXf2njN_XeqrLxzliCHQBZg>
- <xmx:SZsYa8cWS2DafJ271jQZx8vZgMDDPXcWUclAQu9PT0yRm8FYInbgEg>
- <xmx:SZsYa9aXrtcGVNnvPyOY8_rO064I9OxzGSU84u0CTRSGrShGoywi8g>
- <xmx:SZsYa89trq08vxHEfAMGo8-ozmmS02c07v43bpwE762JPlPZMGSnNU0->
+ h=sha256:kAwiiBLvWvYS/ZuuklX7/Oi+CAMFbAaMaJeHdZasDNE=:srsVPLhDKSEoeAW7FtnzHYzZWCk5M4ZSlaSB39NZ9ds=;
+X-ME-Sender: <xms:T5sYa7HjgdTbghouHho8n6cIN2JOUcMU_ST7hzQcPHcgCdfbo12FNw>
+ <xme:T5sYa0X2wnO3yYgln3V840lKKZJlfmdZrwl2w1GDp9Sx-u0Hks3KHY0AnLtcCIesh
+ PgWRlpATcPTgw6u30_g6PgKwJpvLRC54qXKsP1UWC18Ylw17NmiSYf8>
+X-ME-Received: <xmr:T5sYa_UppNOTEL3uhCXHB4PvBch7Zyy6RSjzYC73S2PEo31KAn0s9Hr1ElbIeJrs6BpILX8nIL_0TtP52rJ1CPbgPqk>
+X-ME-Proxy-Cause: dmFkZTEFhCagjQiJ19zInwnJRp7GxcVSZeUnyRFa3O+h8/lW/RmcMQ1CNQKer9UtZC4RMo
+ CHtYdzP9wT2we25uyqZNORV5yr61RKEDiBJtWoy8dKJ8cMb7xyzWqq7YMvG7gXRDMgFyew
+ XQWk9WpdI4QfRV4VPfW9hBGHW7Br4CefABRyCVdsp5tp5fu9Lm+tk/yek0Qx2EjPqmuPSW
+ gnM+bwLnJzp8Z26exvJ8LRCJb0Fb0Trcdi/odqSF6l9fZhkFN3wcjl7C/t+CpiOsOjPkDI
+ JzzSEElL/laqaglGt5WmoGDwMwbbQabpWfDn6omQ61F20Audh3MlAwN1vfpZNXm0hDMqKx
+ wam1ZtnkbgbhYK5GEYMSzQjYJKitgnJGTAcEds5tbnmXhj8xLKgnu4yx1MCpCV63xBJEZm
+ fvKwRnlq+4m6nyqDcMOZ4GF9KDpNmicPswA2+Zy3PH5/r7G0as/SADXH0rkxEYYVzgqwgt
+ bIRXkOZ5EJTJwbSSLbTAVUWlsE9UI30RRMCsfE2JRMWenYGi9Ebjdl9X6lqUv27aUOxS7m
+ SotzOq0lySaX2ywSsfRDI3afWVN1iGCOWqy5bU/UGj2qGWE6OYwfxckSG2p0K1IjpSl2bb
+ fQXAMT7Msqq/3E79fFPVeNRu042tav1jaDtCk3P1AoLTrg/sRfxzJJbekcFg
+X-ME-Proxy: <xmx:T5sYa6LbJ_HVgzRzLrMN9tCiqqW5UNmem1qUhp4TLKW1vL6iELDfzA>
+ <xmx:T5sYa_DkwfkEZuCndRDOmAe6fNwrsWTQq5RUENM0_-SHx1GxH0j4Iw>
+ <xmx:T5sYa6fPCsZCkdfbjnyQb53QwI0vBqbeMZJ5jEwDXsnYanydCwfJ_A>
+ <xmx:T5sYa-2jnspk-KytWnbhvbh-3cQHEO4bovO2hnOefXVER7KJvWfTTw>
+ <xmx:T5sYawcqkYvzA_eBozVHMsPfvTxKBLMyp5HYbuIrV88IQQVzksEj2Top>
 Feedback-ID: ifd214418:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 19:05:25 -0500 (EST)
-Message-ID: <45b1addb39da61156cfff23970887c43acdefbae.camel@alistair23.me>
-Subject: Re: [PATCH v2] target/riscv: fix exception PC for WFI
+ 8 Dec 2026 19:05:32 -0500 (EST)
+Message-ID: <1e781561344eba60dbc66d21307d6d8a4a54d45f.camel@alistair23.me>
+Subject: Re: [PATCH v3 0/2] target/riscv: Fix icount trigger exception PC
 From: Alistair <alistair@alistair23.me>
-To: fangyu.yu@linux.alibaba.com, palmer@dabbelt.com, liwei1518@gmail.com, 
- daniel.barboza@oss.qualcomm.com, zhiwei_liu@linux.alibaba.com, 
- chao.liu@processmission.com, philmd@oss.qualcomm.com
-Cc: qemu-devel@nongnu.org, qemu-riscv@nongnu.org, guoren@kernel.org
-Date: Wed, 09 Dec 2026 10:05:18 +1000
-In-Reply-To: <20261111141225.15652-1-fangyu.yu@linux.alibaba.com>
-References: <20261111141225.15652-1-fangyu.yu@linux.alibaba.com>
+To: Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>, 
+ qemu-devel@nongnu.org, Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li	
+ <liwei1518@gmail.com>, Daniel Henrique Barboza
+ <daniel.barboza@oss.qualcomm.com>,  Liu Zhiwei
+ <zhiwei_liu@linux.alibaba.com>, Chao Liu <chao.liu@processmission.com>, 
+ qemu-riscv@nongnu.org
+Date: Wed, 09 Dec 2026 10:05:31 +1000
+In-Reply-To: <20261113084622.738278-1-himanshu.chauhan@oss.qualcomm.com>
+References: <20261113084622.738278-1-himanshu.chauhan@oss.qualcomm.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.62.2 (by Flathub.org) 
@@ -126,142 +128,91 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 2026-11-11 at 22:12 +0800, fangyu.yu@linux.alibaba.com wrote:
-> From: Fangyu Yu <fangyu.yu@linux.alibaba.com>
+On Fri, 2026-11-13 at 14:16 +0530, Himanshu Chauhan wrote:
+> Changes in v3:
+> =C2=A0- Split in two commits
+> =C2=A0=C2=A0 - guest-visible tdata CSR availability change
+> =C2=A0=C2=A0 - icount trigger exception PC
+> =C2=A0- reword the commit log to properly phrase the rationale
+> =C2=A0- Added fixes to CSR available change
 >=20
-> trans_wfi() advances env->pc before calling helper_wfi(), which may
-> raise illegal or virtual-instruction exceptions through GETPC().
-> With CF_PCREL, restoring the instruction PC uses env->pc's page base.
-> If the next instruction is in a different page, the exception PC is
-> restored one page too high. This affects both a WFI ending exactly at
-> a page boundary and one crossing it.
->=20
-> Keep env->pc pointing at WFI while helper_wfi() can raise an
-> exception,
-> and pass the instruction length to the helper. Advance env->pc only
-> on
-> the normal single-step or halt paths.
->=20
-> Fixes: 356c13f94dbf ("target/riscv: Enable PC-relative translation")
-> Signed-off-by: Fangyu Yu <fangyu.yu@linux.alibaba.com>
-> Reviewed-by: GUO Ren (XuanTie) <guoren@kernel.org>
-> Reviewed-by: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
-> ---
 > Changes in v2:
-> =C2=A0 - Rename helper_wfi()'s insn_len parameter to advance_pc, to
-> clarify
-> =C2=A0=C2=A0=C2=A0 that it is the amount env->pc advances on the normal p=
-ath.
-> =C2=A0 - Add a comment before gen_update_pc() explaining that env->pc is
-> =C2=A0=C2=A0=C2=A0 deliberately left on the WFI until the exception check=
-s pass, so
-> =C2=A0=C2=A0=C2=A0 nobody advances the PC in the translator again by mist=
-ake.
+> =C2=A0- Added fixes tag
+> =C2=A0- Always load itrigger_enabled flag in migration load
+> =C2=A0- Reload itrigger_enabled flag after tdata3 write
+> =C2=A0- Refresh stale itrigger_enabled after mcontext writes
 >=20
-> Link to v1:
-> =C2=A0
-> https://lore.kernel.org/qemu-devel/20261109135633.64867-1-fangyu.yu@linux=
-.alibaba.com/
-> ---
-> =C2=A0target/riscv/helper.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 2 +-
-> =C2=A0target/riscv/tcg/insn_trans/trans_privileged.c.inc | 10 ++++++++--
-> =C2=A0target/riscv/tcg/op_helper.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0 |=C2=A0 6 +++++-
-> =C2=A03 files changed, 14 insertions(+), 4 deletions(-)
+> Changes in v1:
+> Per the Sdtrig specification, on a breakpoint exception with icount,
+> the
+> xepc must contain the virtual address of the next instruction that
+> must
+> be executed to preserve the program flow. So for a one-instruction
+> trigger must fire only after the counted instruction retires. The
+> xepc
+> must contains the architectural successor PC which for a taken branch
+> should be the branch target and the fallthrough otherwise.
 >=20
-> diff --git a/target/riscv/helper.h b/target/riscv/helper.h
-> index 1cffcad580..b36e3532aa 100644
-> --- a/target/riscv/helper.h
-> +++ b/target/riscv/helper.h
-> @@ -135,7 +135,7 @@ DEF_HELPER_1(mret, tl, env)
-> =C2=A0DEF_HELPER_1(dret, tl, env)
-> =C2=A0DEF_HELPER_1(mnret, tl, env)
-> =C2=A0DEF_HELPER_1(ctr_clear, void, env)
-> -DEF_HELPER_1(wfi, void, env)
-> +DEF_HELPER_2(wfi, void, env, i32)
-> =C2=A0DEF_HELPER_1(wrs_nto, void, env)
-> =C2=A0DEF_HELPER_1(tlb_flush, void, env)
-> =C2=A0DEF_HELPER_1(tlb_flush_all, void, env)
-> diff --git a/target/riscv/tcg/insn_trans/trans_privileged.c.inc
-> b/target/riscv/tcg/insn_trans/trans_privileged.c.inc
-> index e22df6fbe7..bd1d8f276d 100644
-> --- a/target/riscv/tcg/insn_trans/trans_privileged.c.inc
-> +++ b/target/riscv/tcg/insn_trans/trans_privileged.c.inc
-> @@ -167,8 +167,14 @@ static bool trans_wfi(DisasContext *ctx, arg_wfi
-> *a)
-> =C2=A0{
-> =C2=A0#ifndef CONFIG_USER_ONLY
-> =C2=A0=C2=A0=C2=A0=C2=A0 decode_save_opc(ctx, 0);
-> -=C2=A0=C2=A0=C2=A0 gen_update_pc(ctx, ctx->cur_insn_len);
-> -=C2=A0=C2=A0=C2=A0 gen_helper_wfi(tcg_env);
-> +=C2=A0=C2=A0=C2=A0 /*
-> +=C2=A0=C2=A0=C2=A0=C2=A0 * Deliberately leave env->pc on the WFI: helper=
-_wfi() may raise
-> an
-> +=C2=A0=C2=A0=C2=A0=C2=A0 * exception, and with CF_PCREL the exception PC=
- is restored
-> from
-> +=C2=A0=C2=A0=C2=A0=C2=A0 * env->pc's page base. The helper advances env-=
->pc itself only
-> after
-> +=C2=A0=C2=A0=C2=A0=C2=A0 * all exception checks pass.
-> +=C2=A0=C2=A0=C2=A0=C2=A0 */
-> +=C2=A0=C2=A0=C2=A0 gen_update_pc(ctx, 0);
+> QEMU previously disabled the translated-block trigger flag when
+> icount was
+> enabled and relied on timer and privilege-change callbacks to update
+> the
+> count, so the trigger could fire outside instruction retirement
+> before the
+> guest PC advanced, causing Linux to observe the old PC and re-enter
+> the same
+> breakpoint while single-stepping with icount.
+>=20
+> Fix this by
+> =C2=A0 - publishing the icount trigger flag in translated blocks even wit=
+h
+> =C2=A0=C2=A0=C2=A0 icount enabled
+> =C2=A0 - making the helper decrement the trigger count after the
+> =C2=A0=C2=A0=C2=A0 instruction has committed its successor PC and raise t=
+he trigger
+> =C2=A0=C2=A0=C2=A0 action only then
+> =C2=A0 - privilege-change callbacks refresh cached enabled state because
+> itriggers
+> =C2=A0=C2=A0=C2=A0 tied to privilege mode.
+>=20
+> Also make trigger data CSR availability depend on an implemented
+> trigger slot
+> rather than the currently selected trigger type, so software can
+> disable a
+> trigger with type zero and still write the rest of the slot state
+> before
+> selecting another supported type.
+>=20
+> itrigger timers are completely removed as they are not required now.
+>=20
+> Himanshu Chauhan (2):
+> =C2=A0 target/riscv: Keep tdata CSRs available for disabled slots
+> =C2=A0 target/riscv: Fix icount trigger exception PC
 
-Do we even need this call?
+Thanks!
 
-> +=C2=A0=C2=A0=C2=A0 gen_helper_wfi(tcg_env, tcg_constant_i32(ctx->cur_ins=
-n_len));
-> =C2=A0=C2=A0=C2=A0=C2=A0 ctx->base.is_jmp =3D DISAS_NORETURN;
-> =C2=A0=C2=A0=C2=A0=C2=A0 return true;
-> =C2=A0#else
-> diff --git a/target/riscv/tcg/op_helper.c
-> b/target/riscv/tcg/op_helper.c
-> index f9c79fe6b9..aebf383ed5 100644
-> --- a/target/riscv/tcg/op_helper.c
-> +++ b/target/riscv/tcg/op_helper.c
-> @@ -625,7 +625,7 @@ void HELPER(ctr_clear)(CPURISCVState *env)
-> =C2=A0=C2=A0=C2=A0=C2=A0 riscv_ctr_clear(env);
-> =C2=A0}
-> =C2=A0
-> -void HELPER(wfi)(CPURISCVState *env)
-> +void HELPER(wfi)(CPURISCVState *env, uint32_t advance_pc)
-> =C2=A0{
-> =C2=A0=C2=A0=C2=A0=C2=A0 CPUState *cs =3D env_cpu(env);
-> =C2=A0=C2=A0=C2=A0=C2=A0 bool rvs =3D riscv_has_ext(env, RVS);
-> @@ -639,6 +639,10 @@ void HELPER(wfi)(CPURISCVState *env)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0 (prv_u || (prv_s && get_field(env->hstatus,
-> HSTATUS_VTW)))) {
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 riscv_raise_exception(en=
-v,
-> RISCV_EXCP_VIRT_INSTRUCTION_FAULT, GETPC());
-> =C2=A0=C2=A0=C2=A0=C2=A0 } else {
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 env->pc +=3D advance_pc;
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (env->xl =3D=3D MXL_RV32) =
-{
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 env->=
-pc =3D (int32_t)env->pc;
-
-Why do we need to do this cast?
+Applied to riscv-to-apply.next
 
 Alistair
 
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (riscv_cpu_cfg(env)->=
-ext_sdext && !env->debug_mode &&
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 =
-(env->dcsr & DCSR_STEP)) {
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 =
-return;
+>=20
+> =C2=A0target/riscv/cpu.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 5 +-
+> =C2=A0target/riscv/machine.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=
+=C2=A0=C2=A0 5 +-
+> =C2=A0target/riscv/tcg/cpu_helper.c |=C2=A0 10 +-
+> =C2=A0target/riscv/tcg/csr.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=
+=C2=A0=C2=A0 3 +
+> =C2=A0target/riscv/tcg/debug.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 171 ++++++=
+++++----------------------
+> --
+> =C2=A0target/riscv/tcg/tcg-cpu.c=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 7 +-
+> =C2=A06 files changed, 66 insertions(+), 135 deletions(-)
 
