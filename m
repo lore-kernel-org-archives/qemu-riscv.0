@@ -1,119 +1,147 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94C79606A32D
-	for <qemu-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 13:13:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABDF5606A336
+	for <qemu-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 14:26:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TBRT/SCK
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UlBISZ2D;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MKzHfQIj
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xbHTN-0002Ij-Iz; Wed, 09 Dec 2026 08:12:41 -0500
+	id 1xbIcD-00065u-Mr; Wed, 09 Dec 2026 09:25:53 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mlureau@redhat.com>)
- id 1xbHTL-0002HJ-6d
- for qemu-riscv@nongnu.org; Wed, 09 Dec 2026 08:12:39 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xbIc6-00065H-PS
+ for qemu-riscv@nongnu.org; Wed, 09 Dec 2026 09:25:47 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mlureau@redhat.com>)
- id 1xbHTI-000159-6Y
- for qemu-riscv@nongnu.org; Wed, 09 Dec 2026 08:12:38 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796821954;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=vSej2Omw6QwtZ70vbEZ9MscRVAqrmzN0IlpG1Vh9UhI=;
- b=TBRT/SCKpYkWmeAPVbJI8AhmzKDO9dop8YbzEqyCpM8kQWs5hKkPLsdajCEplT4piJXaWS
- yQ4QjZN1bSVpndUKIrkjNhxlrilSeSrOMcxsoyybJ/vg2DT9FHQsCsGNQePmoJbOXwpWFb
- HQPqpvKQX7fp6fTo+yMOCe1qWSFYut0=
-X-MC-Rep: binary re single
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com
- [209.85.215.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-198-a3VsM5-wME6dzewy4aextQ-1; Wed, 9 Dec 2026 13:12:33 +0000
-X-MC-Unique: a3VsM5-wME6dzewy4aextQ-1
-X-Mimecast-MFC-AGG-ID: a3VsM5-wME6dzewy4aextQ_1796821952
-Received: by mail-pg1-f199.google.com with SMTP id
- 41be03b00d2f7-cd5fd34fee0so638549a12.3
- for <qemu-riscv@nongnu.org>; Wed, 09 Dec 2026 05:12:32 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xbIc4-0002bV-65
+ for qemu-riscv@nongnu.org; Wed, 09 Dec 2026 09:25:46 -0500
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B9ASG6d1863736
+ for <qemu-riscv@nongnu.org>; Wed, 9 Dec 2026 14:25:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ M7GGgOF4KoME8Lm7rTfhAOD2LavZ7tHhN9GVeofOisc=; b=UlBISZ2DPOtM5lcE
+ oIdL1Y8qdUDGwFI5WR1AXf7UGYkNa9lzXv5B5yh7rcRi0HoTta8VEw4FpK8Cj621
+ xy+F/1kv6WUvTCrA+M+tTboGwZSTMLijXbBmceQqqq7m04UZz2afEv8m9DtOw1DL
+ QCk2PrrJBSPwE/RC92LidZKK0+Ve6UFto9UfFyLqMCzAWqeEdYvhMC1Kyaob7feR
+ fd/s4G4YmcRZxSVLEWPhDgyZYNhsPak9SmiShBV/psxm5E48+PM9JVyc844SfBOK
+ b2gOXgDgnmHikB9cCu6Jv98Cs4uKg8737fC6I4X+rpIM3qG8XzJkusR0RXmYx3o2
+ qsTMKA==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com
+ [209.85.210.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jererby2d-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-riscv@nongnu.org>; Wed, 09 Dec 2026 14:25:41 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id
+ d2e1a72fcca58-8b930598cf0so1764384b3a.1
+ for <qemu-riscv@nongnu.org>; Wed, 09 Dec 2026 06:25:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1796826341; x=1797431141; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=M7GGgOF4KoME8Lm7rTfhAOD2LavZ7tHhN9GVeofOisc=;
+ b=MKzHfQIjYVf/eNGQxf98V3FGEUygEOQTo/YR+FT3qTzvy5O489AbnYKSYy1sSZbGMB
+ XTcJVCpOHV0RufOAMbJle8hXsFfiswhgbPEPbF1VSvxrU7CHtBTxLkUuhpTbD1HWhYYT
+ W6AzUE9pfOjHs1KtIUT2G6xwBZIFTHTfu1aXEKUArU3fBeHCRllSAnS9Eb5Wj38yr1q8
+ 1Q6sc+fdCWpYqSVP8s+xdysfM94hSnGZe1CinTLB8OMfjDwo0kFHifZIpfG8ngN5jZ7+
+ 2jxCXnsR76RcaDfLUEgdevGUaG20es7wcasoM6XTtryuzz50pWFO80qzWzawo8k4o+yb
+ /ARQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796821952; x=1797426752;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=vSej2Omw6QwtZ70vbEZ9MscRVAqrmzN0IlpG1Vh9UhI=;
- b=kDPpolydFgT45l6it70ZKjgK+lyBCzXGpYs0ugewVlD2gX2lbyGRLiRNqMqZ8Nw1rv
- 65N8X5q49IIWQcnL+LzBeEGY0uHbvFhTmmiikTkx9K24dTvssDDcKrXTD0NXHy/TNgcc
- KAzGvmZCdj7HaHJZNUYl+J63+gdFkiYsxapwYXSnFvHBnXIloAsp1WlOWnr67uOD1hQM
- VIPpcg5bwKQq493lMFzfcS9nnZEe/m4okChnJuo76Q6I/F9tY7jOIPQ5pFdTD8JbivKD
- ElcxNbOB6jDs9lGGgtyf3ICSsma92YVOqFl5QL2DIwKDRJTXrhnpU8uVE/T5w4zuAvY/
- X8lQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErF1/v79k2lGcV+7vLVVz3kV4VGD2r9ujbk/WZpl0QeFpWaqMsv44R5sYJSgYr/XoU8WMP5pRS23+yCw@nongnu.org
-X-Gm-Message-State: AB4q+uEnX28R2HfF7vjum9v4LZBUQ8TVGjM3yquIRKibPYhHinbe4YQ6
- qNKyc1m/4Mvp+Z6C2sRq0ATqe9r2L8InGSIPr4nHmYOm9WJDQKJXrSDrpVZBFNQSJ/oXnzlnqv9
- v8s0lKgNL02xuWSG7wizX1mJzOXvrSHm+8gGOHmuErTuP30facs8m4BZyK0r3hCdcWJ0oYdNFYU
- /WnEJV7jyDL8s1isp8E35aouhZi0XLVFw=
-X-Gm-Gg: AZFdTZcxqJ/ew3CX6dzwxiGEMThchehxFa4tVgFvlaMrSh+K9QVcDTZ+FbO7Shduo1y
- wr+MJ4EhNHhqTjDgwKyOepF/4BTEL9f+pWQJ8pc7tIxBwM0ZcRdBYABmctF99memNFaeCMm5DdU
- HZAxSXf1LIfJb0NxN9LdIRrRphZwJejiIc/b1hMJC//4fSifikbSu7zIZuhyP3VgVXhwSoAsiL5
- uiRhc0807W2UG3msenOHepHUbV/VRE/Y3dov4RK2a4Ot6w8WafROa/tYPKI11kb/HOqC0D0dt5r
- BQ==
-X-Received: by 2002:a17:90b:6cf:b0:39e:21a7:5df5 with SMTP id
- 98e67ed59e1d1-3b86f6ebdd2mr2990122a91.24.1796821951905; 
- Wed, 09 Dec 2026 05:12:31 -0800 (PST)
-X-Received: by 2002:a17:90b:6cf:b0:39e:21a7:5df5 with SMTP id
- 98e67ed59e1d1-3b86f6ebdd2mr2990096a91.24.1796821951324; Wed, 09 Dec 2026
- 05:12:31 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796826341; x=1797431141;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=M7GGgOF4KoME8Lm7rTfhAOD2LavZ7tHhN9GVeofOisc=;
+ b=HX3FvOgnaP9Qjj382zo3yORQQldQlUoxTkmx8KZmr0m7Br/j/U7c+DDy1raJnY814b
+ k2t+NlfiXVELjTPVpAF/9tbJ5DrsuKUH3mBN6I05C9bZQDWk0GuYbwFeLw63Ec77Pp0g
+ 71seSTSHidMyE5J4mfIBi1XjpPXDggwan3Cij9nrsTWrgiq/iwO11FqgHQ/OC+bJIVnU
+ gfVHo2+aBuMgiSOP2nJwqJLciv7MzJqFw66QRJCKfdqpwjX/7SHpE6xqc6qZqmPgJgJg
+ fFE4b6v+tG00rTs4U9XrJjqJjz6bxc1KmO7RWaHO44Y3uj3zrG/u0YR2hzKnCGnssHc+
+ QYgg==
+X-Gm-Message-State: AB4q+uENYNodKoFbL5xiPRyzfxUNXMhiICckXbiVS9+nCuJCCihwD8wr
+ Z9gn831N3lgc9jH73+JlOfPwzvx/P7/VCOhF7/mNXQOnvnaCnCLdwOAnMUdzL7abD5whmuvLKqx
+ zDf458QXotHr8BrpPhNKaRiPx4PSDlZ5rLHWh7vmR6BUMuhH96vasJfB5gg==
+X-Gm-Gg: AZFdTZcvjZA79qR9jqeEDtZbpR8uxH2mRNUBiwKzZCge2j9j49eWseN62N4gQIe28cy
+ Cs4rlQisxmDM4bvBkGNig1wspuaZQ+m2W1pQiq9tjZAnHRNq76T3A8JPmSEl9xRGANOhP2gUiH8
+ cBg88laSJgPCQWqYO00EVcSPi2u5A23KiYS4Qf1EqG9p6nejCN+5Gi2qofQwmEJVf+l6n6//+kg
+ ntza9yAgcFzz2YtaN7BjcRaBSrbFdsbe5oaemcno4vLMzO8fA3cVVo6zjQNv4VpdWJjTPc9US0U
+ pxlyqq0y1WjBHCp1oGG9CCktz818AO6PNK+rRRW9LEk7/ZXTZUSyiPCmiOf925tzbxaJwUIVKqR
+ 4M+0muKEohukORkdiuT2Idw7VDnJPFNCmnvZsV7RWZ/GzuZeQOh5JMLBCHyjp7nSrmZIKxM30rx
+ dSooIdpv+x
+X-Received: by 2002:a05:6a00:9086:b0:8e3:b0d:5808 with SMTP id
+ d2e1a72fcca58-8e4fb5c0d75mr3368845b3a.4.1796826340955; 
+ Wed, 09 Dec 2026 06:25:40 -0800 (PST)
+X-Received: by 2002:a05:6a00:9086:b0:8e3:b0d:5808 with SMTP id
+ d2e1a72fcca58-8e4fb5c0d75mr3368790b3a.4.1796826340302; 
+ Wed, 09 Dec 2026 06:25:40 -0800 (PST)
+Received: from [192.168.68.101] ([152.250.131.216])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8e4fc86859esm1821828b3a.48.2026.12.09.06.25.37
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 09 Dec 2026 06:25:39 -0800 (PST)
+Message-ID: <773b6b1e-5175-479b-beb2-a5cd6677e3d5@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 11:25:35 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261022-query-reg-v3-0-7ad902b9a7cf@redhat.com>
- <20261022-query-reg-v3-13-7ad902b9a7cf@redhat.com>
- <9b038f45-04f7-4753-9ac9-d1836d16058a@vivier.eu>
-In-Reply-To: <9b038f45-04f7-4753-9ac9-d1836d16058a@vivier.eu>
-From: =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>
-Date: Wed, 9 Dec 2026 17:12:19 +0400
-X-Gm-Features: Aa3M54qyB3Q41ZTt_To7-P7952Abk8GWVCUw3O8-wT6q1bnMXQ5_SMyWrNYPZ0E
-Message-ID: <CAMxuvaxLqnNYA+VjTmY8V5THtKq2NytC30i=KxFxi6afC7ULhw@mail.gmail.com>
-Subject: Re: [PATCH v3 13/18] target/m68k: expose system registers to monitors
- via gdbstub
-To: Laurent Vivier <laurent@vivier.eu>
-Cc: qemu-devel@nongnu.org, "Dr. David Alan Gilbert" <dave@treblig.org>, 
- =?UTF-8?B?QWxleCBCZW5uw6ll?= <alex.bennee@linaro.org>, 
- =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>, 
- Zhao Liu <zhao1.liu@intel.com>, Peter Maydell <peter.maydell@linaro.org>, 
- Chinmay Rath <rathc@linux.ibm.com>, Nicholas Piggin <npiggin@gmail.com>, 
- Glenn Miles <milesg@linux.ibm.com>, Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>, 
- Weiwei Li <liwei1518@gmail.com>, 
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Chao Liu <chao.liu@processmission.com>, Max Filippov <jcmvbkbc@gmail.com>,
- qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org, 
- Paolo Bonzini <pbonzini@redhat.com>,
- Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>, 
- Artyom Tarasenko <atar4qemu@gmail.com>, Helge Deller <deller@gmx.de>, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Warner Losh <imp@bsdimp.com>, Kyle Evans <kevans@freebsd.org>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 9USvbj0toMnZW3g3FC1CHQ4SIZV_Pdl7UHfomCO4PqM_1796821952
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=mlureau@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 3/5] target/riscv: require read permission for HLVX
+ accesses
+To: wangyang <wangyang25@otcaix.iscas.ac.cn>, qemu-devel@nongnu.org
+Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
+ liwei1518@gmail.com, zhiwei_liu@linux.alibaba.com,
+ chao.liu@processmission.com, christoph.muellner@vrull.eu
+References: <20261014162930.251-1-wangyang25@otcaix.iscas.ac.cn>
+ <20261014162930.251-4-wangyang25@otcaix.iscas.ac.cn>
+From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <20261014162930.251-4-wangyang25@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfX5H1vl71OB4U5
+ bhOJFOjEjt8yT5+8WsBEcvPbv7iO7rjeLlAH4MHooRcMCNi3P/dfyZ5rOnVkIZ5sCcLzokPNyg9
+ mpnEfyG5Rf5ldckNVfgYOAPSVgODeQDDLOFoyOJcsrXZbMS9DkDwjyd3iFSHB2QFWUToENJOyzG
+ dEa10HurLuLkqoJYYTj3g48LmdIBBvtqpxpN6f3GqozRzYkiedwnW/9N/ZBaVgiVXtXUJayf3XG
+ f0NH9xKx0lHTRbFWjrjxjG8WMscojDRYOvlD8FUdEVd1CS3N8DKbBHMgIkaVKfJ0aEjINMUwsYz
+ oE8Edx4mJ0rl6VVw+bFjYBeKh6daEd8q9n5AiSWRYTHQCiL4FdE7Rt/0/pNolgI/90HGhfyIaIm
+ BMrRwoUAyOn1DPoSD9zSEJvLFtXv2dOfpk4K65MQNiXsTBVh1Koz4adVby5GCR1VcFBFwKDc4Mr
+ RCflqWjK/nOOgIMfTAg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfX6OWhGCzVTRi/
+ YQ5qwQog70wyHuvzqkTEO0IgIV7eu/KDMkliIHNWZJbRUXp3A2HYsCm0IB1GF8HZWGuc2ij0F5J
+ W4GuqD4dGzhzM6+n4im5H+rb/1Pnq/I=
+X-Proofpoint-ORIG-GUID: AYpd979s0NnWYWkhLKl10VlYT_2QCzD7
+X-Authority-Analysis: v=2.4 cv=Nt1E4MdJ c=1 sm=1 tr=0 ts=6b1964e5 cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=wX2dV7Am6Ph+F2OxIKrMVQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=p0WdMEafAAAA:8 a=EUspDBNiAAAA:8 a=UUCCqBSPgqXJescDracA:9 a=QEXdDO2ut3YA:10
+ a=OpyuDcXvxspvyRM73sMx:22
+X-Proofpoint-GUID: AYpd979s0NnWYWkhLKl10VlYT_2QCzD7
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 priorityscore=1501 malwarescore=0 phishscore=0 adultscore=0
+ spamscore=0 clxscore=1015 bulkscore=0 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090054
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -125,230 +153,173 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi
+Hi,
 
-On Mon, Nov 2, 2026 at 4:00=E2=80=AFPM Laurent Vivier <laurent@vivier.eu> w=
-rote:
->
-> Le 22/10/2026 =C3=A0 12:56, Marc-Andr=C3=A9 Lureau a =C3=A9crit :
-> > Replace the HMP-specific MonitorDef with a GDB feature that exposes
-> > supervisor stack pointers (ssp, usp, isp), function code registers (sfc=
-,
-> > dfc), MMU registers (urp, srp, dttr0/1, ittr0/1, mmusr) as read-only
-> > system registers through the internal GDB coprocessor interface.
-> >
-> > Signed-off-by: Marc-Andr=C3=A9 Lureau <marcandre.lureau@redhat.com>
-> > ---
-> >   configs/targets/m68k-softmmu.mak |  2 +-
-> >   gdbstub/gdb-xml/m68k-system.xml  | 32 ++++++++++++++++++++++++++
-> >   target/m68k/cpu.c                | 22 ------------------
-> >   target/m68k/helper.c             | 49 +++++++++++++++++++++++++++++++=
-++++++++-
-> >   4 files changed, 81 insertions(+), 24 deletions(-)
-> >
-> > diff --git a/configs/targets/m68k-softmmu.mak b/configs/targets/m68k-so=
-ftmmu.mak
-> > index 0bc889f326e3..f3ac9b74c862 100644
-> > --- a/configs/targets/m68k-softmmu.mak
-> > +++ b/configs/targets/m68k-softmmu.mak
-> > @@ -1,4 +1,4 @@
-> >   TARGET_ARCH=3Dm68k
-> >   TARGET_BIG_ENDIAN=3Dy
-> > -TARGET_XML_FILES=3D cf-core.xml cf-fp.xml m68k-core.xml m68k-fp.xml
-> > +TARGET_XML_FILES=3D cf-core.xml cf-fp.xml m68k-core.xml m68k-fp.xml m6=
-8k-system.xml
-> >   TARGET_LONG_BITS=3D32
-> > diff --git a/gdbstub/gdb-xml/m68k-system.xml b/gdbstub/gdb-xml/m68k-sys=
-tem.xml
-> > new file mode 100644
-> > index 000000000000..0a91be0edc00
-> > --- /dev/null
-> > +++ b/gdbstub/gdb-xml/m68k-system.xml
-> > @@ -0,0 +1,32 @@
-> > +<?xml version=3D"1.0"?>
-> > +<!--
-> > +  SPDX-License-Identifier: GPL-2.0-or-later
-> > +-->
-> > +<!DOCTYPE feature SYSTEM "gdb-target.dtd">
-> > +<!-- System-register values are read-only; writes are ignored. -->
-> > +<feature name=3D"org.qemu.gdb.m68k.system">
-> > +  <reg name=3D"ssp" bitsize=3D"32" type=3D"uint32"
-> > +       group=3D"qemu-debug" save-restore=3D"no"/>
-> > +  <reg name=3D"usp" bitsize=3D"32" type=3D"uint32"
-> > +       group=3D"qemu-debug" save-restore=3D"no"/>
-> > +  <reg name=3D"isp" bitsize=3D"32" type=3D"uint32"
-> > +       group=3D"qemu-debug" save-restore=3D"no"/>
->
-> I think ssp, usp and isp can be type=3D"data_ptr"
+On 10/14/2026 1:29 PM, wangyang wrote:
+> HLVX address translation uses execute permission, but the final PMP
+> check on the supervisor physical address must also require read
+> permission. Carry the HLVX operation through the MMU index and include
+> PMP_READ in the final check so execute-only pages fault.
+> 
+> Tested: RV32 system-mode RWX, HLV, and HLVX.WU PMP test cases.
+> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4414
 
-Yes, let's treat them like "sp"
+I was bug hunting in Gitlab and I am happy to say that this patch also fixes:
 
->
-> > +  <reg name=3D"sfc" bitsize=3D"32" type=3D"uint32"
-> > +       group=3D"qemu-debug" save-restore=3D"no"/>
-> > +  <reg name=3D"dfc" bitsize=3D"32" type=3D"uint32"
-> > +       group=3D"qemu-debug" save-restore=3D"no"/>
-> > +  <reg name=3D"urp" bitsize=3D"32" type=3D"uint32"
-> > +       group=3D"qemu-debug" save-restore=3D"no"/>
-> > +  <reg name=3D"srp" bitsize=3D"32" type=3D"uint32"
-> > +       group=3D"qemu-debug" save-restore=3D"no"/>
-> > +  <reg name=3D"dttr0" bitsize=3D"32" type=3D"uint32"
-> > +       group=3D"qemu-debug" save-restore=3D"no"/>
-> > +  <reg name=3D"dttr1" bitsize=3D"32" type=3D"uint32"
-> > +       group=3D"qemu-debug" save-restore=3D"no"/>
-> > +  <reg name=3D"ittr0" bitsize=3D"32" type=3D"uint32"
-> > +       group=3D"qemu-debug" save-restore=3D"no"/>
-> > +  <reg name=3D"ittr1" bitsize=3D"32" type=3D"uint32"
-> > +       group=3D"qemu-debug" save-restore=3D"no"/>
-> > +  <reg name=3D"mmusr" bitsize=3D"32" type=3D"uint32"
-> > +       group=3D"qemu-debug" save-restore=3D"no"/>
-> > +</feature>
-> > diff --git a/target/m68k/cpu.c b/target/m68k/cpu.c
-> > index 9b52ad5fc234..ad7303305848 100644
-> > --- a/target/m68k/cpu.c
-> > +++ b/target/m68k/cpu.c
-> > @@ -25,7 +25,6 @@
-> >   #include "disas/capstone.h"
-> >   #ifndef CONFIG_USER_ONLY
-> >   #include "migration/vmstate.h"
-> > -#include "monitor/hmp.h"
-> >   #endif
-> >
-> >   #include "cpu.h"
-> > @@ -666,32 +665,11 @@ static const VMStateDescription vmstate_m68k_cpu =
-=3D {
-> >       },
-> >   };
-> >
-> > -#ifdef CONFIG_HMP
-> > -static const MonitorDef m68k_monitor_defs[] =3D {
-> > -    { "ssp", offsetof(CPUM68KState, sp[0]) },
-> > -    { "usp", offsetof(CPUM68KState, sp[1]) },
-> > -    { "isp", offsetof(CPUM68KState, sp[2]) },
-> > -    { "sfc", offsetof(CPUM68KState, sfc) },
-> > -    { "dfc", offsetof(CPUM68KState, dfc) },
-> > -    { "urp", offsetof(CPUM68KState, mmu.urp) },
-> > -    { "srp", offsetof(CPUM68KState, mmu.srp) },
-> > -    { "dttr0", offsetof(CPUM68KState, mmu.ttr[M68K_DTTR0]) },
-> > -    { "dttr1", offsetof(CPUM68KState, mmu.ttr[M68K_DTTR1]) },
-> > -    { "ittr0", offsetof(CPUM68KState, mmu.ttr[M68K_ITTR0]) },
-> > -    { "ittr1", offsetof(CPUM68KState, mmu.ttr[M68K_ITTR1]) },
-> > -    { "mmusr", offsetof(CPUM68KState, mmu.mmusr) },
-> > -    { NULL },
-> > -};
-> > -#endif
-> > -
-> >   #include "hw/core/sysemu-cpu-ops.h"
-> >
-> >   static const struct SysemuCPUOps m68k_sysemu_ops =3D {
-> >       .has_work =3D m68k_cpu_has_work,
-> >       .get_phys_addr_debug =3D m68k_cpu_get_phys_addr_debug,
-> > -#ifdef CONFIG_HMP
-> > -    .monitor_defs =3D m68k_monitor_defs,
-> > -#endif
-> >   };
-> >   #endif /* !CONFIG_USER_ONLY */
-> >
-> > diff --git a/target/m68k/helper.c b/target/m68k/helper.c
-> > index 5f91d206f596..1a29eaaf37f6 100644
-> > --- a/target/m68k/helper.c
-> > +++ b/target/m68k/helper.c
-> > @@ -123,6 +123,48 @@ static int m68k_fpu_gdb_set_reg(CPUState *cs, uint=
-8_t *mem_buf, int n)
-> >       return 0;
-> >   }
-> >
-> > +#ifndef CONFIG_USER_ONLY
-> > +static int m68k_gdb_read_system_register(CPUState *cs, GByteArray *buf=
-, int n)
-> > +{
-> > +    CPUM68KState *env =3D cpu_env(cs);
-> > +    static const int stacks[] =3D { M68K_SSP, M68K_USP, M68K_ISP };
-> > +
-> > +    if (n >=3D 0 && n < ARRAY_SIZE(stacks)) {
-> > +        int sp =3D stacks[n];
-> > +
-> > +        return gdb_get_reg32(buf, env->sp[sp]);
-> > +    }
->
-> Why do we need stacks[]?
->
-> Could it be:
->
-> > +    switch (n) {
->
->         case 0: case 1: case 2:
->             return gdb_get_reg32(buf, env->sp[n]);
+https://gitlab.com/qemu-project/qemu/-/work_items/4595
 
-yes, thanks for the suggestion
+So please add a second "Resolves:" tag with 4595 too.  We have a two
+for one fix here.  Nice job!
 
->
-> > +    case 3:
-> > +        return gdb_get_reg32(buf, env->sfc);
-> > +    case 4:
-> > +        return gdb_get_reg32(buf, env->dfc);
-> > +    case 5:
-> > +        return gdb_get_reg32(buf, env->mmu.urp);
-> > +    case 6:
-> > +        return gdb_get_reg32(buf, env->mmu.srp);
-> > +    case 7:
-> > +        return gdb_get_reg32(buf, env->mmu.ttr[M68K_DTTR0]);
-> > +    case 8:
-> > +        return gdb_get_reg32(buf, env->mmu.ttr[M68K_DTTR1]);
-> > +    case 9:
-> > +        return gdb_get_reg32(buf, env->mmu.ttr[M68K_ITTR0]);
-> > +    case 10:
-> > +        return gdb_get_reg32(buf, env->mmu.ttr[M68K_ITTR1]);
-> > +    case 11:
-> > +        return gdb_get_reg32(buf, env->mmu.mmusr);
-> > +    default:
-> > +        return 0;
-> > +    }
-> > +}
-> > +
-> > +static int m68k_gdb_write_system_register(CPUState *cs, uint8_t *buf, =
-int n)
-> > +{
-> > +    /* These registers are exposed for inspection only. Ignore writes.=
- */
-> > +    return 4;
-> > +}
-> > +#endif
-> > +
-> >   void m68k_cpu_init_gdb(M68kCPU *cpu)
-> >   {
-> >       CPUState *cs =3D CPU(cpu);
-> > @@ -135,7 +177,12 @@ void m68k_cpu_init_gdb(M68kCPU *cpu)
-> >           gdb_register_coprocessor(cs, m68k_fpu_gdb_get_reg, m68k_fpu_g=
-db_set_reg,
-> >                                    gdb_find_static_feature("m68k-fp.xml=
-"));
-> >       }
-> > -    /* TODO: Add [E]MAC registers.  */
-> > +    /* TODO: Add [E]MAC registers. */
-> > +#ifndef CONFIG_USER_ONLY
-> > +    gdb_register_internal_coprocessor(cs, m68k_gdb_read_system_registe=
-r,
-> > +                                      m68k_gdb_write_system_register,
-> > +                                      gdb_find_static_feature("m68k-sy=
-stem.xml"));
-> > +#endif
-> >   }
-> >
-> >   void HELPER(cf_movec_to)(CPUM68KState *env, uint32_t reg, uint32_t va=
-l)
-> >
->
-> Otherwise it looks good to me.
->
-> Thanks,
-> Laurent
->
+
+Thanks,
+Daniel
+
+> Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+> Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+> ---
+>   target/riscv/internals.h      |  6 ++++++
+>   target/riscv/tcg/cpu_helper.c | 24 ++++++++++++++++--------
+>   target/riscv/tcg/op_helper.c  | 11 +++++------
+>   3 files changed, 27 insertions(+), 14 deletions(-)
+> 
+> diff --git a/target/riscv/internals.h b/target/riscv/internals.h
+> index 5d84e4de96..832c6406bc 100644
+> --- a/target/riscv/internals.h
+> +++ b/target/riscv/internals.h
+> @@ -42,6 +42,7 @@
+>   #define MMUIdx_M            3
+>   #define MMU_2STAGE_BIT      (1 << 2)
+>   #define MMU_IDX_SS_WRITE    (1 << 3)
+> +#define MMU_IDX_HLVX        (1 << 4)
+>   
+>   static inline privilege_mode_t mmuidx_priv(int mmu_idx)
+>   {
+> @@ -62,6 +63,11 @@ static inline bool mmuidx_2stage(int mmu_idx)
+>       return mmu_idx & MMU_2STAGE_BIT;
+>   }
+>   
+> +static inline bool mmuidx_hlvx(int mmu_idx)
+> +{
+> +    return mmu_idx & MMU_IDX_HLVX;
+> +}
+> +
+>   /*
+>    * Return the endianness for the current privilege
+>    * level, based on the MSTATUS MBE/SBE/UBE bits.
+> diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
+> index 07d9222652..ad41de9d06 100644
+> --- a/target/riscv/tcg/cpu_helper.c
+> +++ b/target/riscv/tcg/cpu_helper.c
+> @@ -905,6 +905,7 @@ void riscv_cpu_set_mode(CPURISCVState *env, privilege_mode_t newpriv,
+>    */
+>   static int get_physical_address_pmp(CPURISCVState *env, int *prot, hwaddr addr,
+>                                       int size, MMUAccessType access_type,
+> +                                    pmp_priv_t extra_privs,
+>                                       privilege_mode_t mode)
+>   {
+>       pmp_priv_t pmp_priv;
+> @@ -915,7 +916,8 @@ static int get_physical_address_pmp(CPURISCVState *env, int *prot, hwaddr addr,
+>           return TRANSLATE_SUCCESS;
+>       }
+>   
+> -    pmp_has_privs = pmp_hart_has_privs(env, addr, size, 1 << access_type,
+> +    pmp_has_privs = pmp_hart_has_privs(env, addr, size,
+> +                                       (1 << access_type) | extra_privs,
+>                                          &pmp_priv, mode);
+>       if (!pmp_has_privs) {
+>           *prot = 0;
+> @@ -1177,7 +1179,7 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
+>           int pmp_prot;
+>           int pmp_ret = get_physical_address_pmp(env, &pmp_prot, pte_addr,
+>                                                  sxlen_bytes,
+> -                                               MMU_DATA_LOAD, PRV_S);
+> +                                               MMU_DATA_LOAD, 0, PRV_S);
+>           if (pmp_ret != TRANSLATE_SUCCESS) {
+>               return TRANSLATE_PMP_FAIL;
+>           }
+> @@ -1425,7 +1427,8 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
+>           }
+>   
+>           pmp_ret = get_physical_address_pmp(env, &pmp_prot, pte_addr,
+> -                                           sxlen_bytes, MMU_DATA_STORE, PRV_S);
+> +                                           sxlen_bytes, MMU_DATA_STORE, 0,
+> +                                           PRV_S);
+>           if (pmp_ret != TRANSLATE_SUCCESS) {
+>               return TRANSLATE_PMP_FAIL;
+>           }
+> @@ -1711,7 +1714,9 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+>   
+>               if (ret == TRANSLATE_SUCCESS) {
+>                   ret = get_physical_address_pmp(env, &prot_pmp, pa,
+> -                                               size, access_type, mode);
+> +                                               size, access_type,
+> +                                               mmuidx_hlvx(mmu_idx) ?
+> +                                               PMP_READ : 0, mode);
+>                   tlb_size = pmp_get_tlb_size(env, pa);
+>   
+>                   qemu_log_mask(CPU_LOG_MMU,
+> @@ -1746,7 +1751,9 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+>   
+>           if (ret == TRANSLATE_SUCCESS) {
+>               ret = get_physical_address_pmp(env, &prot_pmp, pa,
+> -                                           size, access_type, mode);
+> +                                           size, access_type,
+> +                                           mmuidx_hlvx(mmu_idx) ?
+> +                                           PMP_READ : 0, mode);
+>               tlb_size = pmp_get_tlb_size(env, pa);
+>   
+>               qemu_log_mask(CPU_LOG_MMU,
+> @@ -1786,9 +1793,10 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+>           cpu_check_watchpoint(cs, address, size, MEMTXATTRS_UNSPECIFIED,
+>                                wp_access, retaddr);
+>   
+> -        raise_mmu_exception(env, address, access_type, pmp_pma_violation,
+> -                            first_stage_error, two_stage_lookup,
+> -                            two_stage_indirect_error);
+> +        raise_mmu_exception(env, address,
+> +                            mmuidx_hlvx(mmu_idx) ? MMU_DATA_LOAD : access_type,
+> +                            pmp_pma_violation, first_stage_error,
+> +                            two_stage_lookup, two_stage_indirect_error);
+>           cpu_loop_exit_restore(cs, retaddr);
+>       }
+>   
+> diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
+> index 3e94005d2b..060d97ee9c 100644
+> --- a/target/riscv/tcg/op_helper.c
+> +++ b/target/riscv/tcg/op_helper.c
+> @@ -650,7 +650,7 @@ static int check_access_hlsv(CPURISCVState *env, bool x, uintptr_t ra)
+>       if (!x && mode == PRV_S && get_field(env->vsstatus, MSTATUS_SUM)) {
+>           mode = MMUIdx_S_SUM;
+>       }
+> -    return mode | MMU_2STAGE_BIT;
+> +    return mode | MMU_2STAGE_BIT | (x ? MMU_IDX_HLVX : 0);
+>   }
+>   
+>   target_ulong helper_hyp_hlv_bu(CPURISCVState *env, target_ulong addr)
+> @@ -726,11 +726,10 @@ void helper_hyp_hsv_d(CPURISCVState *env, target_ulong addr, target_ulong val)
+>   }
+>   
+>   /*
+> - * TODO: These implementations are not quite correct.  They perform the
+> - * access using execute permission just fine, but the final PMP check
+> - * is supposed to have read permission as well.  Without replicating
+> - * a fair fraction of cputlb.c, fixing this requires adding new mmu_idx
+> - * which would imply that exact check in tlb_fill.
+> + * HLVX accesses are translated with execute permission (first stage),
+> + * but the final PMP check on the supervisor physical address must
+> + * require read permission as well.  The MMU_IDX_HLVX mmu_idx bit set
+> + * by check_access_hlsv() makes riscv_cpu_tlb_fill() enforce this.
+>    */
+>   target_ulong helper_hyp_hlvx_hu(CPURISCVState *env, target_ulong addr)
+>   {
+
 
