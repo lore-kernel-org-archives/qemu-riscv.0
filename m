@@ -1,60 +1,59 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22867606A31D
-	for <qemu-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 14:46:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38895606A31D
+	for <qemu-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 14:46:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CPO6e6yZ
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EkR54rcB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xbIu5-0004Hb-89; Wed, 09 Dec 2026 09:44:21 -0500
+	id 1xbItZ-0002ye-67; Wed, 09 Dec 2026 09:43:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbIsR-0001QY-8S
- for qemu-riscv@nongnu.org; Wed, 09 Dec 2026 09:42:39 -0500
+ id 1xbIsP-0001N6-2r
+ for qemu-riscv@nongnu.org; Wed, 09 Dec 2026 09:42:37 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbIsP-0002xQ-In
- for qemu-riscv@nongnu.org; Wed, 09 Dec 2026 09:42:38 -0500
+ id 1xbIsM-0002gh-24
+ for qemu-riscv@nongnu.org; Wed, 09 Dec 2026 09:42:36 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796827357;
+ s=mimecast20190719; t=1796827354;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=g7ZVm8yjZPQsGz2/uZfDLMuYS8QcyKlqlaQvw/cTr/w=;
- b=CPO6e6yZbkwh7qNLoUHShXlpkiWivDict4zVkirzrduBgLumKWRomIpozRL+9Nl1FKRO1D
- HzOZbYH/XVEKgTsMwfsg5QQxUrHHHyf9MxMxxAV6UV//sXtxAMKG4A0XF01i2ty+fbr9QF
- Kei77TPFvHJ8Le1S4qEMQqxJHi1oYMM=
+ bh=bLgSMXgqdBdwVe9MrPhVb70goDiwRidX1ZaqmQCtpiA=;
+ b=EkR54rcBggZ0yf+Y0KxMNory87TBbxzwxmdkDat6+lk7Bu3S80iqZXVo18MXRyf7UIYrVj
+ +qRoUL9KZ9fUSCaDhdcxEIctYLiNJ01XyEXSE36dake5tEdpt+9K/uCowujAKz1UbUWE+x
+ sHJd6vP2vmZ+EZgVWHfVTkR9gAcDQZs=
 X-MC-Rep: binary re single
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-28-FjuptdTePLyFZk5v9xKjrA-1; Wed,
- 9 Dec 2026 14:42:31 +0000
-X-MC-Unique: FjuptdTePLyFZk5v9xKjrA-1
-X-Mimecast-MFC-AGG-ID: FjuptdTePLyFZk5v9xKjrA_1796827347
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-382-wDQO4BlRNDCnb1OBRFlY0Q-1; Wed,
+ 9 Dec 2026 14:42:23 +0000
+X-MC-Unique: wDQO4BlRNDCnb1OBRFlY0Q-1
+X-Mimecast-MFC-AGG-ID: wDQO4BlRNDCnb1OBRFlY0Q_1796827338
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 8ED6318FC156; Wed,  9 Dec 2026 14:42:27 +0000 (UTC)
+ by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 745B418FE80C; Wed,  9 Dec 2026 14:42:18 +0000 (UTC)
 Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
- by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id A24DBBA1; Wed,  9 Dec 2026 14:42:26 +0000 (UTC)
+ by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id B0D0C1803A7F; Wed,  9 Dec 2026 14:42:17 +0000 (UTC)
 From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-Date: Wed, 09 Dec 2026 17:58:09 +0400
-Subject: [PATCH v4 16/17] tests/gdbstub: check internal features stay
- hidden from GDB
+Date: Wed, 09 Dec 2026 17:58:06 +0400
+Subject: [PATCH v4 13/17] target/riscv: bypass smstateen check in debugger mode
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261209-query-reg-v4-16-ede1d5c5856c@redhat.com>
+Message-Id: <20261209-query-reg-v4-13-ede1d5c5856c@redhat.com>
 References: <20261209-query-reg-v4-0-ede1d5c5856c@redhat.com>
 In-Reply-To: <20261209-query-reg-v4-0-ede1d5c5856c@redhat.com>
 To: qemu-devel@nongnu.org
@@ -78,25 +77,25 @@ Cc: "Dr. David Alan Gilbert" <dave@treblig.org>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
  Warner Losh <imp@bsdimp.com>, Kyle Evans <kevans@freebsd.org>, 
  =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3928;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=898;
  i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=7KMfgUdG9ZFJMLCN2r1CPjL5j2/FgxD06EeSwJcFm0s=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGWiZH6GZBIWDqn/moxI92TZHYxR6VKgXEIA1x
- PDDJDmbsbOJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxlomQAKCRDa6OEJdZac
- 5ccMD/9e6zqTNz3TvlQjUWiYK2EGYOzZ1xShHZpjbEF8M3mY8cH1j847YY0YZ59fc7/05tOPjzH
- 4dxVa00OARiJKrDj+B3PFrg0je435qqmEA3DNPgbIeX1rrdiY7TY0pfOc9gH3XebzkM5F+HGFmz
- 3X70vKMQL4AKekqaFUtu5+hqfolePbCY1AV3PXfCe/tCy+Fd8Ot/m7AF3aIlRr8UWN/5/gc+JAx
- pCsvEKaNKPZoVT7I+c2eS/mMiilldrFAtRJFlmmLzNyOzzQ/1v9gPKLqVNA+C1qFetDCYPZZFGr
- 6CayLdDiQ5p775gi/rfkiHADU/BHDf4VSM7OwxLxu/w4SF9ic5dH3qHdnO5HlaFD5w+L7d3ryXO
- QrZsixCKRg9CiLbA4H//gbO6vs4m54S9oyzTCIqwNya/zVthP4U2qMFqeX6rMyDR1p6fL/n6QG3
- firrQElMGtl8lJCH2B3EqaF9+gSgnw5ADrTUFaSiWjMDE+321esZnQBaiS6aT4V86wewxe+AqdB
- nxnFS7kfh5sKY9xyYp+kIA9ZoRqX9d2QAAp74nu69+KR9y2jLYsRsg194mnke73jG84Xpp8MY7F
- R/tc6wdyukTjJSOG3YKWjCJ7RCSAyxRCGTH3HcX7lwhx7tg7oysBZHjjuKRLd+UqZwQYwsN+Vvv
- zLqh+qRGNOSwyPQ==
+ bh=/lerBMQZmz2P/5+qSfyB0YFaQvA2arD86sJttSsrD7U=;
+ b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGWiZVqqiyYMrCx8qcchUiZRlyFNwyP+YNuNGI
+ gZQFHPZGL2JAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxlomQAKCRDa6OEJdZac
+ 5WunEACknItRx2eMnWqwU4MQKrsSC3f3/JfQIrc4VYu8IxkZP8KU6BP/vAsZrLOGA6c9SBgljBx
+ qFlcIlv1Y9VFeWSE/aG4cihiaVVTJMHVNSfkw9bq3W4vbVfLxeiQzrvPvPEWXM4YabwBRBTTtJL
+ +TgTsIBTiOTbB/4dcOewvBUa8TJU/LRx+M4feoP4kmkp9MVKrPxs/A1tPgS14OAmYeWJyUanKV+
+ tK7bJYBM6vCUKmi8jxXFrm72O8IKYo7CvRj2o0oLwPkAlbX4RbcmEDaMeJW0/sjyFTZRHoo1hYe
+ ktkTozcODydr+fqbWU2wHD/hylf3gyyEanoOfuOcEkxH+FZGkIVvngmRaZSqGSfvzpf9V6jp22/
+ pQ8zOSEInLtTSyl0SxOeSWot4z5bhOcYEIIiEVexZj6WwU3vUVkyPPt8n9EmMpMs2tdGDpI94KW
+ 8u4D9XzD4on0FpmH7iIvWAhn3v2tx3qBtM1LQdd46MUgMxtGuu0ycxy19aq3z5dyqdlP4JxfOP0
+ e/PfVw6BrvV+4MPzaqU8nn4DGUBDh+DLeVPKc2i5LoOhY7b0XPzrOYOUdP+JW54jadan1Vtkcn7
+ yJ1gmAWQiDCEN0O0WOWbqCtTK5zVDdVn5uVy9OAvPWwgOMFnNieT6j7mK+65k4VqWvkpFnAoRMw
+ cNJ9ASTheOPgvaw==
 X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
  fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
-X-Mimecast-MFC-PROC-ID: lmpk5cT-siKnayf-l0bE2Lse3S-0FL2ed6SMmjUp1DA_1796827347
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+X-Mimecast-MFC-PROC-ID: CZV-rj1-UyucZ4C49MjOQ9as9Xh3Mp4nRUh3t5ca4Mc_1796827338
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -129,122 +128,29 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Features registered with gdb_register_internal_coprocessor() are meant
-to be available to HMP but must not appear in the target description
-sent to GDB. Add a check to registers.py that loads the internal XML
-features and fails if any of their feature or register names show up.
+Allow to read CSRs gated by Smstateen extension when env->debugger.
 
+Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 ---
- tests/tcg/multiarch/gdbstub/registers.py | 83 ++++++++++++++++++++++++++++++++
- 1 file changed, 83 insertions(+)
+ target/riscv/tcg/csr.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/tests/tcg/multiarch/gdbstub/registers.py b/tests/tcg/multiarch/gdbstub/registers.py
-index b3d13cb077f1..f64be58e5bc0 100644
---- a/tests/tcg/multiarch/gdbstub/registers.py
-+++ b/tests/tcg/multiarch/gdbstub/registers.py
-@@ -8,11 +8,92 @@
+diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
+index af444e3e6f32..a64818a1abfb 100644
+--- a/target/riscv/tcg/csr.c
++++ b/target/riscv/tcg/csr.c
+@@ -53,7 +53,8 @@ RISCVException smstateen_acc_ok(CPURISCVState *env, int index, uint64_t bit)
+ {
+     bool virt = env->virt_enabled;
  
- import gdb
- import xml.etree.ElementTree as ET
-+from pathlib import Path
- from test_gdbstub import main, report
+-    if (env->priv == PRV_M || !riscv_cpu_cfg(env)->ext_smstateen) {
++    if (env->debugger || env->priv == PRV_M ||
++        !riscv_cpu_cfg(env)->ext_smstateen) {
+         return RISCV_EXCP_NONE;
+     }
  
- 
- initial_vlen = 0
- 
-+GDB_XML_DIR = Path(__file__).resolve().parents[4] / "gdbstub" / "gdb-xml"
-+
-+# XML features registered with gdb_register_internal_coprocessor(). Keep this
-+# list in sync with the target registrations.
-+INTERNAL_XML_FILES = (
-+    "i386-system.xml",
-+    "m68k-system.xml",
-+    "sparc64-system.xml",
-+    "riscv-32bit-alias.xml",
-+    "riscv-64bit-alias.xml",
-+    "riscv-32bit-fpu-alias.xml",
-+    "riscv-64bit-fpu-alias.xml",
-+)
-+
-+
-+def load_internal_features():
-+    """
-+    Load the features described by INTERNAL_XML_FILES.
-+
-+    These are registered with gdb_register_internal_coprocessor() and
-+    must never be included in the target description sent to GDB.
-+    """
-+    features = {}
-+
-+    for filename in INTERNAL_XML_FILES:
-+        xml_file = GDB_XML_DIR / filename
-+        try:
-+            root = ET.parse(xml_file).getroot()
-+        except (ET.ParseError, OSError) as e:
-+            report(False, f"failed to parse {xml_file}: {e}")
-+            continue
-+
-+        if root.tag != "feature":
-+            report(False, f"{xml_file} does not contain a feature")
-+            continue
-+
-+        features[root.attrib["name"]] = tuple(
-+            reg.attrib["name"] for reg in root.findall("reg"))
-+
-+    return features
-+
-+
-+def check_internal_features_hidden(tree):
-+    """
-+    Check that internal QEMU features are not present in the target
-+    description sent to GDB.
-+
-+    Also check the internal register names, in case an internal feature
-+    was accidentally registered under a different feature name.
-+    """
-+    internal_features = load_internal_features()
-+    if not internal_features:
-+        report(False, f"no internal features found in {GDB_XML_DIR}")
-+        return
-+
-+    feature_names = {f.attrib["name"] for f in tree.findall("feature")}
-+    reg_names = {r.attrib["name"] for f in tree.findall("feature")
-+                 for r in f.findall("reg")}
-+    ok = True
-+
-+    for feature, regs in internal_features.items():
-+        if feature in feature_names:
-+            report(False, f"internal feature {feature} exposed to GDB")
-+            ok = False
-+            continue
-+
-+        # Only check register names on their own architecture, as generic
-+        # names such as f0 may be legitimate registers elsewhere.
-+        target = feature.split(".")[3]
-+        if not any(f".{target}." in name for name in feature_names):
-+            continue
-+
-+        for reg in regs:
-+            if reg in reg_names:
-+                report(False, f"internal register {reg} exposed to GDB")
-+                ok = False
-+
-+    if ok:
-+        report(True, "internal features hidden from GDB")
-+
- 
- def fetch_xml_regmap():
-     """
-@@ -37,6 +118,8 @@ def fetch_xml_regmap():
-     reg_map = {}
- 
-     tree = ET.fromstring(xml)
-+    check_internal_features_hidden(tree)
-+
-     for f in tree.findall("feature"):
-         name = f.attrib["name"]
-         regs = f.findall("reg")
 
 -- 
 2.56.1.663.g77904e546de3
