@@ -1,59 +1,60 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4FC9606A334
-	for <qemu-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 14:45:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BD2606A336
+	for <qemu-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 14:45:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eRodENiu
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XHDOEeii
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xbIu7-0004MK-LL; Wed, 09 Dec 2026 09:44:23 -0500
+	id 1xbIsS-0001SG-6f; Wed, 09 Dec 2026 09:42:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbIsZ-0001eR-N8
- for qemu-riscv@nongnu.org; Wed, 09 Dec 2026 09:42:48 -0500
+ id 1xbIs7-0001BB-R9
+ for qemu-riscv@nongnu.org; Wed, 09 Dec 2026 09:42:21 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xbIsX-0003dI-Oh
- for qemu-riscv@nongnu.org; Wed, 09 Dec 2026 09:42:47 -0500
+ id 1xbIrz-0000mP-Qb
+ for qemu-riscv@nongnu.org; Wed, 09 Dec 2026 09:42:17 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796827365;
+ s=mimecast20190719; t=1796827331;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=I++mxjAIrtlK+meF384yHIe+mKtfXyxdrK94893yrA0=;
- b=eRodENiuqKX8NB2nAQPGSSmhbYNPJxrlJ8yZ7V3jVF1m8Wwi6k0CayI6l/kn/QSTRyuwmV
- OHCWRhBCKn8s/195TFKWhpZlPQKw0bHN7GabdmL2G7wklvsRSh09WvTB8VD9wfLjg8IBgX
- uqYYnleZd6ZXLiGlGHnemhJzzLYz8OU=
+ bh=8YmL2hPQF6tdHhKnxtGuBQX5RAaKb2o2qJkoJvToht0=;
+ b=XHDOEeii/jFiHG/NC24FEeWaJs+kR6iJHBDpKAkDLADHs2dLuH5ms/qPBTS2RXdIl6Tna1
+ 7sh7/qzeUfdpNeLshEa3Q5pqZqeUcOKDqtVw1lot5oWSKa5bbPE+KJWC9lSAxS04nJEZb9
+ zsGxqUJsq9QCPr/wyEmHDkU0ftzj1mE=
 X-MC-Rep: binary re single
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-381-N9sFg4UZO-Wv-f30M7Dhlw-1; Wed,
- 9 Dec 2026 14:42:38 +0000
-X-MC-Unique: N9sFg4UZO-Wv-f30M7Dhlw-1
-X-Mimecast-MFC-AGG-ID: N9sFg4UZO-Wv-f30M7Dhlw_1796827351
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-83-t0WaHi5tPP-PtsGUkAnmTg-1; Wed,
+ 9 Dec 2026 14:42:03 +0000
+X-MC-Unique: t0WaHi5tPP-PtsGUkAnmTg-1
+X-Mimecast-MFC-AGG-ID: t0WaHi5tPP-PtsGUkAnmTg_1796827319
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 9FA5A191387F; Wed,  9 Dec 2026 14:42:31 +0000 (UTC)
+ by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 5500F19772EE; Wed,  9 Dec 2026 14:41:59 +0000 (UTC)
 Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
- by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id A30951800240; Wed,  9 Dec 2026 14:42:30 +0000 (UTC)
+ by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id C2E1ABA1; Wed,  9 Dec 2026 14:41:57 +0000 (UTC)
 From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-Date: Wed, 09 Dec 2026 17:58:10 +0400
-Subject: [PATCH v4 17/17] tests/qtest/test-hmp: check HMP register expressions
+Date: Wed, 09 Dec 2026 17:58:00 +0400
+Subject: [PATCH v4 07/17] target/i386: split SSE registers into separate
+ GDB feature
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261209-query-reg-v4-17-ede1d5c5856c@redhat.com>
+Message-Id: <20261209-query-reg-v4-7-ede1d5c5856c@redhat.com>
 References: <20261209-query-reg-v4-0-ede1d5c5856c@redhat.com>
 In-Reply-To: <20261209-query-reg-v4-0-ede1d5c5856c@redhat.com>
 To: qemu-devel@nongnu.org
@@ -76,27 +77,26 @@ Cc: "Dr. David Alan Gilbert" <dave@treblig.org>,
  Artyom Tarasenko <atar4qemu@gmail.com>, Helge Deller <deller@gmx.de>, 
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
  Warner Losh <imp@bsdimp.com>, Kyle Evans <kevans@freebsd.org>, 
- =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
- Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7109;
+ =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=19511;
  i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=6T67pBR6m1P+Sw29W2lLIlEKQNU6dvVsxdSntkcIDxo=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGWiZfAnyHpfuiwuwt4+KBv4YDvWORFvfulDP7
- 86vuWdQhZOJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxlomQAKCRDa6OEJdZac
- 5QdFD/9hVCM/lIBkp5fb/Rf3jhY978w/xCwtk78W4OFU5Ub61FkqqAmA4sakRMmoDiXKnP2sWET
- twlb7LvRCBQi8IlzUsdt8tj5mEZFZthx+2BASpEUob4UhDgXInYlE/ieLyx1yTf+uhKDkI92vMi
- Fz9A09yXL26VJOhV/e66CDeLgCA5jJu3DUFt7zzyu92ZZkfSRyXNvFpM/4H2cmA567mXbzh9NXK
- 1KRjsiNXFlibGfgSDUj0UcbtMe4HvxyETkNQLNYHnmh8E3zU5144z3K25hBiyGFc4OHjyuXs+K/
- sCUqeNhijh7MZaUGfIBFO5am/VUc1794o1WO0fjLEn6yv+X0SKW3jNmiQS3CGCtfVU8VEIkL3Ny
- 2/dPhyBnXWNA6SBR3kKMgvH54OWKeHuskwgWncGLV1t8W9hMrHKDo+nJVpSkXKiKA65H9QT8zU4
- CZCHdyAGoIJxoIIng7W9qTynty2YJBth7Alk8JwNHmNjQ4nqTSM5GbA7KxYkIyCCJFzzpUpFC4P
- 4AcATiWioiros2vEKL3G2IgdJ4hiW3hLwbpk85j3hYj/YI/DjzZ89zunv0dTnsJbjkxMANAwadR
- xEPzCQP6sYeyDpD+AuH5lUbJnMe4waqpXz/9M8pDL2xezdeehLqM/ogTFtpV8zauOJS2GbHehXM
- E3EHthW+mwiGfiA==
+ bh=pSWCdvg0smfagMuxBMnpbcwWAIEtlHH4kmXrIuhUsBo=;
+ b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrGWiYEGS0Q7tuMbvmdg+ihb7H3SdoZr3DO0dcj
+ 5vyNPvl4FCJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaxlomAAKCRDa6OEJdZac
+ 5ValD/0dKkGIQHgIFvuuQieua/U50ZOgbm/z99V5A4B0LL2VrdsRKkifrvpMM1pPbyq4TyKlh74
+ fbqu5FZWnN9oTZ7J7XMBxibRgvzSsHnMQScxYgJPVOIQleqZAnvralHj9wncfrex6UOKf/LyWDM
+ +43veKg0FAh7NfQ3Uo4AkYwpmseZ4iMQhW/yefvbesU8EIo99EKHLoeJgLAkq9hhlMmfozGmVfr
+ aBeQ1Ej2Toruq8B9Fpp8t6Xg92xTM0F3LQaWgCUW/IqjcxaG9Dlpb0VY74o+N5YHMxu+hjZpv49
+ 7uFyxRrh9tAjI1BFBsDGlCnpUWfRwf/6+SFCseOXyJtqcvTY5u8dmcECn0d/ViPejpObLSuf99B
+ ovpHtkVzoSRgBb70fF2yaPLQO+jeiJZnvRqyzyH1ltvD5pPfqA5xdkMCFiKCtzzmT9tldrKMofz
+ QWFcaYixggh48DIMqusLorBbgnCeCZxuPZfQHVr94oBXVeRZX5gYhqkR6gO9ww0ws+BIDYLT5SS
+ d6to98FvB8ah6HBYFXzDBDkf5XJtTqfKzGMT/U7uyYRVIxm5FR9XN1Ke4KYipWg40VTHLg0lFhs
+ pqY4tCYG/eMF74aDJ/7aziF9KZrX/OULpC6guLU9EAm7wyQlIbEqXezkhSm+wCXsQwYyRMaI19m
+ VIHm02r4dMOM4hg==
 X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
  fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
-X-Mimecast-MFC-PROC-ID: uNqKf5Vq65kH1ldaH8NbpMRgMmPSnpDKmSeZFchJmxE_1796827351
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+X-Mimecast-MFC-PROC-ID: wvoO1vrrquKqb1ylfHUZD2QZ5kRGU3wE5wE0rhX2Q_E_1796827319
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -129,215 +129,486 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-HMP "p $reg" now resolves registers through the gdbstub, but the test
-only checked that a few "p $pc + 8" variants did not crash, never that
-the register was actually found.
+Move XMM registers and mxcsr out of org.gnu.gdb.i386.core into a
+separate org.gnu.gdb.i386.sse feature, matching GDB's expected target
+description layout (gdb/features/i386/{32,64}bit-sse.xml). Previously,
+SSE registers were embedded in the core feature with a commented-out
+feature boundary.
 
-Add a per-target table of registers that must resolve on every machine
-of the target: the program counter, a general purpose register, and the
-registers exposed through gdbstub internal features (x86 segment and
-system registers, m68k and sparc64 system registers, RISC-V aliases).
-Targets without named gdbstub registers (hppa, mips, sh4, tricore,
-xtensa) get an empty entry and are expected to reject "p $pc", so the
-table gets updated when they gain names. Also check that an unknown
-register is rejected. Machines without a CPU, such as "none" or
-"x-remote", are skipped.
-
-Also check that expression arithmetic works, both on constants and on
-registers.
-
-The ad-hoc "p $eip/$pc/$pswa/$rip + 8" commands are dropped, as they
-are covered by the new checks.
+GDB requires org.gnu.gdb.i386.sse as a prerequisite for the AVX
+feature (org.gnu.gdb.i386.avx). Without this split, adding AVX support
+causes GDB to reject the target description entirely.
 
 Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 ---
- tests/qtest/test-hmp.c | 145 +++++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 140 insertions(+), 5 deletions(-)
+ configs/targets/i386-bsd-user.mak     |  2 +-
+ configs/targets/i386-linux-user.mak   |  2 +-
+ configs/targets/i386-softmmu.mak      |  2 +-
+ configs/targets/x86_64-bsd-user.mak   |  2 +-
+ configs/targets/x86_64-linux-user.mak |  2 +-
+ configs/targets/x86_64-softmmu.mak    |  2 +-
+ gdbstub/gdb-xml/i386-32bit-sse.xml    | 54 +++++++++++++++++++++++++
+ gdbstub/gdb-xml/i386-32bit.xml        | 46 +--------------------
+ gdbstub/gdb-xml/i386-64bit-sse.xml    | 62 ++++++++++++++++++++++++++++
+ gdbstub/gdb-xml/i386-64bit.xml        | 50 -----------------------
+ target/i386/gdbstub.c                 | 76 ++++++++++++++++++++++-------------
+ 11 files changed, 172 insertions(+), 128 deletions(-)
 
-diff --git a/tests/qtest/test-hmp.c b/tests/qtest/test-hmp.c
-index c87230735087..30b6a422a49a 100644
---- a/tests/qtest/test-hmp.c
-+++ b/tests/qtest/test-hmp.c
-@@ -16,6 +16,8 @@
- 
- #include "qemu/osdep.h"
- #include "libqtest.h"
-+#include "qobject/qdict.h"
-+#include "qobject/qlist.h"
- 
- static int verbose;
- 
-@@ -58,11 +60,6 @@ static const char *hmp_cmds[] = {
-     "object_del mem1",
-     "one-insn-per-tb on",
-     "pmemsave 0 4096 \"/dev/null\"",
--    /* Targets name the program counter differently. */
--    "p $eip + 8",
--    "p $pc + 8",
--    "p $pswa + 8",
--    "p $rip + 8",
-     "qom-list /",
-     "qom-set /machine initrd test",
-     "qom-get /machine initrd",
-@@ -76,6 +73,57 @@ static const char *hmp_cmds[] = {
-     NULL
- };
- 
-+typedef struct HmpArchRegs {
-+    const char *arch;
-+    const char *regs[6];
-+} HmpArchRegs;
+diff --git a/configs/targets/i386-bsd-user.mak b/configs/targets/i386-bsd-user.mak
+index 485f571cb6cd..b2a8b0a42ad9 100644
+--- a/configs/targets/i386-bsd-user.mak
++++ b/configs/targets/i386-bsd-user.mak
+@@ -1,3 +1,3 @@
+ TARGET_ARCH=i386
+-TARGET_XML_FILES= i386-32bit.xml
++TARGET_XML_FILES= i386-32bit.xml i386-32bit-sse.xml
+ TARGET_LONG_BITS=32
+diff --git a/configs/targets/i386-linux-user.mak b/configs/targets/i386-linux-user.mak
+index a3ea4c39c520..234e600860a3 100644
+--- a/configs/targets/i386-linux-user.mak
++++ b/configs/targets/i386-linux-user.mak
+@@ -1,5 +1,5 @@
+ TARGET_ARCH=i386
+ TARGET_SYSTBL_ABI=i386
+ TARGET_SYSTBL=syscall_32.tbl
+-TARGET_XML_FILES= i386-32bit.xml i386-32bit-linux.xml
++TARGET_XML_FILES= i386-32bit.xml i386-32bit-sse.xml i386-32bit-linux.xml
+ TARGET_LONG_BITS=32
+diff --git a/configs/targets/i386-softmmu.mak b/configs/targets/i386-softmmu.mak
+index 1424ab6f6834..a53ee07255b4 100644
+--- a/configs/targets/i386-softmmu.mak
++++ b/configs/targets/i386-softmmu.mak
+@@ -1,6 +1,6 @@
+ TARGET_ARCH=i386
+ TARGET_KVM_HAVE_GUEST_DEBUG=y
+ TARGET_KVM_HAVE_RESET_PARKED_VCPU=y
+-TARGET_XML_FILES= i386-32bit.xml i386-system.xml
++TARGET_XML_FILES= i386-32bit.xml i386-32bit-sse.xml i386-system.xml
+ TARGET_LONG_BITS=32
+ TARGET_NOT_USING_LEGACY_LDST_PHYS_API=y
+diff --git a/configs/targets/x86_64-bsd-user.mak b/configs/targets/x86_64-bsd-user.mak
+index 26b7cfad4e23..f36a9ccbd60a 100644
+--- a/configs/targets/x86_64-bsd-user.mak
++++ b/configs/targets/x86_64-bsd-user.mak
+@@ -1,4 +1,4 @@
+ TARGET_ARCH=x86_64
+ TARGET_BASE_ARCH=i386
+-TARGET_XML_FILES= i386-64bit.xml i386-64bit-apx.xml
++TARGET_XML_FILES= i386-64bit.xml i386-64bit-sse.xml i386-64bit-apx.xml
+ TARGET_LONG_BITS=64
+diff --git a/configs/targets/x86_64-linux-user.mak b/configs/targets/x86_64-linux-user.mak
+index cad68746bdb2..77a035b7eb4c 100644
+--- a/configs/targets/x86_64-linux-user.mak
++++ b/configs/targets/x86_64-linux-user.mak
+@@ -2,5 +2,5 @@ TARGET_ARCH=x86_64
+ TARGET_BASE_ARCH=i386
+ TARGET_SYSTBL_ABI=common,64
+ TARGET_SYSTBL=syscall_64.tbl
+-TARGET_XML_FILES= i386-64bit.xml i386-64bit-linux.xml i386-64bit-apx.xml
++TARGET_XML_FILES= i386-64bit.xml i386-64bit-sse.xml i386-64bit-linux.xml i386-64bit-apx.xml
+ TARGET_LONG_BITS=64
+diff --git a/configs/targets/x86_64-softmmu.mak b/configs/targets/x86_64-softmmu.mak
+index 51e882b1c747..c04fdf2d3fe8 100644
+--- a/configs/targets/x86_64-softmmu.mak
++++ b/configs/targets/x86_64-softmmu.mak
+@@ -2,6 +2,6 @@ TARGET_ARCH=x86_64
+ TARGET_BASE_ARCH=i386
+ TARGET_KVM_HAVE_GUEST_DEBUG=y
+ TARGET_KVM_HAVE_RESET_PARKED_VCPU=y
+-TARGET_XML_FILES= i386-64bit.xml i386-64bit-apx.xml i386-system.xml
++TARGET_XML_FILES= i386-64bit.xml i386-64bit-sse.xml i386-64bit-apx.xml i386-system.xml
+ TARGET_LONG_BITS=64
+ TARGET_NOT_USING_LEGACY_LDST_PHYS_API=y
+diff --git a/gdbstub/gdb-xml/i386-32bit-sse.xml b/gdbstub/gdb-xml/i386-32bit-sse.xml
+new file mode 100644
+index 000000000000..3f8a8d2bc8c1
+--- /dev/null
++++ b/gdbstub/gdb-xml/i386-32bit-sse.xml
+@@ -0,0 +1,54 @@
++<?xml version="1.0"?>
++<!-- Copyright (C) 2010-2017 Free Software Foundation, Inc.
 +
-+/*
-+ * Registers that "p $reg" must resolve on every machine of the target.
-+ * An empty list means the target has no named gdbstub registers.
-+ */
-+static const HmpArchRegs hmp_arch_regs[] = {
-+    { "aarch64",     { "pc", "sp" } },
-+    { "alpha",       { "pc", "sp" } },
-+    { "arm",         { "pc", "sp", "r1" } },
-+    { "avr",         { "pc", "sp", "r1" } },
-+    { "hexagon",     { "pc", "r01" } },
-+    { "hppa",        { } },
-+    { "i386",        { "eip", "cs.limit", "gdt.base", "ftw" } },
-+    { "loongarch64", { "pc", "r1" } },
-+    { "m68k",        { "pc", "d1", "ssp", "srp" } },
-+    { "microblaze",  { "rpc", "r1" } },
-+    { "mips",        { } },
-+    { "mipsel",      { } },
-+    { "mips64",      { } },
-+    { "mips64el",    { } },
-+    { "or1k",        { "npc", "r1" } },
-+    { "ppc",         { "pc", "r1" } },
-+    { "ppc64",       { "pc", "r1" } },
-+    { "riscv32",     { "pc", "x1", "s0", "x0h" } },
-+    { "riscv64",     { "pc", "x1", "s0", "x0h" } },
-+    { "rx",          { "pc", "r1" } },
-+    { "s390x",       { "pswa", "r1" } },
-+    { "sh4",         { } },
-+    { "sh4eb",       { } },
-+    { "sparc",       { "pc", "npc", "sp" } },
-+    { "sparc64",     { "pc", "sp", "pstate", "asi" } },
-+    { "tricore",     { } },
-+    { "x86_64",      { "rip", "cs.limit", "gdt.base", "ftw" } },
-+    { "xtensa",      { } },
-+    { "xtensaeb",    { } },
-+};
++     Copying and distribution of this file, with or without modification,
++     are permitted in any medium without royalty provided the copyright
++     notice and this notice are preserved.
 +
-+static const HmpArchRegs *hmp_test_registers(const char *arch)
-+{
-+    for (int i = 0; i < ARRAY_SIZE(hmp_arch_regs); i++) {
-+        if (!strcmp(arch, hmp_arch_regs[i].arch)) {
-+            return &hmp_arch_regs[i];
-+        }
-+    }
-+    return NULL;
-+}
++     SPDX-License-Identifier: GPL-2.0-or-later
++-->
++<!DOCTYPE feature SYSTEM "gdb-target.dtd">
++<feature name="org.gnu.gdb.i386.sse">
++  <vector id="v4f" type="ieee_single" count="4"/>
++  <vector id="v2d" type="ieee_double" count="2"/>
++  <vector id="v16i8" type="int8" count="16"/>
++  <vector id="v8i16" type="int16" count="8"/>
++  <vector id="v4i32" type="int32" count="4"/>
++  <vector id="v2i64" type="int64" count="2"/>
++  <union id="vec128">
++    <field name="v4_float" type="v4f"/>
++    <field name="v2_double" type="v2d"/>
++    <field name="v16_int8" type="v16i8"/>
++    <field name="v8_int16" type="v8i16"/>
++    <field name="v4_int32" type="v4i32"/>
++    <field name="v2_int64" type="v2i64"/>
++    <field name="uint128" type="uint128"/>
++  </union>
++  <flags id="i386_mxcsr" size="4">
++    <field name="IE" start="0" end="0"/>
++    <field name="DE" start="1" end="1"/>
++    <field name="ZE" start="2" end="2"/>
++    <field name="OE" start="3" end="3"/>
++    <field name="UE" start="4" end="4"/>
++    <field name="PE" start="5" end="5"/>
++    <field name="DAZ" start="6" end="6"/>
++    <field name="IM" start="7" end="7"/>
++    <field name="DM" start="8" end="8"/>
++    <field name="ZM" start="9" end="9"/>
++    <field name="OM" start="10" end="10"/>
++    <field name="UM" start="11" end="11"/>
++    <field name="PM" start="12" end="12"/>
++    <field name="FZ" start="15" end="15"/>
++  </flags>
 +
- /* Run through the list of pre-defined commands */
- static void test_commands(QTestState *qts)
- {
-@@ -125,6 +173,91 @@ static void test_info_commands(QTestState *qts)
-     g_free(info_buf);
++  <reg name="xmm0" bitsize="128" type="vec128"/>
++  <reg name="xmm1" bitsize="128" type="vec128"/>
++  <reg name="xmm2" bitsize="128" type="vec128"/>
++  <reg name="xmm3" bitsize="128" type="vec128"/>
++  <reg name="xmm4" bitsize="128" type="vec128"/>
++  <reg name="xmm5" bitsize="128" type="vec128"/>
++  <reg name="xmm6" bitsize="128" type="vec128"/>
++  <reg name="xmm7" bitsize="128" type="vec128"/>
++
++  <reg name="mxcsr" bitsize="32" type="i386_mxcsr" group="vector"/>
++</feature>
+diff --git a/gdbstub/gdb-xml/i386-32bit.xml b/gdbstub/gdb-xml/i386-32bit.xml
+index 1dec40e1d2c1..dd6b6e7b8481 100644
+--- a/gdbstub/gdb-xml/i386-32bit.xml
++++ b/gdbstub/gdb-xml/i386-32bit.xml
+@@ -5,7 +5,7 @@
+      are permitted in any medium without royalty provided the copyright
+      notice and this notice are preserved.  -->
+ 
+-<!-- I386 with SSE -->
++<!-- I386 core -->
+ 
+ <!DOCTYPE target SYSTEM "gdb-target.dtd">
+ <feature name="org.gnu.gdb.i386.core">
+@@ -152,48 +152,4 @@
+   <reg name="foseg" bitsize="32" type="int" group="float"/>
+   <reg name="fooff" bitsize="32" type="int" group="float"/>
+   <reg name="fop" bitsize="32" type="int" group="float"/>
+-<!--/feature>
+-<feature name="org.gnu.gdb.i386.32bit.sse"-->
+-  <vector id="v4f" type="ieee_single" count="4"/>
+-  <vector id="v2d" type="ieee_double" count="2"/>
+-  <vector id="v16i8" type="int8" count="16"/>
+-  <vector id="v8i16" type="int16" count="8"/>
+-  <vector id="v4i32" type="int32" count="4"/>
+-  <vector id="v2i64" type="int64" count="2"/>
+-  <union id="vec128">
+-	<field name="v4_float" type="v4f"/>
+-	<field name="v2_double" type="v2d"/>
+-	<field name="v16_int8" type="v16i8"/>
+-	<field name="v8_int16" type="v8i16"/>
+-	<field name="v4_int32" type="v4i32"/>
+-	<field name="v2_int64" type="v2i64"/>
+-	<field name="uint128" type="uint128"/>
+-  </union>
+-  <flags id="i386_mxcsr" size="4">
+-	<field name="IE" start="0" end="0"/>
+-	<field name="DE" start="1" end="1"/>
+-	<field name="ZE" start="2" end="2"/>
+-	<field name="OE" start="3" end="3"/>
+-	<field name="UE" start="4" end="4"/>
+-	<field name="PE" start="5" end="5"/>
+-	<field name="DAZ" start="6" end="6"/>
+-	<field name="IM" start="7" end="7"/>
+-	<field name="DM" start="8" end="8"/>
+-	<field name="ZM" start="9" end="9"/>
+-	<field name="OM" start="10" end="10"/>
+-	<field name="UM" start="11" end="11"/>
+-	<field name="PM" start="12" end="12"/>
+-	<field name="FZ" start="15" end="15"/>
+-  </flags>
+-
+-  <reg name="xmm0" bitsize="128" type="vec128"/>
+-  <reg name="xmm1" bitsize="128" type="vec128"/>
+-  <reg name="xmm2" bitsize="128" type="vec128"/>
+-  <reg name="xmm3" bitsize="128" type="vec128"/>
+-  <reg name="xmm4" bitsize="128" type="vec128"/>
+-  <reg name="xmm5" bitsize="128" type="vec128"/>
+-  <reg name="xmm6" bitsize="128" type="vec128"/>
+-  <reg name="xmm7" bitsize="128" type="vec128"/>
+-
+-  <reg name="mxcsr" bitsize="32" type="i386_mxcsr" group="vector"/>
+ </feature>
+diff --git a/gdbstub/gdb-xml/i386-64bit-sse.xml b/gdbstub/gdb-xml/i386-64bit-sse.xml
+new file mode 100644
+index 000000000000..06a5f857d92c
+--- /dev/null
++++ b/gdbstub/gdb-xml/i386-64bit-sse.xml
+@@ -0,0 +1,62 @@
++<?xml version="1.0"?>
++<!-- Copyright (C) 2010-2017 Free Software Foundation, Inc.
++
++     Copying and distribution of this file, with or without modification,
++     are permitted in any medium without royalty provided the copyright
++     notice and this notice are preserved.
++
++     SPDX-License-Identifier: GPL-2.0-or-later
++-->
++<!DOCTYPE feature SYSTEM "gdb-target.dtd">
++<feature name="org.gnu.gdb.i386.sse">
++  <vector id="v4f" type="ieee_single" count="4"/>
++  <vector id="v2d" type="ieee_double" count="2"/>
++  <vector id="v16i8" type="int8" count="16"/>
++  <vector id="v8i16" type="int16" count="8"/>
++  <vector id="v4i32" type="int32" count="4"/>
++  <vector id="v2i64" type="int64" count="2"/>
++  <union id="vec128">
++    <field name="v4_float" type="v4f"/>
++    <field name="v2_double" type="v2d"/>
++    <field name="v16_int8" type="v16i8"/>
++    <field name="v8_int16" type="v8i16"/>
++    <field name="v4_int32" type="v4i32"/>
++    <field name="v2_int64" type="v2i64"/>
++    <field name="uint128" type="uint128"/>
++  </union>
++  <flags id="x64_mxcsr" size="4">
++    <field name="IE" start="0" end="0"/>
++    <field name="DE" start="1" end="1"/>
++    <field name="ZE" start="2" end="2"/>
++    <field name="OE" start="3" end="3"/>
++    <field name="UE" start="4" end="4"/>
++    <field name="PE" start="5" end="5"/>
++    <field name="DAZ" start="6" end="6"/>
++    <field name="IM" start="7" end="7"/>
++    <field name="DM" start="8" end="8"/>
++    <field name="ZM" start="9" end="9"/>
++    <field name="OM" start="10" end="10"/>
++    <field name="UM" start="11" end="11"/>
++    <field name="PM" start="12" end="12"/>
++    <field name="FZ" start="15" end="15"/>
++  </flags>
++
++  <reg name="xmm0" bitsize="128" type="vec128"/>
++  <reg name="xmm1" bitsize="128" type="vec128"/>
++  <reg name="xmm2" bitsize="128" type="vec128"/>
++  <reg name="xmm3" bitsize="128" type="vec128"/>
++  <reg name="xmm4" bitsize="128" type="vec128"/>
++  <reg name="xmm5" bitsize="128" type="vec128"/>
++  <reg name="xmm6" bitsize="128" type="vec128"/>
++  <reg name="xmm7" bitsize="128" type="vec128"/>
++  <reg name="xmm8" bitsize="128" type="vec128"/>
++  <reg name="xmm9" bitsize="128" type="vec128"/>
++  <reg name="xmm10" bitsize="128" type="vec128"/>
++  <reg name="xmm11" bitsize="128" type="vec128"/>
++  <reg name="xmm12" bitsize="128" type="vec128"/>
++  <reg name="xmm13" bitsize="128" type="vec128"/>
++  <reg name="xmm14" bitsize="128" type="vec128"/>
++  <reg name="xmm15" bitsize="128" type="vec128"/>
++
++  <reg name="mxcsr" bitsize="32" type="x64_mxcsr" group="vector"/>
++</feature>
+diff --git a/gdbstub/gdb-xml/i386-64bit.xml b/gdbstub/gdb-xml/i386-64bit.xml
+index 9ac9164e6a99..a31c38aa8bd7 100644
+--- a/gdbstub/gdb-xml/i386-64bit.xml
++++ b/gdbstub/gdb-xml/i386-64bit.xml
+@@ -170,54 +170,4 @@
+   <reg name="fooff" bitsize="32" type="int" group="float"/>
+   <reg name="fop" bitsize="32" type="int" group="float"/>
+ 
+-  <vector id="v4f" type="ieee_single" count="4"/>
+-  <vector id="v2d" type="ieee_double" count="2"/>
+-  <vector id="v16i8" type="int8" count="16"/>
+-  <vector id="v8i16" type="int16" count="8"/>
+-  <vector id="v4i32" type="int32" count="4"/>
+-  <vector id="v2i64" type="int64" count="2"/>
+-  <union id="vec128">
+-	<field name="v4_float" type="v4f"/>
+-	<field name="v2_double" type="v2d"/>
+-	<field name="v16_int8" type="v16i8"/>
+-	<field name="v8_int16" type="v8i16"/>
+-	<field name="v4_int32" type="v4i32"/>
+-	<field name="v2_int64" type="v2i64"/>
+-	<field name="uint128" type="uint128"/>
+-  </union>
+-  <flags id="x64_mxcsr" size="4">
+-	<field name="IE" start="0" end="0"/>
+-	<field name="DE" start="1" end="1"/>
+-	<field name="ZE" start="2" end="2"/>
+-	<field name="OE" start="3" end="3"/>
+-	<field name="UE" start="4" end="4"/>
+-	<field name="PE" start="5" end="5"/>
+-	<field name="DAZ" start="6" end="6"/>
+-	<field name="IM" start="7" end="7"/>
+-	<field name="DM" start="8" end="8"/>
+-	<field name="ZM" start="9" end="9"/>
+-	<field name="OM" start="10" end="10"/>
+-	<field name="UM" start="11" end="11"/>
+-	<field name="PM" start="12" end="12"/>
+-	<field name="FZ" start="15" end="15"/>
+-  </flags>
+-
+-  <reg name="xmm0" bitsize="128" type="vec128"/>
+-  <reg name="xmm1" bitsize="128" type="vec128"/>
+-  <reg name="xmm2" bitsize="128" type="vec128"/>
+-  <reg name="xmm3" bitsize="128" type="vec128"/>
+-  <reg name="xmm4" bitsize="128" type="vec128"/>
+-  <reg name="xmm5" bitsize="128" type="vec128"/>
+-  <reg name="xmm6" bitsize="128" type="vec128"/>
+-  <reg name="xmm7" bitsize="128" type="vec128"/>
+-  <reg name="xmm8" bitsize="128" type="vec128"/>
+-  <reg name="xmm9" bitsize="128" type="vec128"/>
+-  <reg name="xmm10" bitsize="128" type="vec128"/>
+-  <reg name="xmm11" bitsize="128" type="vec128"/>
+-  <reg name="xmm12" bitsize="128" type="vec128"/>
+-  <reg name="xmm13" bitsize="128" type="vec128"/>
+-  <reg name="xmm14" bitsize="128" type="vec128"/>
+-  <reg name="xmm15" bitsize="128" type="vec128"/>
+-
+-  <reg name="mxcsr" bitsize="32" type="x64_mxcsr" group="vector"/>
+ </feature>
+diff --git a/target/i386/gdbstub.c b/target/i386/gdbstub.c
+index 420ce845eeae..2b4c28aac162 100644
+--- a/target/i386/gdbstub.c
++++ b/target/i386/gdbstub.c
+@@ -57,9 +57,8 @@ static const int gpr_map32[8] = { 0, 1, 2, 3, 4, 5, 6, 7 };
+ /*
+  * fpu regs ----------> 8 or 16
+  */
+-#define IDX_NB_MXCSR    1
+ /*
+- *          total ----> 8+1+1+9+6+16+8+1=50 or 16+1+1+9+6+16+16+1=66
++ *          total ----> 8+1+1+9+6+16=41 or 16+1+1+9+6+16=49
+  */
+ 
+ #define IDX_IP_REG      CPU_NB_REGS
+@@ -67,8 +66,6 @@ static const int gpr_map32[8] = { 0, 1, 2, 3, 4, 5, 6, 7 };
+ #define IDX_SEG_REGS    (IDX_FLAGS_REG + IDX_NB_FLAGS)
+ #define IDX_CTL_REGS    (IDX_SEG_REGS + IDX_NB_SEG)
+ #define IDX_FP_REGS     (IDX_CTL_REGS + IDX_NB_CTL)
+-#define IDX_XMM_REGS    (IDX_FP_REGS + IDX_NB_FP)
+-#define IDX_MXCSR_REG   (IDX_XMM_REGS + CPU_NB_REGS)
+ 
+ #define IDX_CTL_CR0_REG     (IDX_CTL_REGS + 0)
+ #define IDX_CTL_CR2_REG     (IDX_CTL_REGS + 1)
+@@ -139,13 +136,6 @@ int x86_cpu_gdb_read_register(CPUState *cs, GByteArray *mem_buf, int n)
+         int len = gdb_get_reg64(mem_buf, cpu_to_le64(fp->low));
+         len += gdb_get_reg16(mem_buf, cpu_to_le16(fp->high));
+         return len;
+-    } else if (n >= IDX_XMM_REGS && n < IDX_XMM_REGS + CPU_NB_REGS) {
+-        n -= IDX_XMM_REGS;
+-        if (n < CPU_NB_REGS32 || TARGET_LONG_BITS == 64) {
+-            return gdb_get_reg128(mem_buf,
+-                                  env->xmm_regs[n].ZMM_Q(1),
+-                                  env->xmm_regs[n].ZMM_Q(0));
+-        }
+     } else {
+         switch (n) {
+         case IDX_IP_REG:
+@@ -198,10 +188,6 @@ int x86_cpu_gdb_read_register(CPUState *cs, GByteArray *mem_buf, int n)
+         case IDX_FP_REGS + 15:
+             return gdb_get_reg32(mem_buf, 0); /* fop */
+ 
+-        case IDX_MXCSR_REG:
+-            update_mxcsr_from_sse_status(env);
+-            return gdb_get_reg32(mem_buf, env->mxcsr);
+-
+         case IDX_CTL_CR0_REG:
+             return gdb_read_reg_cs64(env->hflags, mem_buf, env->cr[0]);
+         case IDX_CTL_CR2_REG:
+@@ -300,13 +286,6 @@ int x86_cpu_gdb_write_register(CPUState *cs, uint8_t *mem_buf, int n)
+         fp->low = le64_to_cpu(* (uint64_t *) mem_buf);
+         fp->high = le16_to_cpu(* (uint16_t *) (mem_buf + 8));
+         return 10;
+-    } else if (n >= IDX_XMM_REGS && n < IDX_XMM_REGS + CPU_NB_REGS) {
+-        n -= IDX_XMM_REGS;
+-        if (n < CPU_NB_REGS32 || TARGET_LONG_BITS == 64) {
+-            env->xmm_regs[n].ZMM_Q(0) = ldq_p(mem_buf);
+-            env->xmm_regs[n].ZMM_Q(1) = ldq_p(mem_buf + 8);
+-            return 16;
+-        }
+     } else {
+         switch (n) {
+         case IDX_IP_REG:
+@@ -358,10 +337,6 @@ int x86_cpu_gdb_write_register(CPUState *cs, uint8_t *mem_buf, int n)
+         case IDX_FP_REGS + 15: /* fop */
+             return 4;
+ 
+-        case IDX_MXCSR_REG:
+-            cpu_set_mxcsr(env, ldl_p(mem_buf));
+-            return 4;
+-
+         case IDX_CTL_CR0_REG:
+             len = gdb_write_reg_cs64(env->hflags, mem_buf, &tmp);
+ #ifndef CONFIG_USER_ONLY
+@@ -409,6 +384,44 @@ int x86_cpu_gdb_write_register(CPUState *cs, uint8_t *mem_buf, int n)
+     return 0;
  }
  
-+static uint64_t hmp_print(QTestState *qts, const char *expr)
++/*
++ * SSE feature (org.gnu.gdb.i386.sse) — XMM registers + mxcsr.
++ *
++ * Register layout: xmm0..xmm(N-1), mxcsr.
++ * N = CPU_NB_REGS (8 for 32-bit, 16 for 64-bit).
++ */
++static int x86_gdb_read_sse(CPUState *cs, GByteArray *buf, int n)
 +{
-+    g_autofree char *response = qtest_hmp(qts, "p /x %s", expr);
-+    char *end;
-+    uint64_t val;
++    CPUX86State *env = cpu_env(cs);
 +
-+    if (verbose) {
-+        fprintf(stderr,
-+                "\tprint HMP expression: %s\n"
-+                "\tresult              : %s\n",
-+                expr, response);
++    if (n < CPU_NB_REGS) {
++        return gdb_get_reg128(buf,
++                              env->xmm_regs[n].ZMM_Q(1),
++                              env->xmm_regs[n].ZMM_Q(0));
 +    }
-+
-+    g_strstrip(response);
-+    g_assert_null(strstr(response, "unknown register"));
-+    g_assert_true(g_str_has_prefix(response, "0x"));
-+    val = g_ascii_strtoull(response, &end, 16);
-+    g_assert_cmpstr(end, ==, "");
-+
-+    return val;
-+}
-+
-+static void check_hmp_register(QTestState *qts, const char *name)
-+{
-+    g_autofree char *reg = g_strdup_printf("$%s", name);
-+    g_autofree char *add = g_strdup_printf("$%s + 8", name);
-+    g_autofree char *sub = g_strdup_printf("$%s - $%s", name, name);
-+    uint64_t val = hmp_print(qts, reg);
-+
-+    g_assert_cmphex(hmp_print(qts, add), ==, val + 8);
-+    g_assert_cmphex(hmp_print(qts, sub), ==, 0);
-+}
-+
-+static void test_hmp_expressions(QTestState *qts)
-+{
-+    g_autofree char *response = NULL;
-+
-+    g_assert_cmphex(hmp_print(qts, "1 + 2 * 3"), ==, 7);
-+    g_assert_cmphex(hmp_print(qts, "(1 + 2) * 3"), ==, 9);
-+    g_assert_cmphex(hmp_print(qts, "0x100 - 1"), ==, 0xff);
-+    g_assert_cmphex(hmp_print(qts, "7 % 4"), ==, 3);
-+    g_assert_cmphex(hmp_print(qts, "0xff & ~0xf"), ==, 0xf0);
-+    g_assert_cmphex(hmp_print(qts, "-1"), ==, UINT64_MAX);
-+    /* Unlike C, & | ^ bind tighter than + - */
-+    g_assert_cmphex(hmp_print(qts, "2 + 3 | 4"), ==, 9);
-+
-+    response = qtest_hmp(qts, "p 1 / 0");
-+    g_assert_nonnull(strstr(response, "division by zero"));
-+}
-+
-+static bool machine_has_cpu(QTestState *qts)
-+{
-+    QDict *resp = qtest_qmp(qts, "{ 'execute': 'query-cpus-fast' }");
-+    bool ret = !qlist_empty(qdict_get_qlist(resp, "return"));
-+
-+    qobject_unref(resp);
-+    return ret;
-+}
-+
-+static void test_hmp_registers(QTestState *qts)
-+{
-+    const HmpArchRegs *ar = hmp_test_registers(qtest_get_arch());
-+    g_autofree char *response = NULL;
-+    g_autofree char *pc_response = NULL;
-+
-+    g_assert_nonnull(ar);
-+    if (!machine_has_cpu(qts)) {
-+        return;
++    if (n == CPU_NB_REGS) {
++        update_mxcsr_from_sse_status(env);
++        return gdb_get_reg32(buf, env->mxcsr);
 +    }
-+
-+    for (int i = 0; i < ARRAY_SIZE(ar->regs) && ar->regs[i]; i++) {
-+        check_hmp_register(qts, ar->regs[i]);
-+    }
-+
-+    /* An unknown name must be rejected without crashing QEMU. */
-+    response = qtest_hmp(qts, "p $unknown_register");
-+    g_assert_nonnull(strstr(response, "unknown register"));
-+
-+    /* Catch targets that gain named registers, so the table gets updated. */
-+    if (!ar->regs[0]) {
-+        pc_response = qtest_hmp(qts, "p $pc");
-+        g_assert_nonnull(strstr(pc_response, "unknown register"));
-+    }
++    return 0;
 +}
 +
- static void test_machine(gconstpointer data)
++static int x86_gdb_write_sse(CPUState *cs, uint8_t *buf, int n)
++{
++    CPUX86State *env = cpu_env(cs);
++
++    if (n < CPU_NB_REGS) {
++        env->xmm_regs[n].ZMM_Q(0) = ldq_p(buf);
++        env->xmm_regs[n].ZMM_Q(1) = ldq_p(buf + 8);
++        return 16;
++    }
++    if (n == CPU_NB_REGS) {
++        cpu_set_mxcsr(env, ldl_p(buf));
++        return 4;
++    }
++    return 0;
++}
++
+ #ifdef CONFIG_LINUX_USER
+ 
+ #define IDX_ORIG_AX 0
+@@ -519,11 +532,20 @@ void x86_cpu_gdb_init(CPUState *cs)
  {
-     const char *machine = data;
-@@ -136,6 +269,8 @@ static void test_machine(gconstpointer data)
+ #ifdef TARGET_X86_64
+     CPUX86State *env = &X86_CPU(cs)->env;
++    const char *sse_xml = "i386-64bit-sse.xml";
++#else
++    const char *sse_xml = "i386-32bit-sse.xml";
++#endif
  
-     test_info_commands(qts);
-     test_commands(qts);
-+    test_hmp_expressions(qts);
-+    test_hmp_registers(qts);
++    gdb_register_coprocessor(cs, x86_gdb_read_sse, x86_gdb_write_sse,
++                             gdb_find_static_feature(sse_xml));
++
++#ifdef TARGET_X86_64
+     if (env->features[FEAT_7_1_EDX] & CPUID_7_1_EDX_APXF) {
+         gdb_register_coprocessor(cs, i386_cpu_gdb_get_egprs,
+                                  i386_cpu_gdb_set_egprs,
+-                                 gdb_find_static_feature("i386-64bit-apx.xml"));
++                                 gdb_find_static_feature(
++                                     "i386-64bit-apx.xml"));
+     }
+ #endif
  
-     qtest_quit(qts);
-     g_free(args);
 
 -- 
 2.56.1.663.g77904e546de3
