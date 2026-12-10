@@ -1,130 +1,155 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAFBC606A31A
-	for <qemu-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 06:01:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78FBD606A31A
+	for <qemu-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 08:08:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=processmission.com header.i=@processmission.com header.a=rsa-sha256 header.s=selector1 header.b=QUKLDdI5
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EU3Nx3Kv;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g28wFr/u
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xbXDP-00007B-42; Thu, 10 Dec 2026 01:01:15 -0500
+	id 1xbZCa-0007Qf-Bw; Thu, 10 Dec 2026 03:08:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <chao.liu@processmission.com>)
- id 1xbXDK-0008VP-Vc; Thu, 10 Dec 2026 01:01:11 -0500
-Received: from mail-japanwestazlp170120003.outbound.protection.outlook.com
- ([2a01:111:f403:c406::3] helo=OS8PR02CU002.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xbZCZ-0007QP-7r
+ for qemu-riscv@nongnu.org; Thu, 10 Dec 2026 03:08:31 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <chao.liu@processmission.com>)
- id 1xbXDI-0005PI-Mt; Thu, 10 Dec 2026 01:01:10 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PRbzg2GUSbtL3d0sDXvqyO4Edpyv6RnH8mJEVjgSc2Xik0QkB+LEcCQE5GtWO98tVgfgMV8iOa8A15FnnrCLfklhNw6Q0pavV1zjM5ukxssf1TOgdt9QffZmi55NCH62IyCZKGY8K3gdOykp7x+kt8wCBkzEJP5MNp6Ws1zcS4loMOTh47xHdGfUToQk78o61/BQtMH8dEpgkG9zY6SIjzzfEXn/k3lJS4Gx+zlKCs6Mp23JezLwgNl2riqcM6CfLWjCN7Jt9H4WbFKma3IrT9OROTcMoGOi6AfreAilypL+kP4zwl+i2BD/Abwr3LuiRGONTG/n3CkUJkb2HAF7bA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8CekHKo2NR/r3IfXWhlNaE4fRxVdCTnpjQDwK27pNn4=;
- b=aTt9A61uCTly4FY1J+icjTeV1fiahnb5GRzH9Ad/cy0W9YD7o9qaUEJ3xLS+P0Rpus4ArHe1oOSBOeiXlag+GRmUwSvVrwrCiVPWe/BQ2QjVxWMK9MQxm3ZyJTv4rEzRuT7+5rL8OuSKIczDOdlpLoPRHzElM93fDsJt17tf51spYvwFtI4R/4j40DX7FdlADxZ/CxiM3uNnTkiljUsPWYgw8852GyxKDZbZVRrBS+B/aPoDbO0qiPlqOR/3QjvNZV0fVHa+9w04PzJisw8T7KYuljK9FaMKIbBene0sbHBqDFCAFjbSk8GpLMj5uS1FaIK8+Z/GJRRbIxVoSq98hw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=processmission.com; dmarc=pass action=none
- header.from=processmission.com; dkim=pass header.d=processmission.com;
- arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=processmission.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8CekHKo2NR/r3IfXWhlNaE4fRxVdCTnpjQDwK27pNn4=;
- b=QUKLDdI5RdZNN0gjC8oHi/RFhSdyXtTqM8QKILnCzfc5e4F/J3JTe0Fo3jZZU5Gh+8MS2q7UR6EJtLaOD4QHlhDwb3PkAGSicSfbTBol9xWE0TyhuBGdAtxSakmTqRGEbpHhEK+qhbX7AE43I6RF+Ty+MScEzHNF0iUjv0t0C4Up4kttnbALuiAPse+74/JgCrXMVMSlLj13XG+TJa8fs5y7UkCnPsESi5AQHbaf44moHfn/iQ3Cs9cFBaA988dhvO1pT54Uq22t1KKLiewYgxAb+aBu+4djVbUQ04lZik/TSmBtLGHmHlbhi7+fVOWcnqNJlxs1RyZlXCAg1HdUsA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=processmission.com;
-Received: from TYNPR02MB9351.apcprd02.prod.outlook.com (2603:1096:405:3d0::15)
- by SEZPR02MB6255.apcprd02.prod.outlook.com with HTTP via P2P;
- Thu, 10 Dec 2026 06:00:59 +0000
-Received: from TYNPR02MB9351.apcprd02.prod.outlook.com
- ([fe80::e5f3:5fb7:3d29:5934]) by TYNPR02MB9351.apcprd02.prod.outlook.com
- ([fe80::e5f3:5fb7:3d29:5934%3]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
- 06:00:59 +0000
-From: Chao Liu <chao.liu@processmission.com>
-To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Cc: Chao Liu <chao.liu@processmission.com>, qemu-devel@nongnu.org,
- qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com,
- zhiwei_liu@linux.alibaba.com, Palmer Dabbelt <palmer@dabbelt.com>
-Subject: Re: [PATCH 05/12] target/riscv: remove fault_pte_addr from
- get_physical_address()
-Date: Thu, 10 Dec 2026 14:00:42 +0800
-Message-ID: <20261210060043.84455-1-chao.liu@processmission.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261210000118.1212-6-daniel.barboza@oss.qualcomm.com>
-References: 
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SJ0PR05CA0156.namprd05.prod.outlook.com
- (2603:10b6:a03:339::11) To TYNPR02MB9351.apcprd02.prod.outlook.com
- (2603:1096:405:3d0::15)
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xbZCX-0002jE-6O
+ for qemu-riscv@nongnu.org; Thu, 10 Dec 2026 03:08:30 -0500
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BA5kgcs218971
+ for <qemu-riscv@nongnu.org>; Thu, 10 Dec 2026 08:08:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ T7lHPONq+jYK2zXEwjaVCrH7/cfW9lviA4oXWK82NTo=; b=EU3Nx3KvCRL/s78l
+ tET+0BkLsRUsM4zGX3hGEcMsfN+fP14w4KI66qt1aagpeVaSEfd6yEwaIqGPK6NJ
+ KG2URTgtC/kNKmujeZYbe9yIrKmL2Jsoke80ukCojug7MnnDtSDEfupG6Jhg5BTY
+ wJ4IuMqVe+PbplKYQkhLd6/K2m2i/y3eXp3zqU7IxzZ+D6fuAS2mqX/uLKfNc5tV
+ l4eS9ZFXPUslACxHeSw7UEnlkbN+uYK9fszkxNBFGS57KvWT9iHHGyTcZ8fdP9fm
+ VJLmIyi7gCkooZSddueTdAwZnFwpgLE0wvDDAsb8j/4+pWerbgGlg3GLjna4jxBX
+ ezuAGw==
+Received: from mail-ua1-f70.google.com (mail-ua1-f70.google.com
+ [209.85.222.70])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8pqkqsc-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-riscv@nongnu.org>; Thu, 10 Dec 2026 08:08:25 +0000 (GMT)
+Received: by mail-ua1-f70.google.com with SMTP id
+ a1e0cc1a2514c-99077a0be0bso317635241.2
+ for <qemu-riscv@nongnu.org>; Thu, 10 Dec 2026 00:08:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1796890104; x=1797494904; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=T7lHPONq+jYK2zXEwjaVCrH7/cfW9lviA4oXWK82NTo=;
+ b=g28wFr/uqENBJYiarBY4L84juciB/J3KTleb8YVTV0Ex3abBOoqUwMW5On0ycmybiu
+ +q4BQ2cZi7+Py8SJzANJ4p9wDpNKQcH/hgxRX83wJywgKRMk/b/jLkDN1QvOy/POofHN
+ Sy5++X6QH4JgoXhF7khiCv0SsGzY2dtNRy62DB1Ybr3LdwG1NNSpCxuGt4BwyXx0f81Q
+ Iy5DWcBr/0YcIIkkrTl3jRfK6FoRSf2L6eUPVGMfamz66cNQjrciVr3nzdlmUT1/jsPC
+ WQHzhQoEcfXwnOLGZuXajT3sqdlTaOalEMwgYXPrGvSiHBEK81oFdk5VEAFM8PszAIo4
+ lybg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796890104; x=1797494904;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=T7lHPONq+jYK2zXEwjaVCrH7/cfW9lviA4oXWK82NTo=;
+ b=pwbUXBQDtEnL+hwhuQc8/AfbLY/XUO22zduenyqD1b8f/SNWhyqSbreSEdytMnRVtm
+ 6W0wLpvxEs8Bqan4x0Nk3icFMN9Uy5tZHnP4dOLyfBc9lnO1o/F3mRkWiRFbhl7Z0GlZ
+ 9I7zYa/UPao23ISWu9yvAIy4Nmypb6O2guGZ4iT1R5uq+9JJYfNm00bLkfqKUjy2Irpr
+ CPA3txPf78t8jST5gCFrPPJ6xgrVlR12Dpwv+Ol0GEEc4JKDEbzHJKbwRsDPKwGSBaIG
+ WHAcqXZnpUkTI+8lr9kqjHxDK6VeIOf7mS/UxVd9Ug8x9g7xTv01NVxdXgx5iqE5yqD+
+ 6VTA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHl/7cMcCbYS2DR1Mq3RuAYV5zM6tdvjg8Oed5aeJn+XdBdvcHr1dzdtEcMHEJk19OeN95srr0gJRXr@nongnu.org
+X-Gm-Message-State: AB4q+uEvNX2JWHqKHWZzOdaHfKivGn/R++CqhV14X6sbhhddNwdNgxYp
+ JPON2jNYjd6+niSroa32U8Tsi0tt/e7WyvDTu8lJVsK2fs72sFg7Ux4JwR+1gpizYUXzx2AzEvs
+ jFuBAmkSINOZjTIOlycnpoCJlQzUNU6Se3wA+v1VAB3Rvdmtk0j8jgruOCA==
+X-Gm-Gg: AZFdTZfSmspnTCfjdlmcKGduGqnOqQMi9Bib8lmxLNY5rphFHxr6FudBgkFQwpm8Mr0
+ mJGEECX7y6M4YPnJ4RbqYGAUpqT2B4brlykN67Rt43253BH/oJpoxgyrNduxhA8gwYXTrWVJX6k
+ bDXC+mjF3JIdVmU5x7iYg73qu65NwDg85z+4I0TvoUleaHHb0+wt5swGVENImdqJHKJqYwgdPsu
+ jusVXY67jVgOq+xe8VUunBpRf7jemSiKj9q6m2vIZylrqOH6jTxtYFO2cn7oF4dH7fH5KugwFwO
+ QY0fqECMtLMVEabtuaHUfGOtDZa3F22jG9AmKaArjrcFZMwm5BuLkFm9cXkjvLMPENDlS1QTS3C
+ ki+X42f10fyKVeKwSIT9tP6rgnqOY/q616gzPFthVImcMPoBqWiUTY5ZfKhAXSjMondFNXPNd63
+ eDKwEX/OwnPAkG7BEffA==
+X-Received: by 2002:a67:f9cd:0:b0:7db:2009:e9c7 with SMTP id
+ ada2fe7eead31-7db48f402b8mr2377135137.9.1796890104102; 
+ Thu, 10 Dec 2026 00:08:24 -0800 (PST)
+X-Received: by 2002:a67:f9cd:0:b0:7db:2009:e9c7 with SMTP id
+ ada2fe7eead31-7db48f402b8mr2377111137.9.1796890103569; 
+ Thu, 10 Dec 2026 00:08:23 -0800 (PST)
+Received: from [192.168.69.207] (pmd666.hd.free.fr. [82.67.153.177])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e19cd08d38sm4704755f8f.51.2026.12.10.00.08.21
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 10 Dec 2026 00:08:22 -0800 (PST)
+Message-ID: <2e5f3134-e55a-4f9a-a046-b2cfc5cf39fb@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 09:08:21 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TYNPR02MB9351:EE_|SEZPR02MB6255:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: ee17968c-a5fc-4a9e-b945-ccd06e367e37
-request-id: b85e4c92-2c20-4252-00c0-08df5682f69f
-X-MS-Office365-Filtering-Correlation-Id: b85e4c92-2c20-4252-00c0-08df5682f69f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|10067099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|56012099006|6133799003;
-X-Microsoft-Antispam-Message-Info: 6W2SzYUp4uqY5MyPgTMPyCOuW7+X+0c5xGkXDkQKuSmm6lRU2fqFY38iVc2t9/9D5ZiSW8vhsEKAlWNSRMcun/U8tfJXnuTk9mFtw4QzCd2jaQUdDyO7MgM3BeN7VyjZWcAHLS7s1sxkR8i4DAeftzgU7nPbwvF2UCFEnuPTo3ZQp3dPWFQo4UfjDA0SnJMz/o2/ue49iNMSWgzGr8jAJwFIep/wgcfI3ejPM/ju73E4vJ3Y9DMmVreTk51jhmYIngcB7y0tsJNnnydXGa9NzVrFe1rDUQCP4RGgy4f4voRDI4gDEunhw9YbIOnMmaJ6R/E42tCRLBKeB4likQ/kmGj2dWb/EseW+KVri8TZAYt32S1p1n93kkFnqOeZyNyc78J59t1lRydu4lYUu4uIYEatF0bAm2Qq+0UDJYa+/9uUl/FO4hT53rG9TyRB3uaBsUyXxNp7HlgDEqKV2xu+4cempDFtWjVMFgfb0mUDwG1c1ub6WzQXlhn+ZGPr9eESvncE9WZTFixiQmYoHQrk6a61wlY4+fHX0vIPOFSq4WrR0BhzwKE6Z9b9UQzWiJVkbfzmrmkYF8KvKAztje0GB76/mQ8bE2axz89wR+LNnWg4jzQoX+pe16wY1hrQKPDaJLtHgZ/XiOLznRV5M5+N2Tc4BrNs4diZB17TX6qYla8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(56012099006)(6133799003);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?jImf5f7XH5Efn+e6u60eqJRCYDGtVMYZ/vx8sv+rKF9AYo+7YXLdk3XHHvy2?=
- =?us-ascii?Q?+Ci1funS8ZtKsYIBREbryCjNaaml9/B3NkxdezLUyAvjvWfyumwZbTbQ2j57?=
- =?us-ascii?Q?XBgCTE95jXOUcKIp7wZWBCD+koCEiVnfRshhHlaNjL1di+c+BLJIs5qDjV7f?=
- =?us-ascii?Q?59aYqDrh7WCCSmxelqlIxoQ6DMeBYzNzYBcOR/p+vKO9FEXzm8VfBRTs7TIl?=
- =?us-ascii?Q?2KeIx9VXnuckA/eXdhIgR6x9Ag7r7NGhWJEVI/E0mZsocxOe3dk/aXz7s5Tf?=
- =?us-ascii?Q?zRT9egHF92hX7W+XgwrG0RFyLxTaiy4n71dEivqqDwUPJpEijXYZo0YNBO6Z?=
- =?us-ascii?Q?7kIlyw9HPQfGEtxpu4Vwk+x9X8gb/MHglU0aPOftfXP442qVfXPSuSCpYeNz?=
- =?us-ascii?Q?UEUGLhjiL+WwhzOgVydrsvfrtDd8LByuUqj7Z5BUZAZ35IoDMERn9g+MPFsO?=
- =?us-ascii?Q?tplofGH0By+KatQmYMDjHriL6Wtrjydl9e0iwfUEP/ittN1f2dgaBadcIRaI?=
- =?us-ascii?Q?sg9PW1hWuYbYW94SB+5PdXrE7kDA0/Dkc076CG3mvE9kny71QcoK4VkD5lSl?=
- =?us-ascii?Q?AIE7jY1eX6wXsUk20Zi3sM35tJh+/NLqlJbMhdO897r6edF0LPkc8dv20Tr5?=
- =?us-ascii?Q?7afLNBCwEIhUROG2ApsL45Dlw3mQo8ES7IRdQWgcsRFp3eD3MTs8D5QgRXFK?=
- =?us-ascii?Q?sBBGWrWGdrEQUgDvRnKyFAoAdINvu7NgHZTtdVIa2X5Whp+vPScjAl99WZez?=
- =?us-ascii?Q?IsIY3tv20mYZPmrauXLS+/bFyr/BiOFbCvn8OqHYkMMyxzNlAjhKaXuRag+z?=
- =?us-ascii?Q?/7uzV9Ujz6wVGGBZW50ZT5jnLfv/7VxfexqzzlO8Ic2W+euimqNFPS9OaiiN?=
- =?us-ascii?Q?VouVJ9XSagk9RDv80R379AIBks9Be0HDTRSq2pRQlMcGwvQSdyynDE6EiapV?=
- =?us-ascii?Q?mCJTkQwLByF22Jzij4f7JiWKfKlENO1bQMt+Z8Y3eDHxO5Vxa1xPJIBHiMAc?=
- =?us-ascii?Q?4g5uOOjj8VRhqB3x3QXoiYWIBxdMi6rFyymOX37bPDRj+dvifEPEfNONt2I6?=
- =?us-ascii?Q?0nyiFcoIv7iIvXAoHlDvYBu0qWcvGm7do5hX6nj8fykH/pnYcg2Z6FnEwNhZ?=
- =?us-ascii?Q?KFA93iQA631/pgFZ463fajdceAuhcZWS/WsreHdOZ4tFhOCbXfGjdIiwwHwF?=
- =?us-ascii?Q?5Cl/38OAHzZi8XIpKc7/2iYM9dZRx8Jc2DWS3Dz/42EQKU8B8xrFjpsCVf73?=
- =?us-ascii?Q?0lxBO5AYXuMF3t63dmmtz+j853gfWp4yXqexZsNtcHQuRJpIL7WtAHfgFOO3?=
- =?us-ascii?Q?it/Elx2gD/vJpZf82RB/SDzaTqlytMLVeOVwUVRsQNSz/Z4lYB1VwKF5TkiQ?=
- =?us-ascii?Q?AbqkRvOWEN2qh1X+fs6hvtiuhc43eEhjwGh8OpcGmPgsbtvESWYe5STvoSKt?=
- =?us-ascii?Q?LwYLNwWQ0z/6EpHAGsMSNDjW+ANPT0JiDYiCabQE6s/eWHZISxZx4t1QH7Qx?=
- =?us-ascii?Q?iMm2N3C7wveK/09yCRGIgbbsC9+7mOBQHfQX4HQz0krogDqW3sSLlnG74mac?=
- =?us-ascii?Q?+5s2PPOJM5RkdHkTj2875gtJR/B2SU1nYZDOl5jufoFKiBQyUiz5h9K+4kWH?=
- =?us-ascii?Q?gWASZRW9upm7jM/NRpSylJobZdMZQZAehR+lBE7+edMjHtMbXd9AZz1FNYmD?=
- =?us-ascii?Q?4A6qkTByrWbeVVSm2cdew/fK56K75voIFnzj52DYS0+XWVYGzMpaI7JvYPJ/?=
- =?us-ascii?Q?XA9JYLx9iococVNlSj4+PqsFJnIm+Xo=3D?=
-X-OriginatorOrg: processmission.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b85e4c92-2c20-4252-00c0-08df5682f69f
-X-MS-Exchange-CrossTenant-AuthSource: TYNPR02MB9351.apcprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 06:00:59.4977 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: e0544bf7-9765-4630-ab69-0b266dc2169c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: O/uoujwduenjAGcILKnTi1Cl+zzWcO64kCKU2W2FTnhodItOXMsLTu2+ZBOCpZt28HK/FpTFqQc7lkWM02WNXOoJXh+D9c+uEIBckIueRzs=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR02MB6255
-Received-SPF: pass client-ip=2a01:111:f403:c406::3;
- envelope-from=chao.liu@processmission.com;
- helo=OS8PR02CU002.outbound.protection.outlook.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] target/riscv: add SiFive S7-AD CPU profile
+To: Alistair <alistair@alistair23.me>,
+ Gary Zancanelli <gzancane@qti.qualcomm.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, qemu-devel@nongnu.org
+Cc: "Fea.Wang" <fea.wang@sifive.com>, qemu-riscv@nongnu.org,
+ Gary Zancanelli <quic_gzancane@quicinc.com>, Jay Chang
+ <jay.chang@sifive.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Frank Chang <frank.chang@sifive.com>, Jim Shu <jim.shu@sifive.com>,
+ brian.cain@oss.qualcomm.com, Mark Burton <mburton@qti.qualcomm.com>,
+ Max Chou <max.chou@sifive.com>
+References: <20261202213357.10067-1-pierrick.bouvier@oss.qualcomm.com>
+ <ae751facd905203b610202ed5d094126f2a52ec2.camel@alistair23.me>
+From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <ae751facd905203b610202ed5d094126f2a52ec2.camel@alistair23.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=N+68hG9B c=1 sm=1 tr=0 ts=6b1a5df9 cx=c_pps
+ a=R6oCqFB+Yf/t2GF8e0/dFg==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=pFyQfRViAAAA:8 a=COk6AnOGAAAA:8 a=JF9118EUAAAA:8 a=EUspDBNiAAAA:8
+ a=4rEyeT3ng2D-XmkKOyoA:9 a=PRpDppDLrCsA:10 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=TD8TdBvy0hsOASGTdmB-:22 a=oJz5jJLG1JtSoe7EL652:22
+ a=TjNXssC_j7lpFel5tvFf:22 a=xVlTc564ipvMDusKsbsT:22
+X-Proofpoint-GUID: UKKFInhNK9wYyFkGXdBrwldb2FjqhY5v
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzMiBTYWx0ZWRfXxMRfj32x0eoN
+ 0Zmrqqk3Y378RvLQ9wXqrxwNHtV8c5RWF2fNmTyhO524DHgN1J1LoIxxeC4TV4E46y9IFXr+24j
+ 8kLjVmRt8yHzQk96RZGv0H4d+FviEXE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzMiBTYWx0ZWRfX7T60MqaW+f/1
+ jF5fj6eU8nGOzgzNQV7PbaXgVQMVhUGdH2xN3YVqm6hCK5dcIgpZuZ/P5cMxCwpVBh1ocPYJgQm
+ yvb2bj+HOFBEOcXfYGV44GklDsnZentjD5LWbcZHunxcwUn/Mry2nYTiq+8C2WHnnHiqNNoX0gw
+ 6Oy3iBU2i/gqz21rO/J+11/4lQrxvMtIVP79Nc3CBm11y7VQDxV5UUtaiYvyF0tKc++NzGbx+Ug
+ 0UjFDv97Yol6X/+VZpCli5WCKhtImmAozTpp9EQC4EjaEpqgQzJEffAqqNfN1jTaUXjSGkszJJy
+ kFW0mmWRUjVkE24OBFekhLdu0wmkh1RTwmTbasfsx8Ht24J1QRCP0zmaXcDcx5a2l/5wuwGP3T0
+ DI/Zd3YWkoGlf0t9E2lAcKCXoo7+wL0VNLyyXjuCIhkDh3Y9YZLM1ORDJZZVTcXKcs0u9/WaolS
+ i9zw050YhluisxeZNOQ==
+X-Proofpoint-ORIG-GUID: UKKFInhNK9wYyFkGXdBrwldb2FjqhY5v
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 lowpriorityscore=0 adultscore=0 phishscore=0 bulkscore=0
+ spamscore=0 clxscore=1015 malwarescore=0 priorityscore=1501 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100032
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
@@ -137,136 +162,120 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed,  9 Dec 2026 21:01:11 -0300 Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com> wrote:
+On 10/12/26 04:42, Alistair wrote:
+> On Wed, 2026-12-02 at 21:33 +0000, Pierrick Bouvier wrote:
+>> From: Gary Zancanelli <quic_gzancane@quicinc.com>
+>>
+>> See https://www.sifive.com/cores/automotive-s7-ad for more details.
 
-> The fault_pte_addr is a parameter used exclusively to write
-> env->guest_phys_fault_addr, a field that is used to write mtval2/htval
-> during guest pague faults.  There's no other use for it.
-> 
-> Remove it. get_physical_address() now uses env->guest_phys_fault_addr
-> directly.  This simplification makes it clearer to see when and how
-> guest_phys_fault_addr is set.
-> 
-> Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Reviewed-by: Chao Liu <chao.liu@processmission.com>
+"Double, Single, and Half-precision floating point" is detailed,
+shouldn't misa_ext have RVF / RVD bits enabled? Or is FP optional?
 
-Thanks,
-Chao
-> ---
->  target/riscv/tcg/cpu_helper.c | 26 +++++++++-----------------
->  1 file changed, 9 insertions(+), 17 deletions(-)
+>>
+>> We are using this cpu internally at Qualcomm. After a conversation
+>> with
+>> SiFive folks, we publish this in case it might interest upstream.
+
+Hmm. This description doesn't add valuable info in git history.
+Besides, RISC-V 'profile' has another meaning. Read nicer as:
+
+---
+target/riscv: Add SiFive S7-AD CPU model
+
+Add the 'sifive-s7-ad' vendor CPU: RV64IMAC with S and U modes
+(privileged spec 1.12), Zba, Zbb, Zkt, Zihintpause, Sscofpmf, 8 PMP
+regions and no paged virtual memory (satp Bare mode only).
+
+See https://www.sifive.com/cores/automotive-s7-ad for more details.
+---
+
+   ¯\_(ツ)_/¯
+
+>>
+>> Acked-by: Alistair Francis <alistair.francis@wdc.com>
+>> Signed-off-by: Gary Zancanelli <quic_gzancane@quicinc.com>
+>> Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+
+Having a SiFive Acked-by could settle the floating point question,
+but my 2 cents.
+
 > 
-> diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
-> index 33d6b41ceb..0689bb731e 100644
-> --- a/target/riscv/tcg/cpu_helper.c
-> +++ b/target/riscv/tcg/cpu_helper.c
-> @@ -1081,9 +1081,6 @@ static bool check_svukte_addr(CPURISCVState *env, vaddr addr)
->   * @physical: This will be set to the calculated physical address
->   * @prot: The returned protection attributes
->   * @addr: The virtual address or guest physical address to be translated
-> - * @fault_pte_addr: If not NULL, this will be set to fault pte address
-> - *                  when a error occurs on pte address translation.
-> - *                  This will already be shifted to match htval.
->   * @access_type: The type of MMU access
->   * @mmu_idx: Indicates current privilege level
->   * @first_stage: Are we in first stage translation?
-> @@ -1093,7 +1090,6 @@ static bool check_svukte_addr(CPURISCVState *env, vaddr addr)
->   */
->  static int get_physical_address(CPURISCVState *env, hwaddr *physical,
->                                  int *ret_prot, vaddr addr,
-> -                                hwaddr *fault_pte_addr,
->                                  int access_type, int mmu_idx,
->                                  bool first_stage, bool two_stage,
->                                  bool is_debug, bool is_probe)
-> @@ -1252,14 +1248,12 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
->  
->              /* Do the second stage translation on the base PTE address. */
->              int vbase_ret = get_physical_address(env, &vbase, &vbase_prot,
-> -                                                 base, NULL, MMU_DATA_LOAD,
-> +                                                 base, MMU_DATA_LOAD,
->                                                   MMUIdx_U, false, true,
->                                                   is_debug, false);
->  
->              if (vbase_ret != TRANSLATE_SUCCESS) {
-> -                if (fault_pte_addr) {
-> -                    *fault_pte_addr = (base + idx * ptesize) >> 2;
-> -                }
-> +                env->guest_phys_fault_addr = (base + idx * ptesize) >> 2;
->                  return TRANSLATE_G_STAGE_FAIL;
->              }
->  
-> @@ -1537,13 +1531,11 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
->              int gpa_prot;
->              hwaddr gpa_paddr;
->              int gpa_ret = get_physical_address(env, &gpa_paddr, &gpa_prot,
-> -                                               pte_gpa, NULL, MMU_DATA_STORE,
-> +                                               pte_gpa, MMU_DATA_STORE,
->                                                 MMUIdx_U, false, true,
->                                                 is_debug, false);
->              if (gpa_ret != TRANSLATE_SUCCESS) {
-> -                if (fault_pte_addr) {
-> -                    *fault_pte_addr = pte_gpa >> 2;
-> -                }
-> +                env->guest_phys_fault_addr = pte_gpa >> 2;
->                  return TRANSLATE_G_STAGE_FAIL;
->              }
->          }
-> @@ -1668,13 +1660,13 @@ bool riscv_cpu_translate_for_debug(CPUState *cs, vaddr addr,
->      int prot;
->      int mmu_idx = riscv_env_mmu_index(&cpu->env, false);
->  
-> -    if (get_physical_address(env, &phys_addr, &prot, addr, NULL, 0, mmu_idx,
-> +    if (get_physical_address(env, &phys_addr, &prot, addr, 0, mmu_idx,
->                               true, env->virt_enabled, true, false)) {
->          return false;
->      }
->  
->      if (env->virt_enabled) {
-> -        if (get_physical_address(env, &phys_addr, &prot, phys_addr, NULL,
-> +        if (get_physical_address(env, &phys_addr, &prot, phys_addr,
->                                   0, MMUIdx_U, false, true, true, false)) {
->              return false;
->          }
-> @@ -1793,7 +1785,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
->      if (two_stage_lookup) {
->          /* Two stage lookup */
->          ret = get_physical_address(env, &pa, &prot, address,
-> -                                   &env->guest_phys_fault_addr, access_type,
-> +                                   access_type,
->                                     mmu_idx, true, true, false, probe);
->          /*
->           * A G-stage exception may be triggered during two state lookup.
-> @@ -1814,7 +1806,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
->              /* Second stage lookup */
->              im_address = pa;
->  
-> -            ret = get_physical_address(env, &pa, &prot2, im_address, NULL,
-> +            ret = get_physical_address(env, &pa, &prot2, im_address,
->                                         access_type, MMUIdx_U, false, true,
->                                         false, probe);
->  
-> @@ -1852,7 +1844,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
->          }
->      } else {
->          /* Single stage lookup */
-> -        ret = get_physical_address(env, &pa, &prot, address, NULL,
-> +        ret = get_physical_address(env, &pa, &prot, address,
->                                     access_type, mmu_idx, true, false, false,
->                                     probe);
->  
-> -- 
-> 2.43.0
+> Thanks!
 > 
+> Applied to riscv-to-apply.next
 > 
+> Alistair
+> 
+>> ---
+>>   target/riscv/cpu-qom.h |  1 +
+>>   target/riscv/cpu.c     | 24 ++++++++++++++++++++++++
+>>   2 files changed, 25 insertions(+)
+>>
+>> diff --git a/target/riscv/cpu-qom.h b/target/riscv/cpu-qom.h
+>> index 61234842e3c..0aa38544094 100644
+>> --- a/target/riscv/cpu-qom.h
+>> +++ b/target/riscv/cpu-qom.h
+>> @@ -49,6 +49,7 @@
+>>   #define TYPE_RISCV_CPU_SIFIVE_E31       RISCV_CPU_TYPE_NAME("sifive-
+>> e31")
+>>   #define TYPE_RISCV_CPU_SIFIVE_E34       RISCV_CPU_TYPE_NAME("sifive-
+>> e34")
+>>   #define TYPE_RISCV_CPU_SIFIVE_E51       RISCV_CPU_TYPE_NAME("sifive-
+>> e51")
+>> +#define TYPE_RISCV_CPU_SIFIVE_S7_AD     RISCV_CPU_TYPE_NAME("sifive-
+>> s7-ad")
+>>   #define TYPE_RISCV_CPU_SIFIVE_U         RISCV_CPU_TYPE_NAME("sifive-
+>> u")
+>>   #define TYPE_RISCV_CPU_SIFIVE_U34       RISCV_CPU_TYPE_NAME("sifive-
+>> u34")
+>>   #define TYPE_RISCV_CPU_SIFIVE_U54       RISCV_CPU_TYPE_NAME("sifive-
+>> u54")
+>> diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
+>> index 15c27f4ce46..87b15692326 100644
+>> --- a/target/riscv/cpu.c
+>> +++ b/target/riscv/cpu.c
+>> @@ -3608,6 +3608,30 @@ static const TypeInfo riscv_cpu_type_infos[] =
+>> {
+>>           .misa_mxl_max = MXL_RV64
+>>       ),
+>>   
+>> +    DEFINE_RISCV_CPU(TYPE_RISCV_CPU_SIFIVE_S7_AD,
+>> TYPE_RISCV_VENDOR_CPU,
+>> +        .misa_mxl_max = MXL_RV64,
+>> +        .misa_ext = RVI | RVM | RVA | RVC | RVS | RVU,
+>> +        .priv_spec = PRIV_VERSION_1_12_0,
+>> +
+>> +        .cfg.mmu = true,
+>> +        .cfg.ext_zifencei = true,
+>> +        .cfg.ext_zicsr = true,
+>> +        .cfg.pmp = true,
+>> +        .cfg.pmp_regions = 8,
+>> +        .cfg.ext_zihintpause = true,
+>> +        .cfg.ext_zba = true,
+>> +        .cfg.ext_zbb = true,
+>> +        .cfg.ext_zkt = true,
+>> +        .cfg.ext_sscofpmf = true,
+>> +        .cfg.ext_svadu = false,
+>> +        .cfg.pmu_mask = MAKE_64BIT_MASK(3, 29),
+>> +        .cfg.max_satp_mode = VM_1_10_MBARE,
+>> +
+>> +        .cfg.mvendorid = 0x489,
+>> +        .cfg.marchid = UINT64_C(0x8000000000000d07),
+>> +        .cfg.mimpid = UINT64_C(0x0a231123),
+>> +    ),
+>> +
+>>       DEFINE_RISCV_CPU(TYPE_RISCV_CPU_SIFIVE_U54,
+>> TYPE_RISCV_CPU_SIFIVE_U,
+>>           .misa_mxl_max = MXL_RV64,
+>>       ),
 > 
 
-Sent using hkml (https://github.com/sjp38/hackermail)
 
