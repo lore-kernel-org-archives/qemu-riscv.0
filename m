@@ -1,154 +1,141 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC67606A31D
-	for <qemu-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 13:09:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E87AA606A329
+	for <qemu-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 13:19:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Yo1cgBVF;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hM3Y1LDV
+	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=Aw8Hv+4a
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xbdtU-0004O7-1z; Thu, 10 Dec 2026 08:09:09 -0500
+	id 1xbe33-0008Ls-8K; Thu, 10 Dec 2026 08:19:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xbdtC-0004MN-Gh
- for qemu-riscv@nongnu.org; Thu, 10 Dec 2026 08:08:56 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ (Exim 4.90_1) (envelope-from <Henrik.Grimler@axis.com>)
+ id 1xbYLp-0003QT-Tp; Thu, 10 Dec 2026 02:14:03 -0500
+Received: from mail-westeuropeazlp170110003.outbound.protection.outlook.com
+ ([2a01:111:f403:c201::3] helo=AS8PR04CU009.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xbdt8-0008OA-1A
- for qemu-riscv@nongnu.org; Thu, 10 Dec 2026 08:08:50 -0500
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BA9I1MT008979
- for <qemu-riscv@nongnu.org>; Thu, 10 Dec 2026 13:08:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- UHqdwHnaj/m015vc3V+wmTACN5TYzyxS84PAzSD7WyQ=; b=Yo1cgBVFAwdLbFL0
- /eLccLPbd5qOHBkrnDJx5qDAFVoMZh3tuHP8T3FT003CbeKR1YwVB6FbancOdGKy
- wVhokxGM/hVvw0DNwjPWxejvaJAL0sF3H9lPR1TPC5on/4U2lDc0aNzvzWCciKtk
- YODb2KtJ+Ea3VpwUrGdcA7bf7wufMwU1gvsGBRtJVpxrPXx0KFJxRKNvRrhfbGg0
- pvpnwIiQvxFkgJ3ALO4WMrwxpn8kMjLQu2KDUM3RcEUDI6ja4VKyaUsLX1fqcYqQ
- Rss8dVgANkgctEX8cnUSuB7qnVeTsePKmJtwGY8aYlD5AgJBvkvUSdhwdAKlG25U
- kgdUkQ==
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
- [209.85.219.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfcg03pf9-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Thu, 10 Dec 2026 13:08:41 +0000 (GMT)
-Received: by mail-qv1-f70.google.com with SMTP id
- 6a1803df08f44-921286add9fso12049286d6.3
- for <qemu-riscv@nongnu.org>; Thu, 10 Dec 2026 05:08:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796908121; x=1797512921; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=UHqdwHnaj/m015vc3V+wmTACN5TYzyxS84PAzSD7WyQ=;
- b=hM3Y1LDV1rkP6h8Tq4LWpGlAGLSkkL5tgxGUfmM39BpeaKy4tPbnpg6+7iU0o2lwce
- b/LrpUehAmXSyLxiVxQijJQHBLBlSKwZns0yw+KFArv/TnUSuasMmmKatjW7Rt4ZN0cE
- 0Nv7WXxvfa8YTDhnuzqbtpWXQL0iynafh0dl+f3kOh3jqK37dXDEdSApEbt8AtIqDpak
- Th7vUQ2L9nFKayu8Q7iSQHeATzmi30UBjPKsUHzGV9/yjTmMniIYWMSag697LO78f5wY
- jMk7t/QnCTncLtiSfUkriaJ5GV4OQYNQWeFcezFDS8zliaMGiNDy1DAIa1pB8yZ4yvQQ
- 5kLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796908121; x=1797512921;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=UHqdwHnaj/m015vc3V+wmTACN5TYzyxS84PAzSD7WyQ=;
- b=dbBtI+HbS6s51XjyZo9f4MCl8m9TxQKNlD4TPq8a1rHO9HKtwqTY6eMdXs+wMstWgl
- cbPqrpiVirKvJ41Uk4vNwNXeTVRDXv2Hcn5ZIyymfz4QrrLFNe/rji8M7WOPp+ld3D0n
- GjH7gYbjq78VSmnZA48wjK6VXotPJcklclYembq2GmxN7k+52dLta368MAm1/+V7a40s
- yphw7SeLCv4QTDMBVuvGMDN1hJAftr37xnltO97KSBTSSM3twhYwEEV3SFsEXmfiW2wG
- UAegHMEcENvX/OGTvvoPO89Dhy8xjsSAmdqGiYyAaU6rL/SMSPdPQGqljQLEHdm1lthX
- nqDA==
-X-Forwarded-Encrypted: i=1;
- AL+hErEpm38+8P1dUn2cfpJmmT/TYwh4rcsUCmSATPLVcO5NIxj1nSw5zaoDF2ku/KNc188ax6BMWcMYWj+6@nongnu.org
-X-Gm-Message-State: AB4q+uGMPV6uIvQkMsVSdUuTDhLEjCNVTylTJma4TPq3aBl5LfKLspAL
- +7ee2cqxInKzhzHbaVqSyVbzMBZJCuvZEml6q/iwXCSLAmwHsOJP6HfuGijWzswPJnhKKChCRzr
- ce3QUzBwI2h6jcpnaRKesIs5mFSAB1aFSb9CvBdo7fF2uVRtg0e/dqUhhqg==
-X-Gm-Gg: AZFdTZepQfC0A9BO/C9v7nSzTrZDhZsrt8YAhirKLsiXkLDxXBlUk3AuMiS6aUoOvEz
- FL+ILO+aoyAZ4gLq/mWeu6drLZBiAXhazK+QkD+4ytR7r2jUy3bIZV41VT1rPT2dvfJ1zQhHkt/
- H/dssQASjrUR9Cuc+5BT9cZofosoanpUgXehSYYCdPWWcuE6VFycg9OoFJUKEDC9zvgPOcg21NN
- IyFTZm360M/p7tJkv8XzkKLgIqM0rKlzy3tEKnG246LFl1xk+H93qKWOMg3aboRZ+ikvOozEdne
- 1CBEFVxSXB6rU18JM8da167ygNrLOmcHsDf+2xtmXdYuOsSe24CKHWTAP5MCJzJaVNg52F6twkp
- VlzPEz11dRqPxByNS69FFOE03VSO6tUUAu+2Rt2dQL5O7bVXu9x+K6A+u/OSHnskIFYxTLsYXw4
- rf+Tsba+uIJg==
-X-Received: by 2002:ad4:5748:0:b0:921:2a7d:8bfe with SMTP id
- 6a1803df08f44-923c370f258mr90022746d6.41.1796908116880; 
- Thu, 10 Dec 2026 05:08:36 -0800 (PST)
-X-Received: by 2002:ad4:5748:0:b0:921:2a7d:8bfe with SMTP id
- 6a1803df08f44-923c370f258mr90017166d6.41.1796908111508; 
- Thu, 10 Dec 2026 05:08:31 -0800 (PST)
-Received: from [192.168.68.101] ([152.250.131.216])
- by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-923c313fd54sm40896696d6.16.2026.12.10.05.08.28
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 10 Dec 2026 05:08:30 -0800 (PST)
-Message-ID: <1caee0cb-44e4-423f-ad79-0a93b998d8e0@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 10:08:26 -0300
+ (Exim 4.90_1) (envelope-from <Henrik.Grimler@axis.com>)
+ id 1xbYLl-0001f3-02; Thu, 10 Dec 2026 02:14:01 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bs2qfZwNli0/LhIgbJZKDvM5bzgJb2wERQlLFAO/sa1XxozEKKhNsgiFCyVWMxaWJdipmwLiGtDnv3udDclf9zEQ7f7pmpxWQEkP0ouwgEQculFoywe2dZoghufhaCdQwLH2B6C80Yhs8PDXIpVHZUwHAbkAY5hww2YVrrO20v0+vq2qXAL2RHI9q31cMBqpuE0HhgXeWyvouXDcmU6D68lu3zq/MDd4hB3K+bQ/42S9rehZ1RrtW+jcjNEgMKQOjanjhDyzgAw4TplQPTjf9VpnwoTkgtQtaNUo0toPDhXgptayRZwOd5nCoLRtAvcSt7ldpJ2+IJP9EAPsaa4Y9w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=rjP6ugoT9Skv4lJs1ZFGSadz3ZOlMO2zDzx1W3OStAM=;
+ b=qqcWpBieFnfQWOFALZG1x1WhyG/9YEKFmgCeXG4HOaTDu3j2GnyA3XYnAoGVU+Mc6Qs045NRy696/t00nZPxgolrmTD57zNAIEQlfVLPaN57FHl7gGFjhDK/f1f4g40eQ0pjq/Dl38zOVjpGMIyHhvJ9PFAELCnxqj7Peqc/iM1Ea0QwNsDRK98ayroOQp0cC9zUl12MxOm92C5N+flPk38MLG+suK/hdgqoayqRXEqNW+oPM8NBX7cZIwnoOvtl+l2QbnHA5GtfPt1+tdAHQSGGeSa4V8Mvw/1KLtelTV/w0RlWapTnkwhLm13gz42YGv1A5dON0OgKBDXgnZYRqg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=axis.com; dmarc=pass action=none header.from=axis.com;
+ dkim=pass header.d=axis.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=rjP6ugoT9Skv4lJs1ZFGSadz3ZOlMO2zDzx1W3OStAM=;
+ b=Aw8Hv+4a5kFawF7dCEOlG+UdkEeU/7xPM30nCEVfalFzZXcoXY7OEYwvLkXqOQv6k+5Lk4o29dJXvbUMChkiUH5c/Hku1+lYQW7bAARbgtmcI8+SbTZEDYM9rlnTxd5is0sN5wDRJObMpdKEUmSopteALjvo3gz19gArZCtqnMk=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=axis.com;
+Received: from PR3PR02MB6107.eurprd02.prod.outlook.com (2603:10a6:102:69::13)
+ by GVXPR02MB11039.eurprd02.prod.outlook.com with HTTP via P2P;
+ Thu, 10 Dec 2026 07:13:46 +0000
+Received: from PR3PR02MB6107.eurprd02.prod.outlook.com
+ ([fe80::d5ff:af3e:123b:3865]) by PR3PR02MB6107.eurprd02.prod.outlook.com
+ ([fe80::d5ff:af3e:123b:3865%2]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 07:13:45 +0000
+Date: Thu, 10 Dec 2026 08:13:44 +0100
+From: Henrik Grimler <henrik.grimler@axis.com>
+To: Kangjie Huang <flamboyant.h.01@gmail.com>
+Cc: qemu-devel@nongnu.org, qemu-riscv@nongnu.org,
+ Portia Stephens <portias@oss.tenstorrent.com>,
+ Bin Meng <bmeng.cn@gmail.com>, Chao Liu <chao.liu@processmission.com>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Alistair Francis <alistair@alistair23.me>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li <liwei1518@gmail.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Fabiano Rosas <farosas@suse.de>,
+ Laurent Vivier <lvivier@redhat.com>,
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Subject: Re: [PATCH v4 1/3] hw/ssi: Add Synopsys DWC SSI standard PIO
+ controller
+Message-ID: <20261210071344.GA24346@pc67698-2615.sto.se.axis.com>
+References: <20260831-t_v4_spi_patch-v4-0-370d416f26b5@gmail.com>
+ <20260831-t_v4_spi_patch-v4-1-370d416f26b5@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20260831-t_v4_spi_patch-v4-1-370d416f26b5@gmail.com>
+X-ClientProxiedBy: MM0P280CA0082.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:190:8::11) To PR3PR02MB6107.eurprd02.prod.outlook.com
+ (2603:10a6:102:69::13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 01/20] target/riscv: Add packed SIMD extension state
-To: Molly Chen <xiaoou@iscas.ac.cn>, palmer@dabbelt.com,
- alistair.francis@wdc.com, liwei1518@gmail.com,
- zhiwei_liu@linux.alibaba.com, chao.liu.zevorn@gmail.com,
- Chao Liu <chao.liu@processmission.com>
-Cc: nutty.liu@hotmail.com, max.chou@sifive.com, qemu-riscv@nongnu.org,
- qemu-devel@nongnu.org, Yin Zhang <zhangyin2018@iscas.ac.cn>,
- Dajun Huang <djhuang_1@std.uestc.edu.cn>,
- Zhiyuan Yang <zhiyuan.plct@isrc.iscas.ac.cn>
-References: <20261119074345.866125-1-xiaoou@iscas.ac.cn>
- <20261119074345.866125-2-xiaoou@iscas.ac.cn>
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <20261119074345.866125-2-xiaoou@iscas.ac.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: 5U8VeQ8Cm53QZtf9gJxZV2OpK8wjmF8I
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1MiBTYWx0ZWRfX3dCy4KQdnhnd
- MJ4NhJFD7tM8Te2A8DSRZ6baFc66qv5J7vaoHs582RO3aW2aa8f6cacCI1OXRF89fUSr55+Labb
- 73LojGaej0lnjm9OP6ZJK0GF/ug4DPoOE9hU1qu3l84KBtwYn27a8FlJn4IhyMCiFsBU8dbZhm9
- BrmrNdXOTQVb2qAAB1rg11pjDOPBFnB64E/OcQ2Q4ehEBdjFcHnafDTtEtGXESw6D2YX4AFS3Eq
- JYzfrlBcQeL7qTIAtOzqhWMYphVxqHQvKwUkQ1306jrC0ogLkPUAlLhLRlgrvgsQeiAK9FMY4wX
- 8kVkOZCj9BGCZPhmBLxe3fmo1nV7+r0DvYL+mY5vkf6KB/H4FSLXCD4aNCdKhTk0fqhWpzGFSwS
- O2e+U2OtU5qllNtpanT1jxeXYNcnYohQCz6xBku0PN3sP1VV7VquYeX2Xlx+noIqc8vpIZL9Av5
- ctL3If042k31lkgkssg==
-X-Proofpoint-ORIG-GUID: 5U8VeQ8Cm53QZtf9gJxZV2OpK8wjmF8I
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1MiBTYWx0ZWRfX+LdWLPVDYPVH
- ba6a0ByOdialh0WbwfACx38xjN3HJbUMCIeFfyI8BU8A7yec9sTa2wbWhBuBlJ9hJ/ott6+5Mdi
- Mm9F9wjGu3AQf5TAYySVgCehuL9r48o=
-X-Authority-Analysis: v=2.4 cv=FoiQbGrq c=1 sm=1 tr=0 ts=6b1aa459 cx=c_pps
- a=oc9J++0uMp73DTRD5QyR2A==:117 a=wX2dV7Am6Ph+F2OxIKrMVQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=69EAbJreAAAA:8 a=FRSEYCzRAAAA:8 a=7jgliO8v8EYaAt1IDBYA:9
- a=QEXdDO2ut3YA:10 a=iYH6xdkBrDN1Jqds4HTS:22 a=H4N_Y-AU75W7NKDNhZlT:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 clxscore=1015 impostorscore=0 adultscore=0
- malwarescore=0 bulkscore=0 suspectscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612100052
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+X-MS-TrafficTypeDiagnostic: PR3PR02MB6107:EE_|GVXPR02MB11039:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: f2620b50-c830-499f-a0a8-fef6c37403e0
+request-id: d4cf2e1a-793f-4864-2248-08df568d2101
+X-MS-Office365-Filtering-Correlation-Id: d4cf2e1a-793f-4864-2248-08df568d2101
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|376014|7416014|18002099003|22082099003|10067099003|261026140227099003|56012099006|260925021911599003|260925021311599003|260925022911599003|261102124527099003|261028144727099003|261102123227099003|261021135927099003|261022075727099003|261021123027099003|261021121427099003|261022105027099003|261026121527099003|261009223027099003|6133799003|5023799004|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info: GeSFEzSm+nXgwdbbSq6MLSAukSA/lKU84NMIqeicdnnr3oLUiRG1WEQa9DfBxtgugBGSUsPASIcGojiw7Uk0TyEOKYpR8OXqBuiGWJ7H+LeJHUDJvBI8uijRlT4cfXZMDxuCpJptOzR2lOyRkibq91xhUHr6CepJVn22sUWlacpfylHTlqeVw3IQAL0OdVqaDKefG3WQWeBmfK0jddKVRSLpB+BvN+sCuUuYXXQXrmY/5NaicyPjaMAMUM0TnMP7wca/JNDMfl0OtdTZLbei3LqVj/k3mrbo91mIIVaC6MlhR5yC0NOjkQz67QusYKcd5EbUUAevlK48jci+9MQekPhpGd2+SckZUSD6JilkEhkLB895qYEhnlSbaEQ/tv5kZqWjpKxEKxfqUOPNwwyYcANGZLZ0jIbyZK0as/MtJ9S4KaXtNQmaWTa10ojnpq8yo8hj37ql0YsejSHstf4S/vk4S/rgnC2Z3rTP+nikfVEUqUM2fSgTvl8/lttIIdwjHD0wcaGVX2wSIphpy8BRuBnEdp1xbe0tj5EP/27kKbkgZlrlNRcxMFdt6qLd5iGZq4+bJ4HffdnshXgSjIFLYbHrolshxqz0fWu/xMlE7qCAQCpskOZ3n1JFfrBEacY0
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261026140227099003)(56012099006)(260925021911599003)(260925021311599003)(260925022911599003)(261102124527099003)(261028144727099003)(261102123227099003)(261021135927099003)(261022075727099003)(261021123027099003)(261021121427099003)(261022105027099003)(261026121527099003)(261009223027099003)(6133799003)(5023799004)(11063799006)(4143699003)(3023799007);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?b3Ha8nLWOPRzO48lmn1QP5j0SsBhHCMq/89abCZmf0zLdLWiovoI/lLa108r?=
+ =?us-ascii?Q?c3gU3rYxCrlQU3QcyzfVfzPutHh9pqVvJ9jIEH/ZDuvhOT5vqlYovO5jtnMH?=
+ =?us-ascii?Q?YW87TXASqtd0McEfUFvOMKYBorPxIhrHYjDZSSLfcnjowCmFwMfQugK9pdlz?=
+ =?us-ascii?Q?Qlg5AXLziCbu9kiD0wioRfOimaaXY4atTNObG8GPpqAWUg0Z4Dvyr6NixGTc?=
+ =?us-ascii?Q?s0uK0S4fDGaN8CxmJgfs02rdgaWsvB5bRybAevEPtm7/ZiiDoR7lQI9hBa08?=
+ =?us-ascii?Q?hTXd4ssZP1QhL7VmJMkAI70lH97//s7fmEcdWWrZw+x9UOupUnFKOe+6kaLt?=
+ =?us-ascii?Q?1p03zJQz5TYC9YLMQ1MPmjSsxKs+tXZLI5mohDN/Y0/91DNOs1oQFzIEtJRM?=
+ =?us-ascii?Q?wFOo2/BAt6xc0BnFMT6JY7VJ57Qh142MlQlJiZErfQMBvmNlu1fHN9adSXsl?=
+ =?us-ascii?Q?BcBRIj2EZwZUTuPGmOtcR0h7g8qQlqzlmfBBbjksbA1BqsOxJEKCovOF272O?=
+ =?us-ascii?Q?ITJcXy7TzB5c5TbqM3g2p8wQY6qXJQOI/FgNACTwzzfFaXD+v6u+38rMJnah?=
+ =?us-ascii?Q?U5AlBa75Cwnq8kVUJ/piGtFlQ3pE/c+f9R2EdDQOp3evUubRR8YJInrddU1u?=
+ =?us-ascii?Q?maiFnrtP2zlrSDsp7Tc3C+JcGy4pxy916seDdDKGY2M1JcxAaKWO2Mx2kCca?=
+ =?us-ascii?Q?FNtByhfUTpbel7755nvcpbX6T75w8wz3G+0NJm3uwm6rCofq0hC/bn/Syop2?=
+ =?us-ascii?Q?GvxrKAIOYQ+05sTdmDHwIgDVeSQFE633kdz8RiJakS2hY+7qnE5SiLnoCh5e?=
+ =?us-ascii?Q?qo5sJdHA5lcwDqJ0BI1jyc3MSwnLDxPCJ4TA/SzNBzKixnFuJ2HlliZsA6Ev?=
+ =?us-ascii?Q?ZbOjgRglOFDq1M417WOHwQyT16fb5Aiu9sZDALptQ2e5Fw7wobEP8sqQyITT?=
+ =?us-ascii?Q?W9C6xvhPlk0k30+S6WjENCpYOpRyvIvVl9oXdm2JpuHXDnft/6vxgMYJiaKo?=
+ =?us-ascii?Q?bqY2sQKHoJCkWa/vK38A6IkT+4UTLf+AwKDh4AvpNcu1kaVBWEu/wYR+8+Rv?=
+ =?us-ascii?Q?1+ZWxzObykQcRcRBiPY+yDggpoAf823g2bK+x6XdPfziHzMGWP9bw7WuiES3?=
+ =?us-ascii?Q?aCsmtS8/ko4JqUe2CxaDFSEcKi8N71SCWubh4lhYLazMj8k3kQnWtFZAgKZE?=
+ =?us-ascii?Q?oRwizljtaaJ1eDj/rr8NnvX+J2QaBlbnjCyB+mUDZMybC+BmtUEwlQJxrPus?=
+ =?us-ascii?Q?zb99P+WIMa58DGkAVAFn3enR+ztzcJlTQ+79qHMaYwK1ep24cmVVQNrC8nLo?=
+ =?us-ascii?Q?4EXu2a24JmkMGtE01Gcd2Xe1OPmOfmHC8LiPJAtQaW+SFkcwbC/PNsJq2G2N?=
+ =?us-ascii?Q?8UJHgF9ogsZP6Jy59KQws3NFa8pt6M+PVWWiOFEipT1dojzhzijCAAL5pSbN?=
+ =?us-ascii?Q?GblkUXqyElPBuYEPDW94Om84TEZXA5FjqxdAsEx/FQTYEUMkna+Rf61dcE/4?=
+ =?us-ascii?Q?OZPUYZ1uvTRzhaiWyQ08TC0aljykWVdzI4wx2v9tPwV7wJbUzqHdepnrK1WY?=
+ =?us-ascii?Q?ag4FnYLKEL/UPOAOs2Aa3gInUSEqBTXMyjxOPPAvRda84VbbF9BFiM06PJcl?=
+ =?us-ascii?Q?owPF7a4YciPbFMHTWIGHamr5ekju2D34uN6OwwMyoM8FxOiCJ0oVpof0SUwA?=
+ =?us-ascii?Q?E3KAyLLImLsebUxtHAbiLJGa2/7XULUM0s3EdWaFtlQLl9lQd7aiZV8nsvp5?=
+ =?us-ascii?Q?Da9uUrt6Dw=3D=3D?=
+X-OriginatorOrg: axis.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d4cf2e1a-793f-4864-2248-08df568d2101
+X-MS-Exchange-CrossTenant-AuthSource: PR3PR02MB6107.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 07:13:45.6927 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ckQeLqzYx8xmNxU9GLH3AQaJ4igqRi0T7NB5DIY/soKwxUCIEgUl4BM5ICpZqxBNcAtMtPCrYxRIMfS9DuFCwQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR02MB11039
+Received-SPF: pass client-ip=2a01:111:f403:c201::3;
+ envelope-from=Henrik.Grimler@axis.com;
+ helo=AS8PR04CU009.outbound.protection.outlook.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Thu, 10 Dec 2026 08:18:59 -0500
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -159,323 +146,1311 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Hi,
 
-I know I gave a r-b already but I think we can tweak something down there:
+On Mon, Aug 31, 2026 at 07:11:12PM +0800, Kangjie Huang wrote:
+> Add a reusable Synopsys DWC SSI SysBus model. It follows the DWC CTRLR0
+> layout where TMOD sits at [11:10]; the DW APB SSI variant with TMOD at
+> [9:8] is not supported.
+> 
+> Implement the Standard SPI register subset, configurable chip-select and
+> FIFO resources, the four Standard PIO transfer modes, reset handling,
+> chip-select GPIOs, and RAZ/WI for the enhanced, DMA and XIP registers
+> that are not supported.
+> 
+> Implement the SSI raw and masked interrupt status, threshold interrupts
+> and the read-to-clear registers. TXE and RXF are derived from FIFO
+> thresholds, while TXO, RXO and RXU are latched. Nine physical interrupt
+> outputs are exposed. TXU, DONE and AXIE depend on a transfer engine
+> beyond the Standard PIO scope, so they remain deasserted in the current
+> model.
+> 
+> The K230 TRM serves as the register reference for this model:
+> 
+> https://github.com/revyos/external-docs/blob/79b3a79072412ead81427e6755b4d9e6d9ded8d8/K230/en-us/K230_Technical_Reference_Manual_V0.3.1_20241118.pdf
+> 
+> The Linux driver and binding serve as a reference for the software-visible
+> behavior and capabilities:
+> 
+> https://github.com/torvalds/linux/blob/f9a2394a23482bfd330911e9c8295b71724feacd/drivers/spi/spi-dw-core.c
+> 
+> https://github.com/torvalds/linux/blob/f9a2394a23482bfd330911e9c8295b71724feacd/drivers/spi/spi-dw.h
+> 
+> https://github.com/torvalds/linux/blob/f9a2394a23482bfd330911e9c8295b71724feacd/Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml
+> Signed-off-by: Kangjie Huang <flamboyant.h.01@gmail.com>
 
-On 11/19/2026 4:43 AM, Molly Chen wrote:
-> Model vxsat with separate Vector/Zve and P-only control paths.  When
-> Zve* is present, vxsat follows mstatus.VS/vsstatus.VS; when P is
-> implemented without Zve*, stateen0.VXSAT controls access instead.
-> 
-> Record the P-only stateen result in TB flags so cached translations
-> preserve both instruction legality and the illegal-vs-virtual exception
-> class.
-> 
-> Co-authored-by: Yin Zhang <zhangyin2018@iscas.ac.cn>
-> Co-authored-by: Dajun Huang <djhuang_1@std.uestc.edu.cn>
-> Co-authored-by: Zhiyuan Yang <zhiyuan.plct@isrc.iscas.ac.cn>
-> 
-> Signed-off-by: Molly Chen <xiaoou@iscas.ac.cn>
-> Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-> Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
-> Reviewed-by: Chao Liu <chao.liu@processmission.com>
+Tested-by: Henrik Grimler <henrik.grimler@axis.com>
+
+I tested the model through the spi-loopback-test driver in Linux. All
+its tests succeed without issues. I also experimented with adding
+support for the APB SSI variant, and there is pretty minimal register
+translation needed to support both variants, hopefully I can send a
+patch for that after this lands.
+
+Thanks for working on this!
+
+Best regards,
+Henrik Grimler
+
 > ---
->   target/riscv/cpu.c         |  5 ++--
->   target/riscv/cpu.h         |  8 +++++++
->   target/riscv/cpu_bits.h    |  2 ++
->   target/riscv/machine.c     | 19 +++++++++++++++
->   target/riscv/tcg/csr.c     | 39 +++++++++++++++++++++++++++++--
->   target/riscv/tcg/tcg-cpu.c | 48 ++++++++++++++++++++++++++++++++++++++
->   6 files changed, 117 insertions(+), 4 deletions(-)
+>  MAINTAINERS              |    1 +
+>  hw/ssi/Kconfig           |    5 +
+>  hw/ssi/dwc_ssi.c         | 1108 ++++++++++++++++++++++++++++++++++++++++++++++
+>  hw/ssi/meson.build       |    1 +
+>  include/hw/ssi/dwc_ssi.h |   80 ++++
+>  5 files changed, 1195 insertions(+)
 > 
-> diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
-> index 15c27f4ce4..755e1dd19b 100644
-> --- a/target/riscv/cpu.c
-> +++ b/target/riscv/cpu.c
-> @@ -50,7 +50,7 @@
->   /* RISC-V CPU definitions */
->   static const char riscv_single_letter_exts[] = "IEMAFDQCBPVH";
->   const uint32_t misa_bits[] = {RVI, RVE, RVM, RVA, RVF, RVD, RVV,
-> -                              RVC, RVS, RVU, RVH, RVG, RVB, 0};
-> +                              RVC, RVS, RVU, RVH, RVG, RVB, RVP, 0};
->   #define RISCV_CPU_MVENDORID 0
->   #define RISCV_CPU_MIMPID 0
->   /*
-> @@ -1621,7 +1621,8 @@ static const MISAExtInfo misa_ext_info_arr[] = {
->       MISA_EXT_INFO(RVH, "h", "Hypervisor"),
->       MISA_EXT_INFO(RVV, "v", "Vector operations"),
->       MISA_EXT_INFO(RVG, "g", "General purpose (IMAFD_Zicsr_Zifencei)"),
-> -    MISA_EXT_INFO(RVB, "b", "Bit manipulation (Zba_Zbb_Zbs)")
-> +    MISA_EXT_INFO(RVB, "b", "Bit manipulation (Zba_Zbb_Zbs)"),
-> +    MISA_EXT_INFO(RVP, "x-p", "Packed-SIMD instructions")
->   };
->   
->   static void riscv_cpu_validate_misa_mxl(RISCVCPUClass *mcc)
-> diff --git a/target/riscv/cpu.h b/target/riscv/cpu.h
-> index 49a1186bdb..a5f42d2066 100644
-> --- a/target/riscv/cpu.h
-> +++ b/target/riscv/cpu.h
-> @@ -70,6 +70,7 @@ typedef struct CPUArchState CPURISCVState;
->   #define RVG RV('G')
->   #define RVB RV('B')
->   #define RVX RV('X')
-> +#define RVP RV('P')
->   
->   extern const uint32_t misa_bits[];
->   const char *riscv_get_misa_ext_name(uint32_t bit);
-> @@ -783,6 +784,13 @@ FIELD(EXT_TB_FLAGS, ALTFMT, 32, 1)
->   FIELD(EXT_TB_FLAGS, BIG_ENDIAN, 33, 1)
->   /* sdext single-step needs a TB flag to build 1-insn TBs */
->   FIELD(EXT_TB_FLAGS, SDEXT_STEP, 34, 1)
-> +FIELD(EXT_TB_FLAGS, P_VXSAT_EXCP, 35, 2)
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index dc2f465628..a5e76934b6 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -2408,6 +2408,7 @@ F: docs/devel/ssi.rst
+>  F: hw/ssi/*
+>  F: hw/block/m25p80*
+>  F: include/hw/ssi/ssi.h
+> +F: include/hw/ssi/dwc_ssi.h
+>  X: hw/ssi/xilinx_*
+>  F: tests/qtest/aspeed_smc-test.c
+>  
+> diff --git a/hw/ssi/Kconfig b/hw/ssi/Kconfig
+> index 1bd56463c1..db7f1488fc 100644
+> --- a/hw/ssi/Kconfig
+> +++ b/hw/ssi/Kconfig
+> @@ -6,6 +6,11 @@ config SIFIVE_SPI
+>      bool
+>      select SSI
+>  
+> +config DWC_SSI
+> +    bool
+> +    select SSI
+> +    select REGISTER
+> +
+>  config SSI
+>      bool
+>  
+> diff --git a/hw/ssi/dwc_ssi.c b/hw/ssi/dwc_ssi.c
+> new file mode 100644
+> index 0000000000..b5cc6d614c
+> --- /dev/null
+> +++ b/hw/ssi/dwc_ssi.c
+> @@ -0,0 +1,1108 @@
+> +/*
+> + * Synopsys DesignWare SSI
+> + *
+> + * Copyright (c) 2026 Kangjie Huang <flamboyant.h.01@gmail.com>
+> + *
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + *
+> + * Emulates the DesignWare SSI controller in Standard SPI mode,
+> + * covering the PIO/FIFO data path, interrupt outputs and cs and
+> + * serial-slave is not modelled.
+> + */
+> +
+> +#include "qemu/osdep.h"
+> +#include "hw/core/registerfields.h"
+> +#include "hw/core/qdev-properties.h"
+> +#include "hw/core/irq.h"
+> +#include "hw/ssi/dwc_ssi.h"
+> +#include "migration/vmstate.h"
+> +#include "qapi/error.h"
+> +#include "qemu/bitops.h"
+> +#include "qemu/log.h"
+> +#include "qemu/module.h"
+> +
+> +/* DWC SSI 1.03 derivative */
+> +#define DWC_SSI_CTRLR0_RESET            0x00004007
+> +#define DWC_SSI_SR_RESET                0x00000006
+> +#define DWC_SSI_IDR_RESET               0xa1b2c3d5
+> +#define DWC_SSI_VERSION                 0x3130332a
+> +#define DWC_SSI_IMR_RESET_BASE          0x0000001f
+> +#define DWC_SSI_IRQ_VALID_MASK          0x000009bf
+> +#define DWC_SSI_IMPLEMENTED_LATCHED_IRQ_MASK \
+> +    (R_RISR_TXOIR_MASK | R_RISR_RXOIR_MASK | R_RISR_RXUIR_MASK)
 > +
 > +enum {
-> +    P_VXSAT_EXCP_NONE,
-> +    P_VXSAT_EXCP_ILLEGAL,
-> +    P_VXSAT_EXCP_VIRTUAL,
+> +    DWC_SSI_TMOD_TR,
+> +    DWC_SSI_TMOD_TO,
+> +    DWC_SSI_TMOD_RO,
+> +    DWC_SSI_TMOD_EEPROM_READ,
 > +};
->   
->   #ifdef TARGET_RISCV32
->   #define riscv_cpu_mxl(env)  ((void)(env), MXL_RV32)
-> diff --git a/target/riscv/cpu_bits.h b/target/riscv/cpu_bits.h
-> index 3579789a1f..79b9a08f7a 100644
-> --- a/target/riscv/cpu_bits.h
-> +++ b/target/riscv/cpu_bits.h
-> @@ -355,6 +355,8 @@
->   #define SMSTATEEN0_CS       (1ULL << 0)
->   #define SMSTATEEN0_FCSR     (1ULL << 1)
->   #define SMSTATEEN0_JVT      (1ULL << 2)
-> +/* Packed-SIMD draft: enable access to vxsat when misa.V = 0. */
-> +#define SMSTATEEN0_VXSAT    (1ULL << 3)
->   #define SMSTATEEN0_CTR      (1ULL << 54)
->   #define SMSTATEEN0_P1P13    (1ULL << 56)
->   #define SMSTATEEN0_HSCONTXT (1ULL << 57)
-> diff --git a/target/riscv/machine.c b/target/riscv/machine.c
-> index 0de06e9588..020df9b8b1 100644
-> --- a/target/riscv/machine.c
-> +++ b/target/riscv/machine.c
-> @@ -160,6 +160,24 @@ static const VMStateDescription vmstate_vector = {
->       }
->   };
->   
-> +static bool p_vxsat_needed(void *opaque)
-> +{
-> +    RISCVCPU *cpu = opaque;
 > +
-> +    return riscv_has_ext(&cpu->env, RVP) && !cpu->cfg.ext_zve32x;
+> +REG32(CTRLR0, 0x000)
+> +    FIELD(CTRLR0, DFS, 0, 5)
+> +    FIELD(CTRLR0, FRF, 6, 2)
+> +    FIELD(CTRLR0, SCPH, 8, 1)
+> +    FIELD(CTRLR0, SCPOL, 9, 1)
+> +    FIELD(CTRLR0, TMOD, 10, 2)
+> +    FIELD(CTRLR0, SLV_OE, 12, 1)
+> +    FIELD(CTRLR0, SRL, 13, 1)
+> +    FIELD(CTRLR0, SSTE, 14, 1)
+> +    FIELD(CTRLR0, CFS, 16, 4)
+> +    FIELD(CTRLR0, SPI_FRF, 22, 2)
+> +    FIELD(CTRLR0, SPI_HYPERBUS_EN, 24, 1)
+> +    FIELD(CTRLR0, SPI_DWS_EN, 25, 1)
+> +REG32(CTRLR1, 0x004)
+> +    FIELD(CTRLR1, NDF, 0, 16)
+> +REG32(SSIENR, 0x008)
+> +    FIELD(SSIENR, SSIC_EN, 0, 1)
+> +REG32(MWCR, 0x00c)
+> +    FIELD(MWCR, MWMOD, 0, 1)
+> +    FIELD(MWCR, MDD, 1, 1)
+> +    FIELD(MWCR, MHS, 2, 1)
+> +REG32(SER, 0x010)
+> +REG32(BAUDR, 0x014)
+> +    FIELD(BAUDR, SCKDV, 1, 15)
+> +REG32(TXFTLR, 0x018)
+> +    FIELD(TXFTLR, TFT, 0, 8)
+> +    FIELD(TXFTLR, TXFTHR, 16, 11)
+> +REG32(RXFTLR, 0x01c)
+> +    FIELD(RXFTLR, RFT, 0, 8)
+> +REG32(TXFLR, 0x020)
+> +    FIELD(TXFLR, TXTFL, 0, 9)
+> +REG32(RXFLR, 0x024)
+> +    FIELD(RXFLR, RXTFL, 0, 9)
+> +REG32(SR, 0x028)
+> +    FIELD(SR, CMPLTD_DF, 15, 17)
+> +    FIELD(SR, DCOL, 6, 1)
+> +    FIELD(SR, TXE, 5, 1)
+> +    FIELD(SR, BUSY, 0, 1)
+> +    FIELD(SR, TFNF, 1, 1)
+> +    FIELD(SR, TFE, 2, 1)
+> +    FIELD(SR, RFNE, 3, 1)
+> +    FIELD(SR, RFF, 4, 1)
+> +REG32(IMR, 0x02c)
+> +    FIELD(IMR, DONEM, 11, 1)
+> +    FIELD(IMR, SPITEM, 10, 1)
+> +    FIELD(IMR, AXIEM, 8, 1)
+> +    FIELD(IMR, TXUIM, 7, 1)
+> +    FIELD(IMR, XRXOIM, 6, 1)
+> +    FIELD(IMR, MSTIM, 5, 1)
+> +    FIELD(IMR, RXOIM, 3, 1)
+> +    FIELD(IMR, RXUIM, 2, 1)
+> +    FIELD(IMR, TXOIM, 1, 1)
+> +    FIELD(IMR, TXEIM, 0, 1)
+> +    FIELD(IMR, RXFIM, 4, 1)
+> +REG32(ISR, 0x030)
+> +    FIELD(ISR, DONES, 11, 1)
+> +    FIELD(ISR, SPITES, 10, 1)
+> +    FIELD(ISR, AXIES, 8, 1)
+> +    FIELD(ISR, TXUIS, 7, 1)
+> +    FIELD(ISR, XRXOIS, 6, 1)
+> +    FIELD(ISR, MSTIS, 5, 1)
+> +    FIELD(ISR, RXOIS, 3, 1)
+> +    FIELD(ISR, RXUIS, 2, 1)
+> +    FIELD(ISR, TXOIS, 1, 1)
+> +    FIELD(ISR, TXEIS, 0, 1)
+> +    FIELD(ISR, RXFIS, 4, 1)
+> +REG32(RISR, 0x034)
+> +    FIELD(RISR, DONER, 11, 1)
+> +    FIELD(RISR, SPITER, 10, 1)
+> +    FIELD(RISR, AXIER, 8, 1)
+> +    FIELD(RISR, TXUIR, 7, 1)
+> +    FIELD(RISR, XRXOIR, 6, 1)
+> +    FIELD(RISR, MSTIR, 5, 1)
+> +    FIELD(RISR, RXOIR, 3, 1)
+> +    FIELD(RISR, RXUIR, 2, 1)
+> +    FIELD(RISR, TXOIR, 1, 1)
+> +    FIELD(RISR, TXEIR, 0, 1)
+> +    FIELD(RISR, RXFIR, 4, 1)
+> +REG32(TXEICR, 0x038)
+> +    FIELD(TXEICR, TXEICR, 0, 1)
+> +REG32(RXOICR, 0x03c)
+> +    FIELD(RXOICR, RXOICR, 0, 1)
+> +REG32(RXUICR, 0x040)
+> +    FIELD(RXUICR, RXUICR, 0, 1)
+> +REG32(MSTICR, 0x044)
+> +    FIELD(MSTICR, MSTICR, 0, 1)
+> +REG32(ICR, 0x048)
+> +    FIELD(ICR, ICR, 0, 1)
+> +REG32(DMACR, 0x04c)
+> +    FIELD(DMACR, RDMAE, 0, 1)
+> +    FIELD(DMACR, TDMAE, 1, 1)
+> +    FIELD(DMACR, IDMAE, 2, 1)
+> +    FIELD(DMACR, ATW, 3, 2)
+> +    FIELD(DMACR, AINC, 6, 1)
+> +    FIELD(DMACR, ACACHE, 8, 4)
+> +    FIELD(DMACR, APROT, 12, 3)
+> +    FIELD(DMACR, AID, 15, 4)
+> +REG32(AXIAWLEN, 0x050)
+> +    FIELD(AXIAWLEN, AWLEN, 8, 8)
+> +REG32(AXIARLEN, 0x054)
+> +    FIELD(AXIARLEN, ARLEN, 8, 8)
+> +REG32(IDR, 0x058)
+> +    FIELD(IDR, IDCODE, 0, 32)
+> +REG32(SSIC_VERSION_ID, 0x05c)
+> +    FIELD(SSIC_VERSION_ID, VERSION_ID, 0, 32)
+> +REG32(DR0, 0x060)
+> +REG32(DR_END, 0x0ec)
+> +REG32(RX_SAMPLE_DELAY, 0x0f0)
+> +    FIELD(RX_SAMPLE_DELAY, RSD, 0, 8)
+> +    FIELD(RX_SAMPLE_DELAY, SE, 16, 1)
+> +REG32(SPI_CTRLR0, 0x0f4)
+> +    FIELD(SPI_CTRLR0, CLK_STRETCH_EN, 30, 1)
+> +    FIELD(SPI_CTRLR0, XIP_PREFETCH_EN, 29, 1)
+> +    FIELD(SPI_CTRLR0, XIP_MBL, 26, 2)
+> +    FIELD(SPI_CTRLR0, SPI_RXDS_SIG_EN, 25, 1)
+> +    FIELD(SPI_CTRLR0, SPI_DM_EN, 24, 1)
+> +    FIELD(SPI_CTRLR0, SSIC_XIP_CONT_XFER_EN, 21, 1)
+> +    FIELD(SPI_CTRLR0, XIP_INST_EN, 20, 1)
+> +    FIELD(SPI_CTRLR0, XIP_DFS_HC, 19, 1)
+> +    FIELD(SPI_CTRLR0, SPI_RXDS_EN, 18, 1)
+> +    FIELD(SPI_CTRLR0, INST_DDR_EN, 17, 1)
+> +    FIELD(SPI_CTRLR0, SPI_DDR_EN, 16, 1)
+> +    FIELD(SPI_CTRLR0, WAIT_CYCLES, 11, 5)
+> +    FIELD(SPI_CTRLR0, INST_L, 8, 2)
+> +    FIELD(SPI_CTRLR0, XIP_MD_BIT_EN, 7, 1)
+> +    FIELD(SPI_CTRLR0, ADDR_L, 2, 4)
+> +    FIELD(SPI_CTRLR0, TRANS_TYPE, 0, 2)
+> +REG32(DDR_DRIVE_EDGE, 0x0f8)
+> +    FIELD(DDR_DRIVE_EDGE, TDE, 0, 8)
+> +REG32(XIP_MODE_BITS, 0x0fc)
+> +    FIELD(XIP_MODE_BITS, XIP_MD_BITS, 0, 16)
+> +REG32(XIP_INCR_INST, 0x100)
+> +    FIELD(XIP_INCR_INST, INCR_INST, 0, 16)
+> +REG32(XIP_WRAP_INST, 0x104)
+> +    FIELD(XIP_WRAP_INST, WRAP_INST, 0, 16)
+> +REG32(XIP_CTRL, 0x108)
+> +REG32(XIP_SER, 0x10c)
+> +REG32(XRXOICR, 0x110)
+> +REG32(XIP_CNT_TIME_OUT, 0x114)
+> +REG32(SPI_CTRLR1, 0x118)
+> +REG32(SPITECR, 0x11c)
+> +REG32(SPIDR, 0x120)
+> +    FIELD(SPIDR, SPI_INST, 0, 16)
+> +REG32(SPIAR, 0x124)
+> +    FIELD(SPIAR, SDAR, 0, 32)
+> +REG32(AXIAR0, 0x128)
+> +    FIELD(AXIAR0, AXIAR_0_31, 0, 32)
+> +REG32(AXIAR1, 0x12c)
+> +    FIELD(AXIAR1, AXIAR_32_63, 0, 32)
+> +REG32(AXIECR, 0x130)
+> +    FIELD(AXIECR, AXIECR, 0, 1)
+> +REG32(DONECR, 0x134)
+> +    FIELD(DONECR, DONECR, 0, 1)
+> +REG32(RSVD_138, 0x138)
+> +REG32(RSVD_13C, 0x13c)
+> +REG32(XIP_WRITE_INCR_INST, 0x140)
+> +REG32(XIP_WRITE_WRAP_INST, 0x144)
+> +REG32(XIP_WRITE_CTRL, 0x148)
+> +
+> +#define DWC_SSI_CTRLR0_STANDARD_WRITABLE_MASK \
+> +    (R_CTRLR0_DFS_MASK | \
+> +     R_CTRLR0_SCPH_MASK | \
+> +     R_CTRLR0_SCPOL_MASK | \
+> +     R_CTRLR0_TMOD_MASK | \
+> +     R_CTRLR0_SLV_OE_MASK | \
+> +     R_CTRLR0_SRL_MASK | \
+> +     R_CTRLR0_SSTE_MASK | \
+> +     R_CTRLR0_CFS_MASK)
+> +
+> +#define DWC_SSI_CTRLR1_WRITABLE_MASK R_CTRLR1_NDF_MASK
+> +#define DWC_SSI_MWCR_WRITABLE_MASK \
+> +    (R_MWCR_MWMOD_MASK | R_MWCR_MDD_MASK | R_MWCR_MHS_MASK)
+> +#define DWC_SSI_BAUDR_WRITABLE_MASK R_BAUDR_SCKDV_MASK
+> +#define DWC_SSI_TXFTLR_WRITABLE_MASK \
+> +    (R_TXFTLR_TFT_MASK | R_TXFTLR_TXFTHR_MASK)
+> +#define DWC_SSI_RXFTLR_WRITABLE_MASK R_RXFTLR_RFT_MASK
+> +#define DWC_SSI_IMR_WRITABLE_MASK \
+> +    (R_IMR_TXEIM_MASK | R_IMR_TXOIM_MASK | R_IMR_RXUIM_MASK | \
+> +     R_IMR_RXOIM_MASK | R_IMR_RXFIM_MASK | R_IMR_MSTIM_MASK | \
+> +     R_IMR_TXUIM_MASK)
+> +#define DWC_SSI_RX_SAMPLE_DELAY_WRITABLE_MASK \
+> +    (R_RX_SAMPLE_DELAY_RSD_MASK | R_RX_SAMPLE_DELAY_SE_MASK)
+> +
+> +/*
+> + * TXU/DONE/AXIE: not modeled in Standard PIO.
+> + * Just wired out and tied low.
+> + */
+> +static const uint32_t dwc_ssi_irq_status_mask[DWC_SSI_IRQ_COUNT] = {
+> +    [DWC_SSI_IRQ_TXE] = R_RISR_TXEIR_MASK,
+> +    [DWC_SSI_IRQ_TXO] = R_RISR_TXOIR_MASK,
+> +    [DWC_SSI_IRQ_RXF] = R_RISR_RXFIR_MASK,
+> +    [DWC_SSI_IRQ_RXO] = R_RISR_RXOIR_MASK,
+> +    [DWC_SSI_IRQ_TXU] = R_RISR_TXUIR_MASK,
+> +    [DWC_SSI_IRQ_RXU] = R_RISR_RXUIR_MASK,
+> +    [DWC_SSI_IRQ_MST] = R_RISR_MSTIR_MASK,
+> +    [DWC_SSI_IRQ_DONE] = R_RISR_DONER_MASK,
+> +    [DWC_SSI_IRQ_AXIE] = R_RISR_AXIER_MASK,
+> +};
+> +
+> +static bool dwc_ssi_validate_config(DwcSsiState *s, Error **errp)
+> +{
+> +    DeviceState *dev = DEVICE(s);
+> +
+> +    if (s->cfg.num_cs == 0 || s->cfg.num_cs > 8) {
+> +        error_setg(errp, "%s: num-cs must be in range 1..8",
+> +                   dev->canonical_path);
+> +        return false;
+> +    }
+> +
+> +    if (s->cfg.fifo_depth < 2 || s->cfg.fifo_depth > 256) {
+> +        error_setg(errp, "%s: fifo-depth must be in range 2..256",
+> +                   dev->canonical_path);
+> +        return false;
+> +    }
+> +
+> +    return true;
 > +}
 > +
-> +static const VMStateDescription vmstate_p_vxsat = {
-> +    .name = "cpu/p-vxsat",
+> +static uint32_t dwc_ssi_imr_reset(const DwcSsiState *s)
+> +{
+> +    /* Select the profile-specific IMR reset value */
+> +    return DWC_SSI_IMR_RESET_BASE |
+> +           (s->cfg.master_mode ? R_IMR_MSTIM_MASK : 0);
+> +}
+> +
+> +static bool dwc_ssi_fifo_threshold_valid(const DwcSsiState *s, uint32_t value)
+> +{
+> +    return value < s->cfg.fifo_depth;
+> +}
+> +
+> +static void dwc_ssi_write_masked(DwcSsiState *s, unsigned int reg,
+> +                                 uint32_t value, uint32_t mask)
+> +{
+> +    s->regs[reg] = (s->regs[reg] & ~mask) | (value & mask);
+> +}
+> +
+> +static uint32_t dwc_ssi_irq_raw_status(DwcSsiState *s)
+> +{
+> +    uint32_t status = s->irq_latched;
+> +    uint32_t tx_used = fifo32_num_used(&s->tx_fifo);
+> +    uint32_t rx_used = fifo32_num_used(&s->rx_fifo);
+> +    uint32_t tx_threshold =
+> +        FIELD_EX32(s->regs[R_TXFTLR], TXFTLR, TFT);
+> +    uint32_t rx_threshold =
+> +        FIELD_EX32(s->regs[R_RXFTLR], RXFTLR, RFT);
+> +
+> +    if (tx_used <= tx_threshold) {
+> +        status |= R_RISR_TXEIR_MASK;
+> +    }
+> +    if (rx_used > rx_threshold) {
+> +        status |= R_RISR_RXFIR_MASK;
+> +    }
+> +    return status & DWC_SSI_IRQ_VALID_MASK;
+> +}
+> +
+> +static void dwc_ssi_update_irq(DwcSsiState *s)
+> +{
+> +    uint32_t status = dwc_ssi_irq_raw_status(s) &
+> +                      s->regs[R_IMR] & DWC_SSI_IRQ_VALID_MASK;
+> +
+> +    for (int i = 0; i < DWC_SSI_IRQ_COUNT; i++) {
+> +        qemu_set_irq(s->irqs[i], !!(status & dwc_ssi_irq_status_mask[i]));
+> +    }
+> +}
+> +
+> +static uint32_t dwc_ssi_irq_read_clear(DwcSsiState *s,
+> +                                       uint32_t clear_mask)
+> +{
+> +    uint32_t active = s->irq_latched & clear_mask;
+> +
+> +    s->irq_latched &= ~clear_mask;
+> +    dwc_ssi_update_irq(s);
+> +    return !!active;
+> +}
+> +
+> +static uint32_t dwc_ssi_frame_masked(DwcSsiState *s)
+> +{
+> +    unsigned int bits = FIELD_EX32(s->regs[R_CTRLR0], CTRLR0, DFS) + 1;
+> +
+> +    return bits == 32 ? UINT32_MAX : MAKE_64BIT_MASK(0, bits);
+> +}
+> +
+> +static bool dwc_ssi_is_enabled(const DwcSsiState *s)
+> +{
+> +    return FIELD_EX32(s->regs[R_SSIENR], SSIENR, SSIC_EN);
+> +}
+> +
+> +static void dwc_ssi_deselect(DwcSsiState *s)
+> +{
+> +    if (s->active_cs < 0) {
+> +        return;
+> +    }
+> +
+> +    qemu_irq_raise(s->cs_lines[s->active_cs]);
+> +    s->active_cs = -1;
+> +}
+> +
+> +static void dwc_ssi_select(DwcSsiState *s, unsigned cs)
+> +{
+> +    if (cs >= s->cfg.num_cs) {
+> +        qemu_log_mask(LOG_GUEST_ERROR,
+> +                      "%s: invalid cs %u\n",
+> +                      DEVICE(s)->canonical_path, cs);
+> +        dwc_ssi_deselect(s);
+> +        return;
+> +    }
+> +
+> +    if (s->active_cs == cs) {
+> +        return;
+> +    }
+> +
+> +    dwc_ssi_deselect(s);
+> +    qemu_irq_lower(s->cs_lines[cs]);
+> +    s->active_cs = cs;
+> +}
+> +
+> +static void dwc_ssi_update_cs(DwcSsiState *s)
+> +{
+> +    uint32_t ser = s->regs[R_SER];
+> +
+> +    if (!dwc_ssi_is_enabled(s) || !ser) {
+> +        dwc_ssi_deselect(s);
+> +        return;
+> +    }
+> +
+> +    if (ser & (ser - 1)) {
+> +        qemu_log_mask(LOG_GUEST_ERROR,
+> +                      "%s: multiple cs enabled: 0x%x\n",
+> +                      DEVICE(s)->canonical_path, ser);
+> +        dwc_ssi_deselect(s);
+> +        return;
+> +    }
+> +
+> +    dwc_ssi_select(s, ctz32(ser));
+> +}
+> +
+> +static void dwc_ssi_abort_transfer(DwcSsiState *s)
+> +{
+> +    dwc_ssi_deselect(s);
+> +    fifo32_reset(&s->tx_fifo);
+> +    fifo32_reset(&s->rx_fifo);
+> +    s->phase = DWC_SSI_PHASE_IDLE;
+> +    s->remaining_frames = 0;
+> +    s->dummy_frame = 0;
+> +    dwc_ssi_update_irq(s);
+> +}
+> +
+> +static uint32_t dwc_ssi_status(DwcSsiState *s)
+> +{
+> +    uint32_t tx_used = fifo32_num_used(&s->tx_fifo);
+> +    uint32_t rx_used = fifo32_num_used(&s->rx_fifo);
+> +    uint32_t sr = 0;
+> +
+> +    sr = FIELD_DP32(sr, SR, BUSY, s->phase != DWC_SSI_PHASE_IDLE);
+> +    sr = FIELD_DP32(sr, SR, TFNF, tx_used < s->cfg.fifo_depth);
+> +    sr = FIELD_DP32(sr, SR, TFE, tx_used == 0);
+> +    sr = FIELD_DP32(sr, SR, RFNE, rx_used != 0);
+> +    sr = FIELD_DP32(sr, SR, RFF,
+> +                    rx_used == s->cfg.fifo_depth);
+> +
+> +    return sr;
+> +}
+> +
+> +static void dwc_ssi_run_transfer(DwcSsiState *s);
+> +
+> +static void dwc_ssi_push_tx(DwcSsiState *s, uint32_t tx)
+> +{
+> +    if (!dwc_ssi_is_enabled(s)) {
+> +        return;
+> +    }
+> +
+> +    if (fifo32_is_full(&s->tx_fifo)) {
+> +        s->irq_latched |= R_RISR_TXOIR_MASK;
+> +        dwc_ssi_update_irq(s);
+> +        return;
+> +    }
+> +
+> +    fifo32_push(&s->tx_fifo, tx);
+> +    dwc_ssi_run_transfer(s);
+> +    dwc_ssi_update_irq(s);
+> +}
+> +
+> +static uint32_t dwc_ssi_send_frame(DwcSsiState *s,
+> +                                   uint32_t tx)
+> +{
+> +    uint32_t mask = dwc_ssi_frame_masked(s);
+> +    uint32_t rx;
+> +
+> +    tx &= mask;
+> +
+> +    /*
+> +     * For frame widths greater than 8 bits, 8-bit device models such as
+> +     * m25p80 consume only the lower 8 bits; the upper bits are ignored.
+> +     */
+> +    if (mask > 0xff) {
+> +        qemu_log_mask(LOG_UNIMP,
+> +                      "%s: frames wider than 8 bits are passed to the "
+> +                      "bus as-is; 8-bit peripherals drop the high bits\n",
+> +                      DEVICE(s)->canonical_path);
+> +    }
+> +
+> +    if (FIELD_EX32(s->regs[R_CTRLR0], CTRLR0, SRL)) {
+> +        rx = tx;
+> +    } else {
+> +        rx = ssi_transfer(s->spi, tx);
+> +    }
+> +
+> +    return rx & mask;
+> +}
+> +
+> +static void dwc_ssi_run_transfer(DwcSsiState *s)
+> +{
+> +    uint32_t tmod;
+> +
+> +    if (!dwc_ssi_is_enabled(s) || s->active_cs < 0) {
+> +        return;
+> +    }
+> +
+> +    /* SCKDV=0 disables sclk_out: no transfer can start. */
+> +    if (FIELD_EX32(s->regs[R_BAUDR], BAUDR, SCKDV) == 0) {
+> +        return;
+> +    }
+> +
+> +    /*
+> +     * Shift doesn't start until TX FIFO > TXFTLR.TXFTHR.
+> +     * In-flight transfers won't be aborted if FIFO drops below.
+> +     */
+> +    if (s->phase == DWC_SSI_PHASE_IDLE &&
+> +        fifo32_num_used(&s->tx_fifo) <=
+> +            FIELD_EX32(s->regs[R_TXFTLR], TXFTLR, TXFTHR)) {
+> +        return;
+> +    }
+> +
+> +    tmod = FIELD_EX32(s->regs[R_CTRLR0], CTRLR0, TMOD);
+> +
+> +    switch (tmod) {
+> +    case DWC_SSI_TMOD_TR:
+> +        if (s->phase == DWC_SSI_PHASE_IDLE) {
+> +            s->phase = DWC_SSI_PHASE_STANDARD_TR;
+> +        }
+> +
+> +        while (!fifo32_is_empty(&s->tx_fifo)) {
+> +            uint32_t tx = fifo32_pop(&s->tx_fifo);
+> +            uint32_t rx = dwc_ssi_send_frame(s, tx);
+> +
+> +            if (fifo32_is_full(&s->rx_fifo)) {
+> +                s->irq_latched |= R_RISR_RXOIR_MASK;
+> +                qemu_log_mask(LOG_GUEST_ERROR,
+> +                              "%s: RX FIFO full, dropping frame\n",
+> +                              DEVICE(s)->canonical_path);
+> +            } else {
+> +                fifo32_push(&s->rx_fifo, rx);
+> +            }
+> +        }
+> +
+> +        if (fifo32_is_empty(&s->tx_fifo)) {
+> +            s->phase = DWC_SSI_PHASE_IDLE;
+> +        }
+> +        break;
+> +    case DWC_SSI_TMOD_TO:
+> +        if (fifo32_is_empty(&s->tx_fifo)) {
+> +            s->phase = DWC_SSI_PHASE_IDLE;
+> +            break;
+> +        }
+> +
+> +        s->phase = DWC_SSI_PHASE_STANDARD_TX_ONLY;
+> +        while (!fifo32_is_empty(&s->tx_fifo)) {
+> +            uint32_t tx = fifo32_pop(&s->tx_fifo);
+> +
+> +            dwc_ssi_send_frame(s, tx);
+> +        }
+> +        s->phase = DWC_SSI_PHASE_IDLE;
+> +        break;
+> +    case DWC_SSI_TMOD_RO:
+> +        switch (s->phase) {
+> +        case DWC_SSI_PHASE_IDLE:
+> +            if (fifo32_is_empty(&s->tx_fifo)) {
+> +                break;
+> +            }
+> +            s->dummy_frame = fifo32_pop(&s->tx_fifo);
+> +            s->phase = DWC_SSI_PHASE_RX_ONLY;
+> +            s->remaining_frames = FIELD_EX32(s->regs[R_CTRLR1], CTRLR1,
+> +                                              NDF) + 1;
+> +            /* Fall through */
+> +        case DWC_SSI_PHASE_RX_ONLY:
+> +            while (s->remaining_frames > 0 &&
+> +                   !fifo32_is_full(&s->rx_fifo)) {
+> +                uint32_t rx = dwc_ssi_send_frame(s, s->dummy_frame);
+> +
+> +                fifo32_push(&s->rx_fifo, rx);
+> +                s->remaining_frames--;
+> +            }
+> +            if (s->remaining_frames == 0) {
+> +                s->phase = DWC_SSI_PHASE_IDLE;
+> +            }
+> +            break;
+> +        }
+> +        break;
+> +    case DWC_SSI_TMOD_EEPROM_READ:
+> +        switch (s->phase) {
+> +        case DWC_SSI_PHASE_IDLE:
+> +            if (fifo32_is_empty(&s->tx_fifo)) {
+> +                break;
+> +            }
+> +            s->phase = DWC_SSI_PHASE_EEPROM_COMMAND;
+> +            /* Fall through */
+> +        case DWC_SSI_PHASE_EEPROM_COMMAND:
+> +            if (fifo32_is_empty(&s->tx_fifo)) {
+> +                break;
+> +            }
+> +            while (!fifo32_is_empty(&s->tx_fifo)) {
+> +                uint32_t tx = fifo32_pop(&s->tx_fifo);
+> +
+> +                dwc_ssi_send_frame(s, tx);
+> +            }
+> +            s->phase = DWC_SSI_PHASE_EEPROM_DATA;
+> +            s->remaining_frames = FIELD_EX32(s->regs[R_CTRLR1], CTRLR1,
+> +                                              NDF) + 1;
+> +            /* Fall through */
+> +        case DWC_SSI_PHASE_EEPROM_DATA:
+> +            while (s->remaining_frames > 0 &&
+> +                   !fifo32_is_full(&s->rx_fifo)) {
+> +                uint32_t rx = dwc_ssi_send_frame(s, 0x00);
+> +
+> +                fifo32_push(&s->rx_fifo, rx);
+> +                s->remaining_frames--;
+> +            }
+> +            if (s->remaining_frames == 0) {
+> +                s->phase = DWC_SSI_PHASE_IDLE;
+> +            }
+> +            break;
+> +        }
+> +        break;
+> +    default:
+> +        g_assert_not_reached();
+> +    }
+> +}
+> +
+> +static bool dwc_ssi_is_dr(hwaddr addr)
+> +{
+> +    return addr >= A_DR0 && addr <= A_DR_END &&
+> +           (addr & 0x3) == 0;
+> +}
+> +
+> +static bool dwc_ssi_is_unsupported_offset(hwaddr addr)
+> +{
+> +    switch (addr) {
+> +    /* Enhanced SPI extensions */
+> +    case A_SPI_CTRLR0:
+> +    case A_DDR_DRIVE_EDGE:
+> +
+> +    /* XIP extensions */
+> +    case A_XIP_MODE_BITS:
+> +    case A_XIP_INCR_INST:
+> +    case A_XIP_WRAP_INST:
+> +    case A_XIP_CTRL:
+> +    case A_XIP_SER:
+> +    case A_XRXOICR:
+> +    case A_XIP_CNT_TIME_OUT:
+> +    case A_SPI_CTRLR1:
+> +    case A_SPITECR:
+> +    case A_RSVD_138:
+> +    case A_RSVD_13C:
+> +    case A_XIP_WRITE_INCR_INST:
+> +    case A_XIP_WRITE_WRAP_INST:
+> +    case A_XIP_WRITE_CTRL:
+> +
+> +    /* Internal-AXI DMA/IDMA extensions */
+> +    case A_DMACR:
+> +    case A_AXIAWLEN:
+> +    case A_AXIARLEN:
+> +    case A_SPIDR:
+> +    case A_SPIAR:
+> +    case A_AXIAR0:
+> +    case A_AXIAR1:
+> +    case A_AXIECR:
+> +    case A_DONECR:
+> +
+> +    /* SSI unsupported extensions */
+> +    case A_RX_SAMPLE_DELAY:
+> +        return true;
+> +    default:
+> +        return false;
+> +    }
+> +}
+> +
+> +static bool dwc_ssi_write_requires_disabled(hwaddr addr)
+> +{
+> +    switch (addr) {
+> +    case A_CTRLR0:
+> +    case A_CTRLR1:
+> +    case A_MWCR:
+> +    case A_BAUDR:
+> +        return true;
+> +    default:
+> +        return false;
+> +    }
+> +}
+> +
+> +static uint32_t dwc_ssi_unsupported_read(DwcSsiState *s,
+> +                                        hwaddr addr)
+> +{
+> +    qemu_log_mask(LOG_UNIMP,
+> +                  "%s: unsupported read at 0x%" HWADDR_PRIx "\n",
+> +                  DEVICE(s)->canonical_path, addr);
+> +    return 0;
+> +}
+> +
+> +static void dwc_ssi_unsupported_write(DwcSsiState *s,
+> +                                     hwaddr addr,
+> +                                     uint32_t value)
+> +{
+> +    qemu_log_mask(LOG_UNIMP,
+> +                  "%s: unsupported write at 0x%" HWADDR_PRIx
+> +                  " value 0x%08x\n",
+> +                  DEVICE(s)->canonical_path, addr, value);
+> +}
+> +
+> +static uint64_t dwc_ssi_read(void *opaque, hwaddr addr, unsigned int size)
+> +{
+> +    DwcSsiState *s = DWC_SSI(opaque);
+> +    uint32_t value = 0;
+> +
+> +    if (dwc_ssi_is_dr(addr)) {
+> +        if (!fifo32_is_empty(&s->rx_fifo)) {
+> +            value = fifo32_pop(&s->rx_fifo) & dwc_ssi_frame_masked(s);
+> +        } else {
+> +            value = 0;
+> +            s->irq_latched |= R_RISR_RXUIR_MASK;
+> +        }
+> +
+> +        dwc_ssi_run_transfer(s);
+> +        dwc_ssi_update_irq(s);
+> +        return value;
+> +    }
+> +
+> +    if (dwc_ssi_is_unsupported_offset(addr)) {
+> +        value = dwc_ssi_unsupported_read(s, addr);
+> +        return value;
+> +    }
+> +
+> +    switch (addr) {
+> +    case A_CTRLR0:
+> +    case A_CTRLR1:
+> +    case A_SSIENR:
+> +    case A_MWCR:
+> +    case A_BAUDR:
+> +    case A_TXFTLR:
+> +    case A_RXFTLR:
+> +    case A_IMR:
+> +    case A_IDR:
+> +    case A_SSIC_VERSION_ID:
+> +        value = s->regs[addr / sizeof(uint32_t)];
+> +        break;
+> +
+> +    case A_SER:
+> +        value = s->regs[R_SER] & MAKE_64BIT_MASK(0, s->cfg.num_cs);
+> +        break;
+> +    case A_TXFLR:
+> +        value = fifo32_num_used(&s->tx_fifo);
+> +        break;
+> +    case A_RXFLR:
+> +        value = fifo32_num_used(&s->rx_fifo);
+> +        break;
+> +    case A_SR:
+> +        value = dwc_ssi_status(s);
+> +        break;
+> +    case A_ISR:
+> +        value = dwc_ssi_irq_raw_status(s) & s->regs[R_IMR] &
+> +                DWC_SSI_IRQ_VALID_MASK;
+> +        break;
+> +    case A_RISR:
+> +        value = dwc_ssi_irq_raw_status(s);
+> +        break;
+> +    case A_TXEICR:
+> +        value = dwc_ssi_irq_read_clear(
+> +            s, R_RISR_TXOIR_MASK | R_RISR_TXUIR_MASK);
+> +        break;
+> +    case A_RXOICR:
+> +        value = dwc_ssi_irq_read_clear(s, R_RISR_RXOIR_MASK);
+> +        break;
+> +    case A_RXUICR:
+> +        value = dwc_ssi_irq_read_clear(s, R_RISR_RXUIR_MASK);
+> +        break;
+> +    case A_MSTICR:
+> +        value = dwc_ssi_irq_read_clear(s, R_RISR_MSTIR_MASK);
+> +        break;
+> +    case A_ICR:
+> +        value = dwc_ssi_irq_read_clear(
+> +            s, R_RISR_TXOIR_MASK | R_RISR_RXUIR_MASK |
+> +               R_RISR_RXOIR_MASK | R_RISR_MSTIR_MASK);
+> +        break;
+> +
+> +    default:
+> +        if (addr >= DWC_SSI_REGS_SIZE || (addr & 0x3) != 0) {
+> +            qemu_log_mask(LOG_GUEST_ERROR,
+> +                          "%s: bad read offset 0x%" HWADDR_PRIx "\n",
+> +                          DEVICE(s)->canonical_path, addr);
+> +        }
+> +        break;
+> +    }
+> +
+> +    return value;
+> +}
+> +
+> +static void dwc_ssi_write(void *opaque, hwaddr addr,
+> +                          uint64_t value, unsigned int size)
+> +{
+> +    DwcSsiState *s = DWC_SSI(opaque);
+> +
+> +    if (dwc_ssi_is_dr(addr)) {
+> +        dwc_ssi_push_tx(s, value);
+> +        return;
+> +    }
+> +
+> +    if (dwc_ssi_is_unsupported_offset(addr)) {
+> +        dwc_ssi_unsupported_write(s, addr, value);
+> +        return;
+> +    }
+> +
+> +    if (dwc_ssi_write_requires_disabled(addr) &&
+> +        dwc_ssi_is_enabled(s)) {
+> +        qemu_log_mask(LOG_GUEST_ERROR,
+> +                      "%s: write to offset 0x%" HWADDR_PRIx
+> +                      " while SSI is enabled\n",
+> +                      DEVICE(s)->canonical_path, addr);
+> +        return;
+> +    }
+> +
+> +    switch (addr) {
+> +    case A_CTRLR0: {
+> +        uint32_t dfs = FIELD_EX32(value, CTRLR0, DFS);
+> +
+> +        if (dfs < 3) {
+> +            qemu_log_mask(LOG_GUEST_ERROR,
+> +                          "%s: unsupported DFS value %u (must encode "
+> +                          "4..32 bits)\n",
+> +                          DEVICE(s)->canonical_path, dfs);
+> +            return;
+> +        }
+> +
+> +        if (FIELD_EX32(value, CTRLR0, SPI_FRF) != 0) {
+> +            qemu_log_mask(LOG_UNIMP,
+> +                          "%s: enhanced SPI frame formats are not modelled\n",
+> +                          DEVICE(s)->canonical_path);
+> +        }
+> +        dwc_ssi_write_masked(s, R_CTRLR0, value,
+> +                             DWC_SSI_CTRLR0_STANDARD_WRITABLE_MASK);
+> +        break;
+> +    }
+> +    case A_CTRLR1:
+> +        dwc_ssi_write_masked(s, R_CTRLR1, value,
+> +                             DWC_SSI_CTRLR1_WRITABLE_MASK);
+> +        break;
+> +    case A_SSIENR: {
+> +        bool old_enabled = dwc_ssi_is_enabled(s);
+> +        bool new_enabled = value & R_SSIENR_SSIC_EN_MASK;
+> +
+> +        if (old_enabled == new_enabled) {
+> +            return;
+> +        }
+> +
+> +        s->regs[R_SSIENR] = FIELD_DP32(0, SSIENR, SSIC_EN, new_enabled);
+> +        if (!new_enabled) {
+> +            dwc_ssi_abort_transfer(s);
+> +            return;
+> +        }
+> +
+> +        dwc_ssi_update_cs(s);
+> +        dwc_ssi_run_transfer(s);
+> +        dwc_ssi_update_irq(s);
+> +        break;
+> +    }
+> +    case A_MWCR:
+> +        dwc_ssi_write_masked(s, R_MWCR, value,
+> +                             DWC_SSI_MWCR_WRITABLE_MASK);
+> +        break;
+> +    case A_SER: {
+> +        uint32_t old_ser = s->regs[R_SER];
+> +        uint32_t new_ser = value & MAKE_64BIT_MASK(0, s->cfg.num_cs);
+> +
+> +        /*
+> +         * Switching CS aborts pending xfer.
+> +         * Stale RO/EEPROM phase must not resume on the new slave.
+> +         */
+> +        if (old_ser != new_ser && s->phase != DWC_SSI_PHASE_IDLE) {
+> +            s->phase = DWC_SSI_PHASE_IDLE;
+> +            s->remaining_frames = 0;
+> +        }
+> +        s->regs[R_SER] = new_ser;
+> +
+> +        dwc_ssi_update_cs(s);
+> +        dwc_ssi_run_transfer(s);
+> +        dwc_ssi_update_irq(s);
+> +        break;
+> +    }
+> +    case A_BAUDR:
+> +        dwc_ssi_write_masked(s, R_BAUDR, value,
+> +                             DWC_SSI_BAUDR_WRITABLE_MASK);
+> +        break;
+> +    case A_TXFTLR:
+> +        if (!dwc_ssi_fifo_threshold_valid(
+> +                s, FIELD_EX32(value, TXFTLR, TFT)) ||
+> +            !dwc_ssi_fifo_threshold_valid(
+> +                s, FIELD_EX32(value, TXFTLR, TXFTHR))) {
+> +            qemu_log_mask(LOG_GUEST_ERROR,
+> +                          "%s: invalid txftlr value %x\n",
+> +                          DEVICE(s)->canonical_path, (unsigned int)value);
+> +            break;
+> +        }
+> +        dwc_ssi_write_masked(s, R_TXFTLR, value,
+> +                             DWC_SSI_TXFTLR_WRITABLE_MASK);
+> +        dwc_ssi_run_transfer(s);
+> +        dwc_ssi_update_irq(s);
+> +        break;
+> +    case A_RXFTLR:
+> +        if (!dwc_ssi_fifo_threshold_valid(
+> +                s, FIELD_EX32(value, RXFTLR, RFT))) {
+> +            qemu_log_mask(LOG_GUEST_ERROR,
+> +                          "%s: invalid rxftlr value %x\n",
+> +                          DEVICE(s)->canonical_path, (unsigned int)value);
+> +            break;
+> +        }
+> +        dwc_ssi_write_masked(s, R_RXFTLR, value,
+> +                             DWC_SSI_RXFTLR_WRITABLE_MASK);
+> +        dwc_ssi_update_irq(s);
+> +        break;
+> +    case A_TXFLR:
+> +    case A_RXFLR:
+> +    case A_SR:
+> +        break;
+> +    case A_IMR:
+> +        dwc_ssi_write_masked(s, R_IMR, value,
+> +                             DWC_SSI_IMR_WRITABLE_MASK);
+> +        dwc_ssi_update_irq(s);
+> +        break;
+> +    case A_ISR:
+> +    case A_RISR:
+> +        break;
+> +    case A_TXEICR:
+> +    case A_RXOICR:
+> +    case A_RXUICR:
+> +    case A_MSTICR:
+> +    case A_ICR:
+> +        break;
+> +    case A_IDR:
+> +    case A_SSIC_VERSION_ID:
+> +        break;
+> +    default:
+> +        if (addr >= DWC_SSI_REGS_SIZE || (addr & 0x3) != 0) {
+> +            qemu_log_mask(LOG_GUEST_ERROR,
+> +                          "%s: bad write offset 0x%" HWADDR_PRIx "\n",
+> +                          DEVICE(s)->canonical_path, addr);
+> +        }
+> +        break;
+> +    }
+> +}
+> +
+> +static const MemoryRegionOps dwc_ssi_ops = {
+> +    .read = dwc_ssi_read,
+> +    .write = dwc_ssi_write,
+> +    .endianness = DEVICE_LITTLE_ENDIAN,
+> +    .impl = {
+> +        .min_access_size = 4,
+> +        .max_access_size = 4,
+> +        .unaligned = false,
+> +    },
+> +    .valid = {
+> +        .min_access_size = 4,
+> +        .max_access_size = 4,
+> +        .unaligned = false,
+> +    },
+> +};
+> +
+> +static void dwc_ssi_enter_reset(Object *obj, ResetType type)
+> +{
+> +    DwcSsiState *s = DWC_SSI(obj);
+> +
+> +    memset(s->regs, 0, sizeof(s->regs));
+> +    fifo32_reset(&s->tx_fifo);
+> +    fifo32_reset(&s->rx_fifo);
+> +    s->phase = DWC_SSI_PHASE_IDLE;
+> +    s->remaining_frames = 0;
+> +    s->dummy_frame = 0;
+> +    s->irq_latched = 0;
+> +
+> +    s->regs[R_CTRLR0] = DWC_SSI_CTRLR0_RESET;
+> +    s->regs[R_SR] = DWC_SSI_SR_RESET;
+> +    s->regs[R_IMR] = dwc_ssi_imr_reset(s);
+> +    s->regs[R_IDR] = DWC_SSI_IDR_RESET;
+> +    s->regs[R_SSIC_VERSION_ID] = DWC_SSI_VERSION;
+> +
+> +    dwc_ssi_update_irq(s);
+> +}
+> +
+> +static void dwc_ssi_hold_reset(Object *obj, ResetType type)
+> +{
+> +    DwcSsiState *s = DWC_SSI(obj);
+> +    s->active_cs = -1;
+> +
+> +    if (s->cs_lines) {
+> +        for (int i = 0; i < s->cfg.num_cs; i++) {
+> +            qemu_irq_raise(s->cs_lines[i]);
+> +        }
+> +    }
+> +}
+> +
+> +static void dwc_ssi_exit_reset(Object *obj, ResetType type)
+> +{
+> +    DwcSsiState *s = DWC_SSI(obj);
+> +
+> +    dwc_ssi_update_irq(s);
+> +}
+> +
+> +static bool dwc_ssi_fifo_valid(const Fifo32 *fifo, uint32_t depth)
+> +{
+> +    const Fifo8 *fifo8 = &fifo->fifo;
+> +    uint32_t capacity = depth * sizeof(uint32_t);
+> +
+> +    return fifo8->capacity == capacity &&
+> +           (fifo8->capacity % sizeof(uint32_t)) == 0 &&
+> +           fifo8->head < fifo8->capacity &&
+> +           fifo8->num <= fifo8->capacity &&
+> +           (fifo8->head % sizeof(uint32_t)) == 0 &&
+> +           (fifo8->num % sizeof(uint32_t)) == 0;
+> +}
+> +
+> +static int dwc_ssi_post_load(void *opaque, int version_id)
+> +{
+> +    DwcSsiState *s = opaque;
+> +    uint32_t ndf = FIELD_EX32(s->regs[R_CTRLR1], CTRLR1, NDF) + 1;
+> +
+> +    if (s->active_cs < -1 || s->active_cs >= (int)s->cfg.num_cs) {
+> +        return -EINVAL;
+> +    }
+> +    if (s->irq_latched & ~DWC_SSI_IMPLEMENTED_LATCHED_IRQ_MASK) {
+> +        return -EINVAL;
+> +    }
+> +    if (!dwc_ssi_fifo_valid(&s->tx_fifo, s->cfg.fifo_depth) ||
+> +        !dwc_ssi_fifo_valid(&s->rx_fifo, s->cfg.fifo_depth)) {
+> +        return -EINVAL;
+> +    }
+> +    if (s->phase >= DWC_SSI_PHASE_COUNT) {
+> +        return -EINVAL;
+> +    }
+> +    if (s->phase == DWC_SSI_PHASE_RX_ONLY ||
+> +        s->phase == DWC_SSI_PHASE_EEPROM_DATA) {
+> +        if (s->remaining_frames == 0 || s->remaining_frames > ndf) {
+> +            return -EINVAL;
+> +        }
+> +    } else if (s->remaining_frames != 0) {
+> +        return -EINVAL;
+> +    }
+> +    if (s->active_cs >= 0 &&
+> +        (!dwc_ssi_is_enabled(s) ||
+> +         s->regs[R_SER] != BIT(s->active_cs))) {
+> +        return -EINVAL;
+> +    }
+> +
+> +    for (int i = 0; i < s->cfg.num_cs; i++) {
+> +        qemu_irq_raise(s->cs_lines[i]);
+> +    }
+> +    if (s->active_cs >= 0) {
+> +        qemu_irq_lower(s->cs_lines[s->active_cs]);
+> +    }
+> +
+> +    dwc_ssi_update_irq(s);
+> +    return 0;
+> +}
+> +
+> +static const VMStateDescription vmstate_dwc_ssi = {
+> +    .name = TYPE_DWC_SSI,
 > +    .version_id = 1,
 > +    .minimum_version_id = 1,
-> +    .needed = p_vxsat_needed,
+> +    .post_load = dwc_ssi_post_load,
 > +    .fields = (const VMStateField[]) {
-> +        VMSTATE_UINT8(env.vxsat, RISCVCPU),
+> +        VMSTATE_UINT32_EQUAL(cfg.num_cs, DwcSsiState),
+> +        VMSTATE_UINT32_EQUAL(cfg.fifo_depth, DwcSsiState),
+> +        VMSTATE_BOOL(cfg.master_mode, DwcSsiState),
+> +        VMSTATE_UINT32_ARRAY(regs, DwcSsiState, DWC_SSI_NUM_REGS),
+> +        VMSTATE_FIFO32(tx_fifo, DwcSsiState),
+> +        VMSTATE_FIFO32(rx_fifo, DwcSsiState),
+> +        VMSTATE_UINT32(irq_latched, DwcSsiState),
+> +        VMSTATE_UINT32(phase, DwcSsiState),
+> +        VMSTATE_UINT32(remaining_frames, DwcSsiState),
+> +        VMSTATE_UINT32(dummy_frame, DwcSsiState),
+> +        VMSTATE_INT32(active_cs, DwcSsiState),
 > +        VMSTATE_END_OF_LIST()
-> +    }
+> +    },
 > +};
 > +
->   static bool pointermasking_needed(void *opaque)
->   {
->       return false;
-> @@ -638,6 +656,7 @@ const VMStateDescription vmstate_riscv_cpu = {
->           &vmstate_pmp,
->           &vmstate_hyper,
->           &vmstate_vector,
-> +        &vmstate_p_vxsat,
->           &vmstate_pointermasking,
->           &vmstate_rv128,
->   #ifdef CONFIG_KVM
-> diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
-> index af444e3e6f..68c0b6112e 100644
-> --- a/target/riscv/tcg/csr.c
-> +++ b/target/riscv/tcg/csr.c
-> @@ -109,6 +109,24 @@ static RISCVException vs(CPURISCVState *env, int csrno)
->       return RISCV_EXCP_ILLEGAL_INST;
->   }
->   
-> +/* vxsat is also architectural state when P is implemented without Zve*. */
-> +static RISCVException vxsat(CPURISCVState *env, int csrno)
+> +static void dwc_ssi_init(Object *obj)
 > +{
-> +    if (riscv_cpu_cfg(env)->ext_zve32x) {
-> +        return vs(env, csrno);
+> +    DwcSsiState *s = DWC_SSI(obj);
+> +    DeviceState *dev = DEVICE(obj);
+> +    SysBusDevice *sbd = SYS_BUS_DEVICE(obj);
+> +
+> +    s->spi = ssi_create_bus(dev, "spi");
+> +
+> +    memory_region_init_io(&s->mmio, obj, &dwc_ssi_ops, s,
+> +                          TYPE_DWC_SSI, DWC_SSI_MMIO_SIZE);
+> +    sysbus_init_mmio(sbd, &s->mmio);
+> +
+> +    for (int i = 0; i < DWC_SSI_IRQ_COUNT; i++) {
+> +        sysbus_init_irq(sbd, &s->irqs[i]);
 > +    }
 > +
-> +    if (riscv_has_ext(env, RVP)) {
-> +#if !defined(CONFIG_USER_ONLY)
-> +        return smstateen_acc_ok(env, 0, SMSTATEEN0_VXSAT);
-> +#else
-> +        return RISCV_EXCP_NONE;
-> +#endif
-> +    }
-> +
-> +    return RISCV_EXCP_ILLEGAL_INST;
+> +    s->active_cs = -1;
 > +}
 > +
->   static RISCVException ctr(CPURISCVState *env, int csrno)
->   {
->       if ((csrno >= CSR_CYCLE && csrno <= CSR_INSTRET) ||
-> @@ -1016,7 +1034,12 @@ static RISCVException write_vxsat(CPURISCVState *env, int csrno,
->                                     target_ulong val, uintptr_t ra)
->   {
->   #if !defined(CONFIG_USER_ONLY)
-> -    env->mstatus |= MSTATUS_VS;
-> +    if (riscv_cpu_cfg(env)->ext_zve32x) {
-> +        env->mstatus |= MSTATUS_VS;
-> +        if (env->virt_enabled) {
-> +            env->mstatus_hs |= MSTATUS_VS;
-> +        }
-> +    }
->   #endif
->       env->vxsat = val & BIT(0);
->       return RISCV_EXCP_NONE;
-> @@ -3711,6 +3734,10 @@ static RISCVException write_mstateen0(CPURISCVState *env, int csrno,
->                                         target_ulong new_val, uintptr_t ra)
->   {
->       uint64_t wr_mask = SMSTATEEN_STATEEN | SMSTATEEN0_HSENVCFG;
-> +
-> +    if (riscv_has_ext(env, RVP) && !riscv_cpu_cfg(env)->ext_zve32x) {
-> +        wr_mask |= SMSTATEEN0_VXSAT;
-> +    }
->       if (!riscv_has_ext(env, RVF)) {
->           wr_mask |= SMSTATEEN0_FCSR;
->       }
-> @@ -3834,6 +3861,10 @@ static RISCVException write_hstateen0(CPURISCVState *env, int csrno,
->   {
->       uint64_t wr_mask = SMSTATEEN_STATEEN | SMSTATEEN0_HSENVCFG;
->   
-> +    if (riscv_has_ext(env, RVP) && !riscv_cpu_cfg(env)->ext_zve32x) {
-> +        wr_mask |= SMSTATEEN0_VXSAT;
-> +    }
-> +
->       if (!riscv_has_ext(env, RVF)) {
->           wr_mask |= SMSTATEEN0_FCSR;
->       }
-> @@ -3963,6 +3994,10 @@ static RISCVException write_sstateen0(CPURISCVState *env, int csrno,
->   {
->       uint64_t wr_mask = 0;
->   
-> +    if (riscv_has_ext(env, RVP) && !riscv_cpu_cfg(env)->ext_zve32x) {
-> +        wr_mask |= SMSTATEEN0_VXSAT;
-> +    }
-> +
->       if (!riscv_has_ext(env, RVF)) {
->           wr_mask |= SMSTATEEN0_FCSR;
->       }
-> @@ -6155,7 +6190,7 @@ riscv_csr_operations csr_ops[CSR_TABLE_SIZE] = {
->       [CSR_FCSR]     = { "fcsr",     fs,     read_fcsr,    write_fcsr   },
->       /* Vector CSRs */
->       [CSR_VSTART]   = { "vstart",   vs,     read_vstart,  write_vstart },
-> -    [CSR_VXSAT]    = { "vxsat",    vs,     read_vxsat,   write_vxsat  },
-> +    [CSR_VXSAT]    = { "vxsat",    vxsat,  read_vxsat,   write_vxsat  },
->       [CSR_VXRM]     = { "vxrm",     vs,     read_vxrm,    write_vxrm   },
->       [CSR_VCSR]     = { "vcsr",     vs,     read_vcsr,    write_vcsr   },
->       [CSR_VL]       = { "vl",       vs,     read_vl                    },
-> diff --git a/target/riscv/tcg/tcg-cpu.c b/target/riscv/tcg/tcg-cpu.c
-> index 5834ec1524..3b3cb52c84 100644
-> --- a/target/riscv/tcg/tcg-cpu.c
-> +++ b/target/riscv/tcg/tcg-cpu.c
-> @@ -159,6 +159,8 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
->       fs = EXT_STATUS_DIRTY;
->       vs = EXT_STATUS_DIRTY;
->   #else
-> +    RISCVException p_vxsat_excp;
-> +
->       flags = FIELD_DP32(flags, TB_FLAGS, PRIV, env->priv);
->   
->       flags |= riscv_env_mmu_index(env, 0);
-> @@ -181,6 +183,23 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
->                ? EXT_STATUS_DIRTY : EXT_STATUS_DISABLED;
->       }
->   
-> +    /*
-> +     * Without Zve*, all P instructions in the OP-32 and OP-IMM-32
-> +     * spaces are controlled by stateen0.VXSAT.  Preserve the exception
-> +     * class in the TB flags so translated code can distinguish an illegal
-> +     * instruction from a virtual-instruction exception.
-> +     */
-> +    p_vxsat_excp = smstateen_acc_ok(env, 0, SMSTATEEN0_VXSAT);
-
-^ this smstateen_acc_ok() call is being executed all the time, even if we don't
-have RVP.  I sugeest folding it inside the "if" below to avoid adding stuff
-we might not need in get_tb_cpu_state(), which is a hot path.
-
-
-You can keep my r-b after doing this change.  Thanks,
-Daniel
-
-> +    if (riscv_has_ext(env, RVP) && !riscv_cpu_cfg(env)->ext_zve32x) {
-> +        if (p_vxsat_excp == RISCV_EXCP_VIRT_INSTRUCTION_FAULT) {
-> +            ext_flags = FIELD_DP64(ext_flags, EXT_TB_FLAGS, P_VXSAT_EXCP,
-> +                                   P_VXSAT_EXCP_VIRTUAL);
-> +        } else if (p_vxsat_excp != RISCV_EXCP_NONE) {
-> +            ext_flags = FIELD_DP64(ext_flags, EXT_TB_FLAGS, P_VXSAT_EXCP,
-> +                                   P_VXSAT_EXCP_ILLEGAL);
-> +        }
-> +    }
-> +
->       if ((cpu->cfg.debug || cpu->cfg.ext_sdtrig)
->           && !icount_enabled()) {
->           flags = FIELD_DP32(flags, TB_FLAGS, ITRIGGER, env->itrigger_enabled);
-> @@ -559,6 +578,28 @@ static void riscv_cpu_validate_b(RISCVCPU *cpu)
->       }
->   }
->   
-> +static void riscv_cpu_validate_p(RISCVCPU *cpu, Error **errp)
+> +static void dwc_ssi_realize(DeviceState *dev, Error **errp)
 > +{
-> +    CPURISCVState *env = &cpu->env;
+> +    DwcSsiState *s = DWC_SSI(dev);
 > +
-> +    if (!riscv_has_ext(env, RVP)) {
+> +    if (!dwc_ssi_validate_config(s, errp)) {
 > +        return;
 > +    }
 > +
-> +    if (riscv_cpu_mxl(env) != MXL_RV32 &&
-> +        riscv_cpu_mxl(env) != MXL_RV64) {
-> +        error_setg(errp, "P extension requires RV32 or RV64");
-> +        return;
-> +    }
+> +    s->cs_lines = g_new0(qemu_irq, s->cfg.num_cs);
+> +    qdev_init_gpio_out_named(dev, s->cs_lines, "cs", s->cfg.num_cs);
 > +
-> +    if (!(cpu->cfg.ext_zmmul && cpu->cfg.ext_zba && cpu->cfg.ext_zbb &&
-> +          cpu->cfg.ext_zbkb)) {
-> +        error_setg(errp, "P extension requires zmmul, zba, zbb and zbkb "
-> +                         "extensions");
-> +        return;
-> +    }
+> +    fifo32_create(&s->tx_fifo, s->cfg.fifo_depth);
+> +    fifo32_create(&s->rx_fifo, s->cfg.fifo_depth);
 > +}
 > +
->   /*
->    * Check consistency between chosen extensions while setting
->    * cpu->cfg accordingly.
-> @@ -641,6 +682,12 @@ void riscv_cpu_validate_set_extensions(RISCVCPU *cpu, Error **errp)
->           return;
->       }
->   
-> +    riscv_cpu_validate_p(cpu, &local_err);
-> +    if (local_err != NULL) {
-> +        error_propagate(errp, local_err);
-> +        return;
-> +    }
+> +static void dwc_ssi_finalize(Object *obj)
+> +{
+> +    DwcSsiState *s = DWC_SSI(obj);
 > +
->       riscv_cpu_validate_v(env, &cpu->cfg, &local_err);
->       if (local_err != NULL) {
->           error_propagate(errp, local_err);
-> @@ -1455,6 +1502,7 @@ static const RISCVCPUMisaExtConfig misa_ext_cfgs[] = {
->       MISA_CFG(RVV, false),
->       MISA_CFG(RVG, false),
->       MISA_CFG(RVB, false),
-> +    MISA_CFG(RVP, false),
->   };
->   
->   /*
-
+> +    fifo32_destroy(&s->tx_fifo);
+> +    fifo32_destroy(&s->rx_fifo);
+> +    g_free(s->cs_lines);
+> +}
+> +
+> +static const Property dwc_ssi_properties[] = {
+> +    DEFINE_PROP_UINT32("num-cs", DwcSsiState, cfg.num_cs, 1),
+> +    DEFINE_PROP_UINT32("fifo-depth", DwcSsiState, cfg.fifo_depth, 256),
+> +    DEFINE_PROP_BOOL("master-mode", DwcSsiState, cfg.master_mode, true),
+> +};
+> +
+> +static void dwc_ssi_class_init(ObjectClass *klass, const void *data)
+> +{
+> +    DeviceClass *dc = DEVICE_CLASS(klass);
+> +    ResettableClass *rc = RESETTABLE_CLASS(klass);
+> +
+> +    dc->realize = dwc_ssi_realize;
+> +    dc->vmsd = &vmstate_dwc_ssi;
+> +    device_class_set_props(dc, dwc_ssi_properties);
+> +    rc->phases.enter = dwc_ssi_enter_reset;
+> +    rc->phases.hold = dwc_ssi_hold_reset;
+> +    rc->phases.exit = dwc_ssi_exit_reset;
+> +}
+> +
+> +static const TypeInfo dwc_ssi_info = {
+> +    .name = TYPE_DWC_SSI,
+> +    .parent = TYPE_SYS_BUS_DEVICE,
+> +    .instance_size = sizeof(DwcSsiState),
+> +    .instance_init = dwc_ssi_init,
+> +    .instance_finalize = dwc_ssi_finalize,
+> +    .class_init = dwc_ssi_class_init,
+> +};
+> +
+> +static void dwc_ssi_register_types(void)
+> +{
+> +    type_register_static(&dwc_ssi_info);
+> +}
+> +
+> +type_init(dwc_ssi_register_types)
+> diff --git a/hw/ssi/meson.build b/hw/ssi/meson.build
+> index 6afb1ea200..e3776325ce 100644
+> --- a/hw/ssi/meson.build
+> +++ b/hw/ssi/meson.build
+> @@ -1,6 +1,7 @@
+>  system_ss.add(when: 'CONFIG_ALLWINNER_A10_SPI', if_true: files('allwinner-a10-spi.c'))
+>  system_ss.add(when: 'CONFIG_ASPEED_SOC', if_true: files('aspeed_smc.c'))
+>  system_ss.add(when: 'CONFIG_MSF2', if_true: files('mss-spi.c'))
+> +system_ss.add(when: 'CONFIG_DWC_SSI', if_true: files('dwc_ssi.c'))
+>  system_ss.add(when: 'CONFIG_NPCM7XX', if_true: files('npcm7xx_fiu.c', 'npcm_pspi.c'))
+>  system_ss.add(when: 'CONFIG_PL022', if_true: files('pl022.c'))
+>  system_ss.add(when: 'CONFIG_SIFIVE_SPI', if_true: files('sifive_spi.c'))
+> diff --git a/include/hw/ssi/dwc_ssi.h b/include/hw/ssi/dwc_ssi.h
+> new file mode 100644
+> index 0000000000..cc7ab40928
+> --- /dev/null
+> +++ b/include/hw/ssi/dwc_ssi.h
+> @@ -0,0 +1,80 @@
+> +/*
+> + * Synopsys DesignWare SSI
+> + *
+> + * Copyright (c) 2026 Kangjie Huang <flamboyant.h.01@gmail.com>
+> + *
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + *
+> + * Emulates the DesignWare SSI controller in Standard SPI mode,
+> + * covering the PIO/FIFO data path, interrupt outputs and cs.
+> + */
+> +
+> +#ifndef HW_SSI_DWC_SSI_H
+> +#define HW_SSI_DWC_SSI_H
+> +
+> +#include "hw/core/sysbus.h"
+> +#include "hw/ssi/ssi.h"
+> +#include "qemu/fifo32.h"
+> +#include "qom/object.h"
+> +
+> +#define TYPE_DWC_SSI "dwc-ssi"
+> +OBJECT_DECLARE_SIMPLE_TYPE(DwcSsiState, DWC_SSI)
+> +
+> +#define DWC_SSI_MMIO_SIZE 0x1000
+> +#define DWC_SSI_REGS_SIZE 0x14c
+> +#define DWC_SSI_NUM_REGS \
+> +    (DWC_SSI_REGS_SIZE / sizeof(uint32_t))
+> +
+> +/* SSI GPIO output ordering differs from RISR/ISR bit ordering */
+> +typedef enum DwcSsiIrq {
+> +    DWC_SSI_IRQ_TXE,
+> +    DWC_SSI_IRQ_TXO,
+> +    DWC_SSI_IRQ_RXF,
+> +    DWC_SSI_IRQ_RXO,
+> +    DWC_SSI_IRQ_TXU,
+> +    DWC_SSI_IRQ_RXU,
+> +    DWC_SSI_IRQ_MST,
+> +    DWC_SSI_IRQ_DONE,
+> +    DWC_SSI_IRQ_AXIE,
+> +    DWC_SSI_IRQ_COUNT,
+> +} DwcSsiIrq;
+> +
+> +typedef enum DwcSsiPhase {
+> +    DWC_SSI_PHASE_IDLE,
+> +    DWC_SSI_PHASE_STANDARD_TX_ONLY,
+> +    DWC_SSI_PHASE_RX_ONLY,
+> +    DWC_SSI_PHASE_EEPROM_COMMAND,
+> +    DWC_SSI_PHASE_EEPROM_DATA,
+> +    DWC_SSI_PHASE_STANDARD_TR,
+> +    DWC_SSI_PHASE_COUNT,
+> +} DwcSsiPhase;
+> +
+> +typedef struct DwcSsiConfig {
+> +    uint32_t num_cs;
+> +    uint32_t fifo_depth;
+> +    bool master_mode;
+> +} DwcSsiConfig;
+> +
+> +struct DwcSsiState {
+> +    SysBusDevice parent_obj;
+> +
+> +    MemoryRegion mmio;
+> +    SSIBus *spi;
+> +
+> +    qemu_irq *cs_lines;
+> +    qemu_irq irqs[DWC_SSI_IRQ_COUNT];
+> +
+> +    Fifo32 tx_fifo;
+> +    Fifo32 rx_fifo;
+> +    uint32_t regs[DWC_SSI_NUM_REGS];
+> +
+> +    DwcSsiConfig cfg;
+> +
+> +    uint32_t irq_latched;
+> +    uint32_t phase;
+> +    uint32_t remaining_frames;
+> +    uint32_t dummy_frame;
+> +
+> +    int active_cs;
+> +};
+> +#endif /* HW_SSI_DWC_SSI_H */
+> 
+> -- 
+> 2.43.0
+> 
+> 
 
