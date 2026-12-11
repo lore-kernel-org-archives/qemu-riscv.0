@@ -1,114 +1,103 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F15606A325
-	for <qemu-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 14:23:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 190AE606A68B
+	for <qemu-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 14:25:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dabbelt-com.20260707.gappssmtp.com header.i=@dabbelt-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mvboGxIG
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UGvHMQWT
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xc1Ww-0004kO-Nb; Fri, 11 Dec 2026 09:23:26 -0500
+	id 1xc1YV-0005Fi-FG; Fri, 11 Dec 2026 09:25:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <palmer@dabbelt.com>)
- id 1xc1Ws-0004jZ-EG
- for qemu-riscv@nongnu.org; Fri, 11 Dec 2026 09:23:23 -0500
-Received: from mail-oi1-x234.google.com ([2607:f8b0:4864:20::234])
+ (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
+ id 1xc1YQ-0005Dw-JE
+ for qemu-riscv@nongnu.org; Fri, 11 Dec 2026 09:24:58 -0500
+Received: from mail-pl1-x635.google.com ([2607:f8b0:4864:20::635])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <palmer@dabbelt.com>)
- id 1xc1Wm-0003FX-Bo
- for qemu-riscv@nongnu.org; Fri, 11 Dec 2026 09:23:21 -0500
-Received: by mail-oi1-x234.google.com with SMTP id
- 5614622812f47-4af173320f9so573000b6e.2
- for <qemu-riscv@nongnu.org>; Fri, 11 Dec 2026 06:23:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796998992; cv=none;
- d=google.com; s=arc-20260327;
- b=JXX4zZiujL9P8/uO59rAlbtJEk+EshXKVVX/yMQ7CqbzgIgxbu0R9Ym2EFtNLE04yI
- KgwxF3Ql8B7F5ZtxBgtfrP4E+8Af9TNsJvmBqyDFzQEyHL/ZCZ4CYMG1o1RkTNVAPLTJ
- R//WRDEx7jvDTNiLTxNNWxe2bCeMePLM+jNKJpvsOetJBERYLgWpaCiPqSIyPLQPWxQg
- YJtXLYITZzIk/0pAPznvqH+Iw4IQE0PmDGTrDRrhDvH2FfAlE5bHb25/9WCo4VAuEOdy
- k/DJSCP7vN1oM53c8CzeVURRFazVSe1CmYiZ4S1hYty1pLhwKwGx5vxd/4O505IJwPMk
- WAFQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=9KK1e7RgOFvDWYEumOliEl4GHGgyAMpNqTlG6BY60pY=;
- fh=J6cQsaIG/uVVas9Mnj/2zsrkm3Tu8YybEl0Q8oqo3zk=;
- b=aaadulnGyp5jdQT1pM+7Ijf5PLuJojlSfrYjL7G8QTS5KRSX+psoHel5Og6WHVJmb0
- EiSpM0gH3GjHufZYlI+MFgUDVgRhWnxWdFEhxDkzf2zvtHtOLeDOw+AJh3DEiQNm1aJj
- kmga492VfjGdm2lshpO/Rn1inkya4cCb0vSdONfRQ3LRbUhTYQ5JH7hucqm6uKe8bmCj
- SoPhbkH0cQWvspfhfdqdhWg7vBUy3U1LPhZFKPZwBkYwkF9fCdrY7XWrYxd4/VzWh2ty
- CKJcB7uP4a0EL/zDh1X83XmLnrj9idird1ITnVDqzTqISC4OqKYBmm9gjvY+kzx9oZUL
- chJg==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
+ id 1xc1YN-0001bU-6G
+ for qemu-riscv@nongnu.org; Fri, 11 Dec 2026 09:24:58 -0500
+Received: by mail-pl1-x635.google.com with SMTP id
+ d9443c01a7336-2f03eeda984so5430385ad.2
+ for <qemu-riscv@nongnu.org>; Fri, 11 Dec 2026 06:24:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=dabbelt-com.20260707.gappssmtp.com; s=20260707; t=1796998992; x=1797603792;
- darn=nongnu.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=9KK1e7RgOFvDWYEumOliEl4GHGgyAMpNqTlG6BY60pY=;
- b=mvboGxIGLCNpJ3K3JaDIfm7jWN9NuQPNWyvi3bcou4D48PW4ZEpI/OgJdv+EcwK9tP
- I5k15KEYc+VM9kzmN3fsxNkTm+HGoeApYvJrM3s+cePil+ck7d3MvWRx+IRviYoY6ENx
- cY13wKcu5FLZmLtl/YCVJgfZJanpuxVlrbC7DPtWENQQ3pSVeEaiph7N6fgn1597VyYq
- e5Es5ZMZNSX0jRmZOqgJrPdyp+vwnCrOZOi4FIGSKTs2szTdr8FNAnQtP11vcMViyol2
- TOkT9DF3/O6zz2BpXKdH6gaekzzT5upYfDnxG7VJlJPC3KnrkiP9j+dFoybLdfr2gQGN
- DODQ==
+ d=gmail.com; s=20260707; t=1796999093; x=1797603893; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=J4gIf1MrQ9GRQKtmJs25YF28sXdQBS8dVjwAXeEWN3w=;
+ b=UGvHMQWTWHb9X78ZkoJDEv73sqk+VceOHZ6Tdgny/C1/a7uHE1yM4fs5uSY2SXzxpz
+ RmNfKo+7JCtSRwOs4Gsj8LSkI9pv5V6l7kpeqemipWaAUGY3yvCTf3VTlAsl7brxeyt+
+ nOsDstedL6NRjYfOrJZMC0cNNCZxebqe+79SSR3+WP+CN8l+208HH+pZsepa4GhAIwJp
+ j2NUKaSzven19m9oOeIV2Yus3R6WR8B56XrZF8IoqBH0yE/ooyaQffOYFpX6cCtmu7kl
+ q9KTWBygdsM3p3wZxZ2k3Y0W+rZEkjY3p2MUl+5nnWQJnQkbgbvKpXbrhYVr/LAL6di6
+ mwtg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796998992; x=1797603792;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=9KK1e7RgOFvDWYEumOliEl4GHGgyAMpNqTlG6BY60pY=;
- b=Ic/4V13sAGDXkk+FqAOFV9eJ1MVruwU4k2T8dJspjW2d28CaNbTPTZp+4PC9cNrxHz
- 6mD2S0jtkhC1DxSp1Hdw+iVmgyR+4zaX2SFiVlvq48AZB9ClYQTdJRJmZbd8c8gSRaQh
- ISuJZujXnvIrcm68KsMjcMJSvB2uWCFsXzPMgVmK5F0O9sbQ0MpxaoTBS9Tx9viJ5SGs
- Xk9xBHOkPK2SIszNXmjKDUQGwipidrb79tWNnI5+mANNuKTsMx/Au9GmgJnu2mqzzSPb
- s7jPJajC1xF1AdOoYD8P1fv8fFOYCZG02Dc+Bco551F26fg8lg4eWcxjLXnHmY5cK5sj
- wiCg==
+ d=1e100.net; s=20260707; t=1796999093; x=1797603893;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=J4gIf1MrQ9GRQKtmJs25YF28sXdQBS8dVjwAXeEWN3w=;
+ b=jsjc1hZa13Ib9GdugBx7ygg+yw42NvlW8FjpfcLRpq42GlLcEhSSYHJ49vluMvpluK
+ 7pXp+D14zlVhptLiEiBHxSZLgSFOBPPl+PBknS7ME8ZFB9L0sdfKHzoMmylIo+G8X0l2
+ Ca+qV25VgN4sHkkmCyuZI0w/0GqvDyFOQ79wg0yPb3Wxwa17yc64a9v3i4dvtEXAS5cu
+ WotJq8rJz6eMwgSBfI1pmUiWSvJNVZixvfASeKt7ak2l1DX7LgaSlmevQNZYLUOydDSz
+ TF9q0lHLu5N7W+ryDQwkA3Dkn/KJM8onWdMKEzSm6YvxzmIt7cCADcSgrMO4Ckcc24q5
+ hC5w==
 X-Forwarded-Encrypted: i=1;
- AL+hErG4kPTPDr3cjhSrt+dwmr0oo19QCCPTl33rnkcHXIqssZ5VvWbTzW2wGs0xjdfg/jYtnY8qqxO8KYN9@nongnu.org
-X-Gm-Message-State: APuU4Z9mTik8fCFFGVBVZm8VpCnaCV6tuxJsYrDlgRJNMjkdfY2Elv8b
- BIKpDceflXpVtNnJkK9bqNZ5iq+VYqE9vLdeLBWEKhTM6R+01XhyK6OfmoIKxO9vYk1RbO/7O3+
- y9FmQ7bUMu2a+lvhpLyUYQ6iE+Wzpekd63TLlo6ua6A==
-X-Gm-Gg: AZFdTZfxdYOygnwmx64DjQ7UVhMM61cIWIVZ32nrMfkPQloJSdyzZ1/mV0e5mGMy9Nl
- EWIVzUkXXDf03fz5CPBsQqWGSafD2TVC4RkCAKLPPbjV6IBYqropGbS3mxWaWKkCJLck/0H1a/t
- /Xr69R9V1SMUyRpakLNppxhzx2PWW0ezBeWlab852j6UIjbUNPc0w+RPL2uJq3BnB3//eh/l7rI
- Oo/NSKQAbNQj7SogCvcl21Sy4WvcARL3zOFQ9n44IvqNLKxOCQUHqpSVkVHIqUChtYVWIHo6VsU
- P9kGdKWaXRk+0DqGYb+9qZWfiO4q/1XeIpgP4dmlCGSki8nViJvbHyX7za623ULgSCpK9RFa99k
- 3IH32wQfvrflPrFA7k5It3Ig1KRr9mwwDjZVXy7MeGJ/gDESMyd60yhK2GC/CTuGr3ak/E7khWR
- KVioleqW5kDYYdIJY2
-X-Received: by 2002:a05:6808:c1a5:b0:54e:7cf0:c0b9 with SMTP id
- 5614622812f47-57fc63bf948mr2456976b6e.64.1796998992371; Fri, 11 Dec 2026
- 06:23:12 -0800 (PST)
+ AL+hErGcZWeI2SdoIWKG+Oc6xkDzJREt4tqG/Lpb99RPQ63P1cOGv+KSwb5GBmqx5HYJ2Q/unV7SG+m6ddOG@nongnu.org
+X-Gm-Message-State: AB4q+uF/B1wW6TQfqKhlQ5zjPN9TfwBPQJtKf1OVPCncfKGSWBG8h3qP
+ L5T5J6uowO10Okrs2H0Omeb+mBd7OQprcOQq8HD/RDqvrocIRDtvTO9v
+X-Gm-Gg: AZFdTZeAtEpU/iXy2LCnxsb8o0utn8GmIwbeQWLw4wUCsHAmDytLfo6HdHmhzcLkrGO
+ NZPDvmkikIdyfN81emtxneoC1FDmAzqMAd3p07ryyUK/O4WghJAxzX/x5L3hu76+V52frllkqHZ
+ gonXRq9jR6Pjjq6iFH7sn31nxGReCSfDNocnWVKy2Hq3uoYwyiYPUZSq8ax7AuaPPYuEeGOkFsT
+ uxUZArWo/n679qBrNpNavwPEcx8V0jd21Gh3gnIZMVURJPQw1eOanNug/YhvVVoYrIgmldZXtFk
+ Ccb6vw16ly6OiN4gNa3bF26Wx2oG3t16LER49rOnCWis4o4+7WmHwdxlY65rO6z1ApvWfyz9dNc
+ NqMMxNK7xy8Rg5Eg7uNZI5aN8EoYTE129soFC17G13qq4lfKt1fhVCwnXN+Pv95dL6TkNpdn9If
+ o1xS7zy9idY6+lQGfnLJk8it/ikgVfNQz8wDOaOMD2+AEPMJyz1w+sRgojwutvP+OjMlmkdm/7X
+ zlPv2hJQN19R9nGp5Nb9KArCkKLixYK9BPKHmvYlC1fG5DV3kZteG9fdNYlZKyFDfk36s27jHZX
+ ruqvc9vczrgQrobzh7+GWJVizvEhtKs=
+X-Received: by 2002:a17:903:fac:b0:2f0:7707:2294 with SMTP id
+ d9443c01a7336-2f47bb30158mr30051365ad.22.1796999093318; 
+ Fri, 11 Dec 2026 06:24:53 -0800 (PST)
+Received: from [192.168.0.111] ([14.19.80.33])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f47d9a2d89sm20122785ad.47.2026.12.11.06.24.48
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 11 Dec 2026 06:24:52 -0800 (PST)
+Message-ID: <2b960fdb-6517-4364-9729-7b74215d6d47@gmail.com>
+Date: Fri, 11 Dec 2026 22:24:45 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261210054854.68042-1-chao.liu@processmission.com>
- <c056c4aa-499a-4944-9009-13302b911271@app.fastmail.com>
-In-Reply-To: <c056c4aa-499a-4944-9009-13302b911271@app.fastmail.com>
-From: Palmer Dabbelt <palmer@dabbelt.com>
-Date: Fri, 11 Dec 2026 06:23:01 -0800
-X-Gm-Features: Aa3M54oVXo9nn_OzlzJGieLheyw-VbmIoE2KuWh1NrzBFUay0vnJR5qdNObS8Tg
-Message-ID: <CANs6eMkPoBMSMUEjW2JERxsYyRKQyGm_fOChkmSjmznAezTDNg@mail.gmail.com>
-Subject: Re: QEMU RISC-V Community Call
-To: Alistair <alistair@alistair23.me>
-Cc: Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org, 
- Alistair Francis <alistair.francis@wdc.com>, Weiwei Li <liwei1518@gmail.com>, 
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::234;
- envelope-from=palmer@dabbelt.com; helo=mail-oi1-x234.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] target/riscv: add RVTSO memory ordering for vector
+ memory accesses
+To: Chao Liu <chao.liu@processmission.com>
+Cc: qemu-devel@nongnu.org, Tao Tang <tangtao1634@phytium.com.cn>,
+ Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
+ <liwei1518@gmail.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, qemu-riscv@nongnu.org
+References: <20261211034226.92784-1-chao.liu@processmission.com>
+Content-Language: en-US
+From: WX Chen <wxchen0913@gmail.com>
+In-Reply-To: <20261211034226.92784-1-chao.liu@processmission.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::635;
+ envelope-from=wxchen0913@gmail.com; helo=mail-pl1-x635.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -120,56 +109,30 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 6:54=E2=80=AFPM Alistair <alistair@alistair23.me> w=
-rote:
+
+On 12/11/26 11:42, Chao Liu wrote:
+> On Wed, 25 Nov 2026 16:11:05 +0800 WX Chen <wxchen0913@gmail.com> wrote:
 >
-> On Thu, 10 Dec 2026, at 3:48 PM, Chao Liu wrote:
-> > On Thu, 10 Dec 2026 14:23:11 +1000 Alistair <alistair@alistair23.me> wr=
-ote:
-> >
-> > > Hey,
-> > >
-> > > Just a reminder that the RISC-V community call is on Tuesday.
-> > >
-> > > Let me know if anyone has anything they want to discuss
-> > Could you send me the meeting link again? I'd like to add it to
-> > my calendar. thx :)
+>> The RISC-V Ztso extension provides default memory ordering of:
+>>      R -> R,  R -> W,  W -> W,  without W -> R,
+>> but ldst_stride_trans, ldst_index_trans, ldff_trans and ldst_whole_trans
+>> currently lack the ordering listed above. This may not satisfy the guest
+>> requirements on hosts with weak memory ordering.
+>> This patch adds the above ordering in these functions.
+> I noticed that we have some standalone patches fixing RISC-V TCG
+> instruction issues. I suggest grouping them into a patch series and adding
+> related TCG tests.
 >
-> Palmer needs to do that, he is somehow the one who created the
-> calendar event that everyone is using
+Yes that make sense. I'll send them as a patch series next time.
 
-There's a little button down at the bottom of
-<https://calendar.google.com/calendar/embed?src=3Dc_74d113e64fdf22e98d2290f=
-31c6634b1f6986abe9ef44bbc6246ae7e2959bbc1%40group.calendar.google.com&ctz=
-=3DAmerica%2FLos_Angeles>,
-that should let you add it to Google Calendar.  You can also get an
-ical from <https://calendar.google.com/calendar/ical/c_74d113e64fdf22e98d22=
-90f31c6634b1f6986abe9ef44bbc6246ae7e2959bbc1%40group.calendar.google.com/pu=
-blic/basic.ics>
-if you want to import it into something else.
-
-I can also add people to the invite like a normal calendar, just LMK
-if that's easier.
-
-
-> Alistair
->
-> >
-> >
-> > Regards,
-> > Chao
-> > >
-> > > Alistair
-> > >
-> > >
-> >
-> > Sent using hkml (https://github.com/sjp38/hackermail)
-> >
+Thanks,
+Chen
 
