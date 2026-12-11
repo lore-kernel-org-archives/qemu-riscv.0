@@ -1,53 +1,53 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 475E1606A327
-	for <qemu-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 15:58:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E96606A31D
+	for <qemu-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 15:58:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=BaxVkizQ
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OVZvo9Wi
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xc2zX-0005Ay-OM; Fri, 11 Dec 2026 10:57:03 -0500
+	id 1xc2zU-00058o-Mb; Fri, 11 Dec 2026 10:57:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhiwei_liu@linux.alibaba.com>)
- id 1xc2zS-00057G-9H; Fri, 11 Dec 2026 10:56:58 -0500
-Received: from [115.124.30.119] (helo=out30-119.freemail.mail.aliyun.com)
+ id 1xc2zR-00057E-88; Fri, 11 Dec 2026 10:56:58 -0500
+Received: from [115.124.30.111] (helo=out30-111.freemail.mail.aliyun.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhiwei_liu@linux.alibaba.com>)
- id 1xc2zJ-0008IR-3O; Fri, 11 Dec 2026 10:56:58 -0500
+ id 1xc2zJ-0008IJ-DN; Fri, 11 Dec 2026 10:56:57 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=linux.alibaba.com; s=default;
- t=1797004597; h=From:To:Subject:Date:Message-Id:MIME-Version;
- bh=4vEFyfYkFdM3CgDIBO8UQci+Fl1uSALp8YRTfAaPACg=;
- b=BaxVkizQA4Ajv+R0LUhIkNjZ8Cp6Kw5jTq4kMEPYOzIqBxaCA8MsszD5lQZGQB39XXeB42w6E2KhbVPctvdyRt8c38OSXHIj837rVOhyMuEg9e9IpuzLGc3QdvcRGisa/m0O4qlES7p8Q7BH/88q7aSEs0+lvdLDgLY+GxKjYvk=
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R121e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033040069076;
+ t=1797004596; h=From:To:Subject:Date:Message-Id:MIME-Version;
+ bh=vYCedF9JL7Fe+P0lctusPYrpB5YtEkyEfMNwiYrUvuc=;
+ b=OVZvo9WiqOdR9VcWEvQKClYHJKj+3+o74kficTU97uBfxddDB57wV3OGf9wwBkEVrLkDA+xhrDrhBToZtc1Wp/Ue/DwQrSL72dmiQ5vhHVV2/JwK1vGFP81b5mW/76x1Qek0v6XcdiDOhqtGcMHduZcHSsYTKXNfTFtpOwEk7yQ=
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R551e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033037033178;
  MF=zhiwei_liu@linux.alibaba.com; NM=1; PH=DS; RN=8; SR=0;
- TI=SMTPD_---0XGzzAED_1797004595; 
+ TI=SMTPD_---0XGzzADq_1797004594; 
 Received: from localhost.localdomain(mailfrom:zhiwei_liu@linux.alibaba.com
- fp:SMTPD_---0XGzzAED_1797004595 cluster:ay36) by smtp.aliyun-inc.com;
- Fri, 11 Dec 2026 23:56:36 +0800
+ fp:SMTPD_---0XGzzADq_1797004594 cluster:ay36) by smtp.aliyun-inc.com;
+ Fri, 11 Dec 2026 23:56:35 +0800
 From: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
  liwei1518@gmail.com, daniel.barboza@oss.qualcomm.com,
  zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com
-Subject: [PATCH v2 6/6] tests/tcg/riscv64: Check PMA fault metadata with
- VS-stage Bare
-Date: Fri, 11 Dec 2026 23:56:26 +0800
-Message-Id: <8b6f5f9f4d80752564c680f882d01998a018253a.1797002765.git.zhiwei_liu@linux.alibaba.com>
+Subject: [PATCH v2 5/6] target/riscv: Keep the guest fault address zero for
+ G-stage PMA errors
+Date: Fri, 11 Dec 2026 23:56:25 +0800
+Message-Id: <f8341da73a9783c88c6788642f48d1c858b46f73.1797002765.git.zhiwei_liu@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 In-Reply-To: <cover.1797002765.git.zhiwei_liu@linux.alibaba.com>
 References: <cover.1797002765.git.zhiwei_liu@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 115.124.30.119 (deferred)
-Received-SPF: pass client-ip=115.124.30.119;
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 115.124.30.111 (deferred)
+Received-SPF: pass client-ip=115.124.30.111;
  envelope-from=zhiwei_liu@linux.alibaba.com;
- helo=out30-119.freemail.mail.aliyun.com
+ helo=out30-111.freemail.mail.aliyun.com
 X-Spam_score_int: -166
 X-Spam_score: -16.7
 X-Spam_bar: ----------------
@@ -76,35 +76,45 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reuse the inaccessible G-stage root from the nested PMA tests and set
-VS-stage translation to Bare to exercise the direct G-stage walk.
+In the direct G-stage path, a failed physical PTE read returns
+TRANSLATE_PMA_FAIL. TLB fill already classifies it as an access fault.
+However, the code that fills guest_phys_fault_addr excludes only
+TRANSLATE_PMP_FAIL. It therefore records a guest-physical address for
+a PMA access fault. The trap receives the right cause but an incorrect
+nonzero htval or mtval2, suggesting a guest-page-fault address.
 
-Check that the load reports a load access fault, preserves the faulting
-virtual address in mtval, and leaves mtval2 zero. Before the preceding
-fix, mtval2 incorrectly contained the guest physical address shifted
-right by two bits.
+Commit 8e090ecfa9e5 ("target/riscv/cpu_helper.c: add PMA access fault")
+added the PMA result and access-fault classification. The direct
+G-stage fault-address condition was not updated to match it.
+
+Use is_physical_access_fault() in that condition so PMP and PMA errors
+both skip the guest address assignment. TLB fill clears the field on
+entry, so skipping the assignment leaves it zero through trap delivery.
+Real G-stage translation failures still record their guest address.
+The PMA detection rules and access-fault cause selection do not change.
+
+The next commit tests this branch with VS-stage translation set to Bare
+and an inaccessible G-stage root. This bypasses the recursive VS PTE
+paths and isolates the fault-address problem from the earlier fixes.
 
 Signed-off-by: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
-AI-used-for: tests
 ---
- tests/tcg/riscv64/test-gstage-access-fault.S | 4 ++++
- 1 file changed, 4 insertions(+)
+ target/riscv/tcg/cpu_helper.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tests/tcg/riscv64/test-gstage-access-fault.S b/tests/tcg/riscv64/test-gstage-access-fault.S
-index e8ebb4b684..28d425808c 100644
---- a/tests/tcg/riscv64/test-gstage-access-fault.S
-+++ b/tests/tcg/riscv64/test-gstage-access-fault.S
-@@ -209,6 +209,10 @@ _start:
-         TRY_DATA 1, 7, 13
-         TRY_FETCH 1, 14
- 
-+        /* Also check PMA failure during the non-recursive G-stage path. */
-+        csrw vsatp, zero
-+        TRY_DATA 0, 5, 15
-+
-         li t0, 0x8000000000000004
-         csrw vsatp, t0
-         li t0, (0x8000000000000000 | (G_ROOT >> 12))
+diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
+index 548879ee6a..0755582402 100644
+--- a/target/riscv/tcg/cpu_helper.c
++++ b/target/riscv/tcg/cpu_helper.c
+@@ -1854,7 +1854,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+                  * level exception
+                  */
+                 first_stage_error = false;
+-                if (ret != TRANSLATE_PMP_FAIL) {
++                if (!is_physical_access_fault(ret)) {
+                     env->guest_phys_fault_addr = (im_address |
+                                                   (address &
+                                                    (TARGET_PAGE_SIZE - 1))) >> 2;
 -- 
 2.43.0
 
