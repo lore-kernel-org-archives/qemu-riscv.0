@@ -1,135 +1,160 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3418606A31D
-	for <qemu-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 03:43:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0BB7606A325
+	for <qemu-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 12:51:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=processmission.com header.i=@processmission.com header.a=rsa-sha256 header.s=selector1 header.b=XVKkm2m4
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IHrrOWd5;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jvwpCc3d
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xbrX3-0006Ss-4n; Thu, 10 Dec 2026 22:42:53 -0500
+	id 1xc05b-0002NL-5Y; Fri, 11 Dec 2026 07:51:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <chao.liu@processmission.com>)
- id 1xbrX1-0006RJ-E4; Thu, 10 Dec 2026 22:42:51 -0500
-Received: from mail-japaneastazlp170120005.outbound.protection.outlook.com
- ([2a01:111:f403:c405::5] helo=TYPPR03CU001.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xc05Z-0002M3-C2
+ for qemu-riscv@nongnu.org; Fri, 11 Dec 2026 07:51:05 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <chao.liu@processmission.com>)
- id 1xbrWz-0001mt-0y; Thu, 10 Dec 2026 22:42:50 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iWgt+wo9xw2LK2es8zKZYxCMauK+mi3dEpy3DtGE9QBSOSn96giQMhmZWgYVO8Vvzq6+trwAWEie+mrYOfvIu/ytWh8OWHwmjXXdPP7w2iRMRrjwOaMuCCGqXW2fXcPHpem5q856EVleEZ7QOiYikaVSfPHrd0as3ft9TKS9BwX9Pe2jqoSXiWRhZGB0Wu10xuIuCkqlJP3nSKlKwRSijL5cXAhqvGcn0kDu3cEr3WgzZqHjJxs4ibEr41Prl0m0b3dWrr7yY7oYz6KxWt0HtUvrjDnbr8X5QEDc92Lfe7s5xlDxRIIhtHbE4WzidVyKe7H5brCjCtv2PikhIdYbrQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gnYS3R0lW/QtrpXeY0qGp2HBItAljggiE1mt5NJ0cPA=;
- b=FjUxKdqm6fciuyfHa9MRO161fq7yYBjehDV8o/dofJg1aNjRvjqBsTTKSM6+UV3X6YMjZYZKdIhOa4tHVnWBk/Hs+0DZ+7VeoVl2a/9mOWKrUt26WBgRL4zIfAK0PHll1Id5QjkqS4jO15FvUOxuBkKf1p5dxbwgWPicr7/qF262u8UnZDcu64o3xcUisym+YN4guvAHG/GQMdBwNHjNNJ/gzY2rMCIJpW+LLKaooljwuFtPdceeSp8sQ6XRi6uOPyJEwuHpqf5PhWh/ZsvIrzwQF3/2oVA4nmH7LgyENu4ORADktw8R95h2zJu3VxKXzHrDqoc3ktGh9PRtLH9EJA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=processmission.com; dmarc=pass action=none
- header.from=processmission.com; dkim=pass header.d=processmission.com;
- arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=processmission.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gnYS3R0lW/QtrpXeY0qGp2HBItAljggiE1mt5NJ0cPA=;
- b=XVKkm2m4/gGUUpQSuLNgnWyH1rv9CjY1FCGe7vj6C0vk0FXNDLM/q/96ZWsOa+mqADkoT/tnOoMkWKoZITManjJismsLHoTaJwreQAUwoRQJFP66P5A7G1z0M4BRLLhn5q7G9zV3YgGbJiHNGFKIRp/0eN8IYHZ0i8nM1W26qS6rn+1KKX10W4SarbV6tMxGZOxedCgDhsmuZJ4gbkZdjcOtUK/q5BDXgu9jspiPw1tc7DpSuMAGG8P45aV1z+B3sctWEBKt8R8ReZcfmhci7zASoAw8EMotaZFxzImy/kUK4y3R45F+jo5DayDUxARgx9lRWoNjZ2AMrRBeL+oPCQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=processmission.com;
-Received: from TYNPR02MB9351.apcprd02.prod.outlook.com (2603:1096:405:3d0::15)
- by KUYPR02MB9500.apcprd02.prod.outlook.com with HTTP via P2P;
- Fri, 11 Dec 2026 03:42:42 +0000
-Received: from TYNPR02MB9351.apcprd02.prod.outlook.com
- ([fe80::e5f3:5fb7:3d29:5934]) by TYNPR02MB9351.apcprd02.prod.outlook.com
- ([fe80::e5f3:5fb7:3d29:5934%3]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
- 03:42:41 +0000
-From: Chao Liu <chao.liu@processmission.com>
-To: WX Chen <wxchen0913@gmail.com>
-Cc: Chao Liu <chao.liu@processmission.com>, qemu-devel@nongnu.org,
- Tao Tang <tangtao1634@phytium.com.cn>, Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Weiwei Li <liwei1518@gmail.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, qemu-riscv@nongnu.org
-Subject: Re: [PATCH v2] target/riscv: add RVTSO memory ordering for vector
- memory accesses
-Date: Fri, 11 Dec 2026 11:42:25 +0800
-Message-ID: <20261211034226.92784-1-chao.liu@processmission.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261125-fix-rvtso-vector-stride-v2-1-4aa58066e0b3@gmail.com>
-References: 
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: PH7PR17CA0063.namprd17.prod.outlook.com
- (2603:10b6:510:325::27) To TYNPR02MB9351.apcprd02.prod.outlook.com
- (2603:1096:405:3d0::15)
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xc05V-0005n9-4u
+ for qemu-riscv@nongnu.org; Fri, 11 Dec 2026 07:51:05 -0500
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BB8pSJK3405971
+ for <qemu-riscv@nongnu.org>; Fri, 11 Dec 2026 12:50:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ 01u4cbhoHoGZEip3Qzb4jTGc+5MiqWOWGPg9VJ8yrb4=; b=IHrrOWd5ekZUCfq/
+ RKEHcFigb/O1TId44nD+tM3lIzPgsL+9ZsTmJs/aja3jgKNalUX+z7f9gt+loNUJ
+ DjLzsWWW+Tpnou51lFlS8mm8QHgkKd8Rtd/0DvzilqDbLiBj1rlp6rxnkcpFkCsl
+ ThzFOODk4857QbUGiGdoTuEBy+n18s20lRMJTrQXsc7zDj6wznmUim0Sy9l8jCxg
+ 4GD6sOXlKqjrsxCC8CKwvnqkrtzdn7hphC1jDcfBeJtRyM9mRnxlGSF8GkdMYyik
+ aYus3nv7EmwYz/8o6wSjnSCnynmaNay65TZIA9YZ+2V3JmPtlkNlpu/aJl5SwlDh
+ yLZlHw==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg5xbaj0s-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-riscv@nongnu.org>; Fri, 11 Dec 2026 12:50:58 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-94a7d3639e1so155645985a.2
+ for <qemu-riscv@nongnu.org>; Fri, 11 Dec 2026 04:50:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1796993458; x=1797598258; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=01u4cbhoHoGZEip3Qzb4jTGc+5MiqWOWGPg9VJ8yrb4=;
+ b=jvwpCc3dDzB8H4b7iF35KjzfwSD7vQnyUq1siV7fYkZKmiWS1Bew6B3gZjH6fye9tQ
+ XYLiLCN86CB+tTfSynu6aHHoP7R+3t/W+GCIzKP9qwgl5ngMfMDLqlZBkAYiJeDzyC/5
+ s3DXyGoY180vV1NjMh8ygr+ok9u5fL4jHYOF4qW0p1tJYi+eBGx4HOgWlnIVGiLTZzVV
+ aTzrvlTcnL3vFW+2gd2+L5u4ediTSi8ZuaXlkAVPyVAvqHJkzbERDv9bx4EDnXgqlbW4
+ 4y0H+iz1JoI2UXg8oVoXZKs8GnowkL0NDJjcesLHeoDqdfduAlCQzZwuwcY55f7Lluxu
+ KBBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796993458; x=1797598258;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=01u4cbhoHoGZEip3Qzb4jTGc+5MiqWOWGPg9VJ8yrb4=;
+ b=IAgTXVTB5Vyusg7FRru8AQ1NMrb1REqa9rkZN4N0qLzY7dU2SMPcwbbSBaHair/nm4
+ r4ME3oIOcxMMxG1qKu+JVdGBGDvfp4wqhRzxKjjT3gYnk1uzWi/yvahQVrJ8xueeAxIE
+ bfhUnTjykAYR0uNkxTz7qmfE4wWVedAuW1p4K9+CcRnYrKVByQZ6cD7Ffwt3kjVxYjQv
+ XN86MaT2+WVDwqOl1WEKcV/sMmAZZuQOkRMM5z8/t97Ce5dBSLbHgoLj1ge8U7R2RsKz
+ FiFIGpO3ZIHDeC3aqUjKHsxbfIOGBhDHow3nYeDLvBHuZZ5HMZ8xXc8B70IAs6ZQ9P8X
+ +Wyg==
+X-Gm-Message-State: APuU4Z8vHh/5HuHzVO+WdxxXtn+XD76D/3H0D3HN1mDLstd/OvfzssjX
+ 8uNGkMsWmlJmtVOztDMq/ifIQ3hqT0MkHG4I6R6pgimHCWGbr1s8yOhC/zCKhLzibJkZU/7On3/
+ cRtYPSkaa5cyUL1JnZJ+BLgrOHLVKkhQwGtDnNttgV5GUpGtczx9i78na5w==
+X-Gm-Gg: AZFdTZeNesImgGfCoAZFgam+73YpKkzsmXiTuwHX4bpVf3UsIKr7JEsWr4LwOkqW0Zo
+ 3LOSkmTvKL/ShUr7aHVjOelwgnl7gBCluLLjZr9FpXO3XNbz7MsdF9BsAZ2TNIQUdELd2cj57ut
+ Ro32zfj/7GDTQT9qKTTzZLfnMB6272tTtu5S4DYH6mB4C5mpTB/zRUlT9Q68cnhLrRLMXCfDc4R
+ Bom2Scty5yMgv5q2wgW+EmoBIxcOuQ2PuCzjgLX92wPVp/63WFpIZYONqhExGeA3lvCHzGjWZr5
+ SAlxY7z6sgizJwORkof6hR5rKOgT87+myhjhpQgMhfHXo17Ym8p5bOOWjjvqOsUUgI5NR1DvxmZ
+ yBE6T8rkv8QXrKRQkWMiWmYbWg0P4aHyvslYGIRDne9hZSpM6LhIfD9Zv7jjHNjH8418opJTGIl
+ UFQJQ+YM71gw==
+X-Received: by 2002:a05:620a:f15:b0:94a:96e:82b with SMTP id
+ af79cd13be357-94ae6e706c2mr363542285a.51.1796993457938; 
+ Fri, 11 Dec 2026 04:50:57 -0800 (PST)
+X-Received: by 2002:a05:620a:f15:b0:94a:96e:82b with SMTP id
+ af79cd13be357-94ae6e706c2mr363534485a.51.1796993457163; 
+ Fri, 11 Dec 2026 04:50:57 -0800 (PST)
+Received: from [192.168.68.101] ([152.234.122.120])
+ by smtp.gmail.com with ESMTPSA id
+ af79cd13be357-94ae50f6394sm227047085a.39.2026.12.11.04.50.52
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 11 Dec 2026 04:50:56 -0800 (PST)
+Message-ID: <c61749d0-e822-4d98-8f98-56a467a552ac@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 09:50:50 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TYNPR02MB9351:EE_|KUYPR02MB9500:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 4cef657a-35f1-40a8-8ec3-2d4f2a1d7181
-request-id: ca783b69-7ac1-4593-87e8-08df5738cf2a
-X-MS-Office365-Filtering-Correlation-Id: ca783b69-7ac1-4593-87e8-08df5738cf2a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|261022105027099003|261021123027099003|261022113327099003|261009223027099003|261021121427099003|261022075727099003|261102123227099003|10067099003|261026140227099003|261028144727099003|56012099006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: 53IX7CvYFiN5BnIrXRZ5hcuKqPGowvKz+tk+bXFJkwbKpcQOyQQufZLoZKiPt/kEZDKjpWUbOiI7Ek0x33YOww01Z8kIO4EOMW4mEuI6stmpEbmQSRMTQaPu00GzMsNMpfHeq4DOjulRGUoj28031FiT5tGVHnKTAW7P++Di+Ugu77OwvDyf3ZSLsmObOiq5g1UPFcxQegdz7raA6Udb4MLpd/i1qT3/8RRW+E5JJXDxEt3yH61uhX4XhvpJNxpIcA/je+r9+f4LJbq10iugwRKtwUVIOAHPQXVAhS1NeXoDnwsByuGaKVx8Z3JlzIbf3jKaX3dtfvATjw/CN/sUW3TdblgJsUMvPuIPpGCr7EvhikjvGFGGWDzxcv3G/OvDs7ZCkZlytnSIo+r7o0M3i7RdvKw1sO4MNCTA/tr1FTlsgvG1exHQj+lAeEOdigQ3u1vpvD9AbAzg/Vc+z0CJxVuyhc5YCpfwR+wDXjv+dp0pxekGODNOjrcftCmpJvgu6PBSrclorI6jN9qujJl0cFhPPh+TouGJ/phN46NCXdUknOPD1mVnHucKX0l4ad21ZvGXCBIZGzRpzau8cFirm7Y59GFxvcWcNNyNXDkAxxxQ+KyM3BY+nag8gS2A2/Ve
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(261022105027099003)(261021123027099003)(261022113327099003)(261009223027099003)(261021121427099003)(261022075727099003)(261102123227099003)(10067099003)(261026140227099003)(261028144727099003)(56012099006)(6133799003)(3023799007);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?8PoCP8+ngeWCle7S9NB3XLtYynuxPTnR+GHxbBLI0aDV4F7VZFlW2U4riTP5?=
- =?us-ascii?Q?H5LDvAOpPLqSTqWV/W87FIMYlaYxBz9ddYi5Pw/l9LaFAMLdatTBxcGCpU/T?=
- =?us-ascii?Q?L1akxTzYrxxcAZ4g1510pPt4MIMkD75LkZY9QLPLh/5yyJ6Y1rRR4Y7CGSUi?=
- =?us-ascii?Q?GXeLzNvCJTQG71HwohEgWVHFuUa6udwtIfkWAATzGZyC2GCDACPKG7ub1v3o?=
- =?us-ascii?Q?iJJre7qZpMiWALn92qr6eICMosEG0peRwGFTd3l1qQk/3oAcV/535LYrBvwC?=
- =?us-ascii?Q?MuAr7mt9aYVSPla5+MRsSeiKqACZMzYOGIt/NOIkl7UhEXVV12EMpkosCKdZ?=
- =?us-ascii?Q?ttvGcQ8kxI89g7d6D5PZzZJ2oWBR9QUEGO/k6C3tbnLyVZLl2ZdPThiLg8uO?=
- =?us-ascii?Q?YHREb5d5YyKs07KdisB/WlEX0YCoXFmUFJO+6Wv7NVM8keZLKl66QP1xvYs0?=
- =?us-ascii?Q?atT1Z0KUsE/x3/mjB4o5qx0MMVeYxDugSrhMblTyGRTMcoDCCUsC816WCiM6?=
- =?us-ascii?Q?Nu6yRu6GSv7PuZpNtUoBZEU5T3lpllCxUAEVWQsGlTFmFdbsX1sJUeM4+B2I?=
- =?us-ascii?Q?BQ8D3k7z9t7HJUsKtUyG6Oz1ggmOgx/10CvcUqxLXAV1Z7YQ+KAD5n/0dsqX?=
- =?us-ascii?Q?ZgK6icIu7yRErXbcr7AIoJI9O0QT2QA066frmjQw5R1FOJ7/uV1COkreSqRN?=
- =?us-ascii?Q?dnw9qo1rFzPB9l7Pn1eFSIBPFTZt/vVU6q5eFpPmUijd7DlsCEbVtKVlRDaq?=
- =?us-ascii?Q?3eAZy69hHdoLenpYWisQu5CrOdyPZVZA7y8kXAC06VJAHHlE+xlnaJlMy/Kx?=
- =?us-ascii?Q?93+7xDkkL5SrCQ+Lu8UL48/RTtSMpW5bc7vq9Wo0ofiMfa6gL9fC2bSE5IPE?=
- =?us-ascii?Q?t3ccx6Ce+Meb5YooBmAAyJix+OdaPVvGqgS1N3FKUZNE0cMaAYHfgL+OC40r?=
- =?us-ascii?Q?zY845ew9Z9neSUek0R8V5RVfEHlityxHPGhP+msika5sWpRLN0KIrf1dnP82?=
- =?us-ascii?Q?zNI+t7l3kTH7EdRUoxiaB2lteW6Yokn/odSixFARmX0pGfyPJHYQQMxxjAF1?=
- =?us-ascii?Q?uThRNk+i6d6MBcJYwzfivvYrQtU2gq8b/gDPITjGnHcKNocgK7l68vxtDsOg?=
- =?us-ascii?Q?qmEyp/SoPIXp1o01sL3w3AxckFO49oJ6MxoKBi6sDhJwqVNKO1Ue/1cLvmit?=
- =?us-ascii?Q?AX8L8nw0tZsLEQpc0q8299AJTk8vl3N5eIVdkDsEf9xf09dxaqMklZjU8yYv?=
- =?us-ascii?Q?WGp+6KX/qZFU/WNnSNb9ealf3Fk1wFm5ehow2cQyPcxEwikhTF32blCubL+6?=
- =?us-ascii?Q?8bY26L7ZhL+VB49v9763kpNcU3M6ZFMqITO+XQ0OUQGij/m1DcJ07YEKx6WO?=
- =?us-ascii?Q?kKFQsWs4VtXjvbTR++tVJgfFbbBDo9PG/j8LudR2j9a35eGdhStRjQIj9kaE?=
- =?us-ascii?Q?sWDtA2n2E1zNboyTGqHN6mk6ODKIzzIR4fLCxcNjqI6CK+0Qzz0l3IEp8xim?=
- =?us-ascii?Q?NBp2ek4yhBqqGnPAcE6kiwPmUmQbjSehvBAxAqm2QKe11krQHH5JKvwL1PTc?=
- =?us-ascii?Q?7eHl1YO8IWyF+GikcycvmOUUOoJuqqlGmcI/Iz2nrXLToiO3CJPzG4JFmw4r?=
- =?us-ascii?Q?SUvvZKsfYRAtTd1sXWrjiOL7tGivbCbYFhZvlBHbNjhuWlikM/gSsiJMJqIW?=
- =?us-ascii?Q?wPdamuIdpeNodwSro8/YXd77zYw0elmIdxFKQ09jsrMCgo6z2QfA1IZYbUDA?=
- =?us-ascii?Q?i7PUFigdWQ2U6IZt7v4pm9wYDx7rip8=3D?=
-X-OriginatorOrg: processmission.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ca783b69-7ac1-4593-87e8-08df5738cf2a
-X-MS-Exchange-CrossTenant-AuthSource: TYNPR02MB9351.apcprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 03:42:41.7090 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: e0544bf7-9765-4630-ab69-0b266dc2169c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: g3ZcmQ0FDDxPr3vbPuF2GoRqCPwjbbNCkl65BwrGjCoq211Nbucz+9MFAtYXh5f8m7ijnCIOq/h5xWNRggNkrwgwSdNAbbTXxVaoagMBDx4=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUYPR02MB9500
-Received-SPF: pass client-ip=2a01:111:f403:c405::5;
- envelope-from=chao.liu@processmission.com;
- helo=TYPPR03CU001.outbound.protection.outlook.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/2] hw/riscv: add support for ACPI RQSC table
+To: Drew Fustini <fustini@kernel.org>, qemu-devel@nongnu.org
+Cc: qemu-riscv@nongnu.org, Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Sunil V L <sunilvl@oss.qualcomm.com>,
+ Anup Patel <anup.patel@oss.qualcomm.com>, Weiwei Li <liwei1518@gmail.com>,
+ Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Nicolas Pitre <npitre@baylibre.com>,
+ =?UTF-8?Q?Kornel_Dul=C4=99ba?= <mindal@semihalf.com>,
+ Atish Patra <atish.patra@linux.dev>,
+ =?UTF-8?B?UmFkaW0gS3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>,
+ yunhui cui <cuiyunhui@bytedance.com>,
+ Chen Pei <cp0613@linux.alibaba.com>, guo.wenjia23@zte.com.cn,
+ liu.qingtao2@zte.com.cn, Jinjie Ruan <ruanjinjie@huawei.com>,
+ Jinjie Ruan <2118537295@qq.com>, "Michael S. Tsirkin" <mst@redhat.com>,
+ Igor Mammedov <imammedo@redhat.com>, Ani Sinha <anisinha@redhat.com>,
+ Vasudevan Srinivasan <vasu@rivosinc.com>
+References: <20261129-riscv-rqsc-v3-0-dc15db6e9915@kernel.org>
+ <20261129-riscv-rqsc-v3-2-dc15db6e9915@kernel.org>
+From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <20261129-riscv-rqsc-v3-2-dc15db6e9915@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: 5cyl7HXRmlwVtaXKCcO8UUF4Ao8WqTZR
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1MSBTYWx0ZWRfX2Kya9ry4qUyD
+ iDVKznYR18sFM6KzWu2bPT+HJDYv5xqLFS3yker9EBdmpAwkIe4R9RPbfqFLVRpDzyo53Efo6tc
+ GozsXrAMferFQ5vSzpOY/HmAiGhdaBFro4RRDmS5jcvMxmoKalRcq0P0SET8Y8mu92EHpgKWqYA
+ B2WAyGzGpm8FrkpbJ1hR03OY0/dVesMfc5qN8uUs255Twi6pMVMvj6GK0IWdd0UiYhg+pynhUr1
+ iQXWCmJ8R19ZUz9ifg8TpvKUyWUeWy5Ievld/coiH9ii7Q466nZAtsXRVEuL7jydmRhr3/MVDIi
+ JjBHCOp5D5Ww4boAhUsQVSpMDwmKsvwDUT1lvDR7SKs3myh3DL/zmklaXmUZAoeso/NUYkh4zDK
+ vJnoL9FUdja95C2iIEx37ocJhJ01Rat5EMqJRgLxnDT+DyA7cCjZfhs/8DP0mJ/TILJTCTPHKzX
+ gjU7fuUYieiE10O1mKQ==
+X-Proofpoint-GUID: 5cyl7HXRmlwVtaXKCcO8UUF4Ao8WqTZR
+X-Authority-Analysis: v=2.4 cv=LLPz05W9 c=1 sm=1 tr=0 ts=6b1bf1b3 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=swK/HRN2wW4+tyxzpb2Cew==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=V1jnuoLLAAAA:20 a=h0uksLzaAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=YoiM_HcGdfp5OxRQD8gA:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+ a=MSi_79tMYmZZG2gvAgS0:22 a=bA3UWDv6hWIuX7UZL3qL:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1MSBTYWx0ZWRfX8O+EqleTQPVp
+ XSxBQo1JSXkoS9cIkb5BMd+FuITf8kgurb9J+yDeyCIoZJHF6LfyXyIiuhtjPzxiTWK23MMsuf2
+ KjPv01agXN6zngeNSvlzFeB9D6oHDQQ=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 lowpriorityscore=0 adultscore=0 malwarescore=0 suspectscore=0
+ priorityscore=1501 phishscore=0 impostorscore=0 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110051
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -141,196 +166,447 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 25 Nov 2026 16:11:05 +0800 WX Chen <wxchen0913@gmail.com> wrote:
-
-> The RISC-V Ztso extension provides default memory ordering of:
->     R -> R,  R -> W,  W -> W,  without W -> R,
-> but ldst_stride_trans, ldst_index_trans, ldff_trans and ldst_whole_trans
-> currently lack the ordering listed above. This may not satisfy the guest
-> requirements on hosts with weak memory ordering.
-> This patch adds the above ordering in these functions.
-I noticed that we have some standalone patches fixing RISC-V TCG
-instruction issues. I suggest grouping them into a patch series and adding
-related TCG tests.
 
 
-Best regards,
-Chao
+On 11/30/2026 3:45 AM, Drew Fustini wrote:
+> Build the ACPI RISC-V Quality of Service Controllers (RQSC) table for
+> the virt machine when CBQRI controllers are present. A capacity
+> controller is described by the PPTT Cache ID of the cache it backs and
+> a bandwidth controller by the SRAT proximity domain of its NUMA node.
 > 
-> Signed-off-by: WX Chen <wxchen0913@gmail.com>
+> Make RISCV_VIRT select RISCV_CBQRI as the table code calls into the
+> CBQRI devices.
+> 
+> Link: https://github.com/riscv-non-isa/riscv-rqsc/releases/tag/v1.0.0
+> Co-developed-by: Vasudevan Srinivasan <vasu@rivosinc.com>
+> Signed-off-by: Vasudevan Srinivasan <vasu@rivosinc.com>
+> Signed-off-by: Drew Fustini <fustini@kernel.org>
 > ---
-> Changes in v2:
-> - Handle ldst_index_trans, ldff_trans, ldst_whole_trans.
-> - Add references to the Ztso comment in ldst_us_trans.
-> - Link to v1: https://lore.kernel.org/qemu-devel/20261121-fix-rvtso-vector-stride-v1-1-1c451042b0b5@gmail.com
-> ---
->  target/riscv/tcg/insn_trans/trans_rvv.c.inc | 56 +++++++++++++++++++++++++----
->  1 file changed, 50 insertions(+), 6 deletions(-)
+
+Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+
+>   hw/riscv/Kconfig           |   2 +-
+>   hw/riscv/cbqri_bandwidth.c |  11 ++
+>   hw/riscv/cbqri_capacity.c  |  11 ++
+>   hw/riscv/virt-acpi-build.c | 292 ++++++++++++++++++++++++++++++++++++++++++++-
+>   include/hw/riscv/cbqri.h   |  18 +++
+>   5 files changed, 332 insertions(+), 2 deletions(-)
 > 
-> diff --git a/target/riscv/tcg/insn_trans/trans_rvv.c.inc b/target/riscv/tcg/insn_trans/trans_rvv.c.inc
-> index 7e1295f33e7d4b7a2ff26cbf428f6b5d9eb682ff..0949884b426b7d0995c76d11c1fde9445a9dcac9 100644
-> --- a/target/riscv/tcg/insn_trans/trans_rvv.c.inc
-> +++ b/target/riscv/tcg/insn_trans/trans_rvv.c.inc
-> @@ -880,7 +880,7 @@ typedef void gen_helper_ldst_stride(TCGv_ptr, TCGv_ptr, TCGv,
->  
->  static bool ldst_stride_trans(uint32_t vd, uint32_t rs1, uint32_t rs2,
->                                uint32_t data, gen_helper_ldst_stride *fn,
-> -                              DisasContext *s)
-> +                              DisasContext *s, bool is_store)
->  {
->      TCGv_ptr dest, mask;
->      TCGv base, stride;
-> @@ -896,10 +896,22 @@ static bool ldst_stride_trans(uint32_t vd, uint32_t rs1, uint32_t rs2,
->      tcg_gen_addi_ptr(dest, tcg_env, vreg_ofs(s, vd));
->      tcg_gen_addi_ptr(mask, tcg_env, vreg_ofs(s, 0));
->  
+> diff --git a/hw/riscv/Kconfig b/hw/riscv/Kconfig
+> index 983b90982549..0fb1f1f48685 100644
+> --- a/hw/riscv/Kconfig
+> +++ b/hw/riscv/Kconfig
+> @@ -76,7 +76,7 @@ config RISCV_VIRT
+>       select ACPI
+>       select ACPI_PCI
+>       select RISCV_DEVICE_COMMON
+> -    imply RISCV_CBQRI
+> +    select RISCV_CBQRI
+>   
+>   config RISCV_SERVER_PLATFORM_REF
+>       bool
+> diff --git a/hw/riscv/cbqri_bandwidth.c b/hw/riscv/cbqri_bandwidth.c
+> index 6c33d1738d27..8f4247b2b72c 100644
+> --- a/hw/riscv/cbqri_bandwidth.c
+> +++ b/hw/riscv/cbqri_bandwidth.c
+> @@ -760,4 +760,15 @@ DeviceState *riscv_cbqri_bc_create(hwaddr addr,
+>       return dev;
+>   }
+>   
+> +void riscv_cbqri_bc_get_details(DeviceState *ds, RqscController *rqsc)
+> +{
+> +    RiscvCbqriBandwidthState *bcs = RISCV_CBQRI_BC(ds);
+> +
+> +    rqsc->type = RQSC_CONTROLLER_TYPE_BANDWIDTH;
+> +    rqsc->mmio_base = bcs->mmio_base;
+> +    rqsc->rcid_count = bcs->nb_rcids;
+> +    rqsc->mcid_count = bcs->nb_mcids;
+> +    rqsc->node = bcs->node;
+> +}
+> +
+>   type_init(riscv_cbqri_bc_register_types)
+> diff --git a/hw/riscv/cbqri_capacity.c b/hw/riscv/cbqri_capacity.c
+> index 288f0b9e0d77..e91a62e3bd75 100644
+> --- a/hw/riscv/cbqri_capacity.c
+> +++ b/hw/riscv/cbqri_capacity.c
+> @@ -809,4 +809,15 @@ DeviceState *riscv_cbqri_cc_create(hwaddr addr,
+>       return dev;
+>   }
+>   
+> +void riscv_cbqri_cc_get_details(DeviceState *ds, RqscController *rqsc)
+> +{
+> +    RiscvCbqriCapacityState *ccs = RISCV_CBQRI_CC(ds);
+> +
+> +    rqsc->type = RQSC_CONTROLLER_TYPE_CAPACITY;
+> +    rqsc->mmio_base = ccs->mmio_base;
+> +    rqsc->rcid_count = ccs->nb_rcids;
+> +    rqsc->mcid_count = ccs->nb_mcids;
+> +    rqsc->cache_level = ccs->cache_level;
+> +}
+> +
+>   type_init(riscv_cbqri_cc_register_types)
+> diff --git a/hw/riscv/virt-acpi-build.c b/hw/riscv/virt-acpi-build.c
+> index 74a3eec592c4..f159ce270fc1 100644
+> --- a/hw/riscv/virt-acpi-build.c
+> +++ b/hw/riscv/virt-acpi-build.c
+> @@ -34,6 +34,7 @@
+>   #include "hw/pci-host/gpex.h"
+>   #include "hw/riscv/virt.h"
+>   #include "hw/riscv/numa.h"
+> +#include "hw/riscv/cbqri.h"
+>   #include "hw/virtio/virtio-acpi.h"
+>   #include "kvm/kvm_riscv.h"
+>   #include "migration/vmstate.h"
+> @@ -279,6 +280,289 @@ spcr_setup(GArray *table_data, BIOSLinker *linker, RISCVVirtState *s)
+>   /* RHCT Node[N] starts at offset 56 */
+>   #define RHCT_NODE_ARRAY_OFFSET 56
+>   
+> +/*
+> + * RISC-V Quality of Service Controllers (RQSC) table, v1.0
+> + * https://github.com/riscv-non-isa/riscv-rqsc/releases/tag/v1.0.0
+> + */
+> +
+> +/* RQSC Resource Type and Resource ID Type */
+> +#define RQSC_RESOURCE_TYPE_CACHE                0
+> +#define RQSC_RESOURCE_TYPE_MEMORY               1
+> +#define RQSC_RESOURCE_ID_TYPE_PROCESSOR_CACHE   0
+> +#define RQSC_RESOURCE_ID_TYPE_MEMORY_RANGE      1
+> +
+> +#define RQSC_MAX_CONTROLLERS                    10
+> +
+> +/* PPTT nodes start after the 36-byte table header */
+> +#define PPTT_NODE_ARRAY_OFFSET                  36
+> +/* PPTT revision 3 Cache Type Structure */
+> +#define PPTT_NODE_TYPE_CACHE                    1
+> +#define PPTT_CACHE_NODE_LEN                     28
+> +#define PPTT_CACHE_ID_OFFSET                    24
+> +
+> +static bool virt_has_cbqri(RISCVVirtState *vs)
+> +{
+> +    BusChild *kid;
+> +
+> +    if (!vs->platform_bus_dev) {
+> +        return false;
+> +    }
+> +
+> +    QTAILQ_FOREACH(kid, &vs->platform_bus_dev->parent_bus->children, sibling) {
+> +        const char *type = object_get_typename(OBJECT(kid->child));
+> +
+> +        if (!strcmp(type, TYPE_RISCV_CBQRI_BC) ||
+> +            !strcmp(type, TYPE_RISCV_CBQRI_CC)) {
+> +            return true;
+> +        }
+> +    }
+> +
+> +    return false;
+> +}
+> +
+> +static int rqsc_cmp_mmio_base(const void *a, const void *b)
+> +{
+> +    const RqscController *x = a, *y = b;
+> +
+> +    return x->mmio_base < y->mmio_base ? -1 : x->mmio_base > y->mmio_base;
+> +}
+> +
+> +static unsigned int gather_cbqri_details(RISCVVirtState *vs,
+> +                                         RqscController rqsc[])
+> +{
+> +    BusChild *kid;
+> +    unsigned int count = 0;
+> +
+> +    if (!vs->platform_bus_dev) {
+> +        return 0;
+> +    }
+> +
+> +    QTAILQ_FOREACH(kid, &vs->platform_bus_dev->parent_bus->children, sibling) {
+> +        const char *type = object_get_typename(OBJECT(kid->child));
+> +        bool is_bc = !strcmp(type, TYPE_RISCV_CBQRI_BC);
+> +        bool is_cc = !strcmp(type, TYPE_RISCV_CBQRI_CC);
+> +
+> +        if (!is_bc && !is_cc) {
+> +            continue;
+> +        }
+> +
+> +        if (count == RQSC_MAX_CONTROLLERS) {
+> +            error_setg(&error_fatal, "RQSC: more than %d CBQRI controllers",
+> +                       RQSC_MAX_CONTROLLERS);
+> +        }
+> +
+> +        if (is_bc) {
+> +            riscv_cbqri_bc_get_details(kid->child, &rqsc[count]);
+> +        } else {
+> +            riscv_cbqri_cc_get_details(kid->child, &rqsc[count]);
+> +        }
+> +        count++;
+> +    }
+> +
 > +    /*
-> +     * See ztso comment in ldst_us_trans for more info on why
-> +     * the barriers are put around the loop.
+> +     * The bus lists its children newest first. Order the controllers by
+> +     * address so that the n-th capacity controller of a cache level is
+> +     * the one backing the n-th cache of that level.
 > +     */
-> +    if (is_store && s->ztso) {
-> +        tcg_gen_mb(TCG_MO_LD_ST | TCG_MO_ST_ST | TCG_BAR_STRL);
+> +    qsort(rqsc, count, sizeof(*rqsc), rqsc_cmp_mmio_base);
+> +
+> +    return count;
+> +}
+> +
+> +/*
+> + * Return the PPTT Cache ID of the idx-th unified cache of the given level,
+> + * or -1 when there is none. Walk possible_cpus the way build_pptt() does.
+> + */
+> +static int64_t rqsc_pptt_cache_id(MachineState *ms, unsigned int level,
+> +                                  unsigned int idx, unsigned int *num_caches)
+> +{
+> +    const CPUArchIdList *cpus = ms->possible_cpus;
+> +    int64_t socket_id = -1, cluster_id = -1, core_id = -1;
+> +    unsigned int n, found = 0;
+> +    CpuTopologyLevel topo;
+> +
+> +    *num_caches = 0;
+> +
+> +    switch (level) {
+> +    case 2:
+> +        topo = machine_get_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L2);
+> +        break;
+> +    case 3:
+> +        topo = machine_get_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L3);
+> +        break;
+> +    default:
+> +        return -1;
 > +    }
 > +
->      mark_vs_dirty(s);
->  
->      fn(dest, mask, base, stride, tcg_env, desc);
->  
-> +    if (!is_store && s->ztso) {
-> +        tcg_gen_mb(TCG_MO_LD_LD | TCG_MO_LD_ST | TCG_BAR_LDAQ);
+> +    for (n = 0; n < cpus->len; n++) {
+> +        const CpuInstanceProperties *p = &cpus->cpus[n].props;
+> +        bool first;
+> +
+> +        switch (topo) {
+> +        case CPU_TOPOLOGY_LEVEL_SOCKET:
+> +            first = p->socket_id != socket_id;
+> +            break;
+> +        case CPU_TOPOLOGY_LEVEL_CLUSTER:
+> +            first = p->socket_id != socket_id || p->cluster_id != cluster_id;
+> +            break;
+> +        case CPU_TOPOLOGY_LEVEL_CORE:
+> +            first = p->socket_id != socket_id ||
+> +                    p->cluster_id != cluster_id || p->core_id != core_id;
+> +            break;
+> +        default:
+> +            return -1;
+> +        }
+> +
+> +        if (!first) {
+> +            continue;
+> +        }
+> +
+> +        socket_id = p->socket_id;
+> +        cluster_id = p->cluster_id;
+> +        core_id = p->core_id;
+> +
+> +        if (found++ == idx) {
+> +            return PPTT_CACHE_ID(UNIFIED_CACHE, level, n);
+> +        }
 > +    }
 > +
->      finalize_rvv_inst(s);
->      return true;
->  }
-> @@ -924,7 +936,7 @@ static bool ld_stride_op(DisasContext *s, arg_rnfvm *a, uint8_t eew)
->      data = FIELD_DP32(data, VDATA, NF, a->nf);
->      data = FIELD_DP32(data, VDATA, VTA, s->vta);
->      data = FIELD_DP32(data, VDATA, VMA, s->vma);
-> -    return ldst_stride_trans(a->rd, a->rs1, a->rs2, data, fn, s);
-> +    return ldst_stride_trans(a->rd, a->rs1, a->rs2, data, fn, s, false);
->  }
->  
->  static bool ld_stride_check(DisasContext *s, arg_rnfvm* a, uint8_t eew)
-> @@ -958,7 +970,7 @@ static bool st_stride_op(DisasContext *s, arg_rnfvm *a, uint8_t eew)
->          return false;
->      }
->  
-> -    return ldst_stride_trans(a->rd, a->rs1, a->rs2, data, fn, s);
-> +    return ldst_stride_trans(a->rd, a->rs1, a->rs2, data, fn, s, true);
->  }
->  
->  static bool st_stride_check(DisasContext *s, arg_rnfvm* a, uint8_t eew)
-> @@ -981,7 +993,7 @@ typedef void gen_helper_ldst_index(TCGv_ptr, TCGv_ptr, TCGv,
->  
->  static bool ldst_index_trans(uint32_t vd, uint32_t rs1, uint32_t vs2,
->                               uint32_t data, gen_helper_ldst_index *fn,
-> -                             DisasContext *s)
-> +                             DisasContext *s, bool is_store)
->  {
->      TCGv_ptr dest, mask, index;
->      TCGv base;
-> @@ -998,10 +1010,22 @@ static bool ldst_index_trans(uint32_t vd, uint32_t rs1, uint32_t vs2,
->      tcg_gen_addi_ptr(index, tcg_env, vreg_ofs(s, vs2));
->      tcg_gen_addi_ptr(mask, tcg_env, vreg_ofs(s, 0));
->  
-> +    /*
-> +     * See ztso comment in ldst_us_trans for more info on why
-> +     * the barriers are put around the loop.
-> +     */
-> +    if (is_store && s->ztso) {
-> +        tcg_gen_mb(TCG_MO_LD_ST | TCG_MO_ST_ST | TCG_BAR_STRL);
+> +    *num_caches = found;
+> +    return -1;
+> +}
+> +
+> +/*
+> + * Return true if the PPTT at pptt_start holds a Cache Type Structure with
+> + * the given Cache ID. build_pptt() does not emit every cache level for
+> + * every smp-cache layout, for example an L3 cache placed at core level.
+> + */
+> +static bool rqsc_pptt_has_cache_id(GArray *table_data, unsigned int pptt_start,
+> +                                   uint32_t id)
+> +{
+> +    const uint8_t *pptt = (const uint8_t *)table_data->data + pptt_start;
+> +    uint32_t len = ldl_le_p(pptt + 4);
+> +    uint32_t off = PPTT_NODE_ARRAY_OFFSET;
+> +
+> +    while (off + PPTT_CACHE_NODE_LEN <= len) {
+> +        uint8_t node_len = pptt[off + 1];
+> +
+> +        if (pptt[off] == PPTT_NODE_TYPE_CACHE &&
+> +            node_len >= PPTT_CACHE_NODE_LEN &&
+> +            ldl_le_p(pptt + off + PPTT_CACHE_ID_OFFSET) == id) {
+> +            return true;
+> +        }
+> +        if (!node_len) {
+> +            break;
+> +        }
+> +        off += node_len;
 > +    }
 > +
->      mark_vs_dirty(s);
->  
->      fn(dest, mask, base, index, tcg_env, desc);
->  
-> +    if (!is_store && s->ztso) {
-> +        tcg_gen_mb(TCG_MO_LD_LD | TCG_MO_LD_ST | TCG_BAR_LDAQ);
+> +    return false;
+> +}
+> +
+> +static void build_rqsc(GArray *table_data, BIOSLinker *linker,
+> +                       RISCVVirtState *s, unsigned int pptt_start)
+> +{
+> +    MachineState *ms = MACHINE(s);
+> +    RqscController rqsc[RQSC_MAX_CONTROLLERS];
+> +    unsigned int num, i, nr_cc[4] = {};
+> +    AcpiTable table = { .sig = "RQSC", .rev = 1, .oem_id = s->oem_id,
+> +                        .oem_table_id = s->oem_table_id };
+> +
+> +    acpi_table_begin(&table, table_data);
+> +
+> +    num = gather_cbqri_details(s, rqsc);
+> +
+> +    /* Number of QoS Controllers */
+> +    build_append_int_noprefix(table_data, num, 4);
+> +
+> +    for (i = 0; i < num; i++) {
+> +        bool is_cc = rqsc[i].type == RQSC_CONTROLLER_TYPE_CAPACITY;
+> +        /* A Memory resource carries 8 bytes of Bandwidth per Block */
+> +        unsigned int res_len = is_cc ? 20 : 28;
+> +        uint8_t res_type, id_type;
+> +        int64_t id;
+> +
+> +        if (is_cc) {
+> +            unsigned int level = rqsc[i].cache_level;
+> +            unsigned int num_caches;
+> +
+> +            res_type = RQSC_RESOURCE_TYPE_CACHE;
+> +            id_type = RQSC_RESOURCE_ID_TYPE_PROCESSOR_CACHE;
+> +            id = rqsc_pptt_cache_id(ms, level, nr_cc[level]++, &num_caches);
+> +            if (id < 0 && !num_caches) {
+> +                error_setg(&error_fatal,
+> +                           "CBQRI capacity controller at 0x%" PRIx64
+> +                           " backs an L%u cache, but no smp-cache option"
+> +                           " places the L%u cache",
+> +                           rqsc[i].mmio_base, level, level);
+> +            } else if (id < 0) {
+> +                error_setg(&error_fatal,
+> +                           "CBQRI capacity controller at 0x%" PRIx64
+> +                           " is L%u controller %u, but the smp-cache"
+> +                           " topology has only %u L%u cache%s",
+> +                           rqsc[i].mmio_base, level, nr_cc[level] - 1,
+> +                           num_caches, level, num_caches == 1 ? "" : "s");
+> +            } else if (!rqsc_pptt_has_cache_id(table_data, pptt_start, id)) {
+> +                error_setg(&error_fatal,
+> +                           "CBQRI capacity controller at 0x%" PRIx64
+> +                           " backs an L%u cache, but the PPTT has no L%u"
+> +                           " cache with ID 0x%" PRIx64,
+> +                           rqsc[i].mmio_base, level, level, (uint64_t)id);
+> +            }
+> +        } else {
+> +            res_type = RQSC_RESOURCE_TYPE_MEMORY;
+> +            id_type = RQSC_RESOURCE_ID_TYPE_MEMORY_RANGE;
+> +            id = rqsc[i].node;
+> +        }
+> +
+> +        /* Controller Type */
+> +        build_append_int_noprefix(table_data, rqsc[i].type, 1);
+> +        /* Reserved */
+> +        build_append_int_noprefix(table_data, 0, 1);
+> +        /* Length */
+> +        build_append_int_noprefix(table_data, 24 + res_len, 2);
+> +        /* Register Interface Address */
+> +        build_append_gas(table_data,
+> +                AML_AS_SYSTEM_MEMORY,
+> +                0,
+> +                0,
+> +                4,
+> +                rqsc[i].mmio_base);
+> +        /* RCID Count */
+> +        build_append_int_noprefix(table_data, rqsc[i].rcid_count, 2);
+> +        /* MCID Count */
+> +        build_append_int_noprefix(table_data, rqsc[i].mcid_count, 2);
+> +        /* Controller Flags */
+> +        build_append_int_noprefix(table_data, 0, 2);
+> +        /* Number of Resources, one per controller */
+> +        build_append_int_noprefix(table_data, 1, 2);
+> +
+> +        /* Resource Structure */
+> +        /* Resource Type */
+> +        build_append_int_noprefix(table_data, res_type, 1);
+> +        /* Reserved */
+> +        build_append_int_noprefix(table_data, 0, 1);
+> +        /* Length of Resource Structure */
+> +        build_append_int_noprefix(table_data, res_len, 2);
+> +        /* Resource Flags */
+> +        build_append_int_noprefix(table_data, 0, 2);
+> +        /* Reserved */
+> +        build_append_int_noprefix(table_data, 0, 1);
+> +        /* Resource ID Type */
+> +        build_append_int_noprefix(table_data, id_type, 1);
+> +        /* Resource ID 1: PPTT Cache ID or SRAT Proximity Domain */
+> +        build_append_int_noprefix(table_data, id, 8);
+> +        /* Resource ID 2 */
+> +        build_append_int_noprefix(table_data, 0, 4);
+> +        if (!is_cc) {
+> +            /* Bandwidth per Block, 0 means not provided */
+> +            build_append_int_noprefix(table_data, 0, 8);
+> +        }
 > +    }
 > +
->      finalize_rvv_inst(s);
->      return true;
->  }
-> @@ -1045,7 +1069,7 @@ static bool ld_index_op(DisasContext *s, arg_rnfvm *a, uint8_t eew)
->      data = FIELD_DP32(data, VDATA, NF, a->nf);
->      data = FIELD_DP32(data, VDATA, VTA, s->vta);
->      data = FIELD_DP32(data, VDATA, VMA, s->vma);
-> -    return ldst_index_trans(a->rd, a->rs1, a->rs2, data, fn, s);
-> +    return ldst_index_trans(a->rd, a->rs1, a->rs2, data, fn, s, false);
->  }
->  
->  static bool ld_index_check(DisasContext *s, arg_rnfvm* a, uint8_t eew)
-> @@ -1098,7 +1122,7 @@ static bool st_index_op(DisasContext *s, arg_rnfvm *a, uint8_t eew)
->      data = FIELD_DP32(data, VDATA, VM, a->vm);
->      data = FIELD_DP32(data, VDATA, LMUL, emul);
->      data = FIELD_DP32(data, VDATA, NF, a->nf);
-> -    return ldst_index_trans(a->rd, a->rs1, a->rs2, data, fn, s);
-> +    return ldst_index_trans(a->rd, a->rs1, a->rs2, data, fn, s, true);
->  }
->  
->  static bool st_index_check(DisasContext *s, arg_rnfvm* a, uint8_t eew)
-> @@ -1135,6 +1159,14 @@ static bool ldff_trans(uint32_t vd, uint32_t rs1, uint32_t data,
->  
->      fn(dest, mask, base, tcg_env, desc);
->  
-> +    /*
-> +     * See ztso comment in ldst_us_trans for more info on why
-> +     * the barriers are put around the loop.
-> +     */
-> +    if (s->ztso) {
-> +        tcg_gen_mb(TCG_MO_LD_LD | TCG_MO_LD_ST | TCG_BAR_LDAQ);
+> +    acpi_table_end(linker, &table);
+> +}
+> +
+>   /*
+>    * ACPI spec, Revision 6.6
+>    * 5.2.37 RISC-V Hart Capabilities Table (RHCT)
+> @@ -879,7 +1163,7 @@ build_srat(GArray *table_data, BIOSLinker *linker, RISCVVirtState *vms)
+>   static void virt_acpi_build(RISCVVirtState *s, AcpiBuildTables *tables)
+>   {
+>       GArray *table_offsets;
+> -    unsigned dsdt, xsdt;
+> +    unsigned dsdt, xsdt, pptt_start;
+>       GArray *tables_blob = tables->table_data;
+>       MachineState *ms = MACHINE(s);
+>       CPUCoreCaches caches[CPU_MAX_CACHES];
+> @@ -913,9 +1197,15 @@ static void virt_acpi_build(RISCVVirtState *s, AcpiBuildTables *tables)
+>       }
+>   
+>       acpi_add_table(table_offsets, tables_blob);
+> +    pptt_start = tables_blob->len;
+>       build_pptt(tables_blob, tables->linker, ms, s->oem_id,
+>                  s->oem_table_id, num_caches, caches);
+>   
+> +    if (virt_has_cbqri(s)) {
+> +        acpi_add_table(table_offsets, tables_blob);
+> +        build_rqsc(tables_blob, tables->linker, s, pptt_start);
 > +    }
 > +
->      finalize_rvv_inst(s);
->  
->      /* vector unit-stride fault-only-first load may modify vl CSR */
-> @@ -1193,6 +1225,14 @@ static bool ldst_whole_trans(uint32_t vd, uint32_t rs1, uint32_t nf,
->       */
->      bool use_helper_fn = !s->vstart_eq_zero;
->  
-> +    /*
-> +     * See ztso comment in ldst_us_trans for more info on why
-> +     * the barriers are put around the loop.
-> +     */
-> +    if (!is_load && s->ztso) {
-> +        tcg_gen_mb(TCG_MO_LD_ST | TCG_MO_ST_ST | TCG_BAR_STRL);
-> +    }
+>       acpi_add_table(table_offsets, tables_blob);
+>   
+>       if (ms->acpi_spcr_enabled) {
+> diff --git a/include/hw/riscv/cbqri.h b/include/hw/riscv/cbqri.h
+> index 10b64613599f..3a504cb8d0f3 100644
+> --- a/include/hw/riscv/cbqri.h
+> +++ b/include/hw/riscv/cbqri.h
+> @@ -78,4 +78,22 @@ DeviceState *riscv_cbqri_cc_create(hwaddr addr,
+>                                      const RiscvCbqriCapacityCaps *caps);
+>   DeviceState *riscv_cbqri_bc_create(hwaddr addr,
+>                                      const RiscvCbqriBandwidthCaps *caps);
 > +
->      if (!use_helper_fn) {
->          uint32_t size = s->cfg_ptr->vlenb * nf;
->          TCGv_i64 t8 = tcg_temp_new_i64();
-> @@ -1244,6 +1284,10 @@ static bool ldst_whole_trans(uint32_t vd, uint32_t rs1, uint32_t nf,
->          fn(dest, base, tcg_env, desc);
->      }
->  
-> +    if (is_load && s->ztso) {
-> +        tcg_gen_mb(TCG_MO_LD_LD | TCG_MO_LD_ST | TCG_BAR_LDAQ);
-> +    }
+> +/* RQSC QoS Controller Type */
+> +#define RQSC_CONTROLLER_TYPE_CAPACITY   0
+> +#define RQSC_CONTROLLER_TYPE_BANDWIDTH  1
 > +
->      finalize_rvv_inst(s);
->      return true;
->  }
-> 
-> ---
-> base-commit: 08ed97c33c3818ef51a7c852347a28e9f66807b5
-> change-id: 20261121-fix-rvtso-vector-stride-39fd6f035f17
-> 
-> Best regards,
-> -- 
-> WX Chen <wxchen0913@gmail.com>
-> 
-> 
+> +/* What the ACPI RQSC table reports about one CBQRI controller */
+> +typedef struct RqscController {
+> +    uint8_t type;           /* RQSC_CONTROLLER_TYPE_* */
+> +    uint64_t mmio_base;
+> +    uint16_t rcid_count;
+> +    uint16_t mcid_count;
+> +    uint8_t cache_level;    /* capacity controllers */
+> +    uint32_t node;          /* bandwidth controllers */
+> +} RqscController;
+> +
+> +void riscv_cbqri_bc_get_details(DeviceState *ds, RqscController *rqsc);
+> +void riscv_cbqri_cc_get_details(DeviceState *ds, RqscController *rqsc);
+> +
+>   #endif
 > 
 
-Sent using hkml (https://github.com/sjp38/hackermail)
 
