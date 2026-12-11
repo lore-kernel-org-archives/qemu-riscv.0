@@ -1,53 +1,51 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB1E8606A31A
-	for <qemu-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 15:57:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0091606A329
+	for <qemu-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 15:58:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=eYBBa7sD
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ZPccGoDb
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xc2zU-00058S-KA; Fri, 11 Dec 2026 10:57:00 -0500
+	id 1xc2zT-00058P-Pa; Fri, 11 Dec 2026 10:56:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhiwei_liu@linux.alibaba.com>)
- id 1xc2zQ-00056o-Fq; Fri, 11 Dec 2026 10:56:56 -0500
-Received: from [115.124.30.131] (helo=out30-131.freemail.mail.aliyun.com)
+ id 1xc2zQ-00056m-BV; Fri, 11 Dec 2026 10:56:56 -0500
+Received: from [115.124.30.110] (helo=out30-110.freemail.mail.aliyun.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhiwei_liu@linux.alibaba.com>)
- id 1xc2zI-0008IA-SO; Fri, 11 Dec 2026 10:56:56 -0500
+ id 1xc2zJ-0008Hl-1F; Fri, 11 Dec 2026 10:56:56 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=linux.alibaba.com; s=default;
- t=1797004594; h=From:To:Subject:Date:Message-Id:MIME-Version;
- bh=YB7zpQZ5dthJk1KtAbItcRut6aFLG1DUMiC1rMDzGR8=;
- b=eYBBa7sDFZk6hPkun9Djx8Mt9AN9ga0gwYC9/6j+zyLkQSBFP1drRDYv+d1nFq73ZkoCYrWPuSQeT9zVayvlgJG1MePkAKMBVTikl3aS1uLydDXLkHybqkeJD5NFOYSINmKVHAo8VmDSJ0UsH1xJ9V6sB3CUVGHTqKZhm2LcycE=
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R181e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033045144198;
+ t=1797004590; h=From:To:Subject:Date:Message-Id:MIME-Version;
+ bh=NsP6YGkRzmFgk7XcPB5+goKnmM67EtUVsk9nzu1DChA=;
+ b=ZPccGoDbiP4PNhok2XpEkCPfKtGejPGYfzLrJ8xd4XCgCIaXOqb/CDBIDJbAUFXyAuju57c4fWStbibnpoNTa0xaBuxsTu95sL4EP3I3DC1XB2LvGUTQU+uJYlSfPVSCAmSElRDtzIk9nTQA0LMkawywdkXVAiUzmY597qgsqzM=
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R151e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033065142238;
  MF=zhiwei_liu@linux.alibaba.com; NM=1; PH=DS; RN=8; SR=0;
- TI=SMTPD_---0XGzzADL_1797004592; 
+ TI=SMTPD_---0XGzzAC0_1797004588; 
 Received: from localhost.localdomain(mailfrom:zhiwei_liu@linux.alibaba.com
- fp:SMTPD_---0XGzzADL_1797004592 cluster:ay36) by smtp.aliyun-inc.com;
- Fri, 11 Dec 2026 23:56:33 +0800
+ fp:SMTPD_---0XGzzAC0_1797004588 cluster:ay36) by smtp.aliyun-inc.com;
+ Fri, 11 Dec 2026 23:56:29 +0800
 From: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
  liwei1518@gmail.com, daniel.barboza@oss.qualcomm.com,
  zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com
-Subject: [PATCH v2 3/6] target/riscv: Preserve access faults during VS PTE A/D
- translation
-Date: Fri, 11 Dec 2026 23:56:23 +0800
-Message-Id: <4cbd60cb580be63584cf09a70e8480cadac74e39.1797002765.git.zhiwei_liu@linux.alibaba.com>
+Subject: [PATCH v2 0/6] target/riscv: Fix wrong behavior when G-Stage PMP/PMA
+ fails
+Date: Fri, 11 Dec 2026 23:56:20 +0800
+Message-Id: <cover.1797002765.git.zhiwei_liu@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <cover.1797002765.git.zhiwei_liu@linux.alibaba.com>
-References: <cover.1797002765.git.zhiwei_liu@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 115.124.30.131 (deferred)
-Received-SPF: pass client-ip=115.124.30.131;
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 115.124.30.110 (deferred)
+Received-SPF: pass client-ip=115.124.30.110;
  envelope-from=zhiwei_liu@linux.alibaba.com;
- helo=out30-131.freemail.mail.aliyun.com
+ helo=out30-110.freemail.mail.aliyun.com
 X-Spam_score_int: -166
 X-Spam_score: -16.7
 X-Spam_bar: ----------------
@@ -67,55 +65,51 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Updating a VS PTE's A/D bits requires G-stage translation of that PTE's
-guest-physical address with store access. This translation can itself
-need to set a G-stage PTE's D bit. A PMP denial of that physical write
-returns TRANSLATE_PMP_FAIL, but the VS walker replaces the result with
-TRANSLATE_G_STAGE_FAIL and records the VS PTE guest-physical address.
-The original access then reports a guest-page fault even though the
-mapping is valid and a physical page-table access was rejected. A PMA
-error returned by this recursive call is lost in the same way.
+This series fixes how QEMU reports PMP and PMA access failures during
+RISC-V two-stage address translation.
 
-Apply the physical-access-fault helper to the A/D translation result.
-Return PMP and PMA failures before setting fault_pte_addr, as in the
-VS PTE read path. Keeping the result lets the existing exception code
-select the access fault for the original operation. For example, a load
-whose implicit A/D update fails must still raise a load access fault,
-even though the recursive translation used store access. The guest
-physical fault address stays zero for this physical access error.
+When a G-stage walk fails while reading a VS PTE or translating an
+implicit VS PTE A/D write, preserve the physical access error so QEMU
+reports the access-fault cause for the original guest operation.
 
-Leave other G-stage failures on the existing guest-page-fault path.
-This changes error propagation, not the conditions for updating A/D
-bits or the atomic PTE write. The next commit extends the regression
-with a PMP-denied G-stage D-bit update after a successful read walk.
+For direct G-stage translation, keep the guest fault address zero for
+PMP/PMA access failures and preserve the faulting GPA for ordinary
+guest-page faults. The three fixes each have a regression test.
 
-Signed-off-by: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
----
- target/riscv/tcg/cpu_helper.c | 3 +++
- 1 file changed, 3 insertions(+)
+The RISC-V softmmu regression passes with GCC 14 using the lp64d ABI.
 
-diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
-index 90a3731214..548879ee6a 100644
---- a/target/riscv/tcg/cpu_helper.c
-+++ b/target/riscv/tcg/cpu_helper.c
-@@ -1549,6 +1549,9 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
-                                                MMUIdx_U, false, true,
-                                                is_debug, false);
-             if (gpa_ret != TRANSLATE_SUCCESS) {
-+                if (is_physical_access_fault(gpa_ret)) {
-+                    return gpa_ret;
-+                }
-                 if (fault_pte_addr) {
-                     *fault_pte_addr = pte_gpa >> 2;
-                 }
+Changes since v1
+
+- Use -march=rv64g_zicsr for the regression in patch 2 so GCC builds it
+  with the lp64d ABI, as Daniel Henrique Barboza suggested.
+  https://lists.gnu.org/archive/html/qemu-riscv/2026-12/msg00181.html
+
+v1: https://lists.gnu.org/archive/html/qemu-riscv/2026-11/msg00932.html
+
+LIU Zhiwei (6):
+  target/riscv: Preserve access faults while translating VS PTE reads
+  tests/tcg/riscv64: Add nested-PTE-read access-fault regression
+  target/riscv: Preserve access faults during VS PTE A/D translation
+  tests/tcg/riscv64: Check access faults during VS A/D updates
+  target/riscv: Keep the guest fault address zero for G-stage PMA errors
+  tests/tcg/riscv64: Check PMA fault metadata with VS-stage Bare
+
+ target/riscv/tcg/cpu_helper.c                |  15 +-
+ tests/tcg/riscv64/system/meson.build         |   7 +
+ tests/tcg/riscv64/test-gstage-access-fault.S | 247 +++++++++++++++++++
+ 3 files changed, 267 insertions(+), 2 deletions(-)
+ create mode 100644 tests/tcg/riscv64/test-gstage-access-fault.S
+
+
+base-commit: 71f25c75417d31c214ba2cd26b273c114fc99987
 -- 
 2.43.0
 
