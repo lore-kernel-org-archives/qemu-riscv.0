@@ -1,52 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB583606A33E
-	for <qemu-riscv@archiver.kernel.org>; Sat, 12 Dec 2026 15:20:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28DDB606A31A
+	for <qemu-riscv@archiver.kernel.org>; Sat, 12 Dec 2026 15:21:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=nK/1IHSe
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=t3n22P9m
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xcOsn-0003l0-Cx; Sat, 12 Dec 2026 10:19:33 -0500
+	id 1xcOss-0003op-NA; Sat, 12 Dec 2026 10:19:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhiwei_liu@linux.alibaba.com>)
- id 1xcOsh-0003hr-JD; Sat, 12 Dec 2026 10:19:28 -0500
-Received: from [115.124.30.113] (helo=out30-113.freemail.mail.aliyun.com)
+ id 1xcOsk-0003jm-GP; Sat, 12 Dec 2026 10:19:30 -0500
+Received: from [115.124.30.111] (helo=out30-111.freemail.mail.aliyun.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhiwei_liu@linux.alibaba.com>)
- id 1xcOsb-0007sC-JS; Sat, 12 Dec 2026 10:19:26 -0500
+ id 1xcOsd-0008Vk-EX; Sat, 12 Dec 2026 10:19:30 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=linux.alibaba.com; s=default;
- t=1797088750; h=From:To:Subject:Date:Message-Id:MIME-Version;
- bh=bmhvccc6VB0gbUZgjBL4bAJ4tBD6LhN7qWViLVdeUeA=;
- b=nK/1IHSeQ+IyRAqhXvvjpcszRr85vrVZaV8oq6NmN3UxTIZcSCPa6Or4b0l8CtOLlwZ2a6Q102fulH7w/p58Pdg03unyzW3dGxEAQDCEV68ossWmpHJ7FQ3tIXSnS8hUU+6NOC2BQ9Hzah+Mg8ZGB4wQt/ATHyECBEfVF+6PBV4=
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R511e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033071064103;
+ t=1797088755; h=From:To:Subject:Date:Message-Id:MIME-Version;
+ bh=U17X5dimcW7Y8kwpuWa3Iugo9nbg/ENzlp5A7POoJzI=;
+ b=t3n22P9mqva/slFBDib64RTvejLdTynh4HvHgn27kjswfUKUUZprr0iDfy+s0i3NarzitanOJj44Lez7AFSyL3ZQliIsmQwNhw+joUWUwFyn1epPlGsP4tp9WXlasN8vXuU1ayT1ACxjwA4GudEuDkYFUYeY/lakFBSn3DsM5d0=
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R111e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033040069076;
  MF=zhiwei_liu@linux.alibaba.com; NM=1; PH=DS; RN=8; SR=0;
- TI=SMTPD_---0XH0D3vB_1797088747; 
+ TI=SMTPD_---0XH0D3wD_1797088753; 
 Received: from localhost.localdomain(mailfrom:zhiwei_liu@linux.alibaba.com
- fp:SMTPD_---0XH0D3vB_1797088747 cluster:ay36) by smtp.aliyun-inc.com;
- Sat, 12 Dec 2026 23:19:08 +0800
+ fp:SMTPD_---0XH0D3wD_1797088753 cluster:ay36) by smtp.aliyun-inc.com;
+ Sat, 12 Dec 2026 23:19:14 +0800
 From: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
  liwei1518@gmail.com, daniel.barboza@oss.qualcomm.com,
  zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com
-Subject: [PATCH v9 4/9] target/riscv: Implement Smsd fence instructions
-Date: Sat, 12 Dec 2026 23:18:41 +0800
-Message-Id: <2f823758d3a3f3de8f9062f165f7a046164521cf.1797007500.git.zhiwei_liu@linux.alibaba.com>
+Subject: [PATCH v9 8/9] tests/tcg/riscv32: Add Smmpt34 and Smsd CSR coverage
+Date: Sat, 12 Dec 2026 23:18:45 +0800
+Message-Id: <30e7010509f0c0d1de547144ea0340b0e1b62fd1.1797007500.git.zhiwei_liu@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 In-Reply-To: <cover.1797007500.git.zhiwei_liu@linux.alibaba.com>
 References: <cover.1797007500.git.zhiwei_liu@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 115.124.30.113 (deferred)
-Received-SPF: pass client-ip=115.124.30.113;
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 115.124.30.111 (deferred)
+Received-SPF: pass client-ip=115.124.30.111;
  envelope-from=zhiwei_liu@linux.alibaba.com;
- helo=out30-113.freemail.mail.aliyun.com
+ helo=out30-111.freemail.mail.aliyun.com
 X-Spam_score_int: -166
 X-Spam_score: -16.7
 X-Spam_bar: ----------------
@@ -70,66 +70,133 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
-	autolearn=ham autolearn_force=no version=4.0.1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Decode MFENCE.PA and MINVAL.PA with their current encodings. Restrict
-them to M-mode with Smsd enabled. Flush the current hart immediately
-rather than queuing a cross-hart flush that can run after a later
-access in the same TB. MINVAL.PA does not require Svinval.
+Place the RV32-only Smmpt34 test in the riscv32 directory and share
+the harness and CSR source using relative symlinks.
 
 Signed-off-by: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
 ---
- target/riscv/insn32.decode                    |  2 ++
- .../tcg/insn_trans/trans_privileged.c.inc     | 24 +++++++++++++++++++
- 2 files changed, 26 insertions(+)
+ tests/tcg/riscv32/smmpt-common.S  |  1 +
+ tests/tcg/riscv32/test-smmpt34.S  | 88 +++++++++++++++++++++++++++++++
+ tests/tcg/riscv32/test-smsd-csr.S |  1 +
+ 3 files changed, 90 insertions(+)
+ create mode 120000 tests/tcg/riscv32/smmpt-common.S
+ create mode 100644 tests/tcg/riscv32/test-smmpt34.S
+ create mode 120000 tests/tcg/riscv32/test-smsd-csr.S
 
-diff --git a/target/riscv/insn32.decode b/target/riscv/insn32.decode
-index 795badc8a7..2f44ee6dc7 100644
---- a/target/riscv/insn32.decode
-+++ b/target/riscv/insn32.decode
-@@ -121,6 +121,8 @@ mret        0011000    00010 00000 000 00000 1110011
- dret        0111101    10010 00000 000 00000 1110011
- wfi         0001000    00101 00000 000 00000 1110011
- sfence_vma  0001001    ..... ..... 000 00000 1110011 @sfence_vma
-+mfence_pa   0011001    ..... ..... 000 00000 1110011 @sfence_vma
-+minval_pa   0011011    ..... ..... 000 00000 1110011 @sfence_vma
- 
- # *** NMI ***
- mnret       0111000    00010 00000 000 00000 1110011
-diff --git a/target/riscv/tcg/insn_trans/trans_privileged.c.inc b/target/riscv/tcg/insn_trans/trans_privileged.c.inc
-index e22df6fbe7..d695dc95b7 100644
---- a/target/riscv/tcg/insn_trans/trans_privileged.c.inc
-+++ b/target/riscv/tcg/insn_trans/trans_privileged.c.inc
-@@ -185,3 +185,27 @@ static bool trans_sfence_vma(DisasContext *ctx, arg_sfence_vma *a)
- #endif
-     return false;
- }
+diff --git a/tests/tcg/riscv32/smmpt-common.S b/tests/tcg/riscv32/smmpt-common.S
+new file mode 120000
+index 0000000000..1c3715c92c
+--- /dev/null
++++ b/tests/tcg/riscv32/smmpt-common.S
+@@ -0,0 +1 @@
++../riscv64/smmpt-common.S
+\ No newline at end of file
+diff --git a/tests/tcg/riscv32/test-smmpt34.S b/tests/tcg/riscv32/test-smmpt34.S
+new file mode 100644
+index 0000000000..8b80ddfa16
+--- /dev/null
++++ b/tests/tcg/riscv32/test-smmpt34.S
+@@ -0,0 +1,88 @@
++/*
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ *
++ * Test for the RV32-only Smmpt34 memory protection mode, per the
++ * Supervisor Domains specification, Smsd draft 425006ea2ca8.
++ *
++ * Run on qemu-system-riscv32 with -cpu rv32,x-smsd=true.
++ * The shared harness is linked from tests/tcg/riscv64/smmpt-common.S.
++ *
++ * Smmpt34 uses a 2-level MPT with 4-byte entries (8 pages per leaf,
++ * pi = SPA[14:12]).  The supervisor physical address is partitioned as
++ * pn[1] = SPA[33:25] (9-bit root index), pn[0] = SPA[24:15] (10-bit level-0
++ * index) and range offset SPA[14:0].  For the RAM addresses used here
++ * (0x8xxx_xxxx, < 4 GiB) pn[1] resolves to 64.  See smmpt-common.S for the
++ * MPRV trick, the shared address layout and the exit-code convention.
++ *
++ * This test reuses the same shared harness and the same access addresses as
++ * the RV64 tests; only the table geometry (4-byte entries, 2 levels, 10-bit
++ * level-0 index) and the RV32 mmpt layout differ.
++ *
++ * MPT layout (Smmpt34, 2 levels, 4-byte entries):
++ *
++ *   L1 (root) @ 0x8040_0000 : entry[64]  -> non-leaf, PPN(L0)=0x80410
++ *   L0        @ 0x8041_0000 :
++ *     entry[160] -> non-NAPOT leaf (LEAF_ALL_XWR)  covering 0x8050_0000+
++ *     entry[162] -> V=0 (invalid)                  covering 0x8051_0000
++ *     entry[164] -> leaf with a reserved bit set    covering 0x8052_0000
++ *     entry[192] -> NAPOT leaf, G=6, XWR=RW         covering 0x8060_0000
++ *     entry[256] -> NAPOT leaf, reserved G=0        covering 0x8080_0000
++ *
++ *   mmpt = MODE(1=Smmpt34)<<30 | PPN(0x80400)
++ */
 +
-+static bool do_mfence_pa(DisasContext *ctx)
-+{
-+#ifndef CONFIG_USER_ONLY
-+    if (!ctx->cfg_ptr->ext_smsd || ctx->priv != PRV_M) {
-+        return false;
-+    }
-+    decode_save_opc(ctx, 0);
-+    /* A local, full flush also covers every SDID and physical address. */
-+    gen_helper_tlb_flush(tcg_env);
-+    return true;
-+#endif
-+    return false;
-+}
++#include "smmpt-common.S"
 +
-+static bool trans_mfence_pa(DisasContext *ctx, arg_mfence_pa *a)
-+{
-+    return do_mfence_pa(ctx);
-+}
++	.option	norvc
 +
-+static bool trans_minval_pa(DisasContext *ctx, arg_minval_pa *a)
-+{
-+    return do_mfence_pa(ctx);
-+}
++	.text
++	.global	_start
++_start:
++	/* Install the M-mode trap handler */
++	lla	t0, mtrap
++	csrw	mtvec, t0
++	csrw	medeleg, zero
++
++	/* PMP entry 0: NAPOT covering the whole space, RWX. */
++	li	t0, -1
++	csrw	pmpaddr0, t0
++	li	t0, 0x1f
++	csrw	pmpcfg0, t0
++
++	/* Build the MPT tables (M-mode stores bypass the MPT). */
++	/* L1[64] = non-leaf -> L0 (PPN 0x80410): (0x80410 << 10) | V */
++	li	t0, 0x80400000
++	li	t1, 0x20104001
++	sw	t1, 0x100(t0)		/* 64 * 4 = 0x100 */
++
++	li	t0, 0x80410000
++	/* L0[160] = non-NAPOT leaf carrying all XWR encodings (pi0..pi7) */
++	li	t1, LEAF_ALL_XWR
++	sw	t1, 0x280(t0)		/* 160 * 4 = 0x280 */
++	/* L0[162] = 0: invalid entry (V=0) */
++	sw	x0, 0x288(t0)		/* 162 * 4 = 0x288 */
++	/* L0[164] = leaf with reserved bit 3 set (V|L|rsv|XWR[pi0]=RW) */
++	li	t1, 0x30B
++	sw	t1, 0x290(t0)		/* 164 * 4 = 0x290 */
++	/* L0[192] = NAPOT leaf: V|L|N | XWR=RW(0x300) | G=6(0x6000) */
++	li	t1, 0x6307
++	sw	t1, 0x300(t0)		/* 192 * 4 = 0x300 */
++	/* L0[256] = NAPOT leaf with reserved G=0: V|L|N | XWR=RW | G=0 */
++	li	t1, 0x307
++	sw	t1, 0x400(t0)		/* 256 * 4 = 0x400 */
++
++	/* Program mmpt: MODE=1 (Smmpt34) at bits[31:30], PPN = 0x80400 */
++	li	t0, 0x40080400
++	csrw	0x382, t0		/* CSR_MMPT */
++
++	/* mfence.pa must not fault in M-mode */
++	TEST_MFENCE_PA 1
++
++	/* Run the shared permission and structural checks */
++	RUN_LEAF_CHECKS
++
++	/* All tests passed */
++	li	a0, 0
++	j	_exit
++
++	SMMPT_HARNESS
+diff --git a/tests/tcg/riscv32/test-smsd-csr.S b/tests/tcg/riscv32/test-smsd-csr.S
+new file mode 120000
+index 0000000000..481ed07619
+--- /dev/null
++++ b/tests/tcg/riscv32/test-smsd-csr.S
+@@ -0,0 +1 @@
++../riscv64/test-smsd-csr.S
+\ No newline at end of file
 -- 
 2.43.0
 
