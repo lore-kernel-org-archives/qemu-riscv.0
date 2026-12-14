@@ -1,132 +1,131 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAABB606A339
-	for <qemu-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 16:30:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A70F606A327
+	for <qemu-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 16:30:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gWJTr5kB;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CUo+8+e6
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LHY9/5gU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TfObZItx
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xd8vn-0003Jo-7z; Mon, 14 Dec 2026 11:29:43 -0500
+	id 1xd8vw-0003Pb-Ol; Mon, 14 Dec 2026 11:29:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xd8vk-0003Hw-K5
- for qemu-riscv@nongnu.org; Mon, 14 Dec 2026 11:29:40 -0500
+ id 1xd8vu-0003Nd-Vl
+ for qemu-riscv@nongnu.org; Mon, 14 Dec 2026 11:29:51 -0500
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xd8vi-0006Jd-QG
- for qemu-riscv@nongnu.org; Mon, 14 Dec 2026 11:29:40 -0500
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+ id 1xd8vs-0006LZ-Gn
+ for qemu-riscv@nongnu.org; Mon, 14 Dec 2026 11:29:50 -0500
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BEGBSU63451221
- for <qemu-riscv@nongnu.org>; Mon, 14 Dec 2026 16:29:37 GMT
+ 6BEGB35k1465319
+ for <qemu-riscv@nongnu.org>; Mon, 14 Dec 2026 16:29:47 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=5o5+8pS4GBX
- j8rVLcHTU6d5IpCksVQQQHRNU5lD+2R8=; b=gWJTr5kBFv3lMfnZUTg1Aa7Vx//
- bng9VjMaoaiTxRKaaGU24eK/YRPVPy+xhjzyf9ROiPo4S/fT5ZOB/0Cn0h3PP/PU
- vFfD2jVZW1AjOLZdrzXIRdV46bVuFIBznQC4Hb26YOyH5SgnfOXTj5FRjJ+mhjS3
- V3C11zmfvcLD7PBRhRjZNck15GZX5Q9vRz8d6mX+W93Y114IvP4qtBKKloK/srFV
- WpN2p8R85NHPHj7osksifPLJ6lSV8yaQSL2DXUaaE5367md4XmF2Il8wRmf+55xF
- WsLNZ2ppDJ9ZVqa2omLblsdjpgSuHfvNtngOxGV8fxRA3J1Lzr8XJZBDaaA==
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
- [209.85.219.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjgtfgxxk-1
+ :mime-version:references:subject:to; s=qcppdkim1; bh=nCOyvqW7vb7
+ V8N0AYPJKaF0v3WJt1BluYpiUqLdGTjQ=; b=LHY9/5gUfVObe8QY5HTP+0eexTM
+ EVbhhhhy9afhxZ+E/DEpkRLKwXZwUbieJswsn26xKDnFQ3N0CD3ppcQH9ydwNzF4
+ BuF0RHI7GCQYqf1VdgeweMBOPUwqON9bX0Reaf1a7Cm1nmzVm7c5hKtkEUwTLHW8
+ Af30/q9t0XaWuS6kPbx8fRRqf1oC+1fF4S6JnATrxKdZ5UjxxNaM/HeIlwl7wtWz
+ nKVDoR1M4wj96aPtAIk9pKpPLZH1eGIG6B933z3ktSH54ZG9OErXqCuuR8jpVqE3
+ IicSHKm7wTXLdVGLIZlSILLlwXjFSqsuFNTxjhN1IxCxq43m7cyIqPtfBGw==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjcxphv6e-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Mon, 14 Dec 2026 16:29:37 +0000 (GMT)
-Received: by mail-qv1-f70.google.com with SMTP id
- 6a1803df08f44-921d44e2cebso47363946d6.2
- for <qemu-riscv@nongnu.org>; Mon, 14 Dec 2026 08:29:37 -0800 (PST)
+ for <qemu-riscv@nongnu.org>; Mon, 14 Dec 2026 16:29:47 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-94b075c37d7so396987485a.2
+ for <qemu-riscv@nongnu.org>; Mon, 14 Dec 2026 08:29:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797265777; x=1797870577; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1797265787; x=1797870587; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=5o5+8pS4GBXj8rVLcHTU6d5IpCksVQQQHRNU5lD+2R8=;
- b=CUo+8+e6i0BVrS/itQYj6QCRv3+47rZaoEUjAAq1wBkSaWiayNHdDhUjkTHOntZQH/
- wLBRooNWaca0dEdWeLSCX23tIrWl3uBumpHvHSgh+RgfupVXaBM79xnPB+9WNY1qYlU6
- C+VXeeaM+ZtHI2mx/0gA9bo0C0LWhp69J1C2O+kcZR4BCTU81c+L8U08122+yn1hZwDv
- yGqhfzy6LGQ+oxB5jlDWLUPv4pyBYbEYd/xr1mYqz/LEyuP/wVx0GeLNe+pfDqUgEp4k
- TvDl/ekH7TsB5A1evP/96yh1ISv+0tVM78utWVVQQo1NA0o8F8WZswjkMhaub9ZnN6iL
- m34Q==
+ bh=nCOyvqW7vb7V8N0AYPJKaF0v3WJt1BluYpiUqLdGTjQ=;
+ b=TfObZItxEt/tI1KdRDLWfcAeFMvEDlZ4EdTIvWXtATwcsOQ0G/vYraBobuQoOzI+NO
+ qtpkh6v/yhnpLa05/TIw6ZV/pmtKwxQEF4yPqdcxfaAvzHH3JI8CVy4Ej5OVASw0rwqg
+ ET4sOwHqHGFYT3kkDJnMJa8/eJbTUeAAnKvs4ar2LD/zE0O2n4wINpz9R2tR7UBunQ7W
+ CPxlNJlD7++xoqzwcgxI5fkRVnYp3y5A/yLnNHo0bF/F+Osx1k2CZXGQ+Sk1dutS0FJu
+ qvzfAFzWRw0576mn25FIbEpw765IitPL9+j/QNCyzKGY1MAMR8SnW7IW+bGp0dTYO05h
+ X0Gw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797265777; x=1797870577;
+ d=1e100.net; s=20260707; t=1797265787; x=1797870587;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=5o5+8pS4GBXj8rVLcHTU6d5IpCksVQQQHRNU5lD+2R8=;
- b=ZOIU80W1ArHya8m2aa3ZPJC7Q2ip84CEWOw8YYIcVrFomPysCnBGvhUFSIsGHBxt6F
- p0v7TwRwTC9CYRLsK5JRX4X0uN+QSCQPuZ28JaliBop+4+cElocEYsu02ev1Gl8e4TIG
- 0zxbu0IKndYpEP53tvc0nmCBhTyAh+xCnMTRofLAM4uvaoJQcWM4ymzDwskjZ6QW0Sce
- wDmOFR8aBIK23KOsACMxt4ZnMEv+fLPinwWRxBmBLmkY3X7mKfBpoxkWrXUbKPlm6S3C
- 5Cbze+Lff8l4+GTToL274Z4wkLEZ90EzrxqcTLK4fB0vQP/QzR585zBhk+IWT3z5g/0R
- 5kUA==
-X-Gm-Message-State: APuU4Z/0fskSK5lDI+jvkp4weyVzCoAknn8dMF8O7R3gPlAxwfc1gXpv
- wscsV+qfrHtHjI8fhdJKw5RiFblvZL2SpfvhH4kaG7hpOzNhlISDXrN4nWhoEgjfNTcWZDwByqH
- 4dMLXWn48KV122hmyrGdGbr5fTp8a4DncxSIBYm2FyE4zr8Z4mFoRImaI3b6oJj2JaA==
-X-Gm-Gg: AZFdTZf9XRW/FCd4WOoFMROb40a7KctmIq8N0pdHFM+LQUo0Yl8zXdrpZkXxNL5AMUw
- 7XgH4BdhB152NIYrq/STJLmluqgeisVd5zCzgzvZeuYX+rKQHowOjr1RlfiyDjmcXpgILJv3Z6x
- TgJzJXc4IdTRI0TYPVJLetqDhIy+XgIoFy5KlG9ioxwS/UoXbwjXFT6Ikevq95oFFpNY81Xwrs6
- G/3MMhWWdeb2lTIu87NIYuQHS5a2eQe3SVReK5e/Rqd6dtB86DyZETazP61vLMYmGfPd5emHmYP
- h8mGIvyrt5B6I8DAuT+ntmq4kaZ9m8LthCjHWZg4q7hC7w2xsjorYU7bvjT0Qci2iC3mj1JMUs3
- PW9fgqeDei46M7Nw5L6skjFAVrgc3RcDjcJGDkZucHAOeThNzSbuPV3OYW/RMg8jHWoJ0SNO5VV
- gZyxPkrYXW3yItztncQiGRR/4/DZh6Co1KqxLFTFQ3Jw==
-X-Received: by 2002:a05:620a:4004:b0:949:6e15:e1d3 with SMTP id
- af79cd13be357-94b0013d2c6mr1277159985a.3.1797265776779; 
- Mon, 14 Dec 2026 08:29:36 -0800 (PST)
-X-Received: by 2002:a05:620a:4004:b0:949:6e15:e1d3 with SMTP id
- af79cd13be357-94b0013d2c6mr1277156185a.3.1797265776267; 
- Mon, 14 Dec 2026 08:29:36 -0800 (PST)
+ bh=nCOyvqW7vb7V8N0AYPJKaF0v3WJt1BluYpiUqLdGTjQ=;
+ b=JFM8eaSXLBEkdvTG8gGsZGsTY2K00Dl+o0MtR4e4ilVdjPDhPefp7KRPwKgO8bKxcl
+ AuYjfmQqp8aJ5koGUijvj/lxpysbOcslCcEtKAht442fBS3IG9K19xPqZlEFGCHfBtV2
+ PEYZi65w43f/GgKAMjU6Wm1aVU3TZu7gdo6uFHOAylRXw2HSO+I9/aFOtub5UGoCRX8P
+ AUPgkhLv07IC3a2nUNY/5sh/lqq2sxQUyc5RGMeG/KHIy/txh8I2tWdo9K6MtaFm8FVO
+ fO9kc1HUvxuXtgEfVohae9k6qawRhyk+YqWVorQmz7nFnUip7aN1d2P8KHJV9SilUywH
+ xdKg==
+X-Gm-Message-State: APuU4Z/xSqcQuwf2aRU9ulOZmLGPQeu4uk/6LLw+wSN2PRaGh62k3ugk
+ RJbnQm7mfTD+mzV1XNuc0PzIbzv8OQzRnW5G48HlI/rNCgBou5gtuK/szG48Ms1GG/mvOmoukB7
+ vtcTIDvBP4lGAwtang4qWGoPg2c2l5qHdI5MXcaaChuAxTkRu6A17paCTAA==
+X-Gm-Gg: AZFdTZeOknzlC2g7+ckmbzBOJiCd9AhtpKlQJZj8fPIAYoc+Zt8oc6/PW/F+ikTcy7E
+ MvJyC7q4OiXXRtNM421hHQSLazb/0OUOcY8j67P+kcJWuHwI/Kxau96C+5bF3yf+AVA8fMnSuH5
+ s8l1b8hwYbP8EJ34D0ibhKXyx1Ai+3CsKNsK9o6t63Ae3rkPSJffVXYC5ARuPPzaEuUKKAAN9rP
+ Pz8xrroSPU3pUim4sPPywHXK1mntOYAQp+jgkwX6dkcSzSZiunESqpKp5ArjnkIl/Ear/Vzo8Py
+ yPqx9eW5KeotMav0xF4vvomlY18s3M7cH/k10pyjiaKfwUnmI+OLLAPnHLkOJlR1CO0DLpTx9+O
+ 2AN+KozNJDS2Joi/Bz2SPmMkf2YAw93pQN4XHcFIaHHjVi5C7tJgdSnBQNxLrEeb0/VMujjXXwq
+ 8/3lkZ/L+1M5b9JstMs58VF25io07T4n++94Divp3pQQ==
+X-Received: by 2002:a05:620a:4623:b0:949:70ec:7e8e with SMTP id
+ af79cd13be357-94b002fce1bmr1302124685a.54.1797265786801; 
+ Mon, 14 Dec 2026 08:29:46 -0800 (PST)
+X-Received: by 2002:a05:620a:4623:b0:949:70ec:7e8e with SMTP id
+ af79cd13be357-94b002fce1bmr1302119985a.54.1797265786329; 
+ Mon, 14 Dec 2026 08:29:46 -0800 (PST)
 Received: from QCOM-UWl2o8bcGT.qualcomm.com (189-68-253-95.dsl.telesp.net.br.
  [189.68.253.95]) by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94c229b3a5csm439303785a.6.2026.12.14.08.29.34
+ af79cd13be357-94c229b3a5csm439303785a.6.2026.12.14.08.29.44
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 08:29:35 -0800 (PST)
+ Mon, 14 Dec 2026 08:29:45 -0800 (PST)
 From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com,
  zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
  Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
  Palmer Dabbelt <palmer@dabbelt.com>
-Subject: [PATCH v2 03/11] target/riscv/pmp.c: move pmpaddr read masking to
- pmpaddr_csr_read()
-Date: Mon, 14 Dec 2026 13:29:15 -0300
-Message-ID: <20261214162923.3653-4-daniel.barboza@oss.qualcomm.com>
+Subject: [PATCH v2 07/11] target/riscv/tcg/cpu_helper.c: set write_gva for
+ EXCP_BREAKPOINT
+Date: Mon, 14 Dec 2026 13:29:19 -0300
+Message-ID: <20261214162923.3653-8-daniel.barboza@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214162923.3653-1-daniel.barboza@oss.qualcomm.com>
 References: <20261214162923.3653-1-daniel.barboza@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: 4pb5-emUdCwhlm3dRdH1CSaNzvTp8i6e
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2NSBTYWx0ZWRfX73V7khc2o+Vy
- EI8e7HKf82tZaxLwszv/8gq19oiBW0WrwUgwaJgbR/L6ZhaHaQSQY05Fg981Ft7GQR4BJjNvAp7
- yEGmm5CC21X48J5O9BdXZMg6YUPf3xssX3Xo+XLGatMbqhQOU8bksrzAVMxCp24i95/RGzjxNfg
- JINcXpP8DR1qkLT6UiYvfO6brZRf0WBlHTTxZQEedlj+ySUJqYc7a7PC1we6FVUUZsBJydf6kF3
- Y/xU8R0aLqhVefr1JuGVe1rbd98MrboaZRm/lrVMywC/rIFdij3xysshqEMddRP9KvwFvM5aFqf
- KjzWlKKlIBuMCHE2DlN7iEoCvV7SBmmHuqSNK99QlYrKRmKFXYSPSafY2ODrKRI0sJqQr5mu7wp
- yIkemUkdgMZHa6SPug7Vfb+U34gJSJImdy7fuDs1ZCuaGNQzblio7PG8IJeM9OKatSXlqHs3iCO
- jvFH2zCm1LnxyaC39iw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2NSBTYWx0ZWRfX1ge3DKNxiuYq
- eer3lctumbheHshyvThqjNL7gKqM8h84ExOYHXgMQw+U7z3iBce8jNLQYgZ8SW6A4/0nHn6wRoJ
- gN2Npt+rdmacSJ19Jgt6WRZE6K/2HY4=
-X-Authority-Analysis: v=2.4 cv=e+GT2qp/ c=1 sm=1 tr=0 ts=6b201971 cx=c_pps
- a=oc9J++0uMp73DTRD5QyR2A==:117 a=NtVUOMCVa3bbQ7DgozQNHA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2NSBTYWx0ZWRfX73N80KqOHdh3
+ Nf8rQO+b7CuyD128R9E75ehGOD6dZE2sVhHlBeCX+kdyyR1jsGWHhlX8E2aOBIhrsyBq8bouYSC
+ LpsJirU+VNwl0k9a+DV3UEnBy9KZDRJMMl4oo91XB2cfrl1bT642RvH2H72cvqnlXyf8y2JBm2M
+ /dj3gKv6zZMJupHTFaK96QxllG1r8Amh5oMcIK1nlRdtHP7TAm8ZJ1oN+CFGVcLDWpPiZK+SefJ
+ SlwW961UFlPV/wH1vRovhNAJFF2ZSwjheuAejwoveokoFy/1T5iRma8aBFyYZLdaECmqe8G1lHa
+ 527f2TDoSk2kRFAvLfQFRvEKt/y8FBPMBnUkcrpV5eAxZkRM61udtsl4owhfoUlkpsJUJ6jh59m
+ qAhWv+b0BdSc/uIzzwuTQEMG2EaDzF69N8kbRFaDzTFfyYjDqWNJ1CKrnZQHcKtlH7J30YTnt3j
+ kyWSnoJud/KEHoCi0RA==
+X-Authority-Analysis: v=2.4 cv=Iv2L47/g c=1 sm=1 tr=0 ts=6b20197b cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=NtVUOMCVa3bbQ7DgozQNHA==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
- a=JF9118EUAAAA:8 a=rMXdXC52fa4Zn43GwjsA:9 a=iYH6xdkBrDN1Jqds4HTS:22
- a=xVlTc564ipvMDusKsbsT:22
-X-Proofpoint-ORIG-GUID: 4pb5-emUdCwhlm3dRdH1CSaNzvTp8i6e
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=p0WdMEafAAAA:8
+ a=EUspDBNiAAAA:8 a=9YwRc9r0Z-DueCZgYIcA:9 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-ORIG-GUID: bAbs320Wi5lGNyw8Ag4rTctpFAnL0mae
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2NSBTYWx0ZWRfX1Pl5F1Zzxtbu
+ NoX5Z9qyQa29O9kbxj3FJ//PQOX6HET3LHntQu5p/1Y2CgfcrV6fLw3l5wMz9ht/Pu3R1KvL6Mq
+ kexHFZkxgPMrDy25TEl5ykIarojXKwU=
+X-Proofpoint-GUID: bAbs320Wi5lGNyw8Ag4rTctpFAnL0mae
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 priorityscore=1501 phishscore=0 malwarescore=0
- bulkscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 spamscore=0
+ clxscore=1015 lowpriorityscore=0 priorityscore=1501 bulkscore=0 phishscore=0
+ suspectscore=0 impostorscore=0 adultscore=0 spamscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140065
 Received-SPF: pass client-ip=205.220.180.131;
@@ -137,7 +136,7 @@ X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -149,100 +148,149 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 53cc9747ed7c added the masking of the WARL zero bits 63:54 in
-csr.c:read_pmpaddr().
+We need to set hstatus.GVA when setting 'tval' with a guest virtual
+address.
 
-This works, but it works better if we move it to pmpaddr_csr_read().
-We'll avoid doing masking for read values that are being ignored and
-throwing GUEST_ERROR, something we can't figure out easily in csr.c, and
-we'll clean up csr.c a bit by throwing PMP bits in the pmp.c file.
-
-While we're at it, add a macro for the rv64 pmpaddr valid bits.  Next
-patch will use it as well.
-
+Fixes: 0099f6053410 ("target/riscv/debug: set tval=pc in breakpoint exceptions")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4813
 Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- target/riscv/cpu_bits.h |  2 ++
- target/riscv/tcg/csr.c  | 17 -----------------
- target/riscv/tcg/pmp.c  | 16 ++++++++++++++++
- 3 files changed, 18 insertions(+), 17 deletions(-)
+ target/riscv/tcg/cpu_helper.c               |  5 ++
+ tests/tcg/riscv64/system/meson.build        |  5 ++
+ tests/tcg/riscv64/test-hstatus-gva-ebreak.S | 84 +++++++++++++++++++++
+ 3 files changed, 94 insertions(+)
+ create mode 100644 tests/tcg/riscv64/test-hstatus-gva-ebreak.S
 
-diff --git a/target/riscv/cpu_bits.h b/target/riscv/cpu_bits.h
-index cdb6ebe032..e063eb0ddf 100644
---- a/target/riscv/cpu_bits.h
-+++ b/target/riscv/cpu_bits.h
-@@ -449,6 +449,8 @@
- #define CSR_PMPADDR62       0x3ee
- #define CSR_PMPADDR63       0x3ef
- 
-+#define PMPADDR_RV64_RWMASK    MAKE_64BIT_MASK(0, 54);
+diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
+index 091cff24ad..0d19579fed 100644
+--- a/target/riscv/tcg/cpu_helper.c
++++ b/target/riscv/tcg/cpu_helper.c
+@@ -2273,6 +2273,11 @@ void riscv_cpu_do_interrupt(CPUState *cs)
+             tval = env->bins;
+             break;
+         case RISCV_EXCP_BREAKPOINT:
++            /*
++             * tval is a guest virtual address whenever V=1 since
++             * no translation stage is involved here.
++             */
++            write_gva = env->virt_enabled;
+             tval = env->badaddr;
+             if (cs->watchpoint_hit) {
+                 tval = cs->watchpoint_hit->hitaddr;
+diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
+index ecf518d279..d14a6871c0 100644
+--- a/tests/tcg/riscv64/system/meson.build
++++ b/tests/tcg/riscv64/system/meson.build
+@@ -196,6 +196,11 @@ tests += {
+     'cflags': cflags + ['-march=rv64gcvh'],
+     'qemu_args': ['-cpu', 'max', qemu_args],
+   },
 +
- /* RNMI */
- #define CSR_MNSCRATCH       0x740
- #define CSR_MNEPC           0x741
-diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
-index 20eab5dc33..b62f063126 100644
---- a/target/riscv/tcg/csr.c
-+++ b/target/riscv/tcg/csr.c
-@@ -5826,23 +5826,6 @@ static RISCVException read_pmpaddr(CPURISCVState *env, int csrno,
-                                    target_ulong *val)
- {
-     *val = pmpaddr_csr_read(env, csrno - CSR_PMPADDR0);
--
--    /*
--     * For RV64, bits 54-63 of the address registers
--     * PMPAADDR(0-63) is a WARL zero field (priv spec,
--     * section "Physical Memory Protection CSRs").
--     *
--     * We'll have to add an annoying TARGET_RISCV64 gate
--     * here to avoid complaints about masking bits 0-53
--     * of a potential 32 bit target_ulong '*var'.
--     */
--#ifdef TARGET_RISCV64
--    if (env->misa_mxl == MXL_RV64
--        && csrno >= CSR_PMPADDR0 && csrno <= CSR_PMPADDR63) {
--        target_ulong read_mask = MAKE_64BIT_MASK(0, 54);
--        *val &= read_mask;
--    }
--#endif
-     return RISCV_EXCP_NONE;
++  'test-hstatus-gva-ebreak.S': {
++    'cflags': cflags + ['-march=rv64gcvh'],
++    'qemu_args': ['-cpu', 'max', qemu_args],
++  },
  }
  
-diff --git a/target/riscv/tcg/pmp.c b/target/riscv/tcg/pmp.c
-index 5ea52d55a8..cdcdea64d8 100644
---- a/target/riscv/tcg/pmp.c
-+++ b/target/riscv/tcg/pmp.c
-@@ -673,6 +673,22 @@ target_ulong pmpaddr_csr_read(CPURISCVState *env, uint32_t addr_index)
-         default:
-             break;
-         }
+ if 'qemu-system-riscv64' in emulators
+diff --git a/tests/tcg/riscv64/test-hstatus-gva-ebreak.S b/tests/tcg/riscv64/test-hstatus-gva-ebreak.S
+new file mode 100644
+index 0000000000..69eea6b4ab
+--- /dev/null
++++ b/tests/tcg/riscv64/test-hstatus-gva-ebreak.S
+@@ -0,0 +1,84 @@
++/*
++ * Test that a breakpoint taken from VS-mode into HS-mode sets hstatus.GVA,
++ * since stval holds a guest virtual address (the ebreak pc).
++ *
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
 +
-+        /*
-+         * For RV64, bits 54-63 of the address registers
-+         * PMPAADDR(0-63) is a WARL zero field (priv spec,
-+         * section "Physical Memory Protection CSRs").
-+         *
-+         * We'll have to add an annoying TARGET_RISCV64 gate
-+         * here to avoid complaints about masking bits 0-53
-+         * of a potential 32 bit target_ulong '*var'.
-+         */
-+#ifdef TARGET_RISCV64
-+        if (env->misa_mxl == MXL_RV64) {
-+            val &= PMPADDR_RV64_RWMASK;
-+        }
-+#endif
++#define MSTATUS_MPP_S   (1 << 11)
++#define MSTATUS_MPV     (1 << 39)
++#define HSTATUS_GVA     (1 << 6)
++#define CAUSE_BREAKPOINT 3
 +
-         trace_pmpaddr_csr_read(env->mhartid, addr_index, val);
-     } else {
-         qemu_log_mask(LOG_GUEST_ERROR,
++	.option	norvc
++	.text
++	.global	_start
++_start:
++	/* Allow lower privilege modes to access all memory. */
++	li	t0, -1
++	csrw	pmpaddr0, t0
++	li	t0, 0x1f	/* NAPOT, RWX */
++	csrw	pmpcfg0, t0
++
++	/* Delegate breakpoints from M-mode to HS-mode; hedeleg stays 0. */
++	li	t0, 1 << CAUSE_BREAKPOINT
++	csrw	medeleg, t0
++	lla	t0, hs_trap
++	csrw	stvec, t0
++
++	/* mret into VS-mode (MPP=S, MPV=1) at vs_code. */
++	li	t0, MSTATUS_MPP_S | MSTATUS_MPV
++	csrs	mstatus, t0
++	lla	t0, vs_code
++	csrw	mepc, t0
++	mret
++
++vs_code:
++	nop
++vs_ebreak:
++	ebreak
++	j	.
++
++hs_trap:
++	/*
++	 * Use a0 to write distinct error codes based on
++	 * what went wrong.  Makes for a more pleasant time
++	 * trying to find out why the test refuses to pass.
++	 */
++	csrr	t0, scause
++	li	t1, CAUSE_BREAKPOINT
++	li	a0, 1
++	bne	t0, t1, _exit
++
++	csrr	t0, stval
++	lla	t1, vs_ebreak
++	li	a0, 2
++	bne	t0, t1, _exit
++
++	csrr	t0, hstatus
++	andi	t0, t0, HSTATUS_GVA
++	li	a0, 3
++	beqz	t0, _exit
++
++	li	a0, 0
++
++/* Exit code in a0. */
++_exit:
++	lla	a1, semiargs
++	li	t0, 0x20026	/* ADP_Stopped_ApplicationExit */
++	sd	t0, 0(a1)
++	sd	a0, 8(a1)
++	li	a0, 0x20	/* TARGET_SYS_EXIT_EXTENDED */
++
++	/* Semihosting call sequence. */
++	.balign	16
++	slli	zero, zero, 0x1f
++	ebreak
++	srai	zero, zero, 0x7
++	j	.
++
++	.data
++	.balign	16
++semiargs:
++	.space	16
 -- 
 2.43.0
 
