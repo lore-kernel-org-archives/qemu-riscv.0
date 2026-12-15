@@ -1,125 +1,103 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B746606A31D
-	for <qemu-riscv@archiver.kernel.org>; Tue, 15 Dec 2026 11:29:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4920B606A31D
+	for <qemu-riscv@archiver.kernel.org>; Tue, 15 Dec 2026 13:25:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=YbmODUDD
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W0aCMSH7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xdQim-0001Lt-C4; Tue, 15 Dec 2026 06:29:28 -0500
+	id 1xdSWs-0008CG-NT; Tue, 15 Dec 2026 08:25:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xdQik-0001IH-TD
- for qemu-riscv@nongnu.org; Tue, 15 Dec 2026 06:29:26 -0500
-Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432])
+ (Exim 4.90_1) (envelope-from <caojunze424@gmail.com>)
+ id 1xdSWq-00089Q-Q8
+ for qemu-riscv@nongnu.org; Tue, 15 Dec 2026 08:25:16 -0500
+Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
- id 1xdQii-0002kK-5E
- for qemu-riscv@nongnu.org; Tue, 15 Dec 2026 06:29:26 -0500
-Received: by mail-wr1-x432.google.com with SMTP id
- ffacd0b85a97d-4ac109a8a12so427700f8f.3
- for <qemu-riscv@nongnu.org>; Tue, 15 Dec 2026 03:29:23 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <caojunze424@gmail.com>)
+ id 1xdSWp-0001JO-9E
+ for qemu-riscv@nongnu.org; Tue, 15 Dec 2026 08:25:16 -0500
+Received: by mail-pl1-x62a.google.com with SMTP id
+ d9443c01a7336-2f1713db53aso1288465ad.1
+ for <qemu-riscv@nongnu.org>; Tue, 15 Dec 2026 05:25:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797334162; x=1797938962; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
+ d=gmail.com; s=20260707; t=1797341113; x=1797945913; darn=nongnu.org;
+ h=message-id:date:references:in-reply-to:cc:to:from:subject
+ :content-transfer-encoding:content-type:mime-version:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=+k+8wQu2ZNx+HxG8y6i9deLkvRLSQ5NX9HldOxmbo18=;
- b=YbmODUDDlIRqGqnDNyCnXrvtwXtqd47KSDm24UKkoMn7d+hVM/WNC/5RSQQqvfnIEK
- UhbGCqd6sxQMgPHWoMPx3KEmUsJZV7xsd6OwyE76KXqeX39TheLB9BpnSLbA52uUCdyJ
- 2/P5lTQP9+LosLbr4kIzBV9EIZwN82eX3sUgop4GxjNjM+xqzOfslzdxCjcl80oFRVIC
- G55ZQUi76eLkz42a0JJoZSguIEIYSZDkDSZ+GGBlJTnxF9Xo27DVqNxkeGE6uu2y++69
- dSNVO64ybSt6jNycvnGM4kb1YCvfY5hxhA05OKnrnrPdY0SP4qnjRQqM/UHpns/IhXpU
- sFmg==
+ bh=CKN5ckQWomNsoq1+vOb12OkJxNbrJQ88C24LU63lwCY=;
+ b=W0aCMSH7NT8EDXndFoaGaSw8sXeSgppknOJRLmJPUL5pYZzm6fWwC1DsTdYkDDF7IP
+ ydQ2/pqOSZe3VYqOJqhr/4z3ygX9PS79mmMxhQoAfxN9ozo989hBPemjvGpAaiOeSsao
+ We5HLji/XsNblNPQc9tjbmUaj15skg4gb3qk6ES5UJfY+7TeQuXYbFSR3OpKb8GXhxBP
+ jPv0Fz/B1KNm9rm8HpcZz4KFUf0Xd5qJT/OWTyiqq71T1MpW4G/xfbPvuhQGwHd0tw6D
+ XhbEZeurq0iRgEORU05TrEtP1lQsDUtxm+blkA/k2/h5jHWklXg5CGAeDectxNqFPyGF
+ 8jKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797334162; x=1797938962;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
+ d=1e100.net; s=20260707; t=1797341113; x=1797945913;
+ h=message-id:date:references:in-reply-to:cc:to:from:subject
+ :content-transfer-encoding:content-type:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=+k+8wQu2ZNx+HxG8y6i9deLkvRLSQ5NX9HldOxmbo18=;
- b=FGw+ij92BnZZ5xuyH5axWN0eJ6ocazMZgR8N2aRvvjXlbB2KEWSPuOEx61/1HG2CPX
- SgW3fOa0x/bSFpkFtMbGjPkqopaAAmmBBBgejFV16i6bJfPyr8bsT4n+EWFaAz0TvgKv
- 9vz6rx+A6uPIPpuRwzMyJXk2WHju3V2ByNYcGMIPvduPijaxPFpguQtGMYVGpLSWemx6
- jz/r2w9kCaZnLm/3ABK6wp5JBvsJyy48LIhFW/1R1anwrznpnKR9OWgcB4iS5MXSIiEV
- YvCCn3f7NL5CUFAfR5ONL1YDYf5lX557ybWqCfUJmf0w61AFQPMsKPk0ba0iXglhbcHl
- Qi4Q==
+ bh=CKN5ckQWomNsoq1+vOb12OkJxNbrJQ88C24LU63lwCY=;
+ b=SSJqsamH4AOvixKtiozqQUxnb//WQIWv+fGRdRic3zONXju9N4ZukTEoH6h5M/IBUp
+ Wr+yqyaADx5LZW/U8dNZscDplnjr9ESEz5aqWiLi8WbS7+r2MuJ8H/luvns1dOo3mSTY
+ jX5ibkDxoQTBd1CMTtkn1v/cZcjuHEqAsHt2TxzlX43LUmzkImnMkKSCpd/HSk7KfQY5
+ lC6qLbZ4vsrXSaUvMx8L81StqrrESyZr+tiQ9aB/JJtGjZzeMxZ6vXtPIeSXHDPDh6+C
+ QUzHFb11TcsrExB3cVP3xqGpoh0s43Zl2iiU9qjqInkyCOenzRPj/mhcWYubSeCbt0CI
+ y2ZQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErESbAMbM8FkKxDerOrGTzwgH+nRl46kUCubuf9awY43ieyThVaOJQK+n1pF8e/bsLAVXTBWz78RhJ4V@nongnu.org
-X-Gm-Message-State: AB4q+uFgtMERytuGGLRFWyh5aJbGDtMyo+mmCaBAXfVITf+UxH0QJOrb
- Wphewbc/AJ3rIDwxtnCmM2H9z2vXM6ZyBkTSl6VOb9XgE9KK67f5bGITB51JsNIwJjY=
-X-Gm-Gg: AZFdTZdUD3IMHMNh+YgS+84XSJPdn6bE6vPQJLm/IYn16LiBbd0hinVkGd2x7SjJVYK
- pK6ghdypGfh8EhGL2QxfTSR/kOsgWDmY1q65Uj7IKcYV+Ket/NjIhs0I3+rFNbOaPs9cOKxGf22
- d6K4XZowigP6H4/I1LvMtOL3YJXDGtB5wrSaFcHJvSyWkRMXPvu1VLvD9JRr9AtCx5HgdzmRyoe
- VHXcRhqx296UIMRz4MC6b1yebU02oEg1bpPCJccB6XgQxHrZlMFNH6I7mlpfPjg0DqYMhN8DY7z
- TSipW/+nU+BDCyFjlIHi7vmKX1ORU+eJ4wSI0mG85n8QTZXAR2BRUm7fysr9ktAMekZpiVTxBjX
- jujcBdjFfhiPGjcIlM6o/EpLvl321ppcPCdpxqupk9bxOT48R0juMGaCEay0rM7J2kyXde1hvBx
- dxaayqtoDmf049HkVrTs5TnVcEk2rV3tJL7Ma4/a+cwvZc5ayHMpf4LSiFhNoU82RrHFbDTSkzV
- NNyY2Trec+4XcxwmjDC1rCM4Acyv3dreSEPu+5Gh52tXo1GqxW5E0TS99yT+h+wIg5+caE6iFQH
- zfOdCcAAMWTzlvw8JyJ4o/cKAxrOLUxnFpox5LoJzxibQjgKTg==
-X-Received: by 2002:a05:6000:481a:b0:48e:6f76:de9d with SMTP id
- ffacd0b85a97d-4e925402862mr3355708f8f.46.1797334162450; 
- Tue, 15 Dec 2026 03:29:22 -0800 (PST)
-Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e95f29524asm3227577f8f.48.2026.12.15.03.29.21
+ AL+hErEgGmoPkEtjTFbrlR+j1LpMWCHTOOGFl2f4U41mniGNQTiH9p7sBpuW24EO2QBPUY9Yh5EIjbEBvcu4@nongnu.org
+X-Gm-Message-State: AB4q+uEvUcbktCJ4nQz03ZdHcjVehWgEcl3hY/SgFwCXGL/V1QdTyb1M
+ /4MCD3+o7EeUm3XD0zAEh9OVxTCRTUjpKyI/YA/48Y3HcwnjfFfdd2G2
+X-Gm-Gg: AZFdTZe3CSwju+PM56zpwGJE4TwBMpKNl3B1dYkKGy8EOMvCZbKU3aGXeDYVuy+Uai4
+ yQxn+NcKE5JUYcRx+MIv7a/MBPEXlf15VVAIEpImEmnaMRToW6JI35sWZj42XN+o6sJ2BF59mBo
+ 5kVB3BN3iEfFGpvQhZjQ5i277iD4dZ1hGyUP3eBYDkS0hPjgNAnW0HOikQ9fuO/kJngupRV9kGt
+ y6voyQnly1hCUeVWl82W5ClyYhj0qNQXp6BGEHz9Kvn6IU1E+USGeOa0b0tLADtYscyvht5B6zU
+ Hd7y2hUd98QgX8S5MT++F/bVk5RvPOGYkutTSHMkRxcRtV/W0w3/uwi8BlemYobUxFENYpgpAKo
+ WtNBbOsQoYXWXVWO/vh0umQxRXNlLnmz+T0BjdC0NgYDuBHTEOhgIO0qXr9dBKgLTo6RSD3qN2C
+ QNCrTxqXsAz2x/uukJT+gWR+N7oOh7a9Lymq+IYHi6e0uxlVHUebON2wobLbCfA0GVs6GPZPR++
+ 5ag+3sqJZEqKYtG1L25IxAFOF0zbZ4Ckysy8kIMM8syvxpBaXfthFvHEvJRNFnoHyeH5lDNDaNj
+ xdGRdPgHXxmThyaEXkuUkZW5uLzw3n30sM/lroZEua/R0u1RB/CExxaSLlHaGZjlarfCDhGnnH6
+ xLFeTY3OYPM5pG40VillHKTHQgDItk5LSYaabUb9r7phr+bDUUAMoUEfFoLSPJOlT
+X-Received: by 2002:a17:90b:4a8f:b0:3ac:9c37:9422 with SMTP id
+ 98e67ed59e1d1-3b931331f08mr3591841a91.2.1797341113111; 
+ Tue, 15 Dec 2026 05:25:13 -0800 (PST)
+Received: from 1.0.0.127.in-addr.arpa ([123.116.41.212])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b934b95e36sm4159938a91.4.2026.12.15.05.25.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 03:29:21 -0800 (PST)
-Received: from draig (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id 9D6FE5F819;
- Tue, 15 Dec 2026 11:29:20 +0000 (GMT)
-From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
-To: Bjoern Walk <bwalk@linux.ibm.com>
-Cc: qemu-devel@nongnu.org,  Steffen Eiden <seiden@linux.ibm.com>,  Andreas
- Grapentin <gra@linux.ibm.com>,  Paolo Bonzini <pbonzini@redhat.com>,
- David Hildenbrand <david@kernel.org>,  Igor Mammedov
- <imammedo@redhat.com>,  "Michael S. Tsirkin" <mst@redhat.com>,  Richard
- Henderson <richard.henderson@linaro.org>,  David Woodhouse
- <dwmw2@infradead.org>,  Paul Durrant <paul@xen.org>,  Song Gao
- <17746591750@163.com>,  Bibo Mao <maobibo@loongson.cn>,  Xianglai Li
- <lixianglai@loongson.cn>,  Jiaxun Yang <jiaxun.yang@flygoat.com>,  Matthew
- Rosato <mjrosato@linux.ibm.com>,  Farhan Ali <alifm@linux.ibm.com>,  Eric
- Farman <farman@linux.ibm.com>,  Cornelia Huck <cohuck@redhat.com>,  Halil
- Pasic <pasic@linux.ibm.com>,  Christian Borntraeger
- <borntraeger@linux.ibm.com>,  Ilya Leoshkevich <iii@linux.ibm.com>,  Alex
- Williamson <alex@shazbot.org>,  =?utf-8?Q?C=C3=A9dric?= Le Goater
- <clg@redhat.com>,  Peter
- Maydell <peter.maydell@linaro.org>,  Marcelo Tosatti
- <mtosatti@redhat.com>,  Zhao Liu <zhao1.liu@intel.com>,  Nicholas Piggin
- <npiggin@gmail.com>,  Harsh Prateek Bora <harshpb@linux.ibm.com>,  Amit
- Machhiwal <amachhiw@linux.ibm.com>,  Chinmay Rath <rathc@linux.ibm.com>,
- Glenn Miles <milesg@linux.ibm.com>,  Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>,  Weiwei Li
- <liwei1518@gmail.com>,  Daniel Henrique Barboza
- <daniel.barboza@oss.qualcomm.com>,  Liu Zhiwei
- <zhiwei_liu@linux.alibaba.com>,  Chao Liu <chao.liu@processmission.com>,
- Peter Xu <peterx@redhat.com>,  Fabiano Rosas <farosas@suse.de>,  Laurent
- Vivier <lvivier@redhat.com>,  kvm@vger.kernel.org (open list:Overall KVM
- CPUs),  qemu-s390x@nongnu.org (open list:S390 PCI),  qemu-arm@nongnu.org
- (open list:ARM TCG CPUs),  qemu-ppc@nongnu.org (open list:PowerPC TCG
- CPUs),  qemu-riscv@nongnu.org (open list:RISC-V TCG CPUs)
-Subject: Re: [RFC Patch 3/8] kvm: Prefer including "system/kvm.h" over
- <linux/kvm.h>
-In-Reply-To: <20261109171036.3806884-4-bwalk@linux.ibm.com> (Bjoern Walk's
- message of "Mon, 9 Nov 2026 18:10:29 +0100")
-References: <20261109171036.3806884-1-bwalk@linux.ibm.com>
- <20261109171036.3806884-4-bwalk@linux.ibm.com>
-User-Agent: mu4e 1.14.5-pre2; emacs 30.1
-Date: Tue, 15 Dec 2026 11:29:20 +0000
-Message-ID: <87ecbiixyn.fsf@draig.linaro.org>
+ Tue, 15 Dec 2026 05:25:12 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::432;
- envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x432.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 0/3] hw/riscv/k230: add IOMUX register block model
+From: Junze Cao <caojunze424@gmail.com>
+To: Kangjie Huang <flamboyant.h.01@gmail.com>
+Cc: qemu-devel@nongnu.org, qemu-riscv@nongnu.org, 
+ Chao Liu <chao.liu@processmission.com>, Junze Cao <caojunze424@gmail.com>, 
+ Alistair Francis <Alistair.Francis@wdc.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li <liwei1518@gmail.com>, 
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
+ Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, Fabiano Rosas <farosas@suse.de>, 
+ Laurent Vivier <lvivier@redhat.com>
+In-Reply-To: <20260813135717.2758-1-flamboyant.h.01@gmail.com>
+References: <20260813135717.2758-1-flamboyant.h.01@gmail.com>
+Date: Tue, 15 Dec 2026 21:25:03 +0800
+Message-Id: <179734110350.5774.10025846426628062837.b4-review@b4>
+X-Mailer: b4 0.15.2
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62a;
+ envelope-from=caojunze424@gmail.com; helo=mail-pl1-x62a.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
@@ -133,37 +111,35 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Bjoern Walk <bwalk@linux.ibm.com> writes:
+On Thu, 13 Aug 2026 21:57:14 +0800, Kangjie Huang <flamboyant.h.01@gmail.com> wrote:
+> [...]
+>  create mode 100644 include/hw/misc/k230_iomux.h
+>  create mode 100644 tests/qtest/k230-iomux-test.c
+> 
+> base-commit: d49f87606ac1a6e15701b26c1b16c5d7e948ffcb
+> --
+> 2.43.0
 
-> "system/kvm.h" provides scaffolding around usage of KVM definitions from
-> <linux/kvm.h> and can act as the central include for KVM-related definiti=
-ons.
->
-> Signed-off-by: Bjoern Walk <bwalk@linux.ibm.com>
-<snip>
+Hi Kangjie,
 
-> diff --git a/backends/hostmem-memfd.c b/backends/hostmem-memfd.c
-> index 46489212..9341169e 100644
-> --- a/backends/hostmem-memfd.c
-> +++ b/backends/hostmem-memfd.c
-> @@ -20,7 +20,6 @@
->  #include "qom/object.h"
->  #include "migration/cpr.h"
->  #include "system/kvm.h"
-> -#include <linux/kvm.h>
->  #include "qapi/qapi-type-infos-common.h"
+Gentle ping on this series -- it looks like there hasn't been a v4 since
+the v3 review back in August. Are you still planning to follow up on
+this series?
 
-I guess this clashes with e66e5d5e3504 ("hostmem: allow building without
-KVM support") which was merged a week later.
+If you are busy or no longer have time for it, would you mind if I pick
+it up, rebase it onto current master, address the remaining review
+comments, and send a v4 (keeping your authorship and Signed-off-by)?
 
---=20
-Alex Benn=C3=A9e
-Virtualisation Tech Lead @ Linaro
+Thanks,
+Junze
+
+-- 
+Junze Cao <caojunze424@gmail.com>
 
