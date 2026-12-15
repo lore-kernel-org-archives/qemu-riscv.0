@@ -1,105 +1,119 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C3B606A329
-	for <qemu-riscv@archiver.kernel.org>; Tue, 15 Dec 2026 13:30:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 331ED606A31F
+	for <qemu-riscv@archiver.kernel.org>; Tue, 15 Dec 2026 16:30:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TcW2k9iv
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=JpNhUgyG
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xdSbG-0002hq-7s; Tue, 15 Dec 2026 08:29:50 -0500
+	id 1xdVQE-0003rF-EU; Tue, 15 Dec 2026 11:30:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <caojunze424@gmail.com>)
- id 1xdSbE-0002hL-IF
- for qemu-riscv@nongnu.org; Tue, 15 Dec 2026 08:29:48 -0500
-Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
+ (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
+ id 1xdVQ5-0003nE-4z
+ for qemu-riscv@nongnu.org; Tue, 15 Dec 2026 11:30:32 -0500
+Received: from mail-yw1-x1135.google.com ([2607:f8b0:4864:20::1135])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <caojunze424@gmail.com>)
- id 1xdSbC-0003mQ-NQ
- for qemu-riscv@nongnu.org; Tue, 15 Dec 2026 08:29:48 -0500
-Received: by mail-pf1-x431.google.com with SMTP id
- d2e1a72fcca58-8dfe4f1128fso14641b3a.1
- for <qemu-riscv@nongnu.org>; Tue, 15 Dec 2026 05:29:46 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
+ id 1xdVQ2-0001sR-II
+ for qemu-riscv@nongnu.org; Tue, 15 Dec 2026 11:30:28 -0500
+Received: by mail-yw1-x1135.google.com with SMTP id
+ 00721157ae682-8b724a664ebso10494107b3.2
+ for <qemu-riscv@nongnu.org>; Tue, 15 Dec 2026 08:30:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797352224; cv=none;
+ d=google.com; s=arc-20260327;
+ b=d6mHKiHj6+/yaHRing8JdW3qQfOqwqPwIq0za5r9TMM5tOxRsJAKe5o2k4yCUASo3J
+ Ha6LDidVhB6YYx8yDOPl0Y2fDf2IAuBjmPRJTyMg8pde3/YHyKE2MDEqb/fxdSFxEdz5
+ d9fBxjXq1UdRiZUSvN2VhUWDZ+bIczWFnNQ/Ei561cE2z4jIC+03eHrMkCBRkFiRM88X
+ Izcvr+EamK5em/e+2F4RBWr1TB7gNj+vwDIP8Wtb1OxFIYH0rXad3aELbk1Y0FkjhGjV
+ BHX4tlB8DNlC/xSLjUzEbitjuiqq7GcmbCZLPJlQZRiGyGwkfJryJvAfyRpj9WYNPEX8
+ +jFg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=N1fUfZQmBcZWWQmTZCMpYkh1FB8ZrgR1QFu7EWV+KQI=;
+ fh=vYexXm1izyLFeyoCyQkvBz88DafyBvHSL6pvnyKkokQ=;
+ b=O6iwEE92sr8asiIgkGjIP2munJh5WbZLqg5Jqyk4/xCk5+JPtyZUNLwUsyzekzHt5u
+ Aoq0+CuDg+JXOZpT8yc/2ZbeQMDWFQjRSoNgFVQ+1X52p9B3heg9xvKLNwhEW1o21ixf
+ r7PmOuhAacwku9Xx9TpZXDEeqNng1wpt8uXcZkmiAh1HmkEzsoGRlSJdA9SgzfclU2In
+ RWe4HUV6lV38NV8gncJjZWeOnB1RybRP9Pvc0ytR9tJ6eq2r/CcyjvhwpjhL0Qcf5xlX
+ sDePaCETt5OypisUd9eEA4eyqgchhb3E7TYt6Ix11Xn5b8DYgo76KfbujH9YSXNVqR4I
+ 3BTg==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797341385; x=1797946185; darn=nongnu.org;
- h=message-id:date:references:in-reply-to:cc:to:from:subject
- :content-transfer-encoding:content-type:mime-version:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=K4BNVRrPAsWh8lYQ0ZZ0uIQ1LiSjVuAjGUN5ePBx8Qc=;
- b=TcW2k9iveCJVpJ1eUJwNcurws+jlgKdEk8LEGDt4TrIMU9UGM3B27mkF+457gPKkNp
- CupEkrtrd2283iA60nhW+NMZbNQxqmiEOa1TSrHgL0Irc3gwvlgBL2YVdHewDcI0n7YA
- o6cZhGTNE9ynU/JBEwaQ7mtawinXs7WzB0Phl75mRLMwrD/UwGjRli+LUDT1eBqkhYb6
- zNsG09NGpTooYEZKg8V+bEEbq/oEDPd5UIJohcUvXmQJkWXT/sdQ984dy+x0VFSjMC1y
- j0F9tVaHLoVnjW6VTr1SBWmrh1aRSrmZloclOzblkiV+BpWDttKWvmV2+ieXgKbi1OJ/
- dcrA==
+ d=tenstorrent.com; s=google; t=1797352224; x=1797957024; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=N1fUfZQmBcZWWQmTZCMpYkh1FB8ZrgR1QFu7EWV+KQI=;
+ b=JpNhUgyGKdt+ljOfBLUyujhWUNgVZuzPycSTvJLqAK83TNDd68ejJCyz93y2cyzah6
+ RK2/0BgFlt4y0JOPECsBNPlTRvFmB1Zq6lhK5+iOaSWe4uqtSzVgmk66Eghc2pivYJse
+ XpU3bFdqG0ADxnTIy3P76SkpVbyJLEXe6B1kWefMQCKqhMn0nbZLD4DdZmAKoC2puc01
+ lvQg5O6ggj+hq4toBSYx/5rCD10n3okara5SjVLlnyafcqEIqJEr9MSQakD2jQmEXal4
+ 7wnCYGnr5MUuD26ypGb2LP94R99+sXG7ijHNjB3RjH9hLsy3AE0pVT3nNQT6IDh/tvoD
+ /ePw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797341385; x=1797946185;
- h=message-id:date:references:in-reply-to:cc:to:from:subject
- :content-transfer-encoding:content-type:mime-version:x-gm-gg
+ d=1e100.net; s=20260707; t=1797352224; x=1797957024;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=K4BNVRrPAsWh8lYQ0ZZ0uIQ1LiSjVuAjGUN5ePBx8Qc=;
- b=F/mdd6E/fJ6Cca0+xgkgbV3/X3VEFEABKFu3XvUYPYn77AGs0ypJ1cn+ALC15R+WJg
- WSuWQ+0IEn0sKQ/uVDJLOpng5Ln4EF4MvnfgrRTmK+EyLdQbVHfHKY22Sm3fVbqPEHq8
- 6FmT2pPXs7ju9dXA6DOcZqHvjxVjZTH97+16353VRiRqQXmn4iesnopltcUSjxNAs9zH
- Db/RLuezPSYriZIKCqGNDajKGLQ300P13iMsZ5P7v64MS5I809uM4fokW00RgBCpEHs+
- ynrxWsWcxddl09ctbbSJnkq9TxlZ5ZxbJYgmqnqkPtEs2UUj19pDRiIcDrnNn3c+ybKA
- 3VkQ==
+ bh=N1fUfZQmBcZWWQmTZCMpYkh1FB8ZrgR1QFu7EWV+KQI=;
+ b=pKoMB/VKEgd9wW4NBhdD3YjwUDuzseoYoypJXzfsBSLA4x3+RUzOO2qNGwQJU1xJvN
+ 6IPtS4t26oYhCYI0bK4AbmHeBxH7xztuYbpxjusgR1q6jK2U+I+LYu753thFMWWNBKG4
+ yjF8f76CTt2B+yPINLJDnogoEINrDiBoHSh+d2jaiDKR6z9GE/kMZorihw/ZqcIMOlOW
+ A0vD6jotsrQUlRMN47ERmddw58FOQ3B3DheL+zUrZO3/i57yO8t7wDSgJ4BFEKqrEeW4
+ Apzff++ym1XVRNh1+yuK1mffEngsCVzeo2NcQ9oY3kskj07OLtb+vNJjIWeotltcDBhM
+ 9IkQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErExgOKvWrY3xuzzmwDuEoFXTCVqoYpsYhibDLyu0GWrO32X1mUkE3XK/1vFhOScC/2ScKwcs8I+JCFY@nongnu.org
-X-Gm-Message-State: AB4q+uE5oGvZGWrM5jjjMG6JQ+KAG+WH0j5WokkBauzIH3Jg0Vzf7BYt
- Jh3cIJZf//7oJD7PyRn32fDbcv4b45YKa1K+dWw7NQ22SckxqYbRP9OG
-X-Gm-Gg: AZFdTZexw63NYlwmqtyvSILT3GBsAS5vpFGbz3VHcmmXlzTjQi8cfnabZavXIBzrfrL
- fvtchsNMgQRk9JaoEPmFn0HFbC/SvuAYS2hP60v8s9cjs6GT5PK8pkehrFFShe1+w39swtZ6l4H
- bAPoQ3rAcgsDdB899h7L03Dfres4l45a7uar1XRj4P2bzK9qPvoUT81b1YgEXm3iVAjFoswX1E5
- lemqQU6eOeVbpKeVUvicZftZbbMYaK9/D4m1WgH6yivsKJ+7KvE76JUzQ9l6m6LiFJZoxqPRqi4
- nvxQqXVJi0FLKdKgaqRHTu1MilLDYJimE+WIcIC+l/16s10ZAy7IqrDFFXDL27jR5z5PIHkdOYM
- ePMn2PRvG0Ef8yXC1O2xLcAlZkxF9fA1Sa7B98eoXjUYdGkIsdz7i+fJOUWzsKPWHekP7j+SML0
- p2POfvOILcJVq4y4EotN/S53+MGd9XtJaCVvfO4+7bFlwKxJZmA+piUyJbuo/4eBZ/Q1oIXYNWE
- sBBihWzOtE8u8gkPYZApSmc+QfNjvEy9D2VnJkGa6m6FuxAEXP3tNOnK9H8lGAbrpQNJnbbjX+R
- XWrlPYHlkk3UUvBARpiZUCbByrfeMiRuFO+hTlwQ948JRRymRtgha8y7oH3sT7Z/SRc+pVLbElq
- +VUOVzbLycdXSDKvDaFGRnJxgK0GEcTvaiK7YHTDlVhQ=
-X-Received: by 2002:a05:6a00:6f9b:b0:8e0:916d:c6f2 with SMTP id
- d2e1a72fcca58-8ef4e284b9dmr2420654b3a.3.1797341385057; 
- Tue, 15 Dec 2026 05:29:45 -0800 (PST)
-Received: from 1.0.0.127.in-addr.arpa ([123.116.41.212])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef887666e9sm2124971b3a.22.2026.12.15.05.29.40
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 05:29:44 -0800 (PST)
+ AL+hErG/4bnSdJX9TTbCsR4YxrHfcT2RYRJazmRfyzj5b4wJNoZNHXis5vHiPEwvLT3OkXBitLyLrH8q/gOq@nongnu.org
+X-Gm-Message-State: AB4q+uHYyDhrP//+roSA5fTi8tj0UYKo4RkqWiKfEx/BQi7bM2APMHqj
+ ykc64BGhH72zZagnEssWjlWcqBudt6D4DexPfPzUm6SXlnFc9GMXAfm9HhDCprSAcswExS96HKl
+ T6XQRAvzolUEi75DcAp60qbNzT4t4FWtyb/J95qXEag==
+X-Gm-Gg: AZFdTZd16JG1k/tB/qRAJUlZ18TUjI4BkOCSuD6SDW5vwOLAl1Ki+jlogltg0+uUE9S
+ NeBmKjtnVnw9vM3My3O4yaVHXDYBdvHFBRvoMSqZsAlcCm60qpVOoS+KV8b+lFszI6NEIND9YmF
+ UQbB1l6pBaSyKI0gbThxPoDkoR8o6YJoga2V7xxvdYqhwd+cTiJ8qjWca7fTvFf8cngzvqUgufQ
+ MflNd6HYv9sQT61j/Yd6/vEw37AZr6bhczfugnkRAWjr10MpHPUyeH08b6amUdT/J7C22k8wzTK
+ jlJDg2jM6nSNt8ihZ4CkzCQJzAEEwDyrCDhFjkbBev3s5rtR8lv65Uo1o7V+Y0cV1DLv+ND1TGN
+ cEWj02s5bKBNDmhmtCWUs0OOv0S6CQ01KSTWFB3I9AxRAQnbBnGsffLtNMk4Tzyp4Mfj7mUbeR/
+ HzuivZZDLO2JEf
+X-Received: by 2002:a05:690e:118e:b0:680:3741:9715 with SMTP id
+ 956f58d0204a3-68093daa12fmr993571d50.151.1797352223566; Tue, 15 Dec 2026
+ 08:30:23 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 0/3] hw/riscv: add SDHCI support for K230
-From: Junze Cao <caojunze424@gmail.com>
-To: Xin Xie <xinxie908@gmail.com>
-Cc: qemu-devel@nongnu.org, qemu-riscv@nongnu.org, 
- Chao Liu <chao.liu@processmission.com>, 
- Alistair Francis <alistair.francis@wdc.com>, 
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
- Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>, 
+References: <20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com>
+ <20261129-spacemit_k3-v2-4-462c078463e9@oss.tenstorrent.com>
+ <7d4ebda0-b863-48df-95f9-5662c2926070@oss.qualcomm.com>
+In-Reply-To: <7d4ebda0-b863-48df-95f9-5662c2926070@oss.qualcomm.com>
+From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Date: Tue, 15 Dec 2026 10:30:12 -0600
+X-Gm-Features: Aa3M54ptjRjjvfqFXAygWBN22JxEJFvAgGeAjCR6y-GgWhtopMmV4qxHEqDNI_o
+Message-ID: <CAEev2e8W9GSM3n8KtqrExPFnuj+Q=OZbdqJBKOK5ANd6omZdHQ@mail.gmail.com>
+Subject: Re: [PATCH v2 4/9] hw/misc: Add a model for Spacemit K3 syscons
+To: =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
+Cc: qemu-devel@nongnu.org, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Alistair Francis <alistair.francis@wdc.com>, Weiwei Li <liwei1518@gmail.com>, 
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
  Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Paolo Bonzini <pbonzini@redhat.com>, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
- Weiwei Li <liwei1518@gmail.com>
-In-Reply-To: <20260729105904.272939-1-xinxie908@gmail.com>
-References: <20260729105904.272939-1-xinxie908@gmail.com>
-Date: Tue, 15 Dec 2026 21:29:34 +0800
-Message-Id: <179734137466.5774.18153913382773095690.b4-review@b4>
-X-Mailer: b4 0.15.2
-Received-SPF: pass client-ip=2607:f8b0:4864:20::431;
- envelope-from=caojunze424@gmail.com; helo=mail-pf1-x431.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org, 
+ Jeuk Kim <jeuk20.kim@samsung.com>, Alistair Francis <alistair@alistair23.me>, 
+ Paolo Bonzini <pbonzini@redhat.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, mps@arvanta.net, 
+ tgamblin@baylibre.com, w1355457260@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1135;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x1135.google.com
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -111,39 +125,99 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 29 Jul 2026 18:59:00 +0800, Xin Xie <xinxie908@gmail.com> wrote:
-> The Kendryte K230 contains two Synopsys DesignWare Core Mobile Storage
-> Host Controllers. The K230 machine currently exposes their MMIO ranges
-> as unimplemented devices, so software cannot access SD storage.
-> 
-> This series adds a K230 SDHCIv3 model based on the generic SDHCI model.
-> The model reuses the generic commands, PIO, SDMA and ADMA2 data paths
-> and provides the K230 0x1000-byte register layout. It implements the
-> documented capability and reset values, read-only Preset Value and
-> extension pointer registers, writable backing storage for most PHY and
-> vendor registers, and an always-ready PHY_PWRGOOD status bit required by
-> the K230 SDK reset sequence. It is worth noting that K230 documentation
-> describes an SDHCI v4.20 controller, while the generic QEMU SDHCI does not
-> support ADMA3. So this model reports v3 and does not advertise ADMA3.
+Hi Philippe,
 
-Hi Xin,
+On Tue, Dec 15, 2026 at 1:33=E2=80=AFAM Philippe Mathieu-Daud=C3=A9
+<philmd@oss.qualcomm.com> wrote:
+>
+> On 29/11/26 18:09, Anirudh Srinivasan wrote:
+> > Add a model for syscons in the Spacemit K3 SoC that implement Clocks,
+> > Reset, DDR Control and other mischallaneous functionality.
+>
+> "miscellaneous"
+>
+> >
+> > Minimal functionality is implemented for each device so that the
+> > spacemit-k3 machine can boot up till U-Boot/EDK2.
+> >
+> > Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+> > ---
+> >   MAINTAINERS                          |   2 +
+> >   hw/misc/meson.build                  |   1 +
+> >   hw/misc/spacemit_k3_syscon.c         | 338 ++++++++++++++++++++++++++=
++++++++++
+> >   hw/misc/trace-events                 |   8 +
+> >   include/hw/misc/spacemit_k3_syscon.h |  80 +++++++++
+> >   5 files changed, 429 insertions(+)
+>
+>
+> > diff --git a/hw/misc/spacemit_k3_syscon.c b/hw/misc/spacemit_k3_syscon.=
+c
+> > new file mode 100644
+> > index 0000000000..8761fd3a9a
+> > --- /dev/null
+> > +++ b/hw/misc/spacemit_k3_syscon.c
+> > @@ -0,0 +1,338 @@
+> > +/*
+> > + * Spacemit K3 Syscons
+> > + *
+> > + * Control clocks, resets, ddr and misc functionality
+> > + *
+> > + * SPDX-License-Identifier: GPL-2.0-or-later
+> > + *
+> > + * Copyright 2026 Anirudh Srinivasan
+> > + */
+>
+> > +#define BOOT_MODE_VALUE_NOR 0x10000200
+> > +#define BOOT_MODE_VALUE_EMMC 0x10000000
+> > +#define BOOT_MODE_VALUE_NAND 0x10000400
+> > +#define BOOT_MODE_VALUE_UFS 0x10000600
+> > +#define BOOT_MODE_VALUE_USB 0x10001000
+> > +#define BOOT_MODE_VALUE_UART 0x10001800
+>
+>
+> > +static uint32_t spacemit_k3_boot_mode_value(int boot_mode)
+> > +{
+> > +    static const uint32_t boot_mode_values[] =3D {
+> > +      [SPACEMIT_K3_BOOT_MODE_EMMC] =3D BOOT_MODE_VALUE_EMMC,
+> > +      [SPACEMIT_K3_BOOT_MODE_NOR] =3D BOOT_MODE_VALUE_NOR,
+> > +      [SPACEMIT_K3_BOOT_MODE_NAND] =3D BOOT_MODE_VALUE_NAND,
+> > +      [SPACEMIT_K3_BOOT_MODE_UFS] =3D BOOT_MODE_VALUE_UFS,
+> > +      [SPACEMIT_K3_BOOT_MODE_USB] =3D BOOT_MODE_VALUE_USB,
+> > +      [SPACEMIT_K3_BOOT_MODE_UART] =3D BOOT_MODE_VALUE_UART,
+> > +    };
+> > +
+> > +    if (boot_mode < 0 || boot_mode >=3D ARRAY_SIZE(boot_mode_values)) =
+{
+> > +        return BOOT_MODE_VALUE_NOR;
+> > +    }
+> > +
+> > +    return boot_mode_values[boot_mode];
+> > +}
+>
+> Looking at spacemit_k3_get_boot_mode(), sounds a convoluted way to
+> handle machine-specific code; not sure hw/misc/ is appropriate.
 
-Gentle ping on this series -- do you still have time to follow up on it?
+I guess you're referring to spacemit_k3_boot_mode_value and not
+spacemit_k3_get_boot_mode (the latter is in hw/riscv/spacemit_k3.c).
 
-If you are busy or no longer plan to work on this, would you mind if I
-pick it up, address the review comments, rebase it onto current master,
-and send a v2 (keeping your authorship and Signed-off-by)?
+This function is used to match the boot_mode qdev property to a
+register value and set the register to that in reset_hold. This
+"syscon" holds the boot_mode register so it felt appropriate to do
+here.
 
-Thanks,
-Junze
+How would you suggest that I do this? Do the boot_mode->register value
+lookup in the machine and just pass in the register value via a qdev
+property? I think having the qdev property be something more human
+readable (rather than a register value that is hard to decode).
 
--- 
-Junze Cao <caojunze424@gmail.com>
+Regards
+Anirudh Srinivasan
 
