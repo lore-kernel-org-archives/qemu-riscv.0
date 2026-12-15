@@ -1,104 +1,103 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E818C606A327
-	for <qemu-riscv@archiver.kernel.org>; Tue, 15 Dec 2026 07:24:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D935606A334
+	for <qemu-riscv@archiver.kernel.org>; Tue, 15 Dec 2026 07:30:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TnvIDoi6;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bEZsKRzE
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OWpJJ0am;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ojo0sZE1
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xdMtb-0007qa-Pb; Tue, 15 Dec 2026 02:24:25 -0500
+	id 1xdMzE-0000Bv-U8; Tue, 15 Dec 2026 02:30:13 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xdMtU-0007qD-24
- for qemu-riscv@nongnu.org; Tue, 15 Dec 2026 02:24:16 -0500
+ id 1xdMzC-0000Av-Rz
+ for qemu-riscv@nongnu.org; Tue, 15 Dec 2026 02:30:10 -0500
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xdMtR-0002O4-Sl
- for qemu-riscv@nongnu.org; Tue, 15 Dec 2026 02:24:15 -0500
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+ id 1xdMzB-0005iq-2z
+ for qemu-riscv@nongnu.org; Tue, 15 Dec 2026 02:30:10 -0500
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BF3G6eq4125710
- for <qemu-riscv@nongnu.org>; Tue, 15 Dec 2026 07:24:11 GMT
+ 6BF3G5qb2170187
+ for <qemu-riscv@nongnu.org>; Tue, 15 Dec 2026 07:30:07 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- SG/ydSCs8U56lBw6ra7+3hOvwdNsPszWh06r/ai8NS8=; b=TnvIDoi69inxK1gU
- HxP0ClMAfibdcDV32MlpkHsCd+peCzz7vN1hk1kx0ERooxrSjFb2pqG2IF4mXBqe
- Ezzi4ezn0WQhUEQP830YH3O95QhLnGztb932r754SDD5MevO7tyGjJsMGcpODMos
- IwqWyZRxXIqNFl9F4gORyCH369+4q0no4GZ965m+t7LA9pJ0d0GA4UiRNXs4bW2p
- XNJZ4uz45KYlCUNeFt0vQYzUxk5lUybaCLjG2Wr3ctvRRy9t8w6BwZVtYw2Dk3TQ
- pbC7DuEQiZW6aFAm3nQN2mLlcQWG8rEF99sLmGV+NunZf4sIZB4juokckSGCpuz8
- 0NdOJw==
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com
- [209.85.219.69])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuf1c23-1
+ DDmqN/qwssqq/EH5xxks+7VtPj5nXJLFaG2BeshDmjo=; b=OWpJJ0amVIYHPNaV
+ /dAyt8btBLX5Fp5QuR0uFbCH2eMOw9kCVo+G9Fqr/x550hFm8Dl56AFQ/CqWxe6C
+ ByHhD1m0vP+AxoBZVPFm2MiM1pKlwm1lfBASYXQRc1/w/Pvlhce0EBr2vyIo/Z0V
+ kJt0BzZmdbW4wIHUeaAQoQaF+vB5v/roXkuJZ4gOAPCTwyyZ54ATUAifgM1nJo73
+ dkqzQ97U+jMFYhUoEMw6/ELgAKivwT+hrEe2QV/Kn8bjz2pWtvfZwep8l/YJkvvE
+ XNVXH7yBzyfZKl0n4gqBJOJxooio5E5g7Ax+4YANbCL0z21+UZMUd2Hlv2g1o7sy
+ fVOzpA==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
+ [209.85.160.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjvja90qf-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Tue, 15 Dec 2026 07:24:11 +0000 (GMT)
-Received: by mail-qv1-f69.google.com with SMTP id
- 6a1803df08f44-923d6121736so10110656d6.3
- for <qemu-riscv@nongnu.org>; Mon, 14 Dec 2026 23:24:11 -0800 (PST)
+ for <qemu-riscv@nongnu.org>; Tue, 15 Dec 2026 07:30:07 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id
+ d75a77b69052e-55db3f05536so6705141cf.3
+ for <qemu-riscv@nongnu.org>; Mon, 14 Dec 2026 23:30:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797319450; x=1797924250; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1797319806; x=1797924606; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:from:references
  :cc:to:content-language:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=SG/ydSCs8U56lBw6ra7+3hOvwdNsPszWh06r/ai8NS8=;
- b=bEZsKRzEqZ6am7DqVnHNOR1EBAjCd8UkV1FJobfYqVqqwhNn+3YI4MNwGrERAdZ724
- Gvmqcl+r6pNgW1/9CrlPGj/XOb30oZcWnKfBBRR/19Mudgw79Tco45QGz3dAxunF1wdm
- Vmv1DEdmTXa8A2dATY2dG2+kz89fFaK7qqeRZ8Z7B6wQt0D6FMZXJFsC+8QngcSZFba9
- 60BMyjsh5oeVUMsx0K3RrpqTmzZnxHWSpurpvs7jqk3SX3l9v5TivdVhaGYiVwesKZ4j
- Pp58xGLTOUdqA0QezzKHqjXSFuNtxn9xKAyKgtKmYP8zTSCYL6eSrTzqeHfH2TW5wuWk
- rV7g==
+ bh=DDmqN/qwssqq/EH5xxks+7VtPj5nXJLFaG2BeshDmjo=;
+ b=Ojo0sZE1syDQVNM7Dc1eLx5NPVByZygrZyx0EgUpFmofXq/xM8sIkcmwhtqQ1GSVUd
+ cSg8lmWbQ4iAwdrNoWKxhyd1pqk1lY2u9+pQ2oiYzCJECxR33zNnloOoaR0Y5vE6cVN6
+ yIFOmvGqlrwXRfgp2+J73LF9khEE4Kd8I7/fTdXu3NEqubZLnitzz37yRdWLr3MBQyOp
+ ElK81oNKZcv/lLDYLv2YVUOAP6BlRdcWDA1/RfpctyB+ftqxD/cyPaijG+0saX8nvbdR
+ J5PqUAfzqYEY5/pekw+mMArj3gnFEHMAu5WBQQv1ajzFsZ8XaORSCoPeCzeqpACVD4nv
+ SMdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797319450; x=1797924250;
+ d=1e100.net; s=20260707; t=1797319806; x=1797924606;
  h=content-transfer-encoding:content-type:in-reply-to:from:references
  :cc:to:content-language:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=SG/ydSCs8U56lBw6ra7+3hOvwdNsPszWh06r/ai8NS8=;
- b=AQZy4Gal2yEq0RsNuVrWpInBK26T6G11a5wPlAIyk/wameZ40UYR9DD1HXojM4i3or
- +JMPjPerFgpG0Rn1i2vkVzVLzsoZKFHgNa0me+s6qrbTbHBDsmr5+CkDxMpZHiaaWYJs
- MjbSKyqnH5LYEs8pmaXWqhO9Z6fSPKhoLYornMTIEzJHEVUczuLx1grQuf219VVUzRwG
- iFdxwFYKd35WAqirTBc7Oe3WEcM9oRgxMPx1cqj9RQ/gAzP93dS2juBQMY+v2P1dcRBf
- CO68kuQHYDsw0rNZS/s4FGKL24pe9BEgO8j4jDd+DxmrcgbyFCmBy/IluMxGYBzlYc4/
- +pNw==
+ bh=DDmqN/qwssqq/EH5xxks+7VtPj5nXJLFaG2BeshDmjo=;
+ b=e66G2uuDbj9lHXkFt4tAE0ACwDXrbMX73lSx64MzMwZMmL5rhn3fjGi4hs8p2UX7m/
+ xEw3YS4D5OLhJ4Mm6OsQuKQWeh54rnTv/km9FbJHTeUuMYNxnYXdiOYizKabu2CuiVVH
+ Q6efKBK/2AesX+LOapwQ9em87qdY6O9FUlMuH+G/ckKqYceNcJTDapmkvepw7TuDCTii
+ zzewH5gXKmywCxOZOTmgwrQeAT6DG0D6QgaWcv//wltwgGd8ufmMIR+boRFOMNDjpQD1
+ 7W9uud8LvrPyTQEbJ8yLkqfPs27ug+GYVigOiqYWaxhn18lCB6QaYGKbgeVaZsu/e86K
+ AdHg==
 X-Forwarded-Encrypted: i=1;
- AL+hErH2pSj72fsteLUh20RJY86TSXP+DnKkY2Ggwwq0kiuzYCWHE7qrvWe7wVK7A01zdcPpgpIfiX61u/g/@nongnu.org
-X-Gm-Message-State: APuU4Z/3kf8emHHXyNXqKVSPPoHwBrUZET2QdDmfkw+zhEw5UGj0ktQQ
- kLKKAOUTqDuQHPMNty1g0DkZvuGCOpP7VlrN4FfZT9daQqUPKCqK9xZx63pSJzcdQjK9+ky0FRC
- 7pQVyJflwQmAc6k1kkQQtSIjQO3kQQRhEH887msoSkYX4EwInjTnbg1DkKQ==
-X-Gm-Gg: AZFdTZeWJ7Kt50n9xpi7dRkDzQeNsnFhIoSZuIrDPgEyxJ2VP8k9PL4hBzwXppVDZ46
- mD6/Z8vWnjUkIHBCG9c6jBgJNuOpxsH8ze3NfimO6PJFP57NkBPHhzhCyzZGO/40PLqy8Ox3J4l
- +yKrAfNPycOFs/q9S5QpN0M3eCJyCj1N7S7PIkN/YpyjctDSCq6PGpOpgZQLWax1YpydtX4OVup
- F+FWg2fu+TDcn9j0IlFOk5V4i/97BfHAP1LjeBdYdKxFdIeNdvJkdVf5Mokrs+xKP9ksm/PJ76u
- CRWHUr19x5FX92jYml4hNu9LpX/KGWnWjS+JrMrr7jrWP1YL0Otmg8etqkrm6cxC+eQGI34DOxF
- 9CGN4HcUJdyPDgxZgDS4bLrIDH2GpJdC4begBu1Mso8/uZHkaJX7MOaoAJ9FOlkHFjxKgk4PR8Z
- 3KzInt741GKm++iiktZg==
-X-Received: by 2002:a05:622a:1aa2:b0:560:22c8:a182 with SMTP id
- d75a77b69052e-5602fbe8bb7mr24622951cf.10.1797319450614; 
- Mon, 14 Dec 2026 23:24:10 -0800 (PST)
-X-Received: by 2002:a05:622a:1aa2:b0:560:22c8:a182 with SMTP id
- d75a77b69052e-5602fbe8bb7mr24622671cf.10.1797319450190; 
- Mon, 14 Dec 2026 23:24:10 -0800 (PST)
+ AL+hErG/N0gk3itkRPXtC4ocatahbizv+xQU9LHHllcDXN/IcSd69xMl8iJRm16h6P5QrhDrTT0c1qszz8mY@nongnu.org
+X-Gm-Message-State: APuU4Z9pEiOPwKad+iPFX7KW4KEvFC2upm9YZ7km144AAfagnELoFtyc
+ lkgiARAqv71jb7gtMEuybG2ktmGk6zav4S7NknZbyotuLT9uK7qtV2TdoQ4pIzcVrvmOvcP0iiZ
+ nDrJxuMlnVwQAeB3TzEBP4yE/qiUL3g9+oHaP+5uf3H+VcuocIrP8rVg9NA==
+X-Gm-Gg: AZFdTZcg1AMVblOafdvPm82wxYW1asqazsssnU/1fBzVpH2PPrQTmF3PvXNMyZ7+6Ld
+ 1qK9+Z1A0rlyl91gXjCHqJwlsgQVCD3QKZBSZ1Ct3J86QbK4FbdQVYaZZbjVK1gUtOExupYMhth
+ M+KJyO8hbkHmwyK5KsM/BnnsecE8S+okrAOAm1pD/SnxNrKGI9YhrTSnSVxT1vzzmiHbsinlzna
+ N7wI6K4Sr4GTHU1jRYqBuexz8D29ZgbywVxEJAnUJCSL1KAXmIWgCpO7+vvvQ63MZYo9j3cywlU
+ lxpZPV3+HLvZppHwpC5BxzGFhGwCGCR+NqG0so1aF+1J0yfTdAUA/51jl8RTJ0R8NRcV7++9kGU
+ Q0erPE+KVdYt1GXKMYr+hQxC3JgrAL7GAGsAd+cacJzKsk3UyXmlwNtQ7jPRIJtf4g4QMCt3tEK
+ WWRZe59yZ4NPz4JdJF2A==
+X-Received: by 2002:a05:622a:1a8a:b0:560:26b2:8719 with SMTP id
+ d75a77b69052e-5602fdebcc1mr25084071cf.45.1797319805922; 
+ Mon, 14 Dec 2026 23:30:05 -0800 (PST)
+X-Received: by 2002:a05:622a:1a8a:b0:560:26b2:8719 with SMTP id
+ d75a77b69052e-5602fdebcc1mr25083601cf.45.1797319805443; 
+ Mon, 14 Dec 2026 23:30:05 -0800 (PST)
 Received: from [192.168.69.207] (pmd666.hd.free.fr. [82.67.153.177])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e95edc6f32sm1551805f8f.40.2026.12.14.23.24.08
+ ffacd0b85a97d-4e95ae5fbabsm1747355f8f.1.2026.12.14.23.30.03
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 14 Dec 2026 23:24:09 -0800 (PST)
-Message-ID: <1222b27a-ceb4-4251-ab97-d15433a130e8@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 08:24:07 +0100
+ Mon, 14 Dec 2026 23:30:04 -0800 (PST)
+Message-ID: <8c3711cc-a371-464b-995c-2c48debdae79@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 08:30:03 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/9] hw/ssi: Add Spacemit K3 SPI controller
+Subject: Re: [PATCH v2 2/9] hw/ufs: Add Spacemit K3 UFS controller
 Content-Language: en-US
-To: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
- qemu-devel@nongnu.org, Joel Stanley <jms@oss.tenstorrent.com>
+To: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, qemu-devel@nongnu.org
 Cc: Palmer Dabbelt <palmer@dabbelt.com>,
  Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
  <liwei1518@gmail.com>,
@@ -110,39 +109,38 @@ Cc: Palmer Dabbelt <palmer@dabbelt.com>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, mps@arvanta.net,
  tgamblin@baylibre.com, w1355457260@gmail.com
 References: <20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com>
- <20261129-spacemit_k3-v2-3-462c078463e9@oss.tenstorrent.com>
+ <20261129-spacemit_k3-v2-2-462c078463e9@oss.tenstorrent.com>
 From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-In-Reply-To: <20261129-spacemit_k3-v2-3-462c078463e9@oss.tenstorrent.com>
+In-Reply-To: <20261129-spacemit_k3-v2-2-462c078463e9@oss.tenstorrent.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=cuoOAF4i c=1 sm=1 tr=0 ts=6b20eb1b cx=c_pps
- a=wEM5vcRIz55oU/E2lInRtA==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAyOSBTYWx0ZWRfXzNMmX9OM35Jp
+ Wi4FQBoadOviJxZ5/KY3/YIUlRIYSwLVYXxRYKxotckevoegxhGpmv78TMDFxnuNqkP4ARFSXHm
+ 4Sys1qh3iWVpoutX/Iow/Xj7P3Dks1M=
+X-Authority-Analysis: v=2.4 cv=ba/+w+PB c=1 sm=1 tr=0 ts=6b20ec7f cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=t9496tuAAAAA:8 a=2xtvWpP_PArSNw-7s2sA:9 a=QEXdDO2ut3YA:10
- a=OIgjcC2v60KrkQgK7BGD:22 a=4wQ91nGE5lQcD7eh5OX0:22
-X-Proofpoint-GUID: 5-fIrB-q9vrTm-DgrFceMkqz4p2yjpz7
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAyOSBTYWx0ZWRfX+bndOpJqAExL
- lwHXh8gCfAeeVArBlWUBnp0lhEQKolu3TuFdOJ3X+DriPb9kK5LeYe3QD/lk0v9GjK+qip/ZQ/o
- iHcO7w8MupnupuMoTuncmxgHeDFO39zAz2c2CogIeMbnNaI+voRtatcnFx61d5plaaBJFb+OQbB
- /FpYceQ9EqS8zBzbIaLHSuNXB4upQ0MRWTxlTnRg1mnWmXl3cNjV+i5j6GZP8QRqTuvLZJG0eKR
- jVYhuHur3L+cBSp8JZcDP+wU8VQVXQvl1OFr6Tq7f7VnJNMF/YVl6gmI65K/a2y7c3eVrfQHNyx
- dJ4MDnAFsZ2yVh5myFvqVUgRNcTO+Wlq1PwaOZa6Ey8vdlaBcbkbcOs7dTdlGdXtXJOHX8epF5G
- c+bo6S1FaeVf2qbJqfxM3BWrEjYXUFY5PBBpGr2iBOuHuUSslLRQSCH7GFrVW8023z6wVxkFJsM
- BueHj7quANTIBk58G9g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAyOSBTYWx0ZWRfX2YgfGhODAejC
- aQHNo6xwZWQdpOW9bn0J28dgq/BRXI3YufqrVGtPtyfC/Dc+3lj6S5ccsusw1sBk2Uq4iVd3VnG
- YxGPAcu7aGZXrLOP9slpBzVTUFLP1Ks=
-X-Proofpoint-ORIG-GUID: 5-fIrB-q9vrTm-DgrFceMkqz4p2yjpz7
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=t9496tuAAAAA:8 a=EvEGZjWVi8k_Ce4dSvQA:9 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22 a=4wQ91nGE5lQcD7eh5OX0:22
+X-Proofpoint-ORIG-GUID: stp1hkjdQHbvdRysnnyeG8ly2tZvszCz
+X-Proofpoint-GUID: stp1hkjdQHbvdRysnnyeG8ly2tZvszCz
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAyOSBTYWx0ZWRfXyVonNcP9J7OG
+ i3DG/v7g1ruaLD+C7JUA7KYtJi7qzxLoh+ePHSDLpJhrK2VsZtSuzxlTvT10FuOwE7xJyFm1GZR
+ bSXdBuihSrFiXL+GmUGPgXoFQDKpGlRr38vpnaLX6uy9j7gH1BJNZsHYGMptj9M3HBWlYm2Q8bY
+ fFjfRmaGK8hsqA+bWuOw6M59DsAfpW6ZF/+X99kP0oCJ7PWDO/MroQUJIP89+6llgjA6HdC6w92
+ BUs+XUikGlmgBy3ofa6fDakpzxmcEB0sr76bP7QKNedkCBNUgIEU1k3SFNuxgyll6VqLwXtQPpO
+ /nxA5TprfaSevtiicIbl0aTyZMU5ViEmJorRQj+r/lAvdFVH6hHmCuVOPwvjjj98UR8NXSm9g9o
+ D/Mdxud/eE97VFFKOPsKMliA4SeheYFdOYykolO6WzWneiXqlnQjW3knmbYPO24TIQp3T0jaxp1
+ JwOjBLOYa9GH0K+dl5A==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 adultscore=0 bulkscore=0 malwarescore=0
- lowpriorityscore=0 spamscore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150029
+ clxscore=1015 adultscore=0 lowpriorityscore=0 phishscore=0 malwarescore=0
+ priorityscore=1501 suspectscore=0 bulkscore=0 spamscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150029
 Received-SPF: pass client-ip=205.220.168.131;
  envelope-from=philmd@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
 X-Spam_score_int: -27
@@ -151,7 +149,7 @@ X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -171,45 +169,32 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
-
 On 29/11/26 18:09, Anirudh Srinivasan wrote:
-> The Spacemit K3 SPI controller exposes 2 register regions. The first one
-> exposes registers for SPI operations, along with a LUT where multiple
-> operations can be programmed in one go befor execution. The second
-> region is a AHB memory mapped window into the flash. Only read
-> operations are implemented for this window.
+> Implement a UFS controller for Spacemit K3 that is built on top of the
+> existing sysbus-ufs controller. The K3 has a standard UFS controller
+> with a vendor region with PHY registers overlayed at 0x1b00 within the
+> sysbus-ufs device's standard register region.
 > 
 > Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 > ---
->   MAINTAINERS                      |   2 +
->   hw/ssi/meson.build               |   1 +
->   hw/ssi/spacemit_k3_spi.c         | 309 +++++++++++++++++++++++++++++++++++++++
->   hw/ssi/trace-events              |   5 +
->   include/hw/ssi/spacemit_k3_spi.h |  55 +++++++
->   5 files changed, 372 insertions(+)
+>   MAINTAINERS              |   1 +
+>   hw/ufs/meson.build       |   1 +
+>   hw/ufs/spacemit_k3_ufs.c | 109 +++++++++++++++++++++++++++++++++++++++++++++++
+>   hw/ufs/spacemit_k3_ufs.h |  27 ++++++++++++
+>   hw/ufs/trace-events      |   4 ++
+>   5 files changed, 142 insertions(+)
 
 
-> diff --git a/hw/ssi/spacemit_k3_spi.c b/hw/ssi/spacemit_k3_spi.c
-> new file mode 100644
-> index 0000000000..0863f4656c
-> --- /dev/null
-> +++ b/hw/ssi/spacemit_k3_spi.c
-> @@ -0,0 +1,309 @@
-> +/*
-> + * Spacemit K3 SPI Controller
-> + *
-> + * SPDX-License-Identifier: GPL-2.0-or-later
-> + *
-> + * Copyright 2026 Anirudh Srinivasan
+> diff --git a/hw/ufs/meson.build b/hw/ufs/meson.build
+> index a84627b96a..a8ba27fe16 100644
+> --- a/hw/ufs/meson.build
+> +++ b/hw/ufs/meson.build
+> @@ -1,3 +1,4 @@
+>   system_ss.add(when: 'CONFIG_UFS', if_true: files('ufs.c', 'lu.c'))
+>   system_ss.add(when: 'CONFIG_UFS_PCI', if_true: files('ufs-pci.c'))
+>   system_ss.add(when: 'CONFIG_UFS_SYSBUS', if_true: files('ufs-sysbus.c'))
+> +system_ss.add(when: 'CONFIG_SPACEMIT', if_true: files('spacemit_k3_ufs.c'))
 
-Since you post from @oss.tenstorrent.com,
-
-       Copyright 2026 Tenstorrent
-
-       Authors: Anirudh Srinivasan
-
-?
-
-> + */
+CONFIG_SPACEMIT only appears in last patch in hw/riscv/Kconfig,
+so dead code meanwhile. Update hw/riscv/Kconfig here?
 
