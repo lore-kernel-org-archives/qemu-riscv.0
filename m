@@ -1,105 +1,113 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3EB0606A32E
-	for <qemu-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 19:37:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CA14606A681
+	for <qemu-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 20:46:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=Wjo6o6xQ
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=npGKrfPI
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xduoW-0008T9-U6; Wed, 16 Dec 2026 14:37:25 -0500
+	id 1xdvsT-0007z4-CU; Wed, 16 Dec 2026 15:45:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xduoT-0008Sk-RP
- for qemu-riscv@nongnu.org; Wed, 16 Dec 2026 14:37:22 -0500
-Received: from mail-yw1-x1136.google.com ([2607:f8b0:4864:20::1136])
+ (Exim 4.90_1) (envelope-from <tgamblin@baylibre.com>)
+ id 1xdvsL-0007vS-8W
+ for qemu-riscv@nongnu.org; Wed, 16 Dec 2026 15:45:25 -0500
+Received: from mail-qv1-xf32.google.com ([2607:f8b0:4864:20::f32])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xduoQ-0007h0-A0
- for qemu-riscv@nongnu.org; Wed, 16 Dec 2026 14:37:21 -0500
-Received: by mail-yw1-x1136.google.com with SMTP id
- 00721157ae682-8b4d86f5328so20658797b3.0
- for <qemu-riscv@nongnu.org>; Wed, 16 Dec 2026 11:37:17 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <tgamblin@baylibre.com>)
+ id 1xdvsH-0001KM-Nv
+ for qemu-riscv@nongnu.org; Wed, 16 Dec 2026 15:45:23 -0500
+Received: by mail-qv1-xf32.google.com with SMTP id
+ 6a1803df08f44-91e7af9a67fso15079896d6.2
+ for <qemu-riscv@nongnu.org>; Wed, 16 Dec 2026 12:45:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1797449837; x=1798054637; darn=nongnu.org;
- h=message-id:date:references:in-reply-to:cc:to:from:subject
- :content-transfer-encoding:content-type:mime-version:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=lHnHzFHFpsp1ExT1Rx6ZEBRfLw6SVKEE5+oZVna9KKw=;
- b=Wjo6o6xQLj63ZGH3DIstMM4Br6BnLbUceIBHO1t0UpzBgV8yf1ldSjuoASebWAk03D
- cLIuW4sbLjivpdySCzpCS07fTVxUZ+vLiRH8Mh8DgRYPi2gnihCFoFqzis9uZrmXRvZm
- 4TEArkoj2oMxZ5e8/8FjdOyg8ncPBW85nQEJqgl+02rMVW3ElZRSiboLeqaW7sjmImQz
- SyYz37oCDDO7VxrcVWT9ACD0E29b98x3Ei6UW27W7UoAhgvvzi83N8MU9o1hm5bU+P4h
- VF9dnX6h7NHn0BndzwzQjdbHtxcGALs96RtmfVClxFHm/V/bl3kNefGeEt/uxdMMjsYG
- Fkig==
+ d=baylibre.com; s=google; t=1797453920; x=1798058720; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=r2g1rdoAl5S2ihlq+RHRAN34f76f4e0PTea3m6g3TWc=;
+ b=npGKrfPIrmPHyFFjY65PAC9L7YuDZkmlBEcRILA7MA8a4YZV0YgSPlA3lK/IOv8XJg
+ rMn1jZsZYx9FAbkx5ef4F6b2BGpsW/D6UtnUFWlYq7m8BwqqPTtwV1VooTox1Lr8FmVE
+ SZsP58DFKNSvG2KX2GiUXlGmrVwwgtEwrtXOFmOAzC6qKRZ6tg74bAvYuK+SfWLNENcs
+ FCnsWfmgRBlJzrQXUMId5Gqh/4s1ycDiGUgDTYrsoyd4BVEpRCy1XNijQAlRtQ241bvD
+ wKTHNk+XVcltMokj+dSEonKBNSACzxL5MmHme3EsRkjdpCUWkiX9nT2eSbH1YFlj/X6g
+ D08g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797449837; x=1798054637;
- h=message-id:date:references:in-reply-to:cc:to:from:subject
- :content-transfer-encoding:content-type:mime-version:x-gm-gg
+ d=1e100.net; s=20260707; t=1797453920; x=1798058720;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=lHnHzFHFpsp1ExT1Rx6ZEBRfLw6SVKEE5+oZVna9KKw=;
- b=ZBSBWJLr9d7tvH9jKNP9UJYT8RpAucEJDU7V2FtYBEDmcsJ28nYE6F/tEJ1lW16bDo
- VOCXviBInFPczTSl8fwW4e74dc2sKqmulnf5TzKLG9QsQ6KS57o03WaaHszrPPojMzB2
- +Zh2cnPecVCFApM5iVqoC5IOm9FCHxWcVxNeQGPi/KfhSvlX+mCvj3JmYn75PFtq7XbN
- bgvfSJIzz8xsDqvOL5fOtFCvWVR/xKEBfpkd3jGlNNmxFfGj9teyHv3p7f5ZAdsKvrnl
- R5OZ+tmCYMn//5iOeh+4Ot6gZxbTVYvxfFeQHido2/EGQ5wJnoEZ5+hsZXXoEnoemEkY
- 2sDw==
+ bh=r2g1rdoAl5S2ihlq+RHRAN34f76f4e0PTea3m6g3TWc=;
+ b=u5F8M4hX/0ktHWKYBBA3Mx2MMlLzcl81Jznisk2HDXvcmBa42CMa41ALobc2GOd36J
+ FTmfY/XHN1sutNVTJoSE/rjD5X4ihEzZ4Gh4QmKtY4IT/L7fUCdFh7sxMlcWA3cWrrRj
+ ucOAtPuuUzG+RRytqx5zPrWo0XWe4GZF8illBIuAN5eW22v0pUd68JpvWSxzWFEhsGk7
+ oDsJcdqv/Bd2Pk6HaxkRK3J0jUnXBjOBvSBsqQpnLmui1EmNWs3nYp40Yaux2O0BA5uN
+ KCIfWMe34rQ2pAfEhSJfmVCCO35uWVMnh6yVd44+xvaiWz4AdH4jC/yztmO+a6R7qoKG
+ fnjQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErE6ncX+wW/n6loHuTKAizkdpZT7OIjRVKwE67fczjOLrojXTOQ8/PE5SEcVuAixitUz5GG1my7Y2AHv@nongnu.org
-X-Gm-Message-State: AB4q+uG+sjVkyMUKcMBInTJxpFuTLheM0Eb8hFOMzhNL4QqVsr7KF7do
- 22qMPu6tEMV9sUwKROzPgp880XZ06N1jpPJoa5cUtbo3J4/Na2L+9agrI3PCP1OzbnI=
-X-Gm-Gg: AZFdTZfyDcbz2WD/+Nkqe0cOT2NIcbeWcuMtXfzjxhwmySdghaucG175pasZ5kOrXcy
- ykgCXZwn8HugXv5wZ7mem+oMRjHSJduNkBj4Rhk2Adv0ARp3jReZe2u7/Tb6+9suSLVyMf5v2eC
- eydoLZtN2knsXiJ0wdRZh54oA2jlY9JpbiAUR3HkeE1h/VDpZ0QB63TjXFplKinLomjD8ulDdPg
- wZ+iVDbqhyk3eOMRD/S4/m2VFPaLZ3R3XrS7hyt+macLwOoL5z2m91UddtU1/PKBulOTYO/qrfM
- sKkDPnLKNqt+oMLLw5dep96fOvjljCGhA+Q00YWJIDWIlUQKFcAww3i/cPD1JsOMGGh8JtaB+BX
- Fyg/JkCysyEmpIrRbmb9luE3inrHWLgjbzxL3koxs/dO1sUvQcQ3GZNmACloIK18SErS6lxSofW
- FEd+3zPUy6BjouAWtcE+ExesXu9tyt0HwxDfemhYOPX0swUAt/q2sHKUu4iDUrglTMGCfenJeXq
- Jne8wejQApW9Qdf3x4+yICAMygaJ6hA19U1ciX35fHjtnlKfr8ScVXNjAymMKJ0zm9GVtKEjBtZ
- SFAMAY7ZR/2Rcgf6X5UElmCJTppno/OBRPZWp9H+rfYmzY+NtFZ+SpWhOB0IBDQwzlsKtAgKjp1
- WEG9h+7DwNrJ1J0zn+cm/lLUX
-X-Received: by 2002:a05:690c:593:b0:8b5:e22e:49ef with SMTP id
- 00721157ae682-8b7bafedda1mr17809767b3.5.1797449836587; 
- Wed, 16 Dec 2026 11:37:16 -0800 (PST)
-Received: from [10.200.24.109] ([12.55.13.134])
+ AL+hErESQ6HqBVtfOdEaXMNJ46p9QQAdyTlt7gsxlELaOynYfS2A2B7KIY0v85+pMDokmt4pk9rDGDuHYo3Y@nongnu.org
+X-Gm-Message-State: AB4q+uHorqz5H+F6Bqm1+dBmbPKq5bGvuULmVw17no7NU+fNhTCQ7Tx7
+ LJ/jHJbTtWDxww4jbqferpsnHSBxBv65XTYoxfXzWKwY83lL7eSUlkFvbY2TqWSTahydyu9KodO
+ VUrfKvIE=
+X-Gm-Gg: AZFdTZdv+Y5oSzDFdNZkaYmF27PnbirgWPfmgv3Ze4XID5z/Xwp/jKfMzJj3Ucb0ULk
+ fMnVldroh3UAteFuqPNuF5OoA5PoCtd1rMh0bViAbg7nVbWX4j1czWddiBQNda9c5HfzGaxZUWj
+ hflLpr/syBr3iOj3HozPJVaSLUzS4B7oWU1fDdDsoc4DI0zfqLOfGM28TJe65X3pa9zp7fDRFfk
+ KazJeNgCHR1QSrC9eT9Ie8SelvBI9bAwZ1vhF9uudHv4pv9jsLvM2VPXKNCutdUXYkR+9y64uNT
+ XM6x12OOIbmtrU48u1D2Dle7RAaMtGxNLj/3slrt8/dHLus+Yvm8MpzqphV2FUwR4/9ZHS0VeZ1
+ BlIU4rIVQpjOQoLv76k/wMakPc1INBB61uAl0fJgM9lQnFeNFIUIc8fl3wslM76TyDwsCfDSElL
+ jJxFqw7Q/s6ZI7uJBC6qNocXgwktNgn95NNe7gO6FzZMtM772DCKRifH658QZV0XtgGDeRiMpO8
+ BvtgQ/q7AE0B3pBOb9pd0oz7+MW5YjRZMCOqE40tRpqNhj1y8zSQomyfIYl0yXFsCkAZoOCgInu
+ Ache+KY8XJfFeojReQTHSp/DwsNxBKWnUrWbXb03Z095+YEE6IficVWRTX9HI4kriBoWDH/zyRV
+ h3SIV9AeXzA4mPxY5gxU=
+X-Received: by 2002:a05:6214:4344:b0:91e:a629:ff9b with SMTP id
+ 6a1803df08f44-924367dc17bmr58673386d6.52.1797453919776; 
+ Wed, 16 Dec 2026 12:45:19 -0800 (PST)
+Received: from [192.168.40.230] ([2001:1970:3847:e000:1977:be2f:4a71:2892])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b7a8482d70sm28571927b3.36.2026.12.16.11.37.15
+ 6a1803df08f44-9243586fee6sm27045136d6.42.2026.12.16.12.45.18
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 11:37:16 -0800 (PST)
+ Wed, 16 Dec 2026 12:45:19 -0800 (PST)
+From: Trevor Gamblin <tgamblin@baylibre.com>
+Date: Wed, 16 Dec 2026 15:44:25 -0500
+Subject: [PATCH v4 3/3] target/riscv: add tlb_flush_page helper, use for
+ sfence.vma with vaddr operand
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v1 1/3] hw/sd: add Kendryte K230 SDHCI controller
-From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-To: Bin Meng <bmeng.cn@gmail.com>
-Cc: Xin Xie <xinxie908@gmail.com>, qemu-devel@nongnu.org, 
- qemu-riscv@nongnu.org, Chao Liu <chao.liu@processmission.com>, 
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-riscv_tlb_page_flush-v4-3-4b5ace4c4658@baylibre.com>
+References: <20261216-riscv_tlb_page_flush-v4-0-4b5ace4c4658@baylibre.com>
+In-Reply-To: <20261216-riscv_tlb_page_flush-v4-0-4b5ace4c4658@baylibre.com>
+To: qemu-devel@nongnu.org
+Cc: Trevor Gamblin <tgamblin@baylibre.com>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, 
  Alistair Francis <alistair.francis@wdc.com>, 
+ Weiwei Li <liwei1518@gmail.com>, 
  Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
- Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>, 
  Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Paolo Bonzini <pbonzini@redhat.com>, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
- Weiwei Li <liwei1518@gmail.com>
-In-Reply-To: <CAEUhbmXYYzy8=Sj7cBvFGLx8ArERHqHF6wtECLp_9yz+7_dm0A@mail.gmail.com>
-References: <20260729105904.272939-1-xinxie908@gmail.com>
- <20260729105904.272939-2-xinxie908@gmail.com>
- <CAEUhbmXYYzy8=Sj7cBvFGLx8ArERHqHF6wtECLp_9yz+7_dm0A@mail.gmail.com>
-Date: Wed, 16 Dec 2026 13:36:52 -0600
-Message-Id: <179744981206.1523643.10182905019036016882.b4-reply@b4>
-X-Mailer: b4 0.15.1
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1136;
- envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x1136.google.com
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+ Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openssh-sha256; t=1797453908; l=3033;
+ i=tgamblin@baylibre.com; h=from:subject:message-id;
+ bh=1sjR+Uoi7Zi1h+or1EjPSfCNvZTC/LaaBONQRoNOKmA=;
+ b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgUcqXz03EQCLmeMcFWHJ02d0VYeV6z
+ Ttk+yGZStDiR14AAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
+ QL14/IBMnEnT8wd0q6OQG3Ja0P1uWIpdHP6Tc9mL0EN5KeCWE9TmTbCBytT9FCc7x0ASqJ0+ykq
+ CAqApNRUhYwI=
+X-Developer-Key: i=tgamblin@baylibre.com; a=openssh;
+ fpr=SHA256:s+VaJcD7eTAm/Hi9cl2BGATus4b9m4IlclRWXnHE1xI
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f32;
+ envelope-from=tgamblin@baylibre.com; helo=mail-qv1-xf32.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -111,510 +119,87 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-08-14 16:50:03+08:00, Bin Meng wrote:
-> On Wed, Jul 29, 2026 at 7:56 PM Xin Xie <xinxie908@gmail.com> wrote:
-> 
-> > Add a minimal K230 SDHCI model based on the generic SDHCI model. Reuse
-> > the generic commands and data paths while providing the extended register
-> > layout and documented reset values.
-> >
-> > K230 SDHCI controller contains the standard SDHCI register block followed
-> > by preset, extension pointer, PHY and vendor-specific registers. This model
-> > implements the preset and extension pointer registers as read-only, retain
-> > writes to most PHY and vendor-specific registers, and keep PHY_PWRGOOD
-> > asserted so that the K230 SDK reset sequence can complete.
-> 
-> Please split the k230_sdhci model into 2 separate models:
-> 
-> - One is generic Synopsys DesignWare Mobile Storage Host Controller IP
-> model (hw/sd/dw_mshc.c)
-> - Optional Canann K230 specific wrapper glue model to the dw_mshc IP
-> (if the generic Synopsys DesignWare MSHC IP model, or plus some unimp
-> region, is good enough to make the software happy, no need to create
-> this one)
+sfence.vma unconditionally called the tlb_flush helper, regardless of
+the rs1 (vaddr) and rs2 (asid) operands, forcing a page-table walk on
+the next access. Create a page-level helper counterpart called
+tlb_flush_page, and use it whenever rs1 != x0, falling back to
+the existing full flush for rs1 == x0. This makes RISC-V behaviour more
+similar to ARM's equivalent (tlbi_aa64_vae1_write), which already does
+tlb_flush_page_bits_by_mmuidx() instead of a full flush.
 
-The synopsys dwc mshci controller drivers in linux and u-boot work fine with
-QEMU's sysbus_sdhci implementation. A separate implementation for that
-(hw/sd/dw_mshc.c) isn't needed.
+Pass get_gpr(ctx, a->rs1, EXT_ZERO) to gen_helper_tlb_flush_page(),
+truncating rs1 to the current XLEN (and zero-extending in RV32 mode).
+Otherwise, the raw register value can carry garbage above XLEN and never
+match the address the TLB entry was actually filled under, so the flush
+silently misses and a stale mapping survives. Using get_address() would
+apply pointer masking, and the pointer-masking chapter of the privileged
+spec[1] states that pointer masking is not applied to SFENCE.*.
 
-Most implementations have a vendor/phy region on top of the standard SDHCI
-register range. Yours seems to too. That implementation can live in this file.
+[1]: https://docs.riscv.org/reference/isa/v20260120/priv/zpm.html
 
-> 
-> > The SDHCI version is set to 3 due to the absence of ADMA3 support in the
-> > generic model.
-> >
-> > Signed-off-by: Xin Xie <xinxie908@gmail.com>
-> > ---
-> >  MAINTAINERS                |   2 +
-> >  hw/sd/Kconfig              |   4 +
-> >  hw/sd/k230_sdhci.c         | 311 +++++++++++++++++++++++++++++++++++++
-> >  hw/sd/meson.build          |   1 +
-> >  include/hw/sd/k230_sdhci.h |  82 ++++++++++
-> >  5 files changed, 400 insertions(+)
-> >  create mode 100644 hw/sd/k230_sdhci.c
-> >  create mode 100644 include/hw/sd/k230_sdhci.h
-> >
-> > diff --git a/MAINTAINERS b/MAINTAINERS
-> > index 6171cc7494..06285352c4 100644
-> > --- a/MAINTAINERS
-> > +++ b/MAINTAINERS
-> > @@ -1826,8 +1826,10 @@ S: Maintained
-> >  F: docs/system/riscv/k230.rst
-> >  F: hw/riscv/k230.c
-> >  F: hw/watchdog/k230_wdt.c
-> > +F: hw/sd/k230_sdhci.c
-> >  F: include/hw/riscv/k230.h
-> >  F: include/hw/watchdog/k230_wdt.h
-> > +F: include/hw/sd/k230_sdhci.h
-> >  F: tests/qtest/k230-wdt-test.c
-> >
-> >  RX Machines
-> > diff --git a/hw/sd/Kconfig b/hw/sd/Kconfig
-> > index 633b9afec9..e9a5d63b4d 100644
-> > --- a/hw/sd/Kconfig
-> > +++ b/hw/sd/Kconfig
-> > @@ -23,3 +23,7 @@ config SDHCI_PCI
-> >  config CADENCE_SDHCI
-> >      bool
-> >      select SDHCI
-> > +
-> > +config K230_SDHCI
-> > +    bool
-> > +    select SDHCI
-> > diff --git a/hw/sd/k230_sdhci.c b/hw/sd/k230_sdhci.c
-> > new file mode 100644
-> > index 0000000000..34c972a2f7
-> > --- /dev/null
-> > +++ b/hw/sd/k230_sdhci.c
-> > @@ -0,0 +1,311 @@
-> > +/*
-> > + * Kendryte K230 SDHCI controller
-> > + *
-> > + * Copyright (c) 2026 Xin Xie <xinxie908@gmail.com>
-> > + *
-> > + * SPDX-License-Identifier: GPL-2.0-or-later
-> > + */
-> > +
-> > +#include "qemu/osdep.h"
-> > +#include "qemu/log.h"
-> > +#include "hw/sd/k230_sdhci.h"
-> > +#include "hw/sd/sdhci-internal.h"
-> > +#include "migration/vmstate.h"
-> > +
-> > +/*
-> > + * The TRM describes an SDHCI v4.20 DWC MSHC, including the v4 block-count
-> > + * mode, ADMA3, and extension-area registers.  QEMU's generic controller
-> > + * supports up to v3 and does not implement those v4 transfer semantics.
-> > + */
-> > +#define K230_SDHCI_SPEC_VERSION 3
-> > +
-> > +/*
-> > + * K230's Capabilities registers describe more functionality than the generic
-> > + * QEMU SDHCI data path currently implements.  Do not expose the following TRM
-> > + * capabilities to the guest:
-> > + *
-> > + * - ASYNC_INT requires an SDIO card-interrupt input and asynchronous interrupt
-> > + *   signalling while the SD clock is stopped.  SDBus has no such input.
-> > + * - TIMER_RETUNING and RETUNING_MODE require a re-tuning timer and generation
-> > + *   of a re-tuning request.  The generic controller only completes an initial
-> > + *   command-based tuning operation; it never schedules periodic re-tuning.
-> > + * - ADMA3 requires the SDHCI v4.20 ADMA3 descriptor and command semantics,
-> > + *   whereas the generic controller implements SDMA and ADMA2 only.
-> > + */
-> > +#define K230_SDHCI_CAPABILITIES_UNSUPPORTED \
-> > +    (R_SDHC_CAPAB_ASYNC_INT_MASK | \
-> > +     R_SDHC_CAPAB_TIMER_RETUNING_MASK | \
-> > +     R_SDHC_CAPAB_RETUNING_MODE_MASK | \
-> > +     R_SDHC_CAPAB_ADMA3_MASK)
-> 
-> The reset value of the capability does not agree with the TRM. Please
-> confirm the value on the real hardware, or just use the value from the
-> TRM.
-> 
-> > +#define K230_SDHCI_CAPAREG_IMPLEMENTED \
-> > +    (K230_SDHCI_CAPAREG_RESET & ~K230_SDHCI_CAPABILITIES_UNSUPPORTED)
-> > +
-> > +#define K230_LO8(value)     ((value) & 0xff)
-> > +#define K230_HI8(value)     (((value) >> 8) & 0xff)
-> > +
-> > +static const uint8_t k230_sdhci_preset_reset[K230_SDHCI_PRESET_SIZE] = {
-> > +    [K230_SDHCI_PRESET_INIT - K230_SDHCI_PRESET_BASE] =
-> > +        K230_LO8(K230_SDHCI_PRESET_INIT_RESET),
-> > +    [K230_SDHCI_PRESET_INIT - K230_SDHCI_PRESET_BASE + 1] =
-> > +        K230_HI8(K230_SDHCI_PRESET_INIT_RESET),
-> > +    [K230_SDHCI_PRESET_DEFAULT_SPEED - K230_SDHCI_PRESET_BASE] =
-> > +        K230_LO8(K230_SDHCI_PRESET_DEFAULT_SPEED_RESET),
-> > +    [K230_SDHCI_PRESET_DEFAULT_SPEED - K230_SDHCI_PRESET_BASE + 1] =
-> > +        K230_HI8(K230_SDHCI_PRESET_DEFAULT_SPEED_RESET),
-> > +    [K230_SDHCI_PRESET_HIGH_SPEED - K230_SDHCI_PRESET_BASE] =
-> > +        K230_LO8(K230_SDHCI_PRESET_HIGH_SPEED_RESET),
-> > +    [K230_SDHCI_PRESET_HIGH_SPEED - K230_SDHCI_PRESET_BASE + 1] =
-> > +        K230_HI8(K230_SDHCI_PRESET_HIGH_SPEED_RESET),
-> > +    [K230_SDHCI_PRESET_SDR12 - K230_SDHCI_PRESET_BASE] =
-> > +        K230_LO8(K230_SDHCI_PRESET_SDR12_RESET),
-> > +    [K230_SDHCI_PRESET_SDR12 - K230_SDHCI_PRESET_BASE + 1] =
-> > +        K230_HI8(K230_SDHCI_PRESET_SDR12_RESET),
-> > +    [K230_SDHCI_PRESET_SDR25 - K230_SDHCI_PRESET_BASE] =
-> > +        K230_LO8(K230_SDHCI_PRESET_SDR25_RESET),
-> > +    [K230_SDHCI_PRESET_SDR25 - K230_SDHCI_PRESET_BASE + 1] =
-> > +        K230_HI8(K230_SDHCI_PRESET_SDR25_RESET),
-> > +    [K230_SDHCI_PRESET_SDR50 - K230_SDHCI_PRESET_BASE] =
-> > +        K230_LO8(K230_SDHCI_PRESET_SDR50_RESET),
-> > +    [K230_SDHCI_PRESET_SDR50 - K230_SDHCI_PRESET_BASE + 1] =
-> > +        K230_HI8(K230_SDHCI_PRESET_SDR50_RESET),
-> > +    [K230_SDHCI_PRESET_SDR104 - K230_SDHCI_PRESET_BASE] =
-> > +        K230_LO8(K230_SDHCI_PRESET_SDR104_RESET),
-> > +    [K230_SDHCI_PRESET_SDR104 - K230_SDHCI_PRESET_BASE + 1] =
-> > +        K230_HI8(K230_SDHCI_PRESET_SDR104_RESET),
-> > +    [K230_SDHCI_PRESET_DDR50 - K230_SDHCI_PRESET_BASE] =
-> > +        K230_LO8(K230_SDHCI_PRESET_DDR50_RESET),
-> > +    [K230_SDHCI_PRESET_DDR50 - K230_SDHCI_PRESET_BASE + 1] =
-> > +        K230_HI8(K230_SDHCI_PRESET_DDR50_RESET),
-> > +};
-> > +
-> > +static uint64_t k230_sdhci_preset_read(void *opaque, hwaddr addr,
-> > +                                      unsigned int size)
-> > +{
-> > +    return ldn_le_p(&k230_sdhci_preset_reset[addr], size);
-> > +}
-> > +
-> > +static void k230_sdhci_preset_write(void *opaque, hwaddr addr, uint64_t value,
-> > +                                   unsigned int size)
-> > +{
-> > +    qemu_log_mask(LOG_GUEST_ERROR,
-> > +                  "K230 SDHCI: write to read-only Preset Value register "
-> > +                  "0x%03" HWADDR_PRIx "\n",
-> > +                  K230_SDHCI_PRESET_BASE + addr);
-> > +}
-> > +
-> > +static const MemoryRegionOps k230_sdhci_preset_ops = {
-> > +    .read = k230_sdhci_preset_read,
-> > +    .write = k230_sdhci_preset_write,
-> > +    .endianness = DEVICE_LITTLE_ENDIAN,
-> > +    .valid = {
-> > +        .min_access_size = 1,
-> > +        .max_access_size = 4,
-> > +        .unaligned = false,
-> > +    },
-> > +};
-> > +
-> > +static const uint8_t k230_sdhci_pointer_reset[K230_SDHCI_POINTER_SIZE] = {
-> > +    [K230_SDHCI_P_UHS2_SETTINGS - K230_SDHCI_POINTER_BASE] =
-> > +        K230_LO8(K230_SDHCI_P_UHS2_SETTINGS_RESET),
-> > +    [K230_SDHCI_P_UHS2_SETTINGS - K230_SDHCI_POINTER_BASE + 1] =
-> > +        K230_HI8(K230_SDHCI_P_UHS2_SETTINGS_RESET),
-> > +    [K230_SDHCI_P_UHS2_HOST_CAPAB - K230_SDHCI_POINTER_BASE] =
-> > +        K230_LO8(K230_SDHCI_P_UHS2_HOST_CAPAB_RESET),
-> > +    [K230_SDHCI_P_UHS2_HOST_CAPAB - K230_SDHCI_POINTER_BASE + 1] =
-> > +        K230_HI8(K230_SDHCI_P_UHS2_HOST_CAPAB_RESET),
-> > +    [K230_SDHCI_P_UHS2_TEST - K230_SDHCI_POINTER_BASE] =
-> > +        K230_LO8(K230_SDHCI_P_UHS2_TEST_RESET),
-> > +    [K230_SDHCI_P_UHS2_TEST - K230_SDHCI_POINTER_BASE + 1] =
-> > +        K230_HI8(K230_SDHCI_P_UHS2_TEST_RESET),
-> > +    [K230_SDHCI_P_EMBEDDED_CNTRL - K230_SDHCI_POINTER_BASE] =
-> > +        K230_LO8(K230_SDHCI_P_EMBEDDED_CNTRL_RESET),
-> > +    [K230_SDHCI_P_EMBEDDED_CNTRL - K230_SDHCI_POINTER_BASE + 1] =
-> > +        K230_HI8(K230_SDHCI_P_EMBEDDED_CNTRL_RESET),
-> > +    [K230_SDHCI_P_VENDOR_AREA1 - K230_SDHCI_POINTER_BASE] =
-> > +        K230_LO8(K230_SDHCI_P_VENDOR_AREA1_RESET),
-> > +    [K230_SDHCI_P_VENDOR_AREA1 - K230_SDHCI_POINTER_BASE + 1] =
-> > +        K230_HI8(K230_SDHCI_P_VENDOR_AREA1_RESET),
-> > +    [K230_SDHCI_P_VENDOR_AREA2 - K230_SDHCI_POINTER_BASE] =
-> > +        K230_LO8(K230_SDHCI_P_VENDOR_AREA2_RESET),
-> > +    [K230_SDHCI_P_VENDOR_AREA2 - K230_SDHCI_POINTER_BASE + 1] =
-> > +        K230_HI8(K230_SDHCI_P_VENDOR_AREA2_RESET),
-> > +};
-> > +
-> > +static uint64_t k230_sdhci_pointer_read(void *opaque, hwaddr addr,
-> > +                                       unsigned int size)
-> > +{
-> > +    return ldn_le_p(&k230_sdhci_pointer_reset[addr], size);
-> > +}
-> > +
-> > +static void k230_sdhci_pointer_write(void *opaque, hwaddr addr, uint64_t value,
-> > +                                    unsigned int size)
-> > +{
-> > +    qemu_log_mask(LOG_GUEST_ERROR,
-> > +                  "K230 SDHCI: write to read-only pointer register "
-> > +                  "0x%03" HWADDR_PRIx "\n",
-> > +                  K230_SDHCI_POINTER_BASE + addr);
-> > +}
-> > +
-> > +static const MemoryRegionOps k230_sdhci_pointer_ops = {
-> > +    .read = k230_sdhci_pointer_read,
-> > +    .write = k230_sdhci_pointer_write,
-> > +    .endianness = DEVICE_LITTLE_ENDIAN,
-> > +    .valid = {
-> > +        .min_access_size = 1,
-> > +        .max_access_size = 4,
-> > +        .unaligned = false,
-> > +    },
-> > +};
-> > +
-> > +/*
-> > + * K230 uses the standard SDHCI register set at offset zero, followed by
-> > + * UHS-II, DWC MSHC PHY, Embedded Control, and vendor-specific blocks. Most
-> > + * side effects of analogue PHY behaviors not simulated.
-> > + *
-> > + * PHY_PWRGOOD is the sole synthesized status bit.  Real hardware asserts it
-> > + * after PHY power and reset sequencing; the SDK driver polls it during every
-> > + * full controller reset.  A virtual PHY has no settling interval or failure
-> > + * condition, so the bit is permanently asserted and cannot be cleared by a
-> > + * guest write.
-> > + */
-> > +static uint64_t k230_sdhci_fallback_read(void *opaque, hwaddr addr,
-> > +                                        unsigned int size)
-> > +{
-> > +    K230SDHCIState *s = opaque;
-> > +    uint64_t value = ldn_le_p(&s->fallback_regs[addr], size);
-> > +
-> > +    if (ranges_overlap(addr, size, K230_SDHCI_PHY_CNFG,
-> > +                       sizeof(uint32_t)) && addr <= K230_SDHCI_PHY_CNFG) {
-> > +        unsigned int shift = (K230_SDHCI_PHY_CNFG - addr) * 8;
-> > +
-> > +        value |= (uint64_t)K230_SDHCI_PHY_CNFG_PWRGOOD << shift;
-> > +    }
-> > +
-> > +    return value;
-> > +}
-> > +
-> > +static void k230_sdhci_fallback_write(void *opaque, hwaddr addr,
-> > +                                     uint64_t value, unsigned int size)
-> > +{
-> > +    K230SDHCIState *s = opaque;
-> > +
-> > +    stn_le_p(&s->fallback_regs[addr], size, value);
-> > +
-> > +    /* PWRGOOD reflects PHY state and is not software writable. */
-> > +    s->fallback_regs[K230_SDHCI_PHY_CNFG] |=
-> > +        K230_SDHCI_PHY_CNFG_PWRGOOD;
-> > +}
-> > +
-> > +static const MemoryRegionOps k230_sdhci_fallback_ops = {
-> > +    .read = k230_sdhci_fallback_read,
-> > +    .write = k230_sdhci_fallback_write,
-> > +    .endianness = DEVICE_LITTLE_ENDIAN,
-> > +    .valid = {
-> > +        .min_access_size = 1,
-> > +        .max_access_size = 4,
-> > +        .unaligned = false,
-> > +    },
-> > +};
-> > +
-> > +static void k230_sdhci_reset(DeviceState *dev)
-> > +{
-> > +    K230SDHCIState *s = K230_SDHCI(dev);
-> > +
-> > +    memset(s->fallback_regs, 0, sizeof(s->fallback_regs));
-> > +    s->fallback_regs[K230_SDHCI_PHY_CNFG] =
-> > +        K230_SDHCI_PHY_CNFG_PWRGOOD;
-> > +    device_cold_reset(DEVICE(&s->sdhci));
-> > +}
-> > +
-> > +static void k230_sdhci_realize(DeviceState *dev, Error **errp)
-> > +{
-> > +    K230SDHCIState *s = K230_SDHCI(dev);
-> > +    SysBusDevice *sbd = SYS_BUS_DEVICE(dev);
-> > +    SysBusDevice *sdhci_sbd = SYS_BUS_DEVICE(&s->sdhci);
-> > +
-> > +    memory_region_init(&s->container, OBJECT(s), "k230.sdhci-container",
-> > +                       K230_SDHCI_REG_SIZE);
-> > +    sysbus_init_mmio(sbd, &s->container);
-> > +
-> > +    memory_region_init_io(&s->iomem_fallback, OBJECT(s),
-> > +                          &k230_sdhci_fallback_ops, s,
-> > +                          "k230.sdhci-fallback",
-> > +                          K230_SDHCI_REG_SIZE);
-> > +    memory_region_add_subregion(&s->container, 0, &s->iomem_fallback);
-> > +
-> > +    if (!sysbus_realize(sdhci_sbd, errp)) {
-> > +        return;
-> > +    }
-> > +    memory_region_add_subregion_overlap(
-> > +        &s->container, 0, sysbus_mmio_get_region(sdhci_sbd, 0), 1);
-> > +
-> > +    memory_region_init_io(&s->iomem_preset, OBJECT(s),
-> > +                          &k230_sdhci_preset_ops, s,
-> > +                          "k230.sdhci-preset", K230_SDHCI_PRESET_SIZE);
-> > +    memory_region_add_subregion_overlap(&s->container,
-> > +                                        K230_SDHCI_PRESET_BASE,
-> > +                                        &s->iomem_preset, 2);
-> > +
-> > +    memory_region_init_io(&s->iomem_pointer, OBJECT(s),
-> > +                          &k230_sdhci_pointer_ops, s,
-> > +                          "k230.sdhci-pointers", K230_SDHCI_POINTER_SIZE);
-> > +    memory_region_add_subregion_overlap(&s->container,
-> > +                                        K230_SDHCI_POINTER_BASE,
-> > +                                        &s->iomem_pointer, 2);
-> > +
-> > +    sysbus_pass_irq(sbd, sdhci_sbd);
-> > +    s->bus = qdev_get_child_bus(DEVICE(sdhci_sbd), "sd-bus");
-> > +}
-> > +
-> > +static const VMStateDescription vmstate_k230_sdhci = {
-> > +    .name = TYPE_K230_SDHCI,
-> > +    .version_id = 1,
-> > +    .minimum_version_id = 1,
-> > +    .fields = (const VMStateField[]) {
-> > +        VMSTATE_UINT8_ARRAY(fallback_regs, K230SDHCIState,
-> > +                            K230_SDHCI_REG_SIZE),
-> > +        VMSTATE_END_OF_LIST()
-> > +    },
-> > +};
-> > +
-> > +static void k230_sdhci_instance_init(Object *obj)
-> > +{
-> > +    K230SDHCIState *s = K230_SDHCI(obj);
-> > +
-> > +    object_initialize_child(obj, "generic-sdhci", &s->sdhci,
-> > +                            TYPE_SYSBUS_SDHCI);
-> > +
-> > +    object_property_set_uint(OBJECT(&s->sdhci), "sd-spec-version",
-> > +                             K230_SDHCI_SPEC_VERSION,
-> > +                             &error_abort);
-> > +    object_property_set_uint(OBJECT(&s->sdhci), "capareg",
-> > +                             K230_SDHCI_CAPAREG_IMPLEMENTED,
-> > +                             &error_abort);
-> > +    object_property_set_uint(OBJECT(&s->sdhci), "uhs", UHS_I, &error_abort);
-> > +}
-> > +
-> > +static void k230_sdhci_class_init(ObjectClass *klass, const void *data)
-> > +{
-> > +    DeviceClass *dc = DEVICE_CLASS(klass);
-> > +
-> > +    dc->desc = "Kendryte K230 SDHCI Controller";
-> > +    dc->realize = k230_sdhci_realize;
-> > +    device_class_set_legacy_reset(dc, k230_sdhci_reset);
-> > +    dc->vmsd = &vmstate_k230_sdhci;
-> > +    set_bit(DEVICE_CATEGORY_STORAGE, dc->categories);
-> > +}
-> > +
-> > +static const TypeInfo k230_sdhci_type_info = {
-> > +    .name = TYPE_K230_SDHCI,
-> > +    .parent = TYPE_SYS_BUS_DEVICE,
-> > +    .instance_size = sizeof(K230SDHCIState),
-> > +    .instance_init = k230_sdhci_instance_init,
-> > +    .class_init = k230_sdhci_class_init,
-> > +};
-> > +
-> > +static void k230_sdhci_register_types(void)
-> > +{
-> > +    type_register_static(&k230_sdhci_type_info);
-> > +}
-> > +
-> > +type_init(k230_sdhci_register_types)
-> > diff --git a/hw/sd/meson.build b/hw/sd/meson.build
-> > index b43d45bc56..a109635233 100644
-> > --- a/hw/sd/meson.build
-> > +++ b/hw/sd/meson.build
-> > @@ -10,3 +10,4 @@ system_ss.add(when: 'CONFIG_ASPEED_SOC', if_true: files('aspeed_sdhci.c'))
-> >  system_ss.add(when: 'CONFIG_ALLWINNER_H3', if_true: files('allwinner-sdhost.c'))
-> >  system_ss.add(when: 'CONFIG_NPCM7XX', if_true: files('npcm7xx_sdhci.c'))
-> >  system_ss.add(when: 'CONFIG_CADENCE_SDHCI', if_true: files('cadence_sdhci.c'))
-> > +system_ss.add(when: 'CONFIG_K230_SDHCI', if_true: files('k230_sdhci.c'))
-> > diff --git a/include/hw/sd/k230_sdhci.h b/include/hw/sd/k230_sdhci.h
-> > new file mode 100644
-> > index 0000000000..a8389f1de4
-> > --- /dev/null
-> > +++ b/include/hw/sd/k230_sdhci.h
-> > @@ -0,0 +1,82 @@
-> > +/*
-> > + * Kendryte K230 SDHCI controller
-> > + *
-> > + * Copyright (c) 2026 Xin Xie <xinxie908@gmail.com>
-> > + *
-> > + * SPDX-License-Identifier: GPL-2.0-or-later
-> > + */
-> > +
-> > +#ifndef HW_SD_K230_SDHCI_H
-> > +#define HW_SD_K230_SDHCI_H
-> > +
-> > +#include "qemu/bitops.h"
-> > +#include "hw/sd/sdhci.h"
-> > +#include "qom/object.h"
-> > +
-> > +#define TYPE_K230_SDHCI "k230.sdhci"
-> > +OBJECT_DECLARE_SIMPLE_TYPE(K230SDHCIState, K230_SDHCI)
-> > +
-> > +#define K230_SDHCI_REG_SIZE             0x1000
-> > +
-> > +/* K230 TRM reset values for Capabilities Registers 1 and 2. */
-> > +#define K230_SDHCI_CAPABILITIES1_RESET  0x256ec881ULL
-> > +#define K230_SDHCI_CAPABILITIES2_RESET  0x0800a177ULL
-> > +#define K230_SDHCI_CAPAREG_RESET \
-> > +    ((K230_SDHCI_CAPABILITIES2_RESET << 32) \
-> > +    | K230_SDHCI_CAPABILITIES1_RESET)
-> > +
-> > +/* SDHCI Preset Value registers. */
-> > +#define K230_SDHCI_PRESET_BASE           0x060
-> > +#define K230_SDHCI_PRESET_SIZE           0x010
-> > +#define K230_SDHCI_PRESET_INIT           0x060
-> > +#define K230_SDHCI_PRESET_DEFAULT_SPEED  0x062
-> > +#define K230_SDHCI_PRESET_HIGH_SPEED     0x064
-> > +#define K230_SDHCI_PRESET_SDR12          0x066
-> > +#define K230_SDHCI_PRESET_SDR25          0x068
-> > +#define K230_SDHCI_PRESET_SDR50          0x06a
-> > +#define K230_SDHCI_PRESET_SDR104         0x06c
-> > +#define K230_SDHCI_PRESET_DDR50          0x06e
-> > +#define K230_SDHCI_PRESET_INIT_RESET          0x00fa
-> > +#define K230_SDHCI_PRESET_DEFAULT_SPEED_RESET 0x0004
-> > +#define K230_SDHCI_PRESET_HIGH_SPEED_RESET    0x0002
-> > +#define K230_SDHCI_PRESET_SDR12_RESET         0x0004
-> > +#define K230_SDHCI_PRESET_SDR25_RESET         0x0002
-> > +#define K230_SDHCI_PRESET_SDR50_RESET         0x0001
-> > +#define K230_SDHCI_PRESET_SDR104_RESET        0x0000
-> > +#define K230_SDHCI_PRESET_DDR50_RESET         0x0002
-> > +
-> > +/* SDHCI v4 extension-area pointer registers. */
-> > +#define K230_SDHCI_POINTER_BASE         0x0e0
-> > +#define K230_SDHCI_POINTER_SIZE         0x00c
-> > +#define K230_SDHCI_P_UHS2_SETTINGS      0x0e0
-> > +#define K230_SDHCI_P_UHS2_HOST_CAPAB    0x0e2
-> > +#define K230_SDHCI_P_UHS2_TEST          0x0e4
-> > +#define K230_SDHCI_P_EMBEDDED_CNTRL     0x0e6
-> > +#define K230_SDHCI_P_VENDOR_AREA1       0x0e8
-> > +#define K230_SDHCI_P_VENDOR_AREA2       0x0ea
-> > +#define K230_SDHCI_P_UHS2_SETTINGS_RESET    0x0000
-> > +#define K230_SDHCI_P_UHS2_HOST_CAPAB_RESET  0x0f58
-> > +#define K230_SDHCI_P_UHS2_TEST_RESET        0x0f68
-> > +#define K230_SDHCI_P_EMBEDDED_CNTRL_RESET   0x0f6c
-> > +#define K230_SDHCI_P_VENDOR_AREA1_RESET     0x0500
-> > +#define K230_SDHCI_P_VENDOR_AREA2_RESET     0x0384
-> > +
-> > +/* DWC MSHC PHY register block. */
-> 
-> nits: remove the ending period.
-> Please fix this globally in this patch series.
-> 
-> > +#define K230_SDHCI_PHY_CNFG             0x300
-> > +#define K230_SDHCI_PHY_CNFG_RSTN        BIT(0)
-> > +#define K230_SDHCI_PHY_CNFG_PWRGOOD     BIT(1)
-> > +
-> > +struct K230SDHCIState {
-> > +    SysBusDevice parent_obj;
-> > +
-> > +    MemoryRegion container;
-> > +    MemoryRegion iomem_fallback;
-> > +    MemoryRegion iomem_preset;
-> > +    MemoryRegion iomem_pointer;
-> > +    BusState *bus;
-> > +    uint8_t fallback_regs[K230_SDHCI_REG_SIZE];
-> > +
-> > +    SDHCIState sdhci;
-> > +};
-> > +
-> > +#endif
-> 
-> Regards,
-> Bin
+Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
+---
+ target/riscv/helper.h                              | 1 +
+ target/riscv/tcg/insn_trans/trans_privileged.c.inc | 6 +++++-
+ target/riscv/tcg/op_helper.c                       | 6 ++++++
+ 3 files changed, 12 insertions(+), 1 deletion(-)
 
+diff --git a/target/riscv/helper.h b/target/riscv/helper.h
+index 1cffcad580..0fb082dfe0 100644
+--- a/target/riscv/helper.h
++++ b/target/riscv/helper.h
+@@ -138,6 +138,7 @@ DEF_HELPER_1(ctr_clear, void, env)
+ DEF_HELPER_1(wfi, void, env)
+ DEF_HELPER_1(wrs_nto, void, env)
+ DEF_HELPER_1(tlb_flush, void, env)
++DEF_HELPER_2(tlb_flush_page, void, env, tl)
+ DEF_HELPER_1(tlb_flush_all, void, env)
+ DEF_HELPER_4(ctr_add_entry, void, env, tl, tl, tl)
+ /* Native Debug */
+diff --git a/target/riscv/tcg/insn_trans/trans_privileged.c.inc b/target/riscv/tcg/insn_trans/trans_privileged.c.inc
+index e22df6fbe7..20f9e99a47 100644
+--- a/target/riscv/tcg/insn_trans/trans_privileged.c.inc
++++ b/target/riscv/tcg/insn_trans/trans_privileged.c.inc
+@@ -180,7 +180,11 @@ static bool trans_sfence_vma(DisasContext *ctx, arg_sfence_vma *a)
+ {
+ #ifndef CONFIG_USER_ONLY
+     decode_save_opc(ctx, 0);
+-    gen_helper_tlb_flush(tcg_env);
++    if (a->rs1 == 0) {
++        gen_helper_tlb_flush(tcg_env);
++    } else {
++        gen_helper_tlb_flush_page(tcg_env, get_gpr(ctx, a->rs1, EXT_ZERO));
++    }
+     return true;
+ #endif
+     return false;
+diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
+index 43192969d4..ba9042c682 100644
+--- a/target/riscv/tcg/op_helper.c
++++ b/target/riscv/tcg/op_helper.c
+@@ -679,6 +679,12 @@ void HELPER(tlb_flush)(CPURISCVState *env)
+     tlb_flush(cs);
+ }
+ 
++void HELPER(tlb_flush_page)(CPURISCVState *env, target_ulong addr)
++{
++    check_sfence_vma(env, GETPC());
++    tlb_flush_page(env_cpu(env), addr);
++}
++
+ void HELPER(tlb_flush_all)(CPURISCVState *env)
+ {
+     CPUState *cs = env_cpu(env);
+
+-- 
+2.56.1
 
 
