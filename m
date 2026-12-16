@@ -1,142 +1,121 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16FEF606A31D
-	for <qemu-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 00:42:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B8C606A31D
+	for <qemu-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 01:14:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=B7+EGDYE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UXPISjo1
+	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=zC8FzfrF;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FeXhk1ab
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xdd3u-0004Hq-Pp; Tue, 15 Dec 2026 19:40:06 -0500
+	id 1xddaT-0001Ev-QT; Tue, 15 Dec 2026 20:13:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xdd3o-0004Ab-4w
- for qemu-riscv@nongnu.org; Tue, 15 Dec 2026 19:40:00 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
+ id 1xddaQ-0001EJ-LX
+ for qemu-riscv@nongnu.org; Tue, 15 Dec 2026 20:13:43 -0500
+Received: from fhigh-b1-smtp.messagingengine.com ([202.12.124.152])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xdd3j-0003p5-Vh
- for qemu-riscv@nongnu.org; Tue, 15 Dec 2026 19:39:59 -0500
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BFNG2br3425979
- for <qemu-riscv@nongnu.org>; Wed, 16 Dec 2026 00:39:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=PB6yzMy2fwG
- QCu65LI+qxXYn7eKQE6DfFXa8Uj8TiSg=; b=B7+EGDYEPnxYsG5VffSvCILCP+V
- n70RILugB+GiMTRdXzVTEcrD3/ZYYIVj7fP+jYHPzFWZ/acnjEnrRbqhqn/yLQQN
- zdg47IU/gqlF4et2Mfr+7mnDN5jpuXdGurFHfV/QkX/iw9F2K+T2kGhr7Y1Phxwz
- /oUFma5SiJlykFElwxXKKKLNNHgEEsEngtXT6cygkgIjQAB9Pkek2++YDUoYjwxL
- ckIH0Qw064RzEUTo5q38tPzZvsxDbzIyRe20nUz/MGcB6a/PglG8YGE6G/obRJK3
- J9CD1E8gbeJPkbMh2MUZW+Vku7ECbcdSngjPLiRyEC+dREV97IQ27PsRIvw==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
- [209.85.160.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk6yya9xy-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Wed, 16 Dec 2026 00:39:53 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id
- d75a77b69052e-544019b1831so24544411cf.0
- for <qemu-riscv@nongnu.org>; Tue, 15 Dec 2026 16:39:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797381592; x=1797986392; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=PB6yzMy2fwGQCu65LI+qxXYn7eKQE6DfFXa8Uj8TiSg=;
- b=UXPISjo1M1E6VLTDUr8s5XinsHL1pjtDoRrDkIyGTovQcgJrGr/Mnatq7cFRLkjsjf
- 4h/CE2mIaLdWpZ8E/cvZcRxap+wy+zWZyYEFjdtsbmybnF6xygtxcEFXurji+kdZCQyw
- K5q6GX7x2abAk4P0AzIe2ruc2pd3mpw4lNWBOgDylPlp2LznkxhVOssSOj8zAocHJhFi
- u5CP9hz7wLINlIMNn4DAc8didvlW5FJ6BGcJ5CqaJ9sVydai1tZ7syORzkFzf1pd0Yv4
- qneS6OxYbWOXpze55x4stILba2v+Nd9oMEOUtZsbddWhpDa2cbpWw5dg2SFwhlaTYDN/
- DqCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797381592; x=1797986392;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=PB6yzMy2fwGQCu65LI+qxXYn7eKQE6DfFXa8Uj8TiSg=;
- b=W7M28fwKLJDcu8w6UdsRBBkGpW9n7NBzLAekqgbpw/iY/8tdOBAMTdjpd88BlzC4ph
- vjAcHPc6CqDe/kI6eI/F1YJYzU6SduZFOlmdVCg4n7NS6XwVFOSj3bwacnQFIlOY2H8K
- nSppz0gJ72858wUdVLGhp+1C7eOppTxzRAeDNYigh8aVv4Tl/awamRf9BL/jJbg5ysdz
- QbWrBoUNPQKsJLy2a9Vckj2UCIxyyfn+5ngpA7TuKNGyFfEx4j90tORzZnRdQ2uUjsad
- DNUWpf6gLPHqbFgwjsl7HHXnZsQH+4TDUdLuGj4o/aRUpNhGNZTi6Ruh3cj7/0eiJipg
- ImgA==
-X-Gm-Message-State: AB4q+uGs02aZJx/Ai9W65ygYWrw0xVps1ccs9QRfsC2rhhe8KnHXEVfQ
- zoJtrz0UvzF6JSuZGHmSUHUocZUQ7B5QOKWhHz6fOxXeumI2vr0t680iDvasVcGzH98nGwpjyr0
- XbfH6gHOmQLQ1/9C9JSPEsJtxeio42OM1gR/xP+s0HFVTpn3IGqE7GIIutg==
-X-Gm-Gg: AZFdTZcLwcEc0dJUhDTE4IaV6IDt83V/JTolN93YnaPN9CYsKKUhY95Xt2YxKK27J06
- b19fGudZqfRjbIuiXfpIcYJd/bHKrNyEcMQ/jMkWOir7ZGqavkm7YZiqBgHURdPS2nwMJRDZfQm
- RZEFzdsHefaBBuwhkh4Hku0pciSiBagMSlWuh2CZTiezhbA4jq7ybLUJqT8lZG/1kJ1BX0D0J8/
- eEY61Z6msHQJe0Ik4ME/ir9WpMZaqJNTwXTdA4DwsiXaC72bc8VxmUbN+Z7fNHzFc8YVIIJaaji
- tQPmkK6FJi2ZHr6F6JtNAKkDPhJDfg75mE+19DVtMYmtcC6aGCpLqhCPiblt9MsJjj/yWz6njlv
- RFei4O6Qv4VSIsFiHwPWj+zGbFqB/2NOhlzaFV9F1n4cyfw2dtu1OQZ9emmRhnFClwXb+Gepc7U
- l/o98ml8AKgln5tmXcu9FhR7WP9DEyc9ZHGqmNBTmvvQ==
-X-Received: by 2002:a05:622b:210:10b0:560:4203:6a98 with SMTP id
- d75a77b69052e-56042037470mr889901cf.27.1797381592325; 
- Tue, 15 Dec 2026 16:39:52 -0800 (PST)
-X-Received: by 2002:a05:622b:210:10b0:560:4203:6a98 with SMTP id
- d75a77b69052e-56042037470mr889601cf.27.1797381591815; 
- Tue, 15 Dec 2026 16:39:51 -0800 (PST)
-Received: from QCOM-UWl2o8bcGT.qualcomm.com (189-68-253-95.dsl.telesp.net.br.
- [189.68.253.95]) by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-5603e09dffdsm7151491cf.14.2026.12.15.16.39.49
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 16:39:51 -0800 (PST)
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-To: qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com,
- zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Palmer Dabbelt <palmer@dabbelt.com>
-Subject: [PATCH v3 04/11] target/riscv/tcg/pmp.c: mask WARL zero bits in
- pmpaddr_csr_write()
-Date: Tue, 15 Dec 2026 21:39:27 -0300
-Message-ID: <20261216003935.8783-5-daniel.barboza@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216003935.8783-1-daniel.barboza@oss.qualcomm.com>
-References: <20261216003935.8783-1-daniel.barboza@oss.qualcomm.com>
+ (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
+ id 1xddaM-0001hF-WA
+ for qemu-riscv@nongnu.org; Tue, 15 Dec 2026 20:13:42 -0500
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+ by mailfhigh.stl.internal (Postfix) with ESMTP id A70DF7A011B
+ for <qemu-riscv@nongnu.org>; Tue, 15 Dec 2026 20:13:37 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+ by phl-compute-03.internal (MEProxy); Tue, 15 Dec 2026 20:13:37 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alistair23.me;
+ h=cc:cc:content-transfer-encoding:content-type:content-type
+ :date:date:from:from:in-reply-to:in-reply-to:message-id
+ :mime-version:references:reply-to:subject:subject:to:to; s=fm1;
+ t=1797383617; x=1797470017; bh=gH1jLPOf56TLSdD14jRN/Yio1zDB0q+J
+ HLWoaJ/BNss=; b=zC8FzfrFQYU0CzBca2OvL/0xkPeuPccEcZ5WrETutUf195xf
+ 2m2Y14ZM2Jr7zBtTvePrKGCLGn0MNd73NgQORokpKqX042y0T6XzGgZspOrwKfZf
+ U/mTEeETQaiAz6v1TJwvFwtTf4tympUmlh08+m3Omc8TLBy/WV8jbYIVmGJ0Vbkj
+ bYsyDzseJkc7K0qVxSLSJ1MRivFK7B+QhpNDDsHvBj75YD2LTd8xutxPz37Twrl+
+ JyHxAWCxhzN3O9GKsbIhduD8pMmwAn9yRXMnFWxJzPlc0VxhLWQ1L3bYz/gswukr
+ m9qYOcKOpBThS6yTFZDjwdJXw6RwCaZQ8IfQOA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-transfer-encoding
+ :content-type:content-type:date:date:feedback-id:feedback-id
+ :from:from:in-reply-to:in-reply-to:message-id:mime-version
+ :references:reply-to:subject:subject:to:to:x-me-proxy
+ :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797383617; x=
+ 1797470017; bh=gH1jLPOf56TLSdD14jRN/Yio1zDB0q+JHLWoaJ/BNss=; b=F
+ eXhk1abJOXbTBA3VrUFIW7AJ2GfHav/3drS1JMgFrd7hg7pm1RcYyV66d7OBhIsC
+ NuSDOOr4taaW+SRznkfpOT/YLJcsw7odAWlALicM3cPbZim89qeQLkYFnqw13z7v
+ vWYEz5Xf/CCIZly8M6lxaZZSCZHVtxNNJahIiQR12gxbQDpDwu/lfhikhBP8g4qb
+ /JvDqV9ulwgmgap0PA6BkLKuJ2gZ7QsFYwksdFgZrXWzo34YoBjqVM3haRxbr6eM
+ hISa7WZ1KfZEt8e7MhqLK5OqYAzNzj5pTqjOam4xTwIc61SPn2jpbrV2xvssgW9H
+ soKYbHm/AlufkoPvze8gw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=sign d=alistair23.me a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797383617; d=alistair23.me;
+ mf=PGFsaXN0YWlyQGFsaXN0YWlyMjMubWU+;
+ rt=PHFlbXUtcmlzY3ZAbm9uZ251Lm9yZz4=;
+ s=fm1:rsa-sha256:YZwBqTLFY0R9YK47ma75h1yx+91P7FI4FunoKel+7Shkwc+
+ Mg/fdczed8JWJXxsJbBpT70vWW6pp0QLvV+38rABOdnoV9mxCYzOQyzYyFCyDVe6
+ xta/VOUORdweqLwUZPJRDBAAERsi0oTx1jS2W+W9unNU3qpaAqVm6vZhh7lpAL5k
+ /4+vUyGedGNcEqEEtIWNo2olobKqksA6PzqVVWrihNvv3ZCWWVAfPgC3xXjiT+8i
+ zUZCR/i0kTzMgyDgy1xAVkT0HGGGeP/wu7PGGGyxfAd57UD/Uve+3GttMb+H0z3q
+ LlcyZJtfJjOwqC2PgFOOnkxiGoLGCi6RR3yUOFw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=mi-m=1; hc=13;
+ hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+ from,in-reply-to,message-id,mime-version,references,subject,to,
+ user-agent;
+Message-Instance: m=1;
+ h=sha256:U7gnfnRNvOBuesV3MngFEukex54X+gRlb1r0TAkwzbE=:gH1jLPOf56TLSdD14jRN/Yio1zDB0q+JHLWoaJ/BNss=;
+X-ME-Sender: <xms:wOUha6FvzRW_kXA_F4KIo-mp8HiyhSpcUmPRhnnI5yZ4iuiMi-gwSQ>
+ <xme:wOUhaxWlMTpw-z14gJDDpZ5XQkUC8QJEKGGIdOSOEz6kCIzkvLwV0Zt10H8Mz847p
+ 4iZPjN7-OFDgG1VOfidlHCur7lcZaA9X_vQ8XvQW6J5fjJ-Y6b-M8z00w>
+X-ME-Received: <xmr:wOUha--QkFp8Ap-zywJdC7Ws8Z2Kt5tSUgHXhrY3RU9u-QE2-NoR2EIhZGJ9PiAbpBzkGSF9LpnKRo_V33nQ8QoV5vE>
+X-ME-Proxy-Cause: dmFkZTE6QA8q5TebyNuUetfKcwvT7N2nK2jJwRCeAx53AGK8EiADDE+wT9GqJ8w8VV//9N
+ rSJv5gw/OTSs7pnWZihKys0K6U1Y6mIWRwsh3+1wUr5p5RXsy3BFz69vi/aVRTdjZmy3oS
+ xpXMsSRG5Nhyyn9kU8Vq5sFdiOwg7u5rZM5/w43XJTLQPbRZqhAY6UlvgUW11x7gLf6fUG
+ 9oa9N13Cbuq71c7BIyoTAuMGhVRZKjWTWm1A87qGfQymYH0u7/WSuabnK/jMl1wbx783MH
+ UjKUv/ycFG1D0z+XhmMX3J2PuAnC24oANmLwwN6Oq7ciPjcQc8ryBuE+t6svKk9c1joQSi
+ dTz2kH2I7RoY5N4SauKneCslmDFRhTB10nHwgY35grlcWa32rIaiwpNj/ffJBQUy64CQ1L
+ i6gHebGt4QK6JHNAx+Xm5yGwHEIqU1tCSOtOF5s7epSR0Qave+pQis43hsyC5wmSG4TWQK
+ jNUQYKHx/NR5r5K6KPTI7HStb3/QkZG+pRypP7Bnj3wz3M68m+POQN0BHq8qsDjvqFJbm9
+ P/vh9YA1h469+MumaZPonky20S9rKrF+RDN/0BZcaxhb2keEZLhpFLSVRQ5aSftv3hyDi8
+ MTMF5a+KkLy7ih+2UIe49REIoKYK4UYvZiyJufV9+lakNI2YgHEZuxrITTJA
+X-ME-Proxy: <xmx:wOUha26AihKfJfZYg0Nytmy1FwFrS07l-uvGdpFYbe4086cSI1Y8pg>
+ <xmx:wOUha_lEPqfFAaTGrCkiWh21lC0ZibUZdGPRsee3nwXy0_G3v_tBHg>
+ <xmx:wOUhaxGafw3B6DN5GoPNOhDNr7uCGfpq0YII91yW3R7Sgc9NKlGGEA>
+ <xmx:wOUha-8iuiCR-VMVlCAqTGEYOIMwNmAa9NE_zFo1mlq4M6ioVhb0dw>
+ <xmx:weUha9nkoOIQ4bBBgBELrV14BRtqSpnh3iOgout4YWsCispUEMNe4-xX>
+Feedback-ID: ifd214418:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 20:13:33 -0500 (EST)
+Message-ID: <a167e301555c91203b919d5b539bd1a583bbaa80.camel@alistair23.me>
+Subject: Re: [PATCH v3] target/riscv: use gen_goto_tb for vsetvli
+From: Alistair <alistair@alistair23.me>
+To: WX Chen <wxchen0913@gmail.com>, qemu-devel@nongnu.org
+Cc: qemu-riscv@nongnu.org, Palmer Dabbelt <palmer@dabbelt.com>, Alistair
+ Francis <alistair.francis@wdc.com>, Weiwei Li <liwei1518@gmail.com>, Daniel
+ Henrique Barboza	 <daniel.barboza@oss.qualcomm.com>, Liu Zhiwei
+ <zhiwei_liu@linux.alibaba.com>,  Chao Liu <chao.liu@processmission.com>,
+ Tao Tang <tangtao1634@phytium.com.cn>
+Date: Wed, 16 Dec 2026 11:13:31 +1000
+In-Reply-To: <20261111-research-vsetvli-direct-chain-20261104-v3-1-8d3a18474a68@gmail.com>
+References: <20261111-research-vsetvli-direct-chain-20261104-v3-1-8d3a18474a68@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 (by Flathub.org) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=JJWuIMKb c=1 sm=1 tr=0 ts=6b21ddd9 cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=NtVUOMCVa3bbQ7DgozQNHA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=p0WdMEafAAAA:8
- a=EUspDBNiAAAA:8 a=FRSEYCzRAAAA:8 a=JF9118EUAAAA:8 a=jS83-VrMI4d8RT_UKe8A:9
- a=dawVfQjAaf238kedN5IG:22 a=H4N_Y-AU75W7NKDNhZlT:22 a=xVlTc564ipvMDusKsbsT:22
-X-Proofpoint-ORIG-GUID: sz670CH0LuvsDh3kTSjtgwGIbnMwJNE9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAwMSBTYWx0ZWRfX5uWF/+knKt0I
- F5o7cWKhrRQJtPgB+MYMSIsKO2x6J9i7CPpZva19Mp6hxRqRtEN+W3seSVvdK/1uVIy9nUHScp6
- w4Xe+OYb8x/5Tuz9XW1c1/nYttsFRR8uvf2BsqnI/aLekbO3HazpOGSVNNXUF4cJYX8g/ONPXPV
- a2x35VC4rqzzmAaZLFhDuYLc1QEND4UiFgA3nU/lvdBcYyZjef8uVFtz9Ogp3wO1Yt0ygcRmPJC
- NF+gGWABumgtszYD2dZSUvvqW2S1He3tkev0crC7+jixFGc7OECQoOyo42LmoXZMHBhaQGgxSBj
- Iup0aXHqyINb71KDe+k3WHYfDbWkcNrDyvJbkDzXkpQbjvSyfITge02H8x986i/lvGXGw/cRTuA
- NM3wimlSG2fOTjUPTrs6TImGVz2tT7dQdgJsSat6VLB5tHvWcGOCLM+eqZyUOxF6c0ExTazw2ZI
- JMcYxvnMovImI6IEVBA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAwMSBTYWx0ZWRfX9d6rAf1XblTN
- 83ylGiwBEzXgVuzU3V7hjbPPYsEgsaaBCF4Egx2wOLDHJcCrOIc3a5NhkpvU/8ZVVhKyVkmsviw
- hEBXbMCRtGB8/9iO+P4uzR9/Labei+U=
-X-Proofpoint-GUID: sz670CH0LuvsDh3kTSjtgwGIbnMwJNE9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 priorityscore=1501 bulkscore=0 clxscore=1015 impostorscore=0
- suspectscore=0 phishscore=0 spamscore=0 lowpriorityscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160001
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Received-SPF: pass client-ip=202.12.124.152;
+ envelope-from=alistair@alistair23.me; helo=fhigh-b1-smtp.messagingengine.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
@@ -149,151 +128,207 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-We're not ignoring the WARL zero bits 63:54 from PMPADDR registers.
-Filter them out right at the start of the function to avoid using these
-bits in the address calculation algorithm later on.
+On Wed, 2026-11-11 at 21:40 +0800, WX Chen wrote:
+> This patch uses gen_goto_tb() to reduce the overhead of the
+> unconditional lookup_and_goto_ptr() exit currently generated
+> for vsetvli.
+>=20
+> When translating vsetvli, the immediate vtype provides information
+> that can be used to optimize the exit generated by do_vsetvl().
+>=20
+> For the vsetvli forms optimized by this patch, the immediate vtype
+> and
+> existing state update flow determine the other relevant translation
+> state.
+> Only VL_EQ_VLMAX can vary with AVL. This patch therefore uses
+> separate
+> jump slots depending on whether the returned VL equals VLMAX,
+> enabling direct TB linking after vsetvli.
+>=20
+> The register-vtype vsetvl instruction retains the existing lookup
+> path, as its vtype is not known at translation time.
+>=20
+> The package benchmarks measure build time with the RISC-V cc1
+> compiler running under QEMU,
+> while the dedicated workload repeatedly executes two vsetvli
+> instructions,
+> alternating between VL =3D VLMAX and VL < VLMAX.
+>=20
+> benchmark result:
+> Dedicated workload:
+> > Workload | QEMU | Runs | Median (s) | Min=E2=80=93max (s) | Wall change=
+ (s)
+> > | Wall change | Wall / baseline |
+> > --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+> > vsetvli-chain | baseline | 5 | 2.154520 | 2.145543=E2=80=932.173475 |
+> > 0.000000 | 0.00% | 1.000x |
+> > vsetvli-chain | candidate | 5 | 0.492811 | 0.489481=E2=80=930.499191 | =
+-
+> > 1.661710 | -77.13% | 0.229x |
+>=20
+> Perf of dedicated workload:
+> > Workload | QEMU | Event | Samples | Symbol | Symbol samples |
+> > Overhead |
+> > --- | --- | --- | ---: | --- | ---: | ---: |
+> > vsetvli-chain | baseline | cycles:u | 2151 | `helper_lookup_tb_ptr`
+> > | 2007 | 93.58%|
+> > vsetvli-chain | candidate | cycles:u | 482 | `helper_lookup_tb_ptr`
+> > | 0 | 0.00% |
+>=20
+> Package build benchmark
+> > Package | QEMU | Runs | Median wall (s) | Min=E2=80=93max (s) | Stddev =
+(s)
+> > | Wall change | Wall / baseline |
+> > --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+> > lz4 | candidate | 3 | 79.506 | 79.000=E2=80=9380.063 | 0.532 | -1.25% |
+> > 0.987x |
+> > zlib | candidate | 3 | 45.474 | 45.426=E2=80=9345.476 | 0.028 | -0.44% =
+|
+> > 0.996x |
+> > sqlite | candidate | 3 | 278.771 | 278.470=E2=80=93278.962 | 0.248 | -1=
+.07%
+> > | 0.989x |
+>=20
+> Signed-off-by: WX Chen <wxchen0913@gmail.com>
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4965
-Fixes: 65c5b75c38b3 ("RISC-V Physical Memory Protection")
-Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Reviewed-by: Chao Liu <chao.liu@processmission.com>
-Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
----
- target/riscv/tcg/pmp.c                    | 15 +++++
- tests/tcg/riscv64/system/meson.build      |  5 ++
- tests/tcg/riscv64/test-pmpaddr-reserved.S | 72 +++++++++++++++++++++++
- 3 files changed, 92 insertions(+)
- create mode 100644 tests/tcg/riscv64/test-pmpaddr-reserved.S
+Thanks!
 
-diff --git a/target/riscv/tcg/pmp.c b/target/riscv/tcg/pmp.c
-index cdcdea64d8..79332e5503 100644
---- a/target/riscv/tcg/pmp.c
-+++ b/target/riscv/tcg/pmp.c
-@@ -603,6 +603,21 @@ void pmpaddr_csr_write(CPURISCVState *env, uint32_t addr_index,
-     bool is_next_cfg_tor = false;
-     uint8_t pmp_regions = riscv_cpu_cfg(env)->pmp_regions;
- 
-+     /*
-+      * For RV64, bits 54-63 of the address registers
-+      * PMPAADDR(0-63) is a WARL zero field (priv spec,
-+      * section "Physical Memory Protection CSRs").
-+      *
-+      * Similar to what we're doing in pmpaddr_csr_read() we need to
-+      * check for TARGET_RISCV64 to avoid compiler warnings with
-+      * the target_ulong 'val' being a 32 bit variable.
-+      */
-+#ifdef TARGET_RISCV64
-+    if (riscv_cpu_mxl(env) == MXL_RV64) {
-+        val &= PMPADDR_RV64_RWMASK;
-+    }
-+#endif
-+
-     if (addr_index < pmp_regions) {
-         if (env->pmp_state.pmp[addr_index].addr_reg == val) {
-             /* no change */
-diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
-index 44b6994281..3eec2cc6d0 100644
---- a/tests/tcg/riscv64/system/meson.build
-+++ b/tests/tcg/riscv64/system/meson.build
-@@ -186,6 +186,11 @@ tests += {
-     'cflags': cflags,
-     'qemu_args': ['-cpu', 'max', qemu_args],
-   },
-+
-+  'test-pmpaddr-reserved.S': {
-+    'cflags': cflags,
-+    'qemu_args': ['-cpu', 'max', qemu_args],
-+  },
- }
- 
- if 'qemu-system-riscv64' in emulators
-diff --git a/tests/tcg/riscv64/test-pmpaddr-reserved.S b/tests/tcg/riscv64/test-pmpaddr-reserved.S
-new file mode 100644
-index 0000000000..d71ec95f4d
---- /dev/null
-+++ b/tests/tcg/riscv64/test-pmpaddr-reserved.S
-@@ -0,0 +1,72 @@
-+/*
-+ * Test if reserved pmpaddr bits are zero on read and write.
-+ *
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+.option norvc
-+	.text
-+	.global _start
-+
-+_start:
-+	lla	t0, trap
-+	csrw	mtvec, t0
-+
-+	la	x8, dpage
-+
-+        /* A=TOR, RWX */
-+	li	t0, 0x0f
-+	csrw	pmpcfg0, t0
-+	srli	x9, x8, 2
-+
-+	/* Reserved bits [63:54].  */
-+	li	t0, 0xffc0000000000000
-+	or	x9, x9, t0
-+	csrw	pmpaddr0, x9
-+
-+	csrr	t1, pmpaddr0
-+	and	t1, t1, t0
-+	bnez	t1, _fail
-+
-+	li	a0, 0
-+	j	_exit
-+
-+_fail:
-+	li	a0, 1
-+	j	_exit
-+
-+trap:
-+	# Any trap is a fail code 1
-+	li	a0, 1
-+
-+# Exit code in a0
-+_exit:
-+	lla	a1, semiargs
-+	li	t0, 0x20026	# ADP_Stopped_ApplicationExit
-+	sd	t0, 0(a1)
-+	sd	a0, 8(a1)
-+	li	a0, 0x20	# TARGET_SYS_EXIT_EXTENDED
-+
-+	# Semihosting call sequence
-+	.balign	16
-+	slli	zero, zero, 0x1f
-+	ebreak
-+	srai	zero, zero, 0x7
-+	j	.
-+
-+	.data
-+
-+	.balign	64
-+cbo_step:
-+	.word 0
-+buffer:
-+	.fill 64, 1, 0xa5
-+
-+	.balign	16
-+semiargs:
-+	.space	16
-+
-+	.p2align 12
-+dpage:
-+	.fill 4096, 1, 0x5a
--- 
-2.43.0
+Applied to riscv-to-apply.next
 
+Alistair
+
+> ---
+> v3:
+> - Expand the commit message to explain the optimization rationale,
+> =C2=A0 following feedback from Sashiko AI review.
+> - Add a benchmark result.
+> - No code changes.
+> v2:
+> The overall structure is quite the same as v1 except that v2
+> considers the condition that QEMU forces
+> `VL_EQ_VLMAX =3D false` when `maxsz < 8`, which reduces the number of
+> `goto_tb` slots from two to one in
+> some cases.
+>=20
+> For `vsetvli` with `rd !=3D x0 && rs1 =3D=3D x0`, v2 also uses a single
+> `goto_tb` slot because the successor TB lookup key is fixed for a
+> given
+> source TB.
+>=20
+> Both changes follow Chao Liu's suggestions.
+>=20
+> v2 patch link:
+> https://lore.kernel.org/qemu-devel/20261110-research-vsetvli-direct-chain=
+-20261104-v2-1-8e65aadfb6aa@gmail.com/
+> benchmark link: https://github.com/zhenbaii/qemu-riscv-bench
+>=20
+> To run the benchmark from the benchmark repository, pass the baseline
+> and patched QEMU commit IDs to the vsetvli-v2 recipe:
+>=20
+> =C2=A0 ./reproduce.sh BASELINE_COMMIT PATCHED_COMMIT --recipe vsetvli-v2
+> ---
+> =C2=A0target/riscv/tcg/insn_trans/trans_rvv.c.inc | 30
+> ++++++++++++++++++++++++-----
+> =C2=A01 file changed, 25 insertions(+), 5 deletions(-)
+>=20
+> diff --git a/target/riscv/tcg/insn_trans/trans_rvv.c.inc
+> b/target/riscv/tcg/insn_trans/trans_rvv.c.inc
+> index
+> 7e1295f33e7d4b7a2ff26cbf428f6b5d9eb682ff..17e8eb5ecaede655b58b5bdc9f1
+> 0ff9284efc5b6 100644
+> --- a/target/riscv/tcg/insn_trans/trans_rvv.c.inc
+> +++ b/target/riscv/tcg/insn_trans/trans_rvv.c.inc
+> @@ -191,7 +191,8 @@ static bool require_noover(const int8_t dst,
+> const int8_t dst_lmul,
+> =C2=A0=C2=A0=C2=A0=C2=A0 return !is_overlapped(dst, dst_size, src, src_si=
+ze);
+> =C2=A0}
+> =C2=A0
+> -static bool do_vsetvl(DisasContext *s, int rd, int rs1, TCGv s2)
+> +static bool do_vsetvl(DisasContext *s, int rd, int rs1, TCGv s2,
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 uint32_t vtype, bool=
+ vtype_is_imm)
+> =C2=A0{
+> =C2=A0=C2=A0=C2=A0=C2=A0 TCGv s1, dst;
+> =C2=A0
+> @@ -215,8 +216,27 @@ static bool do_vsetvl(DisasContext *s, int rd,
+> int rs1, TCGv s2)
+> =C2=A0=C2=A0=C2=A0=C2=A0 gen_set_gpr(s, rd, dst);
+> =C2=A0=C2=A0=C2=A0=C2=A0 finalize_rvv_inst(s);
+> =C2=A0
+> -=C2=A0=C2=A0=C2=A0 gen_update_pc(s, s->cur_insn_len);
+> -=C2=A0=C2=A0=C2=A0 lookup_and_goto_ptr(s);
+> +=C2=A0=C2=A0=C2=A0 if (!vtype_is_imm || (rd =3D=3D 0 && rs1 =3D=3D 0)) {
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 gen_update_pc(s, s->cur_insn_=
+len);
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 lookup_and_goto_ptr(s);
+> +=C2=A0=C2=A0=C2=A0 } else {
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 uint32_t vsew =3D FIELD_EX32(=
+vtype, VTYPE, VSEW);
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 int8_t lmul =3D sextract32(FI=
+ELD_EX32(vtype, VTYPE, VLMUL), 0,
+> 3);
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 uint32_t vlmax =3D vext_get_v=
+lmax(s->cfg_ptr->vlenb, vsew,
+> lmul);
+> +
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (rs1 =3D=3D 0 || (vlmax <<=
+ vsew) < 8) {
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 gen_g=
+oto_tb(s, 0, s->cur_insn_len);
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 } else {
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 targe=
+t_ulong pc_save =3D s->pc_save;
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 TCGLa=
+bel *not_vlmax =3D gen_new_label();
+> +
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 tcg_g=
+en_brcondi_tl(TCG_COND_NE, dst, vlmax, not_vlmax);
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 gen_g=
+oto_tb(s, 0, s->cur_insn_len);
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 s->pc=
+_save =3D pc_save;
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 gen_s=
+et_label(not_vlmax);
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 gen_g=
+oto_tb(s, 1, s->cur_insn_len);
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+> +=C2=A0=C2=A0=C2=A0 }
+> =C2=A0=C2=A0=C2=A0=C2=A0 s->base.is_jmp =3D DISAS_NORETURN;
+> =C2=A0=C2=A0=C2=A0=C2=A0 return true;
+> =C2=A0}
+> @@ -244,13 +264,13 @@ static bool do_vsetivli(DisasContext *s, int
+> rd, TCGv s1, TCGv s2)
+> =C2=A0static bool trans_vsetvl(DisasContext *s, arg_vsetvl *a)
+> =C2=A0{
+> =C2=A0=C2=A0=C2=A0=C2=A0 TCGv s2 =3D get_gpr(s, a->rs2, EXT_ZERO);
+> -=C2=A0=C2=A0=C2=A0 return do_vsetvl(s, a->rd, a->rs1, s2);
+> +=C2=A0=C2=A0=C2=A0 return do_vsetvl(s, a->rd, a->rs1, s2, 0, false);
+> =C2=A0}
+> =C2=A0
+> =C2=A0static bool trans_vsetvli(DisasContext *s, arg_vsetvli *a)
+> =C2=A0{
+> =C2=A0=C2=A0=C2=A0=C2=A0 TCGv s2 =3D tcg_constant_tl(a->zimm);
+> -=C2=A0=C2=A0=C2=A0 return do_vsetvl(s, a->rd, a->rs1, s2);
+> +=C2=A0=C2=A0=C2=A0 return do_vsetvl(s, a->rd, a->rs1, s2, a->zimm, true)=
+;
+> =C2=A0}
+> =C2=A0
+> =C2=A0static bool trans_vsetivli(DisasContext *s, arg_vsetivli *a)
+>=20
+> ---
+> base-commit: a3565937b39779d4e3704298095f566e7559ad53
+> change-id: 20261104-research-vsetvli-direct-chain-20261104-
+> 206bc2104ddb
+>=20
+> Best regards,
 
