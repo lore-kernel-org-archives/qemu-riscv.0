@@ -1,111 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03BFA606A31D
-	for <qemu-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 03:53:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E45606A31D
+	for <qemu-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 12:59:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ya4/TPzj
+	dkim=pass (2048-bit key) header.d=10xengineers.ai header.i=@10xengineers.ai header.a=rsa-sha256 header.s=google header.b=M1XYh2QZ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xe2Xq-000205-Bb; Wed, 16 Dec 2026 22:52:42 -0500
+	id 1xeB4T-0000va-Nl; Thu, 17 Dec 2026 07:58:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xe2Xo-0001zX-9y
- for qemu-riscv@nongnu.org; Wed, 16 Dec 2026 22:52:40 -0500
-Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
+ (Exim 4.90_1) (envelope-from <irtaza.hyder@10xengineers.ai>)
+ id 1xeAqh-0004EO-Mw
+ for qemu-riscv@nongnu.org; Thu, 17 Dec 2026 07:44:43 -0500
+Received: from mail-pl1-x62e.google.com ([2607:f8b0:4864:20::62e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xe2Xl-0001ah-M5
- for qemu-riscv@nongnu.org; Wed, 16 Dec 2026 22:52:39 -0500
-Received: by mail-pj1-x1035.google.com with SMTP id
- 98e67ed59e1d1-3b5e015ce05so185549a91.0
- for <qemu-riscv@nongnu.org>; Wed, 16 Dec 2026 19:52:36 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <irtaza.hyder@10xengineers.ai>)
+ id 1xeAqg-0008En-29
+ for qemu-riscv@nongnu.org; Thu, 17 Dec 2026 07:44:43 -0500
+Received: by mail-pl1-x62e.google.com with SMTP id
+ d9443c01a7336-2f53ee71e36so4398315ad.2
+ for <qemu-riscv@nongnu.org>; Thu, 17 Dec 2026 04:44:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797479555; x=1798084355; darn=nongnu.org;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=rv6gvB869cKgG4HRZ4ZpKR6m0KtkDQh2bMrtOQCTZow=;
- b=Ya4/TPzj0fOyv7St5oS9qzhmvNrq7FWleH1DBA5SY8YtjC2H+eSVGTw+Jw5Br7xx8X
- y0Umk54hC9/rru+mJe0LKa+YGxG2qngUeA21d8BDi19QEIen9mu78Vv+XPcpPxgHkPAG
- calejWrk+OXUji+4z4Userfd+bVa+ogjO3lzo0lZqwKKcpqb1zACwjJ6k7YvggUyJPbW
- 8C/6Vpm1mj66XFnX5AYwk0rTJgpurfyIbsAHXseTf28FQDwdOWqin4nULyDo2wWahe9c
- rh4rwQggtZtc6UM2a6/ZS4U9TQcAl0LJVhXwpGEal6lSj5HJTWDFs17NfEm2skj/9ZwV
- kEjg==
+ d=10xengineers.ai; s=google; t=1797511481; x=1798116281; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=C4OzLbjyBThcV0F1Ka6MRzEcfqM/Tu2D2/7OXPErVVE=;
+ b=M1XYh2QZArjKrjk7UUhz4NcA3+jWe0awOiZwN9JmNnSt9bS2LrlEpmcqWraODaDYsY
+ NaQd4Oi2n5cO7/QS5STgGpQTFbLmG2rBPFGYQCxKNvA+cDVRB4AiVo2P6oBEByzPLl1p
+ 8BpXEsRY5YZfQZEgG5/AHRqkImOcEg4B8QIlHaid76Jl+Ic3GNqls/KLAs/lYsyXJz83
+ WXfixj7LbMeZukwH1ur/AOefXwEMoOG7Cd5jzvM8RtgnIp8gaE40NfpeettncfOSSZIB
+ rzjfdutkEGLuKBBvgpO6cTOfJt1/AYJW2iuY5MYgolmQi0KRAt9I5z4KRfJqifjrvZld
+ e5tQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797479555; x=1798084355;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=rv6gvB869cKgG4HRZ4ZpKR6m0KtkDQh2bMrtOQCTZow=;
- b=ZOAePlrBRh39DEGCQYntwoUJqFGA16yr4lbXv+5kmxMfGct/sRHLnwd/v08hxo+OxH
- MQzKesyuBFzucGt13rL+LFeUHXmrmNPxCVP2zSqLuKW9KvZ+ZBhsmLA+kLBNoRKqa/Y8
- 6PCD/9U/nkX8w7p5ii6cx0mpdE2cGGn/NEJogNhrWw08PK9n8kTah577i8HrjBJ0eFg2
- b2xxA0P4lavzQK/g9BU5owagddU8t4PUoGFDVGd6bvcqtWd8L30Bokaxtm/RRKgI6mXI
- WQApx3Cp5UNQYfIsPYzQS4iQcuATIa19BbOI+Jng7VdQDQ6tjIpESDlGGYedsbHN5usM
- jGiw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFqTDlZhd5wG+GT4e+UMXaq9kqMcPJziCjKbxbcwa19cV6w6MQJgI9K+9BGyUb9+E+Zeu5qke9svIw/@nongnu.org
-X-Gm-Message-State: AB4q+uEx51z2/9ztyOJQQ0MqlkCV4WAT2Mc4Yz4gvPYYmUQGJpS3N98c
- rKD4UsB1dDW+H+WTV0YaJLIVA/4NUEV8I/KyMtk0zy27DNBydEF1GSEp
-X-Gm-Gg: AZFdTZe++EKyHmhUcs8HMTqCt/frzTtxv2/jdjtl9RdMUOJufMyhlIPFPQaUxAbz6oF
- PSIx2/NiCX10nL2rIY+42IpGpO22jFsT/zD3e2tVugtGPvC2ApQYEZLm0xel4cJhVw/IxWQerTG
- prCDw4Xcc2Nqdu19B7WwLksL3cBJhkm8fN6AoV/kFbmMPCcI0pCaSb7ShjHYgtd4Eb1/JOfUGBb
- CqksiwvmV4ZmKobCPYLsQbz7O/4GMxms7x/LjM5/Zw96AKqiwK3/RwyPXiJZhs9s6I2gMPfLyPG
- BMXxDtaTBG3EmTsOX29J8SpKEEEfEFGE5a0gXzaVtzLniIVGyoQD9iZvM8gamUsv3GVNgy3bq8r
- /afMNzmJDF4+0YcT1Z2tF7t2+OJs6i2xQ6S4+pNeImAf2HAPg9voSsXn0EuGK4uXaouBTrfZ5Mq
- PdX3MS3lqoRUZ4iE9j1ssb2I2ryHG8YQysq7FqzmNvUlSqJi3IgQFJZbKaBFQrpqKOLhjOQtv0T
- sgRrXWzbrav8RIDwvuFlBL7YsJVtSmZ/GCRJnxl3o/YTtfPHaz0ashjDgr+kVDTS3SYuez7ZfGT
- beua90/TbkZ6c14PByZiHhHVvHYJCcBPutOoKUzQKitd04oAxA==
-X-Received: by 2002:a17:90b:1d0b:b0:3b7:e5d1:a174 with SMTP id
- 98e67ed59e1d1-3b9701cc86bmr353847a91.22.1797479555265; 
- Wed, 16 Dec 2026 19:52:35 -0800 (PST)
-Received: from [127.0.1.1] ([183.6.125.102]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f509a5d5f4sm60820065ad.38.2026.12.16.19.52.31
+ d=1e100.net; s=20260707; t=1797511481; x=1798116281;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=C4OzLbjyBThcV0F1Ka6MRzEcfqM/Tu2D2/7OXPErVVE=;
+ b=RGksy2bAxtRW3DfWPWFYegnsK1pcg7dmhXrRi47sEre5FEQ02+8LBCSXKC7WJHSnLn
+ Vr+bmKp1kXuRpbw5PjN9As/VPxvKEBDEd106tQfAqt+2iVNQqxATG0HicbGZ+jPl/wF3
+ lUOdf7Xcmq3fKo/5QFGuLILazMReEfvA17DVLKLbdUTi/m4EgX0bkmV9qaXSgfRjbCW2
+ 7Uz6z+a/FgtG8uwkt+1J3MPJvzVY9zKTO7VE/X010hXsjCaCzcDGA+VBtmvzhysWYWWi
+ oqudzY/ux/bYqM2n0FL4G+4POhxqI3hSKWtvWxMuf810AXAkpBoO4KWwXaOvfg+OQozV
+ 3yqA==
+X-Gm-Message-State: AB4q+uEr7WwX17kw4zWMtqNmxhxiFJjDSzhuUku/tH26qYXKsfLf6db+
+ nMUTYnfF1wQYbzkghcJ+rKYBFHzyF3xoDHDa2jO1gkx8ihqaVr6yOiNCR0Pw0esmkhk=
+X-Gm-Gg: AZFdTZchILQZGjrawPb2ZPCAa7zZ2DzK4lZAE0Dy5+qS2aUaSW5wg6mvM+kTHCLI3J7
+ n5R3BBVZoYxGQ2X+bGyw+I1pNFG52INHyjsTA6FW/1ffSkjXatFHHPWCRy5kbsCXjD+fnE7xYUI
+ acDgEAlN38vLdc3SJkCPLEfYMX3j7kV9qPo5QYWLKGsa+mQ2ExRAn+ylqpm3o9SR0YbX8FHBecz
+ gRsilN/mCc0dcaxIBDY59lK4q8cDcK5oiyIr/ds81Spz7NjcqO3iJaSs6TS5JXByS/ip5zfdYGe
+ 6EZ/w4CyX3zrTVUILAYklst2jjWwQjm3UtHfwgLXt8xf5fj8Uol3wGdfAdbu7g1TsLwoTi5+OSH
+ sziVyzgIninraNo7MqRQotOm/nmWZ/4zbnpu1pqAr9KX9kAdWr3bX7pKsYcruSA+7EGS1UXOEOq
+ Z2optGvz1LLQLM4I9R4JM9lfjTvJAiOLBqE2GQ469iuYdszRoTd788AW/flKbtclo9jsNftJ8uO
+ 6kXLT1HK8cIByLC7iWV9JaXrgFqfU801dMlggSjTRdOa+W0Ucfjw3AoWlQrEIp5969OO4++Y3X+
+ DM39h68DWO77Bg53Ex4AWH0pW6w0BVoGj2qrfzR6276lJKLlrCasr8bvIuxrpAEUlB1fRS33G9L
+ U52WOenjrp46k1HzmgmZDyb81UXQZdsVgSvpNlymIyJTqIKzovF0jgQrJTA==
+X-Received: by 2002:a17:902:ecc2:b0:2f1:70a4:7ce with SMTP id
+ d9443c01a7336-2f549263bfbmr18601285ad.48.1797511480696; 
+ Thu, 17 Dec 2026 04:44:40 -0800 (PST)
+Received: from lpt10xe10.. ([45.249.9.114]) by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f509b9cad1sm74892255ad.48.2026.12.17.04.44.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 19:52:34 -0800 (PST)
-From: WX Chen <wxchen0913@gmail.com>
-Date: Thu, 17 Dec 2026 11:51:18 +0800
-Subject: [PATCH] target/riscv: fix TB chaining after clearing vstart
+ Thu, 17 Dec 2026 04:44:40 -0800 (PST)
+From: irtaza-10x <irtaza.hyder@10xengineers.ai>
+To: qemu-devel@nongnu.org
+Cc: qemu-riscv@nongnu.org, alistair.francis@wdc.com, palmer@dabbelt.com,
+ liwei1518@gmail.com, daniel.barboza@oss.qualcomm.com,
+ zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
+ irtaza-10x <irtaza.hyder@10xengineers.ai>
+Subject: [PATCH 1/2] hw/intc/riscv_aplic: constrain sourcecfg[i].SM write
+ values
+Date: Thu, 17 Dec 2026 17:43:50 +0500
+Message-Id: <20261217124351.502357-2-irtaza.hyder@10xengineers.ai>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261217124351.502357-1-irtaza.hyder@10xengineers.ai>
+References: <20261217124351.502357-1-irtaza.hyder@10xengineers.ai>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-fix-riscv-vl-eq-vlmax-vstart-v1-1-aea06a3c3b55@gmail.com>
-X-B4-Tracking: v=1; b=H4sIADVcI2sC/yXM3QrCMAyG4VsZOTawdn/WWxEP0jR1BZ3ajjIYu
- 3eDniQ88PHuUCQnKXBpdshSU0mvRWFODfBMy10wBTXY1o7Gmglj2jCnwhXrA+Wj90kb1rJSXpE
- 6x2Rd0NeBJt5ZdP/LX29qT0XQZ1p4/ke5HcYhCHVMUcQSu2jEiT37XulNiNPUj3AcX6/0IJ2pA
- AAA
-X-Change-ID: 20261217-fix-riscv-vl-eq-vlmax-vstart-a39ca29d39c3
-To: qemu-devel@nongnu.org
-Cc: Palmer Dabbelt <palmer@dabbelt.com>, 
- Alistair Francis <alistair.francis@wdc.com>, 
- Weiwei Li <liwei1518@gmail.com>, 
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org, 
- Tao Tang <tangtao1634@phytium.com.cn>, WX Chen <wxchen0913@gmail.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797479551; l=11183;
- i=wxchen0913@gmail.com; s=20260725; h=from:subject:message-id;
- bh=Hc2rh+jBATnt/9zOc/wUJlM9G2DpKG+79jsccywtDYU=;
- b=KI8UJMn0OZ4YY4dz0nTnsk6EOx+xOpMv6oBgo9D2DTu1SBAoKiKbsHw+xYcPuHzisPRSdfQv+
- akPpxDLXzi2Bm986T20mInfA3sAoVmP29ksSmdrJVlRv0bGX/NdSfv7
-X-Developer-Key: i=wxchen0913@gmail.com; a=ed25519;
- pk=FX63IRxmtz1BCNzHxOOWDPTo8L/D0YUxlIKc1WKi7wo=
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
- envelope-from=wxchen0913@gmail.com; helo=mail-pj1-x1035.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62e;
+ envelope-from=irtaza.hyder@10xengineers.ai; helo=mail-pl1-x62e.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Thu, 17 Dec 2026 07:58:56 -0500
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -116,292 +102,48 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently, the definition of VL_EQ_VLMAX is given as:
+The RISC-V AIA Specification states when sourcecfg.D = 0, sourcecfg.SM
+is defined as a 3 bit (2:0) WARL field. SM modes 2 and 3 are reserved
+(see Table 7 in AIA Spec).
 
-    vl_eq_vlmax = (env->vstart == 0) && (vlmax == env->vl) &&
-                  (maxsz >= 8);
+Updated aplic_write to ignore writing sourcecfg[i].SM when sourcecfg[i].D
+is 0 and sourcecfg[i].SM is either 2 or 3. sourcecfg[i].SM falls back to
+SM 0 (Inactive). This fallback state was chosen because it is always
+supported for field SM.
 
-Consider a program like:
-
-        vsetvli t0, zero, e8, m1, tu, mu   # TB 1
-        vmv.v.i v8, 0                      # TB 2
-        vmv.v.i v10, -1                    # TB 2
-        vsetvli zero, a0, e8, m1, tu, mu   # TB 2, a0_1 = vlmax, a0_2 = 3
-        csrwi   vstart, 1                  # TB 3
-    TB_A:
-        vle8.v  v9, (a1)     # just to clear the vstart
-        j       TB_B
-    TB_B:
-        vadd.vi v10, v8, 1
-
-v8 is initialized to all zeros, and v10 to all 0xff:
-v8:   0x0  0x0  0x0 ...... 0x0
-v10:  0xff 0xff 0xff ....  0xff
-
-We set vstart = 1 before TB_A. According to the definition of
-vl_eq_vlmax, this will make vl_eq_vlmax = false. Hence, the lookup
-key for TB_A will be: (other states, vl_eq_vlmax = false).
-
-Then, we execute a vector instruction in TB_A just to clear vstart,
-according to the RVV specification.
-For the first time running this program (vl = a0_1 = vlmax), after TB_B,
-v10 will become:
-v10: 0x1 0x1 0x1 ..... 0x1
-
-Since the `j` instruction uses direct chaining, the second time running
-this program will directly go to the same full-length TB_B, if we enter
-the same TB_A.
-
-We set vl = a0_2 = 3 and again, vstart = 1 the second time.
-This will make vl_eq_vlmax = false again. The lookup key after
-executing `csrwi vstart, 1` is still (other states, vl_eq_vlmax = false),
-and thus enters the same TB_A as the first run, and thus v10 will
-finally become:
-v10: 0x1 0x1 0x1 ..... 0x1
-
-But the correct v10 should be:
-v10: 0x1 0x1 0x1 0xff 0xff .... 0xff
-
-since vl = 3 this time.
-
-This issue can happen on any TB exit that uses direct chaining
-(gen_goto_tb()), such as j/jal, conditional branches (both taken and
-fall-through), or even straight-line code split by DISAS_TOO_MANY.
-
-Fix this by removing env->vstart == 0 from vl_eq_vlmax, and checking
-vstart_eq_zero at the sites that previously assumed vl_eq_vlmax
-implied vstart == 0.
-
-AI-used-for: tests
-Signed-off-by: WX Chen <wxchen0913@gmail.com>
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5183
+Signed-off-by: irtaza-10x <irtaza.hyder@10xengineers.ai>
 ---
- target/riscv/tcg/insn_trans/trans_rvv.c.inc | 26 +++++++----
- target/riscv/tcg/tcg-cpu.c                  |  3 +-
- tests/tcg/riscv64/meson.build               |  4 ++
- tests/tcg/riscv64/test-rvv-vstart-chain.c   | 71 +++++++++++++++++++++++++++++
- 4 files changed, 92 insertions(+), 12 deletions(-)
+ hw/intc/riscv_aplic.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/target/riscv/tcg/insn_trans/trans_rvv.c.inc b/target/riscv/tcg/insn_trans/trans_rvv.c.inc
-index 7e1295f33e7d4b7a2ff26cbf428f6b5d9eb682ff..b58006f8ffdac5941a10cdfd6ba5d775ab678b79 100644
---- a/target/riscv/tcg/insn_trans/trans_rvv.c.inc
-+++ b/target/riscv/tcg/insn_trans/trans_rvv.c.inc
-@@ -1318,7 +1318,8 @@ static inline bool
- do_opivv_gvec(DisasContext *s, arg_rmrr *a, GVecGen3Fn *gvec_fn,
-               gen_helper_gvec_4_ptr *fn)
- {
--    if (a->vm && s->vl_eq_vlmax && !(s->vta && s->lmul < 0)) {
-+    if (a->vm && s->vl_eq_vlmax && s->vstart_eq_zero &&
-+        !(s->vta && s->lmul < 0)) {
-         gvec_fn(s->sew, vreg_ofs(s, a->rd),
-                 vreg_ofs(s, a->rs2), vreg_ofs(s, a->rs1),
-                 MAXSZ(s), MAXSZ(s));
-@@ -1403,7 +1404,8 @@ static inline bool
- do_opivx_gvec(DisasContext *s, arg_rmrr *a, GVecGen2sFn *gvec_fn,
-               gen_helper_opivx *fn)
- {
--    if (a->vm && s->vl_eq_vlmax && !(s->vta && s->lmul < 0)) {
-+    if (a->vm && s->vl_eq_vlmax && s->vstart_eq_zero &&
-+        !(s->vta && s->lmul < 0)) {
-         TCGv_i64 src1 = tcg_temp_new_i64();
- 
-         tcg_gen_ext_tl_i64(src1, get_gpr(s, a->rs1, EXT_SIGN));
-@@ -1554,7 +1556,8 @@ static inline bool
- do_opivi_gvec(DisasContext *s, arg_rmrr *a, GVecGen2iFn *gvec_fn,
-               gen_helper_opivx *fn, imm_mode_t imm_mode)
- {
--    if (a->vm && s->vl_eq_vlmax && !(s->vta && s->lmul < 0)) {
-+    if (a->vm && s->vl_eq_vlmax && s->vstart_eq_zero &&
-+        !(s->vta && s->lmul < 0)) {
-         gvec_fn(s->sew, vreg_ofs(s, a->rd), vreg_ofs(s, a->rs2),
-                 extract_imm(s, a->rs1, imm_mode), MAXSZ(s), MAXSZ(s));
-         finalize_rvv_inst(s);
-@@ -1899,7 +1902,8 @@ static inline bool
- do_opivx_gvec_shift(DisasContext *s, arg_rmrr *a, GVecGen2sFn32 *gvec_fn,
-                     gen_helper_opivx *fn)
- {
--    if (a->vm && s->vl_eq_vlmax && !(s->vta && s->lmul < 0)) {
-+    if (a->vm && s->vl_eq_vlmax && s->vstart_eq_zero &&
-+        !(s->vta && s->lmul < 0)) {
-         TCGv_i32 src1 = tcg_temp_new_i32();
- 
-         tcg_gen_trunc_tl_i32(src1, get_gpr(s, a->rs1, EXT_NONE));
-@@ -2150,7 +2154,7 @@ static bool trans_vmv_v_v(DisasContext *s, arg_vmv_v_v *a)
-         vext_check_isa_ill(s) &&
-         /* vmv.v.v has rs2 = 0 and vm = 1 */
-         vext_check_sss(s, a->rd, a->rs1, 0, 1)) {
--        if (s->vl_eq_vlmax && !(s->vta && s->lmul < 0)) {
-+        if (s->vl_eq_vlmax && s->vstart_eq_zero && !(s->vta && s->lmul < 0)) {
-             tcg_gen_gvec_mov(s->sew, vreg_ofs(s, a->rd),
-                              vreg_ofs(s, a->rs1),
-                              MAXSZ(s), MAXSZ(s));
-@@ -2184,7 +2188,7 @@ static bool trans_vmv_v_x(DisasContext *s, arg_vmv_v_x *a)
- 
-         s1 = get_gpr(s, a->rs1, EXT_SIGN);
- 
--        if (s->vl_eq_vlmax && !(s->vta && s->lmul < 0)) {
-+        if (s->vl_eq_vlmax && s->vstart_eq_zero && !(s->vta && s->lmul < 0)) {
-             if (get_xl(s) == MXL_RV32 && s->sew == MO_64) {
-                 TCGv_i64 s1_i64 = tcg_temp_new_i64();
-                 tcg_gen_ext_tl_i64(s1_i64, s1);
-@@ -2225,7 +2229,7 @@ static bool trans_vmv_v_i(DisasContext *s, arg_vmv_v_i *a)
-         /* vmv.v.i has rs2 = 0 and vm = 1 */
-         vext_check_ss(s, a->rd, 0, 1)) {
-         int64_t simm = sextract64(a->rs1, 0, 5);
--        if (s->vl_eq_vlmax && !(s->vta && s->lmul < 0)) {
-+        if (s->vl_eq_vlmax && s->vstart_eq_zero && !(s->vta && s->lmul < 0)) {
-             tcg_gen_gvec_dup_imm(s->sew, vreg_ofs(s, a->rd),
-                                  MAXSZ(s), MAXSZ(s), simm);
+diff --git a/hw/intc/riscv_aplic.c b/hw/intc/riscv_aplic.c
+index b29a22a455..b35dcf2fdd 100644
+--- a/hw/intc/riscv_aplic.c
++++ b/hw/intc/riscv_aplic.c
+@@ -763,6 +763,13 @@ static void riscv_aplic_write(void *opaque, hwaddr addr, uint64_t value,
+             value &= (APLIC_SOURCECFG_D | APLIC_SOURCECFG_CHILDIDX_MASK);
          } else {
-@@ -2927,7 +2931,7 @@ static bool trans_vfmv_v_f(DisasContext *s, arg_vfmv_v_f *a)
- 
-         TCGv_i64 t1;
- 
--        if (s->vl_eq_vlmax && !(s->vta && s->lmul < 0)) {
-+        if (s->vl_eq_vlmax && s->vstart_eq_zero && !(s->vta && s->lmul < 0)) {
-             t1 = tcg_temp_new_i64();
-             /* NaN-box f[rs1] */
-             do_nanbox(s, t1, cpu_fpr[a->rs1]);
-@@ -3888,7 +3892,8 @@ static bool trans_vrgather_vx(DisasContext *s, arg_rmrr *a)
-         return false;
-     }
- 
--    if (a->vm && s->vl_eq_vlmax && !(s->vta && s->lmul < 0)) {
-+    if (a->vm && s->vl_eq_vlmax && s->vstart_eq_zero &&
-+        !(s->vta && s->lmul < 0)) {
-         int vlmax = vext_get_vlmax(s->cfg_ptr->vlenb, s->sew, s->lmul);
-         TCGv_i64 dest = tcg_temp_new_i64();
- 
-@@ -3918,7 +3923,8 @@ static bool trans_vrgather_vi(DisasContext *s, arg_rmrr *a)
-         return false;
-     }
- 
--    if (a->vm && s->vl_eq_vlmax && !(s->vta && s->lmul < 0)) {
-+    if (a->vm && s->vl_eq_vlmax && s->vstart_eq_zero &&
-+        !(s->vta && s->lmul < 0)) {
-         int vlmax = vext_get_vlmax(s->cfg_ptr->vlenb, s->sew, s->lmul);
-         if (a->rs1 >= vlmax) {
-             tcg_gen_gvec_dup_imm(MO_64, vreg_ofs(s, a->rd),
-diff --git a/target/riscv/tcg/tcg-cpu.c b/target/riscv/tcg/tcg-cpu.c
-index 5834ec1524f1616a8b18a4ce87a46441f8d9a815..e79bb055fb9ad2517e6b706346ecfb8113d0bf61 100644
---- a/target/riscv/tcg/tcg-cpu.c
-+++ b/target/riscv/tcg/tcg-cpu.c
-@@ -124,8 +124,7 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
-         uint32_t vsew = FIELD_EX64(env->vtype, VTYPE, VSEW);
-         uint32_t vlmax = vext_get_vlmax(cpu->cfg.vlenb, vsew, lmul);
-         uint32_t maxsz = vlmax << vsew;
--        bool vl_eq_vlmax = (env->vstart == 0) && (vlmax == env->vl) &&
--                           (maxsz >= 8);
-+        bool vl_eq_vlmax = (vlmax == env->vl) && (maxsz >= 8);
-         flags = FIELD_DP32(flags, TB_FLAGS, VILL, env->vill);
-         flags = FIELD_DP32(flags, TB_FLAGS, SEW, vsew);
-         flags = FIELD_DP32(flags, TB_FLAGS, LMUL,
-diff --git a/tests/tcg/riscv64/meson.build b/tests/tcg/riscv64/meson.build
-index 68157aceec500b8c76c768c9b3f8eadde3049835..1e7f5ceeba38e185bc3ba4c74cffaf9aa743493b 100644
---- a/tests/tcg/riscv64/meson.build
-+++ b/tests/tcg/riscv64/meson.build
-@@ -17,6 +17,10 @@ tests += {
-     'cflags': ['-nostdlib'],
-     'qemu_args': ['-cpu', 'rv64,c=false'],
-   },
-+  'test-rvv-vstart-chain.c': {
-+    'cflags': ['-march=rv64gcv'],
-+    'qemu_args': ['-cpu', 'rv64,v=true'],
-+  },
- }
- 
- if 'qemu-riscv64' in emulators
-diff --git a/tests/tcg/riscv64/test-rvv-vstart-chain.c b/tests/tcg/riscv64/test-rvv-vstart-chain.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..256cedfb941f556318a71aaed47b59bbe2eefb2f
---- /dev/null
-+++ b/tests/tcg/riscv64/test-rvv-vstart-chain.c
-@@ -0,0 +1,71 @@
-+/*
-+ * Run the same instruction sequence twice with vstart = 1,
-+ * first with vl = VLMAX and then with vl = 3.
-+ *
-+ * The vle8.v instruction clears vstart before the jump. If both
-+ * runs share the same source TB, the second run may follow the
-+ * direct link established by the first run and execute a full-length
-+ * vadd.vi, incorrectly overwriting the tail elements of v10.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#include <assert.h>
-+#include <stddef.h>
-+#include <stdint.h>
-+#include <string.h>
-+
-+static const uint8_t src[128];
-+
-+static __attribute__((noinline)) void
-+run_once(size_t vl, size_t vlmax, uint8_t *dst)
-+{
-+    asm volatile(
-+        "vsetvli zero, %[vlmax], e8, m1, tu, mu\n\t"
-+        "vmv.v.i v8, 0\n\t"
-+        "vle8.v v10, (%[dst])\n\t"
-+        "vsetvli zero, %[vl], e8, m1, tu, mu\n\t"
-+        "csrwi vstart, 1\n\t"
-+        ".balign 16\n\t"
-+        "vle8.v v9, (%[src])\n\t"
-+        "j 1f\n\t"
-+        "1:\n\t"
-+        "vadd.vi v10, v8, 1\n\t"
-+        "vsetvli zero, %[vlmax], e8, m1, tu, mu\n\t"
-+        "vse8.v v10, (%[dst])\n\t"
-+        :
-+        : [vl] "r" (vl),
-+          [vlmax] "r" (vlmax),
-+          [src] "r" (src),
-+          [dst] "r" (dst)
-+        : "v8", "v9", "v10", "memory"
-+    );
-+}
-+
-+int main(void)
-+{
-+    uint8_t dst[128];
-+    size_t vlmax, i;
-+
-+    asm volatile("vsetvli %0, zero, e8, m1, tu, mu" : "=r" (vlmax));
-+    assert(vlmax >= 8 && vlmax <= sizeof(dst));
-+
-+    /* Round 1: enter TB_A with vstart = 1, vl = vlmax -> links to full TB_B. */
-+    memset(dst, 0xff, vlmax);
-+    run_once(vlmax, vlmax, dst);
-+    for (i = 0; i < vlmax; i++) {
-+        assert(dst[i] == 1);
-+    }
-+
-+    /* Round 2: enter TB_A with vstart = 1, vl = 3 -> must preserve tail. */
-+    memset(dst, 0xff, vlmax);
-+    run_once(3, vlmax, dst);
-+    for (i = 0; i < 3; i++) {
-+        assert(dst[i] == 1);
-+    }
-+    for (i = 3; i < vlmax; i++) {
-+        assert(dst[i] == 0xff);
-+    }
-+
-+    return 0;
-+}
-
----
-base-commit: 20c0565dea3cafee2ac9f1e9e28b4ee2b1df7746
-change-id: 20261217-fix-riscv-vl-eq-vlmax-vstart-a39ca29d39c3
-
-Best regards,
+             value &= (APLIC_SOURCECFG_D | APLIC_SOURCECFG_SM_MASK);
++            /*
++             * Writing reserved SM 2 and 3 when sourcecfg.D = 0 causes
++             * sourcecfg[i].SM to fallback to inactive (SM = 0)
++             */
++            if (value == 2 || value == 3) {
++                value = 0;
++            }
+         }
+         aplic->sourcecfg[irq] = value;
+         if ((aplic->sourcecfg[irq] & APLIC_SOURCECFG_D) ||
 -- 
-WX Chen <wxchen0913@gmail.com>
+2.34.1
 
 
