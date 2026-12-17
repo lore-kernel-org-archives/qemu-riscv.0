@@ -1,112 +1,120 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D87606A33C
-	for <qemu-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 20:46:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE2B606A31D
+	for <qemu-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 03:46:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=n3pUtAb1
+	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=LsVkgALt;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3FrH76tp
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xdvsN-0007vo-A7; Wed, 16 Dec 2026 15:45:27 -0500
+	id 1xe2Qt-0005EE-ME; Wed, 16 Dec 2026 22:45:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tgamblin@baylibre.com>)
- id 1xdvsI-0007uV-Ke
- for qemu-riscv@nongnu.org; Wed, 16 Dec 2026 15:45:22 -0500
-Received: from mail-qk1-x732.google.com ([2607:f8b0:4864:20::732])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <tgamblin@baylibre.com>)
- id 1xdvsG-0001BB-8c
- for qemu-riscv@nongnu.org; Wed, 16 Dec 2026 15:45:22 -0500
-Received: by mail-qk1-x732.google.com with SMTP id
- af79cd13be357-94965745d92so7856185a.2
- for <qemu-riscv@nongnu.org>; Wed, 16 Dec 2026 12:45:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1797453918; x=1798058718; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=tbYWiiR2KVMFdwy+JsgaawC0xVG2ov50rJBe8ATYr5M=;
- b=n3pUtAb1aNjlDHJRPBbgvA5sdkmQt6l2eTccElrlmumRIsrF9hyhmERTpIo9Dxq5G4
- x/WNpkiw2riBlReaBa5OLDN1yibNhuqR3tSu5WIWKfYqKUzJhxZXNKKC2lmaIeP+Bics
- kk9Bg3Yo7xq++WM3AbZjDhqAPR43sximeMFN1T8x5J6k+gpOOwFm9fKtNYTjXYx5xcYK
- FXnY33QYpzquBjx0TGPvKpOdH6d81SAWwNLFoYHIY5GykpW1x6Y6SGCw58774AWPZQ5b
- o99rcTHV31U8Iz1FS2zSyv48v6+PrwbpUcZv3d3UQqp66kmRNZIgUISWBZ01OBNEyzRN
- Vhhw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797453918; x=1798058718;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=tbYWiiR2KVMFdwy+JsgaawC0xVG2ov50rJBe8ATYr5M=;
- b=i2CokYRZz2zTpRiayieMhMCn48FJEJ44OnnnYztf9/N4G+AbrVrPM+Fj+yzZ2CkL6Z
- p8fnHpCvktsApLmHeFBscTLhydJuMebuUkqBGgRecIBnxIW/Rs0kqMyHqEbbqAGP3guz
- davdQACRYHIHR7EieWnhNLaXbRuCEsPLbaR4VDHISYGaBMOcRh/f8XXgMRNR/b3dm2DX
- KIGhoCLbR//h+TH/sAjX1OMErzW9Y3lhBJRoGXGEXUcZPI1l87Ykg4tkbzoGqScbhTyY
- py3TWFowTgxpnMVi4ZI9NCLKf75fGM3FWLo3qCrjhwWGN78buHzoOd09B9Aep8dqLorW
- voqQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErG7wI+x/89F7Z98qvmAY2IVt3eB8XcHSez3UJL01h1WfxPSK/iD8fI3OBpHsk13zo91pa4E+O8XsItO@nongnu.org
-X-Gm-Message-State: AB4q+uFNQrnL1oJRC+lWnVexUTf96odWZV2R+QfvktaPqmsI0UNiA08C
- H9Rb92+/RGDTtB4FGLHCqAo1QTbDZ5m9xihxu0lqHPinwDeZdcDu41BQQoCLaYeB8MXeXRYcL4k
- cEPmlGHk=
-X-Gm-Gg: AZFdTZcd2p3Pcp2dzXAur//4fzVOmizgszoHn30Nf5yjpCDAanMi0Fvu4TQc8mT+d9m
- V8yhH2DcNxlcnDLURhkVvzOXOh64Uv1kh9VCPMTsXavw/d2KWKsCssYK1fGLc26yrT0sHLNsOXx
- QEuykuTGTpqFVoQP1fev14s9nwMBck0iXzLWJVdAdEnjIVuaUdmysPBo2x8Z1cTf46kje8bt8h2
- CbsWG+nC9qcrovUowgKnvqFFaIBCaNWV5Kr+JftX5Zl/f5Sn6JBD2t1An8Am1+XtwE1cok8rmst
- kJMrDAgvdKTCEpBpuf6ql+ASNiOKtl+986GEeSWO0jwuOX9VgsISTkWISu3hpeqtzHnz2ea1sdp
- qCKXpokd6BLO3GAw7KGkN+uHncLj2pYvkGeUOfe0+CNXOrcsRN0s0lRHRVVgPoMHosqkxQO4onl
- fmdpN8s8UnrjCOR0cyGZnSVNXNBgGKtctX3vlT5/dMZXjZAiRWWYZrhiA5NpwEy+yaHz61WXLf+
- kL6wvUF2qERV66Lej/et9UOFhrquTE8P9G4N93E/NDKGwPR7fn953coEgJE3i8JGG8gQY5iDTwi
- xuHdBOfKbxrL15rggRzIFd1sYimNTbAdRBDWeiWnYM6oHhBQuxg5RoscGxmd3vXcD2ra7eTOPH0
- OKKLrcK34EItkMmMaKkQX
-X-Received: by 2002:a05:620a:1713:b0:94b:989:bde2 with SMTP id
- af79cd13be357-94d48a87f17mr801713285a.31.1797453918431; 
- Wed, 16 Dec 2026 12:45:18 -0800 (PST)
-Received: from [192.168.40.230] ([2001:1970:3847:e000:1977:be2f:4a71:2892])
- by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-9243586fee6sm27045136d6.42.2026.12.16.12.45.17
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 12:45:17 -0800 (PST)
-From: Trevor Gamblin <tgamblin@baylibre.com>
-Date: Wed, 16 Dec 2026 15:44:24 -0500
-Subject: [PATCH v4 2/3] target/riscv: extract check_sfence_vma() from
- tlb_flush helper
+ (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
+ id 1xe2Ql-00057l-0w
+ for qemu-riscv@nongnu.org; Wed, 16 Dec 2026 22:45:28 -0500
+Received: from fhigh-a5-smtp.messagingengine.com ([103.168.172.156])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
+ id 1xe2Qi-0001wA-HN
+ for qemu-riscv@nongnu.org; Wed, 16 Dec 2026 22:45:22 -0500
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+ by mailfhigh.phl.internal (Postfix) with ESMTP id 2FE6D140019A
+ for <qemu-riscv@nongnu.org>; Wed, 16 Dec 2026 22:45:18 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+ by phl-compute-03.internal (MEProxy); Wed, 16 Dec 2026 22:45:18 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alistair23.me;
+ h=cc:content-transfer-encoding:content-type:content-type:date
+ :date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+ :references:reply-to:subject:subject:to:to; s=fm1; t=1797479118;
+ x=1797565518; bh=q/4UQG8NByRR6fNBEwV6vDekMWKOFY5yY20tMUl9Sxo=; b=
+ LsVkgALtXqbpHpyS6OKt7CgNTou5olll9t7PGDCkFucFapMtU2Ev/Eq7LnzS+31C
+ MbbcNkzBNVPWFDv5rg/Xa0ppVxrUZVbt7S9k/oZRNsCl1EWDsVlJbxKc5KiB4pPL
+ 6BqqD7YnapMIRwW+B6FEJG+D1s9aNI+jMoHk4GiS4E0ybOQl5JV/hhJcGBJeC6CP
+ FGVWWAZZYGvFo70FRlJz+e6mS6KqMVwG58FedGIjzn49HsWznQWWE9Cma61k3hq8
+ H0dknThcuraiuyIHtLsZvQpaTvOO2cWM8Gt4E4ODqpUE6nswl6SZUSeF9KmPmn0R
+ nB+wrfYkHbuDAovC9GZgjQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:content-transfer-encoding:content-type
+ :content-type:date:date:feedback-id:feedback-id:from:from
+ :in-reply-to:in-reply-to:message-id:mime-version:references
+ :reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+ :x-me-sender:x-sasl-enc; s=fm1; t=1797479118; x=1797565518; bh=q
+ /4UQG8NByRR6fNBEwV6vDekMWKOFY5yY20tMUl9Sxo=; b=3FrH76tpYCOZpfZ7q
+ 5lgQZsIJBRoCH4e6FxzTFOpINVVEJ4w3iRZ696dzi4vgWN/SjHUOblX6j0AvfuAK
+ D2WGraHY3zomJ1W9hO7dxEAzp8S4/3uiVilDV1UIiqcKkYYqZorG8dcRNGn7amih
+ swinoI/icl6HlvLiDQVk69ftfAMFzV1QnvxS6E2HQyq0IyXksZKogGpMWF0wSDSH
+ azt3dTvq4ywkbVCb2+bYM+hyeLhlUolHrgSueTbCLx4IyFR7chLnM8MCoVIxEFbl
+ rmmSZbr4A68HIxzQGWl6xPtpoq0WzWz7xazyf7XlbvtGf7rjE4U2vyDauI0z3vef
+ cQThw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=sign d=alistair23.me a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797479118; d=alistair23.me;
+ mf=PGFsaXN0YWlyQGFsaXN0YWlyMjMubWU+;
+ rt=PHFlbXUtcmlzY3ZAbm9uZ251Lm9yZz4=;
+ s=fm1:rsa-sha256:1nIn39xmHfP0uuoP2Oubz7kuduWZGDtk7C2w+eJcnNI0N1W
+ VZZkAyrooNaurloy2hu+ZqvNjpUJGuEKGtNKRGc7AuHeh8Ad8seZV6eyrVeEfdp7
+ mYe+jLjoFnDMeswc8aSt5eCbvyYrIfFWfUFU+We1o9lFpwMUMxFMQ9MrGRim5Oai
+ dNh0+gBabx2+JH86wPm2m1BWwbIx+Y8Zs5Tg2bBxjVhs9IQwU1WWxHuazwlz6eTj
+ 0oGvc5e5EIk1HV9bmLOsHB18hYc5qCBpvm8KwQxOcU1C+nw6weerRfP++Bo7sZv4
+ kAJjLTC6Na5ZbYTJrogV73V/vloP5WL85TqcLMA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=mi-m=1; hc=12;
+ hn=content-transfer-encoding,content-type,date,feedback-id,from,
+ in-reply-to,message-id,mime-version,references,subject,to,
+ user-agent;
+Message-Instance: m=1;
+ h=sha256:cQPZczBVXTPnludQ2JZmTa9Phee+yb5Fu0OY+gXoFmU=:q/4UQG8NByRR6fNBEwV6vDekMWKOFY5yY20tMUl9Sxo=;
+X-ME-Sender: <xms:zVoja56k0B_APCKlBfV77f5UFeMPp0xx7IVTPgn3YEl7CUB_YYM3Fw>
+ <xme:zVoja73A8NJhCay3JzBPMxZLbnGRqvmXopz8I2Bs89Yw8qVOWeB10BqBUFDzrH8uD
+ pxTnqIq0l3MyA-iTxg97aqJohdWKYmaYZiGA2PEAy_qCgIZGEdXrxPT>
+X-ME-Received: <xmr:zVoja0sOaDObDaCjxkQhTByE3ZAE3bYpmmEcEPGnD5GxP80vw9DuaKrGrRK12AeU12kfwg0IPvU9mOjMANHLLRbIzIM>
+X-ME-Proxy-Cause: dmFkZTEdCW/lX99ror2c3gBHT92LUTOCwHo+yzukIpsB5ayekUMHleo8ja2hne63GYUeMR
+ yv++GRYHqFpRhqjmYxfboxDXQE+S64ZbsJEZ4RW/ySR+boxNjSfNKe1mxOf9iElCJdOAh9
+ tfzBSjG6n4o4Ks63Zv/Wu7F9cAp+zJo3MacduTmalmJJBKLXK/WVpOOAkTZ/cY1FqfHEEq
+ raRqfdztTH5SVR/h2+jVamC6FrX05C1dkEXMQR2Eg/kc7N0Gmh7mqNUOjiKNI5aRAazO1r
+ Pkam3gPvU4p+olj7UZd4f7y7mkXOqo0WcAdRBaNyPF2XdSWnl10G78Q4Nx52Kab+VycrjF
+ v1OByAyCZ+d4I+M9bKAybjOYops09taHGStQd+qvKg7snZHJ0jCKPQyoGzperVCuq8jGxn
+ 8PPnkO1EQniWi5zsRZiGETU8g42r0X+5RgtaJhbRJM4P4vVnCQv1tTfJrPMpETPGRVdoiL
+ G0ityNFnte0IlqrWwSyxQ3LjuIw0Kz4v1vGtz+uLAhJxPt3+fGRlUj3hlReA4VCz3ctbac
+ 7W28DJvmxvzDWewD6vfZU/gKGck6PhlxtWt42YAxI44CgCEhD7YeG4B/xzRW85M55BvtLw
+ tXqnK1hCcf0Om+7MCBZu2nAYbqYOGairEvNAzXtaDogn8ZJqgNIKHTGlKOSQ
+X-ME-Proxy: <xmx:zVojax4u66iwqWhCXMXMY1HlZ0VxU5Vi9VpP5jCTalo0UO_4C9C97w>
+ <xmx:zVojaweTQIj7JOWsDWORXOoIsbImnvb7oLhWWSoFfJhkXnuQH3kfQQ>
+ <xmx:zVoja-zK1hsNJv7zh_nC7TEWU5akyDRKovTOIJTFFM31k8izlIe9nA>
+ <xmx:zVoja1-n-gHWfLxG8g-dOycrt95K9Zw3lbP2BJ7m00aKfJvYXtSTTQ>
+ <xmx:zloja2fzZwemi2JlUNode3Zey-p40nX-V9cAIC5JuNmhzf-oV0xme5jS>
+Feedback-ID: ifd214418:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 22:45:14 -0500 (EST)
+Message-ID: <cd024a872b7bcc1fcd36fafcbd7238e4b322fc50.camel@alistair23.me>
+Subject: Re: [PATCH 0/2] target/riscv: Generate access fault if sc
+ comparison fails
+From: Alistair <alistair@alistair23.me>
+To: alistair23@gmail.com, palmer@dabbelt.com, alistair.francis@wdc.com, 
+ liwei1518@gmail.com, daniel.barboza@oss.qualcomm.com, 
+ zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
+ qemu-devel@nongnu.org, 	qemu-riscv@nongnu.org
+Date: Thu, 17 Dec 2026 13:45:12 +1000
+In-Reply-To: <20261216052759.902340-1-alistair.francis@wdc.com>
+References: <20261216052759.902340-1-alistair.francis@wdc.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 (by Flathub.org) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-riscv_tlb_page_flush-v4-2-4b5ace4c4658@baylibre.com>
-References: <20261216-riscv_tlb_page_flush-v4-0-4b5ace4c4658@baylibre.com>
-In-Reply-To: <20261216-riscv_tlb_page_flush-v4-0-4b5ace4c4658@baylibre.com>
-To: qemu-devel@nongnu.org
-Cc: Trevor Gamblin <tgamblin@baylibre.com>, 
- Palmer Dabbelt <palmer@dabbelt.com>, 
- Alistair Francis <alistair.francis@wdc.com>, 
- Weiwei Li <liwei1518@gmail.com>, 
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1797453906; l=1856;
- i=tgamblin@baylibre.com; h=from:subject:message-id;
- bh=IR6FPbhxcav0nMpp5tkB6RvcVncLzZR42XXUHLT3mqk=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgUcqXz03EQCLmeMcFWHJ02d0VYeV6z
- Ttk+yGZStDiR14AAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QMc12GB+EJ7nms/XHHHrXp7pirmeXd8XDUw70yzQ8g6UPO8GrHPYO7BGPv6qvLOmb3ZZTOTf8+J
- pS3togC4oRQo=
-X-Developer-Key: i=tgamblin@baylibre.com; a=openssh;
- fpr=SHA256:s+VaJcD7eTAm/Hi9cl2BGATus4b9m4IlclRWXnHE1xI
-Received-SPF: pass client-ip=2607:f8b0:4864:20::732;
- envelope-from=tgamblin@baylibre.com; helo=mail-qk1-x732.google.com
+Received-SPF: pass client-ip=103.168.172.156;
+ envelope-from=alistair@alistair23.me; helo=fhigh-a5-smtp.messagingengine.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
@@ -119,64 +127,45 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Create a new function to encapsulate the privilege/hypervisor checks
-performed inside the tlb_flush helper. The idea is to pass GETPC() as an
-argument directly to it inside the helper function. We'll use this
-function in the following patch for the new tlb_flush_page helper.
+On Wed, 2026-12-16 at 15:27 +1000, alistair23@gmail.com wrote:
+> From: Alistair Francis <alistair.francis@wdc.com>
+>=20
+> This is the second attempt at fixing this. The previous commit tried
+> to
+> generate access faults, but didn't correctly handle TLB_MMIO. As
+> pretty
+> much the entire empty address space is system memory we didn't
+> generate
+> a fault if trying to access that, when we should be.
+>=20
+> This second attempt fixes that by using probe_access_flags() and
+> checking the return flags.
+>=20
+> While fixing it the second time let's also add a test case.
+>=20
+> Alistair Francis (2):
+> =C2=A0 target/riscv: Generate access fault if sc comparison fails
+> =C2=A0 tests/tcg/riscv64: Add a sc.w and lr.w test case
 
-Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
-Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
----
- target/riscv/tcg/op_helper.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+Thanks!
 
-diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
-index f9c79fe6b9..43192969d4 100644
---- a/target/riscv/tcg/op_helper.c
-+++ b/target/riscv/tcg/op_helper.c
-@@ -660,21 +660,25 @@ void HELPER(wrs_nto)(CPURISCVState *env)
-     }
- }
- 
--void HELPER(tlb_flush)(CPURISCVState *env)
-+static void check_sfence_vma(CPURISCVState *env, uintptr_t ra)
- {
--    CPUState *cs = env_cpu(env);
-     if (!env->virt_enabled &&
-         (env->priv == PRV_U ||
-          (env->priv == PRV_S && get_field(env->mstatus, MSTATUS_TVM)))) {
--        riscv_raise_exception(env, RISCV_EXCP_ILLEGAL_INST, GETPC());
-+        riscv_raise_exception(env, RISCV_EXCP_ILLEGAL_INST, ra);
-     } else if (env->virt_enabled &&
-                (env->priv == PRV_U || get_field(env->hstatus, HSTATUS_VTVM))) {
--        riscv_raise_exception(env, RISCV_EXCP_VIRT_INSTRUCTION_FAULT, GETPC());
--    } else {
--        tlb_flush(cs);
-+        riscv_raise_exception(env, RISCV_EXCP_VIRT_INSTRUCTION_FAULT, ra);
-     }
- }
- 
-+void HELPER(tlb_flush)(CPURISCVState *env)
-+{
-+    CPUState *cs = env_cpu(env);
-+    check_sfence_vma(env, GETPC());
-+    tlb_flush(cs);
-+}
-+
- void HELPER(tlb_flush_all)(CPURISCVState *env)
- {
-     CPUState *cs = env_cpu(env);
+Applied to riscv-to-apply.next
 
--- 
-2.56.1
+Alistair
 
+>=20
+> =C2=A0target/riscv/tcg/op_helper.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 | 12 ++++-
+> =C2=A0tests/tcg/riscv64/system/meson.build |=C2=A0 5 ++
+> =C2=A0tests/tcg/riscv64/test-sc-w-traps.S=C2=A0 | 80
+> ++++++++++++++++++++++++++++
+> =C2=A03 files changed, 96 insertions(+), 1 deletion(-)
+> =C2=A0create mode 100644 tests/tcg/riscv64/test-sc-w-traps.S
 
