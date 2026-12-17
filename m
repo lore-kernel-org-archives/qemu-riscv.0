@@ -1,118 +1,114 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1620B606A31D
-	for <qemu-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 22:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 847AE606A31D
+	for <qemu-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 23:22:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=Zv4/zn1A
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=f3dIp9YB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xeKOA-0003mR-Ms; Thu, 17 Dec 2026 17:55:55 -0500
+	id 1xeKnb-0003s1-CX; Thu, 17 Dec 2026 18:22:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xeJmG-0006Az-10
- for qemu-riscv@nongnu.org; Thu, 17 Dec 2026 17:16:46 -0500
-Received: from mail-yw1-x112b.google.com ([2607:f8b0:4864:20::112b])
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xeKnZ-0003rV-HM
+ for qemu-riscv@nongnu.org; Thu, 17 Dec 2026 18:22:09 -0500
+Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xeJmE-00008E-9c
- for qemu-riscv@nongnu.org; Thu, 17 Dec 2026 17:16:43 -0500
-Received: by mail-yw1-x112b.google.com with SMTP id
- 00721157ae682-8b51871c5c4so109357b3.1
- for <qemu-riscv@nongnu.org>; Thu, 17 Dec 2026 14:16:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797545801; cv=none;
- d=google.com; s=arc-20260327;
- b=qDpBNx2M2hVygDMWwFDVPo5YWH6GZxarccDXf12nO9r4Z0IzyGzLZ0otrwlrfAGH1y
- p0MPXUEHlb/tn2KQzFF2O0CdlMS12esLBTVdOPhdxEQ0+9/1odsq2PAe+5xSwwM9CAeh
- FYc2WHMgQ+gza6jjvLpu/ZYuIleH1X/aAmEZQpXp8j8iB4G9zxcvgrydf1p5KzSXso+l
- 7BM1Vd6VgWAhF4fUI3GsMyuwHAwItRihRTjG/i0DlvGn5CRux+ri/Yy+skkdfP5uig8S
- uGGTjC9kbnrwtCmGFfaQqLLpVxe4r4izsyJxyK3cfmgMFJeMz/t7a5OuFZl0bdFPoF6Z
- ovIg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=xAoArRCGUSxLlM/u3v/sf1mZZUU+6qfcPgqIilnoUQc=;
- fh=ty/WpzjwOZDaw6CfLwY7Bh+IVtyskB+cGMcBqxejKWw=;
- b=OM2n7Vi9gesQMLVYbs9FE/zv0a9k165nZnqKtLvdpLXr0uUr+fAtgo+40kQgX0rDTm
- 3ZO8Cs23L8ByT9mdM9C93aAP+oV8bS09HQsnyEvEF1SS4FuT/MABR2J3z1PwAUZSovpc
- T+scY+rNuC8U8HMshT/jTTa7aEsXAyiSlZRwHNDEbcDUBOWbZSb98ehEcb+hZKx5+uNH
- F5WvlXC32Az22g0hGXjbSRIOCkW3WzyqXscQhFAauXnAedJWmaVmyTXEPFaa24QrZ9Zi
- O25yoL/LgklilWF8plQk+qvEfEHuG1PGbCTn3NWGr4J9mvqfCCBUqfxz6o323skmXtYS
- oR4A==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xeKnX-0008IL-Mm
+ for qemu-riscv@nongnu.org; Thu, 17 Dec 2026 18:22:09 -0500
+Received: by mail-wr1-x435.google.com with SMTP id
+ ffacd0b85a97d-4a34ffd3e39so717377f8f.0
+ for <qemu-riscv@nongnu.org>; Thu, 17 Dec 2026 15:22:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1797545801; x=1798150601; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ d=linaro.org; s=google; t=1797549725; x=1798154525; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=xAoArRCGUSxLlM/u3v/sf1mZZUU+6qfcPgqIilnoUQc=;
- b=Zv4/zn1A26bHOc9A8YQrjmNOAI99nAg/Me9miWpOug57gpZouCXHX9VwWX0aB4Gh31
- LT/lk+dt3JXNRU1dmMOEeoF8jRRv1+wP9eSMDpkxqYcLltrL7eaqH80WFKVCHCd+yiae
- x9tBSFRuuvAK3rSHNKXrfiA6gtaeMogvgIUBl/kChDPpHqjWUNRF8LU6WdRTqUdu0AL7
- Bx3Pzx2ptjdAKHKRWkNMrsTTp5NFGNJBs+orw32YHacti8IQOVEF0f/SlKO0rJwT7AtK
- zPM7klpUeGWSHd/szORNmpLumF4hsWtC3mrMO/DUxW0PS3vVCkPZWydMMYA/BHtipmSP
- GbwQ==
+ bh=d/QRFhUcz4RnIhL+r/wjEBvW9u1hwf6/RqjY++VLmQM=;
+ b=f3dIp9YBKtkJX8f8ecZu9Pfd8vb71M4LwESmhJinVcj4LO1i2P3NuXosUiYnxC5Otz
+ VZ90/Og+frnuDrUkb+zWixAkqicycFuGSci0jqUnOoy1rPUbrni4fFbkw6Rxs6W4ddRU
+ ZRsP8jd2GlUfi+/YthL/2OuMXAOscFIf0eUqRaJ5dLE43eu0YKU/CQnhyrpPgqXQ2hdu
+ Z7egaKlgsUj/Ee+t0LSA4rQCaRNV/fdpuPBqOWWyZe4/LidV0JKxY1rrarfmAhG9UZjE
+ 7op48G6+9gZckzqDXQq4pY/mVOhfp3rkghaJR+TE9HrL80DI2vWmmyj2M+rFarIPeOmc
+ uL6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797545801; x=1798150601;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
+ d=1e100.net; s=20260707; t=1797549725; x=1798154525;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=xAoArRCGUSxLlM/u3v/sf1mZZUU+6qfcPgqIilnoUQc=;
- b=ChlLIPcl3NS67e5QbL65/gL41Pih6C4FmfFG9Ijp0NjcgkdPGy8BkIbyuj05MgpNhj
- z2fEPUQNNvUhHjQGqaTyzTmtv8OWsMFmDuBl7zvDgkY+MgENRFjUPAgEzOmDB91ws9K2
- yWabd01m7VysPJW7DyaqsCVW1IQeD7JLku1Bl9axFSWO4zvbkuuvos7ipmHRcZtfWzOl
- sNcIAle+et/2+JCcdBjRLLUQs7VudFMTNw/+UcqVvsyQ1cL1rvNzsu5CJpz/5DXQbud+
- sI0/wm4KBuBe/5rn/a20D7fBcOdKjLo6g+1TMPop+7iZlOaC9nk7qVPP/SOBiUiddrh4
- wEZA==
+ bh=d/QRFhUcz4RnIhL+r/wjEBvW9u1hwf6/RqjY++VLmQM=;
+ b=sP7vMfAiIv3cc2WlA4lnztwbit/2bGwtXUbvvybi9LqyhiEObs8hAXI27fXvjctyQN
+ 8DdIzFXWGEr1BUpY0CoMe0/6FgaKRpHrcpPmukKk/+INPp9+UU9rWN0m0Tw6wpIMQ6Sh
+ KqGH58q8M7iqeSsDLwHkYFtz2hwnIdXlEe7t1ON6a2iFESsoHGIYMmvRGW8zLZK/MIVQ
+ xg7xuMizv/RNJbZOEaKKa2IZda5NheCrlnMOIsJgL3AKPPYc5AJGhzd3JUjGKqJFjh4V
+ pNxB4wlB0Ug4dHSdFRo6P9ql/KkfYZA5NBDPKCntQDkOyEskWKci1zDKW2cLXJRchqdY
+ uIDA==
 X-Forwarded-Encrypted: i=1;
- AL+hErE3JpBQE69KEtVd6en0ppGNafdRkP/Ner39V/epvrncoyeYCat2aBjcbkdiCxotx/CJXNgia8scB4cU@nongnu.org
-X-Gm-Message-State: AB4q+uGcT676DlFuuDn3UTpWMPAcLoqkjVMuyHfq8BBr8iqy+2ON0Z+D
- 2GEPjsw2OK6zNeEfsMa0cjJhyTMqTjRdC58OukMy2fskC2U67MwH8hLo2y+y9P08bB1WaMiNA+Y
- D2IN2CeqmdmdZl74Lea+Tiz7vZGcpNJQR3ytfgPlNIQ==
-X-Gm-Gg: AZFdTZfGm0v4mpNNpz5lyGWo8+2l36sQmkTPeieEVal+DSFRPxYVjm2Gdse91Ow/4aN
- 5mLqLujPkh6wofHgIK64eO4Td7v0KPCvcF91snYmInzaRfe2HGWjlngtmPazofODDsEtyhgzyD9
- Ho3wz4LpBALRE723aSkQ3gC7sQei1bF0591Z3dRbTP517p9Q7WJv+STm8vWf0SeaYHaKiNlsItg
- 5kronNct6NV9Eg9Q57+kkk/NHgKfq42zFFEIw4mZmJsMmCKr9PBHs2nmrLWSHl64SwgfKSl+ef7
- hoF/rLHToVmH0GJEJDvfwtDZEXkwOan/p/oJd7/dEuUlAcWS8DFSoFv4Ms4A+wJ0u0/5B0T84tl
- b20fnDc/clUTLFMyOWGHE1vcIcyUK7EGjzocdDQLx3wiDG4tD8gUA3Jfr8Ap4icPdYqwyhGJ737
- TbBb9RhfeSDuLQvf4kJ7oqJ2ZI1rBrqQIlfOCr7QdvC0u8qg==
-X-Received: by 2002:a05:690c:f8d:b0:8b4:cd96:e2dc with SMTP id
- 00721157ae682-8b7d86a7b91mr13661307b3.3.1797545800999; Thu, 17 Dec 2026
- 14:16:40 -0800 (PST)
+ AL+hErEZNrcWNhFanpBB4OkbAX+mEJw+uT+Jc6nvBuwhDgsVHfD0thZm+jGSfDAIkiPr4327lsrXWQKtvERf@nongnu.org
+X-Gm-Message-State: AB4q+uFYsdtx89IihzL6dm4ruYGMNRY7hT3AkMYzsbR2cpKbvg8fpWfb
+ RbAy25zz+2n4hyxq53wBG8P3Y4NLvH6tMPm/C93vyaEZWC1u680OlEYclpiuklmRSj8=
+X-Gm-Gg: AZFdTZe7kWHOle9VyyjAHGe7eMZQMSVjmCNrhtHgbNYnqLQ872c6ArjH3eAgjZduIm3
+ KXPw/zMRelGezW+jTcUwmEKCzndI1sb4MzozD1bN0vnoIuHPiIirWxc6N26iC0A2Z08oNE5PYdb
+ NlxhBVpw9hM8uQtre/sUbIkXYk8OfvcoWQFvJ9cbh8gEDTm/hbClY7C/VaFrpNB9ReJR07hVKeP
+ l/Zrc1fnBvtu8TSV3o8T7pMcYxhSIWpnPtdjVnAlQ1ukZrFrbMCeQh8z1NiOVz1Iz4DBZMh86NM
+ S6ANCXN3pGJamip9XJTQUwtEd249+DV4kRp1vR4f9vcoaE160FJvVcmN+1/sA0Vf5ftWbqlIopn
+ vnJP2Y/p6PopfMnj8owVF6CbZRyuyaZSFbny21iVBJCZC+H8jWTRdw974dpxQQF2ZHH5g4eVPDk
+ TAvYG8mvB409eRAZVV65RwnxsC2zvB33uHYnhfyFn30Lg6juFqvOiDay08b+0dwk04ATEVo1Ocl
+ RZhDTsK84aowt2oZyShRyUMAahH4erP/2v6cijH3CRcqbnejaKF/A0GnIgUPeHbBiBrYu8hC+IE
+ H7Pks2OStD+NagA0ClSwoBSPZu6AXVeM5mviOorHaUdoQGlgmWsANOcUeKJjMUzJCYljLq4=
+X-Received: by 2002:a05:600c:3e19:b0:4bd:813f:5585 with SMTP id
+ 5b1f17b1804b1-4bd9e0b0e20mr54854555e9.6.1797549725639; 
+ Thu, 17 Dec 2026 15:22:05 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bda3704aaasm23768295e9.1.2026.12.17.15.22.04
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 17 Dec 2026 15:22:04 -0800 (PST)
+Received: from draig.lan (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id EFA905F9F8;
+ Thu, 17 Dec 2026 23:22:03 +0000 (GMT)
+From: =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: qemu-devel@nongnu.org
+Cc: Peter Maydell <peter.maydell@linaro.org>,
+ Eric Farman <farman@linux.ibm.com>,
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>, Bibo Mao <maobibo@loongson.cn>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Cornelia Huck <cohuck@redhat.com>,
+ Weiwei Li <liwei1518@gmail.com>, Ilya Leoshkevich <iii@linux.ibm.com>,
+ Chao Liu <chao.liu@processmission.com>, qemu-s390x@nongnu.org,
+ qemu-riscv@nongnu.org, Matthew Rosato <mjrosato@linux.ibm.com>,
+ Xianglai Li <lixianglai@loongson.cn>, qemu-arm@nongnu.org,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Xudong Zhang <boxzxd@gmail.com>,
+ =?UTF-8?q?Ole=20Andr=C3=A9=20Vadla=20Ravn=C3=A5s?= <oleavr@frida.re>,
+ David Hildenbrand <david@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>,
+ Song Gao <17746591750@163.com>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
+Subject: [PATCH 4/9] accel/tcg: match WP/notdirty_write order in
+ atomic_mmu_lookup
+Date: Thu, 17 Dec 2026 23:21:57 +0000
+Message-ID: <20261217232203.679653-5-alex.bennee@linaro.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261217232203.679653-1-alex.bennee@linaro.org>
+References: <20261217232203.679653-1-alex.bennee@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261124-spacemit_k3-v1-0-e911d6e88542@oss.tenstorrent.com>
- <20261124-spacemit_k3-v1-3-e911d6e88542@oss.tenstorrent.com>
-In-Reply-To: <20261124-spacemit_k3-v1-3-e911d6e88542@oss.tenstorrent.com>
-From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Date: Thu, 17 Dec 2026 16:16:30 -0600
-X-Gm-Features: Aa3M54p26GnaNxkHMsGD5FU7I5xM_IZBfT7PYN6Q0Mgn6hpaZ6HKgBaX2IopJyU
-Message-ID: <CAEev2e-u-hnvqOtgPXGHv0_AX_5h1y33pgbQjG9vsHY_AWMo8A@mail.gmail.com>
-Subject: Re: [PATCH 3/8] hw/ssi: Add Spacemit K3 SPI controller
-To: qemu-devel@nongnu.org
-Cc: Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>, 
- Weiwei Li <liwei1518@gmail.com>, 
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org, 
- Jeuk Kim <jeuk20.kim@samsung.com>, Alistair Francis <alistair@alistair23.me>, 
- Paolo Bonzini <pbonzini@redhat.com>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::112b;
- envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x112b.google.com
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::435;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x435.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -124,33 +120,54 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Nov 24, 2026 at 8:37=E2=80=AFPM Anirudh Srinivasan
-<asrinivasan@oss.tenstorrent.com> wrote:
->
-> The Spacemit K3 SPI controller exposes 2 register regions. The first one
-> exposes registers for SPI operations, along with a LUT where multiple
-> operations can be programmed in one go befor execution. The second
-> region is a AHB memory mapped window into the flash. Only read
-> operations are implemented for this window.
->
-> Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-> ---
->  MAINTAINERS                      |   2 +
->  hw/ssi/meson.build               |   1 +
->  hw/ssi/spacemit_k3_spi.c         | 273 +++++++++++++++++++++++++++++++++=
-++++++
->  hw/ssi/trace-events              |   5 +
->  include/hw/ssi/spacemit_k3_spi.h |  49 +++++++
->  5 files changed, 330 insertions(+)
+Under the new store_guard regime we could end up trying to lock pages
+twice via tb_check_watchpoint()->tb_phys_invalidate() which would
+assert. By dealing with the watchpoint first (which matches the
+behaviour of probe_access) they can be released again before we go
+through the SMC check.
 
-I plan to rename this model/file to fsl_qspi.c. The k1/k3 share this
-controller, and the linux/u-boot drivers for these are called
-freescale qspi. So I'm guessing that this IP is more broadly used.
+This still leaves the cross-page mmu_lookup potentially causing the
+same issue due to processing both checks in page order.
+
+Signed-off-by: Alex Bennée <alex.bennee@linaro.org>
+---
+ accel/tcg/cputlb.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
+index d79eae58df8..a9823b21216 100644
+--- a/accel/tcg/cputlb.c
++++ b/accel/tcg/cputlb.c
+@@ -1837,10 +1837,6 @@ static void *atomic_mmu_lookup(CPUState *cpu, vaddr addr, MemOpIdx oi,
+ 
+     hostaddr = (void *)((uintptr_t)addr + tlbe->addend);
+ 
+-    if (unlikely(tlb_addr & TLB_NOTDIRTY)) {
+-        notdirty_write(cpu, addr, size, full, retaddr);
+-    }
+-
+     if (unlikely(tlb_addr & TLB_WATCHPOINT)) {
+         int wp_flags = 0;
+ 
+@@ -1854,6 +1850,10 @@ static void *atomic_mmu_lookup(CPUState *cpu, vaddr addr, MemOpIdx oi,
+                              full->attrs, wp_flags, retaddr);
+     }
+ 
++    if (unlikely(tlb_addr & TLB_NOTDIRTY)) {
++        notdirty_write(cpu, addr, size, full, retaddr);
++    }
++
+     return hostaddr;
+ 
+  stop_the_world:
+-- 
+2.47.3
+
 
