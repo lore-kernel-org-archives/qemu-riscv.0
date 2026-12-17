@@ -1,121 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE2B606A31D
-	for <qemu-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 03:46:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B753606A32A
+	for <qemu-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 03:51:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=LsVkgALt;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3FrH76tp
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=my6DmrBp
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xe2Qt-0005EE-ME; Wed, 16 Dec 2026 22:45:31 -0500
+	id 1xe2WI-0000X2-VL; Wed, 16 Dec 2026 22:51:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
- id 1xe2Ql-00057l-0w
- for qemu-riscv@nongnu.org; Wed, 16 Dec 2026 22:45:28 -0500
-Received: from fhigh-a5-smtp.messagingengine.com ([103.168.172.156])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alistair@alistair23.me>)
- id 1xe2Qi-0001wA-HN
- for qemu-riscv@nongnu.org; Wed, 16 Dec 2026 22:45:22 -0500
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
- by mailfhigh.phl.internal (Postfix) with ESMTP id 2FE6D140019A
- for <qemu-riscv@nongnu.org>; Wed, 16 Dec 2026 22:45:18 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
- by phl-compute-03.internal (MEProxy); Wed, 16 Dec 2026 22:45:18 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alistair23.me;
- h=cc:content-transfer-encoding:content-type:content-type:date
- :date:from:from:in-reply-to:in-reply-to:message-id:mime-version
- :references:reply-to:subject:subject:to:to; s=fm1; t=1797479118;
- x=1797565518; bh=q/4UQG8NByRR6fNBEwV6vDekMWKOFY5yY20tMUl9Sxo=; b=
- LsVkgALtXqbpHpyS6OKt7CgNTou5olll9t7PGDCkFucFapMtU2Ev/Eq7LnzS+31C
- MbbcNkzBNVPWFDv5rg/Xa0ppVxrUZVbt7S9k/oZRNsCl1EWDsVlJbxKc5KiB4pPL
- 6BqqD7YnapMIRwW+B6FEJG+D1s9aNI+jMoHk4GiS4E0ybOQl5JV/hhJcGBJeC6CP
- FGVWWAZZYGvFo70FRlJz+e6mS6KqMVwG58FedGIjzn49HsWznQWWE9Cma61k3hq8
- H0dknThcuraiuyIHtLsZvQpaTvOO2cWM8Gt4E4ODqpUE6nswl6SZUSeF9KmPmn0R
- nB+wrfYkHbuDAovC9GZgjQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-transfer-encoding:content-type
- :content-type:date:date:feedback-id:feedback-id:from:from
- :in-reply-to:in-reply-to:message-id:mime-version:references
- :reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
- :x-me-sender:x-sasl-enc; s=fm1; t=1797479118; x=1797565518; bh=q
- /4UQG8NByRR6fNBEwV6vDekMWKOFY5yY20tMUl9Sxo=; b=3FrH76tpYCOZpfZ7q
- 5lgQZsIJBRoCH4e6FxzTFOpINVVEJ4w3iRZ696dzi4vgWN/SjHUOblX6j0AvfuAK
- D2WGraHY3zomJ1W9hO7dxEAzp8S4/3uiVilDV1UIiqcKkYYqZorG8dcRNGn7amih
- swinoI/icl6HlvLiDQVk69ftfAMFzV1QnvxS6E2HQyq0IyXksZKogGpMWF0wSDSH
- azt3dTvq4ywkbVCb2+bYM+hyeLhlUolHrgSueTbCLx4IyFR7chLnM8MCoVIxEFbl
- rmmSZbr4A68HIxzQGWl6xPtpoq0WzWz7xazyf7XlbvtGf7rjE4U2vyDauI0z3vef
- cQThw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=sign d=alistair23.me a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797479118; d=alistair23.me;
- mf=PGFsaXN0YWlyQGFsaXN0YWlyMjMubWU+;
- rt=PHFlbXUtcmlzY3ZAbm9uZ251Lm9yZz4=;
- s=fm1:rsa-sha256:1nIn39xmHfP0uuoP2Oubz7kuduWZGDtk7C2w+eJcnNI0N1W
- VZZkAyrooNaurloy2hu+ZqvNjpUJGuEKGtNKRGc7AuHeh8Ad8seZV6eyrVeEfdp7
- mYe+jLjoFnDMeswc8aSt5eCbvyYrIfFWfUFU+We1o9lFpwMUMxFMQ9MrGRim5Oai
- dNh0+gBabx2+JH86wPm2m1BWwbIx+Y8Zs5Tg2bBxjVhs9IQwU1WWxHuazwlz6eTj
- 0oGvc5e5EIk1HV9bmLOsHB18hYc5qCBpvm8KwQxOcU1C+nw6weerRfP++Bo7sZv4
- kAJjLTC6Na5ZbYTJrogV73V/vloP5WL85TqcLMA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=mi-m=1; hc=12;
- hn=content-transfer-encoding,content-type,date,feedback-id,from,
- in-reply-to,message-id,mime-version,references,subject,to,
- user-agent;
-Message-Instance: m=1;
- h=sha256:cQPZczBVXTPnludQ2JZmTa9Phee+yb5Fu0OY+gXoFmU=:q/4UQG8NByRR6fNBEwV6vDekMWKOFY5yY20tMUl9Sxo=;
-X-ME-Sender: <xms:zVoja56k0B_APCKlBfV77f5UFeMPp0xx7IVTPgn3YEl7CUB_YYM3Fw>
- <xme:zVoja73A8NJhCay3JzBPMxZLbnGRqvmXopz8I2Bs89Yw8qVOWeB10BqBUFDzrH8uD
- pxTnqIq0l3MyA-iTxg97aqJohdWKYmaYZiGA2PEAy_qCgIZGEdXrxPT>
-X-ME-Received: <xmr:zVoja0sOaDObDaCjxkQhTByE3ZAE3bYpmmEcEPGnD5GxP80vw9DuaKrGrRK12AeU12kfwg0IPvU9mOjMANHLLRbIzIM>
-X-ME-Proxy-Cause: dmFkZTEdCW/lX99ror2c3gBHT92LUTOCwHo+yzukIpsB5ayekUMHleo8ja2hne63GYUeMR
- yv++GRYHqFpRhqjmYxfboxDXQE+S64ZbsJEZ4RW/ySR+boxNjSfNKe1mxOf9iElCJdOAh9
- tfzBSjG6n4o4Ks63Zv/Wu7F9cAp+zJo3MacduTmalmJJBKLXK/WVpOOAkTZ/cY1FqfHEEq
- raRqfdztTH5SVR/h2+jVamC6FrX05C1dkEXMQR2Eg/kc7N0Gmh7mqNUOjiKNI5aRAazO1r
- Pkam3gPvU4p+olj7UZd4f7y7mkXOqo0WcAdRBaNyPF2XdSWnl10G78Q4Nx52Kab+VycrjF
- v1OByAyCZ+d4I+M9bKAybjOYops09taHGStQd+qvKg7snZHJ0jCKPQyoGzperVCuq8jGxn
- 8PPnkO1EQniWi5zsRZiGETU8g42r0X+5RgtaJhbRJM4P4vVnCQv1tTfJrPMpETPGRVdoiL
- G0ityNFnte0IlqrWwSyxQ3LjuIw0Kz4v1vGtz+uLAhJxPt3+fGRlUj3hlReA4VCz3ctbac
- 7W28DJvmxvzDWewD6vfZU/gKGck6PhlxtWt42YAxI44CgCEhD7YeG4B/xzRW85M55BvtLw
- tXqnK1hCcf0Om+7MCBZu2nAYbqYOGairEvNAzXtaDogn8ZJqgNIKHTGlKOSQ
-X-ME-Proxy: <xmx:zVojax4u66iwqWhCXMXMY1HlZ0VxU5Vi9VpP5jCTalo0UO_4C9C97w>
- <xmx:zVojaweTQIj7JOWsDWORXOoIsbImnvb7oLhWWSoFfJhkXnuQH3kfQQ>
- <xmx:zVoja-zK1hsNJv7zh_nC7TEWU5akyDRKovTOIJTFFM31k8izlIe9nA>
- <xmx:zVoja1-n-gHWfLxG8g-dOycrt95K9Zw3lbP2BJ7m00aKfJvYXtSTTQ>
- <xmx:zloja2fzZwemi2JlUNode3Zey-p40nX-V9cAIC5JuNmhzf-oV0xme5jS>
-Feedback-ID: ifd214418:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 22:45:14 -0500 (EST)
-Message-ID: <cd024a872b7bcc1fcd36fafcbd7238e4b322fc50.camel@alistair23.me>
-Subject: Re: [PATCH 0/2] target/riscv: Generate access fault if sc
- comparison fails
-From: Alistair <alistair@alistair23.me>
-To: alistair23@gmail.com, palmer@dabbelt.com, alistair.francis@wdc.com, 
- liwei1518@gmail.com, daniel.barboza@oss.qualcomm.com, 
- zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
- qemu-devel@nongnu.org, 	qemu-riscv@nongnu.org
-Date: Thu, 17 Dec 2026 13:45:12 +1000
-In-Reply-To: <20261216052759.902340-1-alistair.francis@wdc.com>
-References: <20261216052759.902340-1-alistair.francis@wdc.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 (by Flathub.org) 
+ (Exim 4.90_1) (envelope-from <fritchleybohrer@gmail.com>)
+ id 1xe2WH-0000WV-0V
+ for qemu-riscv@nongnu.org; Wed, 16 Dec 2026 22:51:05 -0500
+Received: from mail-pj2-x0a.google.com ([2607:f8b0:4864:39::a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <fritchleybohrer@gmail.com>)
+ id 1xe2WF-0001Sj-8g
+ for qemu-riscv@nongnu.org; Wed, 16 Dec 2026 22:51:04 -0500
+Received: by mail-pj2-x0a.google.com with SMTP id
+ d9443c01a7336-2f14dd53363so1166405ad.1
+ for <qemu-riscv@nongnu.org>; Wed, 16 Dec 2026 19:51:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797479461; x=1798084261; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=aGVcSgkNvAxOCUU5cUSC7cLp5xmKbVsKsADGvyGwAaQ=;
+ b=my6DmrBpYKFqHohyGOIVgyspyVVO0yrxPuN0gzxdSgcpdgVPgCXIyR882vRdeX6Sf9
+ 437v8u0W/LUHhcL2/XnjtBlmpxwSYZk+pZNtl6UE+p6joa3MOf0I2EfX2Qk2GrUr2CFg
+ vS9U2ShHx9I3D9Q4YULl0/R2aBW80nyjo5hu6WAfYhAG4d/zZgTw0GOg68vsIXE01crR
+ QW3/602NkuZx8RhJbPhiNpNcDm8k+6XPBdOPUt9c6NeVm4xNJ6pKziNPpYmA/kcwANR+
+ +WkFxL7m3rl3gsK0KmlMmVCDgWYZtGGcUw+JuULKJJ+nB0QwIRPN2XVr+OzbT/TXl3ld
+ DRdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797479461; x=1798084261;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=aGVcSgkNvAxOCUU5cUSC7cLp5xmKbVsKsADGvyGwAaQ=;
+ b=DvkWQc5tZB5DMwxdSO/0RrM8YbPHxVwR4lpMBjrQ4ZAB5Z2uFS31UJe4NpA+g0xYUD
+ JYErS2MRevGZ2gUgJOok9vELm/Z3P0YbV98o8i4MWwgeF9BKc/JgiJYAKBw8ICdY5RQ9
+ UI+gaRE+reAK7L7aW9SBRu2MUhzaygAHOgLl8gcth0jGJpzG1dZtT5kSFGCfCXvmRkXn
+ bK1JaZRTiMqzfEjWQU1SdI2iapIBOtjiJhAn02m1ZSny1s2w+uB+h0nFCogchUzTkfV9
+ 6myDq562C2IouVtMrQjkgsaf9oe3mutjnW+hcnB10725dnTod8CbKCMzH8tbtKMA06/f
+ cppg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHJAmckzYICUcgHr3uY4mJBUQYb1RM21IAlu1fYXQSh/YGf+sWddGM2fZ0WQt7i2ZhoJa+Gz6quEQYb@nongnu.org
+X-Gm-Message-State: AB4q+uGegkBlC8Fm8w099BzeZtZs5AoYzaDp+FY0tvJv3lQYniBHrM5d
+ ifVkJXVUJo3Az894ZhyhZKzQp2Fw/qONZ9FPiwgqPjUvi1G+ozH4XQin
+X-Gm-Gg: AZFdTZcYtr4IaBAYSaR3w5QTJbzjZ0VTePRgt2UpelrO/ueHw3aLLlFouGf+TeYPNef
+ CC+79bKyQ3aoPDLlVvwSmE+G6hpp152n78trR+JTB4qyjHrYAbsBpd20c7aHEWN/RCp9cCJ9iG4
+ IQqbh/LcEC9SSrO4fCtGcOHwb0pq+cdHkLvI46cGhEFdBiULZDwME0jwR2ZeGUxlmIAXC2QYe97
+ jq/PV4ZsK/ElWSJt+67QeFuua/Hfn3IuALcK7sfwyx7uAJmiT6p5tlt9ESzxaxTI7wa3PyKnCLE
+ 8CeCM1kHelkj7FgsNcFMf9G45dDHKoihF4TVU8JJZX0QorLparqkqFQwi8B5XT1xYmjzTMl82+p
+ 5ljfbgxxPH3Fzxcmup/rKelLoGFLCH90EWbpVzuPrdBKnNp0laJdK5uC9bgAmZJZOcWbMIlGWOV
+ 198wnujNQSAelSiQaJfDJR2/vCzLKc9qoMvaynBQwhcKx/hI7F5N15VbEmz46NxGa5WtnnQo51G
+ nVlrkbUn5WfObz8/8rYYFS39V562cR1BKrfLpJFMLUrQ/Z89z0NSvPxtbhvA1AZyoQl21KVHzS+
+ AtoTBGwYVO/QD3vnpLSU8Ki5GxPABNfYo3UKnKgxUB2ny3YDcSaSEVbaePLTH1oGDyJL0bopC9W
+ NBB0jhaiAkvvY6J/qol+fH68=
+X-Received: by 2002:a17:903:18c:b0:2ed:2c40:6273 with SMTP id
+ d9443c01a7336-2f549021364mr5763885ad.40.1797479460378; 
+ Wed, 16 Dec 2026 19:51:00 -0800 (PST)
+Received: from Dell-WorkStation.localdomain ([123.150.5.13])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f5332fc90bsm23516565ad.21.2026.12.16.19.50.56
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 19:50:59 -0800 (PST)
+From: Zephyr Li <fritchleybohrer@gmail.com>
+To: Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>
+Cc: Weiwei Li <liwei1518@gmail.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>, Fabiano Rosas <farosas@suse.de>,
+ Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ qemu-riscv@nongnu.org, qemu-devel@nongnu.org,
+ Zephyr Li <fritchleybohrer@gmail.com>
+Subject: [PATCH 0/2] hw/riscv/iommu: Fix MSI debug translation
+Date: Thu, 17 Dec 2026 11:50:16 +0800
+Message-ID: <20261217035018.358966-1-fritchleybohrer@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=103.168.172.156;
- envelope-from=alistair@alistair23.me; helo=fhigh-a5-smtp.messagingengine.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:39::a;
+ envelope-from=fritchleybohrer@gmail.com; helo=mail-pj2-x0a.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -127,45 +104,50 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 2026-12-16 at 15:27 +1000, alistair23@gmail.com wrote:
-> From: Alistair Francis <alistair.francis@wdc.com>
->=20
-> This is the second attempt at fixing this. The previous commit tried
-> to
-> generate access faults, but didn't correctly handle TLB_MMIO. As
-> pretty
-> much the entire empty address space is system memory we didn't
-> generate
-> a fault if trying to access that, when we should be.
->=20
-> This second attempt fixes that by using probe_access_flags() and
-> checking the return flags.
->=20
-> While fixing it the second time let's also add a test case.
->=20
-> Alistair Francis (2):
-> =C2=A0 target/riscv: Generate access fault if sc comparison fails
-> =C2=A0 tests/tcg/riscv64: Add a sc.w and lr.w test case
+Register-based debug translation requests do not correctly handle
+addresses matching virtual interrupt files.
 
-Thanks!
+https://gitlab.com/qemu-project/qemu/-/issues/3571
 
-Applied to riscv-to-apply.next
+According to the RISC-V IOMMU specification, debug translation must
+return the translated physical page number for valid Basic MSI PTEs
+and report transaction type disallowed (cause 260) for valid MRIF MSI
+PTEs.
 
-Alistair
+Extract MSI PTE fetching and validation from riscv_iommu_msi_write()
+into a separate helper. This allows the MSI PTE parsing logic to be
+reused by register-based debug translation requests without delivering
+an interrupt.
 
->=20
-> =C2=A0target/riscv/tcg/op_helper.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0 | 12 ++++-
-> =C2=A0tests/tcg/riscv64/system/meson.build |=C2=A0 5 ++
-> =C2=A0tests/tcg/riscv64/test-sc-w-traps.S=C2=A0 | 80
-> ++++++++++++++++++++++++++++
-> =C2=A03 files changed, 96 insertions(+), 1 deletion(-)
-> =C2=A0create mode 100644 tests/tcg/riscv64/test-sc-w-traps.S
+Bypass the IOTLB lookup for debug requests when MSI address translation
+is enabled, as cached DMA translations lack the GPA needed for MSI
+address matching.
+
+Add qtest coverage for G-stage-only and nested translation modes, both
+NW settings, and debug requests following DMA reads that populate the
+IOTLB. Verify that debug translation does not modify the MRIF or
+deliver an MSI.
+
+Build: ninja qemu-system-riscv64 tests/qtest/iommu-riscv-test
+qtest (WSL x86_64, riscv64-softmmu): 14/14 passed
+
+Zephyr Li (2):
+  hw/riscv/iommu: Extract MSI PTE fetching
+  hw/riscv/iommu: Fix MSI translation for debug requests
+
+ hw/riscv/riscv-iommu.c         | 154 ++++++++++++++--------
+ tests/qtest/iommu-riscv-test.c | 233 ++++++++++++++++++++++++++++++---
+ 2 files changed, 314 insertions(+), 73 deletions(-)
+
+-- 
+2.43.0
+
 
