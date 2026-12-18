@@ -1,99 +1,115 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B55B606A32D
-	for <qemu-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 19:03:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6F1606A32D
+	for <qemu-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 19:55:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NAbGt2ZA
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=G2S/IgjT
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xecYL-0007wd-H1; Fri, 18 Dec 2026 13:19:37 -0500
+	id 1xee23-00087A-TG; Fri, 18 Dec 2026 14:54:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <visitorckw@gmail.com>)
- id 1xecYJ-0007wD-Bo
- for qemu-riscv@nongnu.org; Fri, 18 Dec 2026 13:19:35 -0500
-Received: from mail-qk1-x736.google.com ([2607:f8b0:4864:20::736])
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xee21-00085V-Qj
+ for qemu-riscv@nongnu.org; Fri, 18 Dec 2026 14:54:21 -0500
+Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <visitorckw@gmail.com>)
- id 1xecXf-0007Ma-JM
- for qemu-riscv@nongnu.org; Fri, 18 Dec 2026 13:19:35 -0500
-Received: by mail-qk1-x736.google.com with SMTP id
- af79cd13be357-94bc68130cfso198259185a.2
- for <qemu-riscv@nongnu.org>; Fri, 18 Dec 2026 10:18:51 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xee1y-00007j-7J
+ for qemu-riscv@nongnu.org; Fri, 18 Dec 2026 14:54:21 -0500
+Received: by mail-wr1-x435.google.com with SMTP id
+ ffacd0b85a97d-4ed55f28ac3so649035f8f.2
+ for <qemu-riscv@nongnu.org>; Fri, 18 Dec 2026 11:54:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797617922; x=1798222722; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=721kGJVTHUC+s99ldXDc4AZ+dnH+cv7EqIunhlUSsvs=;
- b=NAbGt2ZAyP+Iunu9g1eq7Fmll6bE8BmA9NUCm1kM9xq9NKjxpvoCPGLADzz33LcZJ1
- 1uqHPMTjC/y5V0bX5UxG94pHBzf7bI5HKRzHqj2qWve1OLhOqE1lWH5UcybXyKo4WUHj
- zPr9MUejosv2rOFjHnN4j/1WDUlGOCSVe1ej4XhjkCfiNa7K0GoGe+nw02NlToYs7r6r
- 0i/buyTNaRREkUmr3bgvJrHQFNMgipqoG3cdRePKvVYrZE+VFfPOIfyN90E1ChIcaK5c
- 9ZNMDJtrkgA9d2yniV104VEbEb1C4zrC6tdpBa/tGShRzHmLIISmOOpUsSOaU98Hri+/
- RQ7g==
+ d=linaro.org; s=google; t=1797623656; x=1798228456; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=YHSH1nNaGI/GVky8ByG/zOe1jNaQrMtCNbqpjofOn30=;
+ b=G2S/IgjTyvAtPG8rYRp2eRxVSBuY8RtMCKOC1JFefe2iihuMn7zm0lxtt2++ogclzp
+ aTZNcGCSntak8M/XqZj+OGn8eKvcBbQbVO1wldJlk7QgcYDVIbFxtjEKxJkQ67QWeDh6
+ Vy5X9SEHsxTrUQTQ47fomD8dXT+N9ECUITGf0CheXTfA3TReYdAgFA7g+Ed2tjiSNeMq
+ hBGAE8ZuTGzqotmucdbih8cElh7DPKIDeL/wj4eSwVSBgVVOXpt6zwOKg0uKir3y958K
+ ctKbhvRrx+s34AZTnVx2qsRhfm2R3pYl6ZyopCFlojNZTK9SSIkOiedY3U7S5tx7ztAI
+ yoNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797617922; x=1798222722;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
+ d=1e100.net; s=20260707; t=1797623656; x=1798228456;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=721kGJVTHUC+s99ldXDc4AZ+dnH+cv7EqIunhlUSsvs=;
- b=Ug6w5J0k/qY/drdeQb5v4ojrxt9IVzBX13WYHOF1Thv1uKgCKK6EsoznFtefjXwO9d
- KNZdoxq+SAvnlh48oUgXlvP/tXhql+nUGP9HNG67QNrV2iUktAI4LYpr2LCg3OQRT6LA
- YliZWsipGaBUNlo1EvKFq71JpAuLL6wrg5e0rUyIS6X33Gb1jvscyzIoYyTBnc5FFLHi
- Vmp1xUJaD6SpPcqb+/GnwiASf92StILNTIiVA3XiFWKPG7pvyDK+/+E0RZq4Zk1lMMal
- f4CpYzfycCrzpR9+POBsXKt1TyME1/HHmJHslWji3l56lDsmjVVRzpDrK+WmWJSRLvAR
- KoDQ==
+ bh=YHSH1nNaGI/GVky8ByG/zOe1jNaQrMtCNbqpjofOn30=;
+ b=EKEz8HhWW9UO0CPe6cRlybU47yqjOK5BVRI3OalWQDqb+OV0B1EdKLAeZoXRusrFgZ
+ YePKK8VvJG/UKlAn+S/+MPTUFHwvT2/s9juUveNi28TDsrfEJOfctUC7MJxroKnaWhnK
+ KmJiW8CWLQL9qzO8GoO8W0+SUrr23ETqZy31WdwlnH5HCFWs7kErBB9HsMER8fLIspPE
+ IfL20hQ1zQ2ayPk5GU4vb8zZ3ry5KD9/JeegFItXolERbi+FWPHnUf6bcE6bisad8/fq
+ AQ7lXizWwjhVFp6NcUEruplpNjNAYz4HDRyXIQz/gNpCY9C2Ss3iL2B9N5DGKG4jVgC8
+ UmVg==
 X-Forwarded-Encrypted: i=1;
- AL+hErECLf/t4qEMUaRUfL42wMF3hFW4BG4dww/c50sjvjse+AvHa1S7xfkLExicBL5oCLFIBKhaQ34p5q9V@nongnu.org
-X-Gm-Message-State: AB4q+uFiWlkI5xnLSKDilUzVMJD6nD5sKonb8m0HJh5gWhbxiZQyZvt0
- OrFt+eGkx25nCeNyJWi0PMjJIdGUaBCIOPbvvg+lc+nm6ym1O12S9nkrhAvs8A==
-X-Gm-Gg: AZFdTZeeB+FcZfobpS3mPCAbDaer/GAfzfz82b4QOA12cY07zEwYPe/trJHUaKsKiPN
- ZJjBNJMHEDhRLnFqLVPvpqBhQJx5L73n4saNh9shoi7p9c2UtGUC8jRIW4D7ZLf6Gq7Y99fvVIQ
- MK32l1LGzT35N+Bnu/VNxQoAgZmgPuXp4UPS/yxzX0dF8GeQ7wo4f8m//PDHOni4Y2QVKpNL+tG
- pJBOgVUBxSRHtw2p9RpHjhZ9f19ugz3fwJY7mZDmXdwN1+FMOzJnug8MxmX4zB3l7gvffpvsrDl
- TaG+9Y5CHOXd0qi65Vqb5G3+P0aKgv6coV1JGgB8X7gCGG5O/q8C0TXGHyliGKM/smJg6Zw/Liy
- 0Sg8p1CqUZ0Lj7b94YXKyyY0Z16LPN5EwApLTn2hWeEb5UkdDi17khHUhI3V1OhbgxjMGctUR/W
- zz00xff0wnZ4MC+6g03gvhybx0fEWgs7v+P7WK4RwgjqTPn3LzSqmm1XhnPbOsiTYQDru1OjnP4
- yiF/jRk1LwvL/1/SpnIXBC9ukGStF11hz5PF1hig1EkPdv96PhMgZguYu0NNTTFRawFvq0oQOtE
- FD+87LJE4OOjbXOXx3ZxbilTABOeRSndsXf2YRtJ5qe71Rl+ntJg4kZyROdtFQWgT7wEfDUmE0b
- IMYvcXGXFQe0GZRWGe7sj7pKQ3OChKfw=
-X-Received: by 2002:a17:903:37c4:b0:2f5:7bd4:c728 with SMTP id
- d9443c01a7336-2f57bd4c7b3mr18281445ad.61.1797615602830; 
- Fri, 18 Dec 2026 09:40:02 -0800 (PST)
-Received: from google.com (61-230-28-125.dynamic-ip.hinet.net. [61.230.28.125])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f509a56697sm99737045ad.30.2026.12.18.09.39.59
+ AL+hErHUjnZPz7NAexUFKD7DiJppmmaRhZSCf8Hrys9fxfuQbQJ/j+Qr25MbVn9L7TWoDiYG5M9Bamy3AdDs@nongnu.org
+X-Gm-Message-State: AB4q+uGlLtm6VD4oEd8qWofDIf9Cv4/KQaXY1MxexyPdHeHJrhC8SB6C
+ eNdsU0UJKCiCAQ2qiv6ruxoi2Vee79nptqlAJtrqiHD9iYnR8zDN6BLiRm9Pip9f3+A=
+X-Gm-Gg: AZFdTZc51+BYXY1rS5qbSXyFcM6XKD7OXUDFpCzU+cV92zd9yN/luOPRho9+axwbymj
+ tCAa1ahp8Anp9mN88hFWarbi9ATkCaeG3K73PtQlhp51QMtYdPBee4awWQHWrY/A3ZUNmD7iMga
+ 3/5NvVEPQFdSmPMzVGutJSim4vMGe5QUka8TEqT43BeQ2mQs7/EOMn5OqFABCJj0+rHuRwa/Czx
+ C2EaKxaTfr8hGqrZaGGfPZ7KPylRVRUL+gZUyVzvhIpw97sC8SK/amYDozljh77hGQ7CSd6wfHj
+ WtHFo73m+gvjFfVtazUEYjy9DyIrLrIGGjI8QWvMI6PHbRcMJppBO6sLLD1V/XFUvpQusbMYtbR
+ W9R/H3gX2NQIOJzuH/xfBOtNNTX52kC4Eb8CA/QXp+ooBEaJvlwOJivAvhoRRdiBsZb8HGNKkck
+ qvtEC3rI5/lOifzQsSOxkCoqhtFdNRMG/779dSbYTLuS2P1Ez5lZEtlLRqpe/Z7bkuTI8U3KHJ9
+ sxdVpw4t6pC0rcJFbsliMh4odnvWmSsA8mN6BNKQMdOETr0ThMPI1iDTVabdQ1UBg85NBfv7Wh1
+ z0Dmb/XqgCcOxw0xDO7iuZe/atwl3Kdq5l23rktn6YPS7y6dWQ==
+X-Received: by 2002:a05:600c:3f14:b0:4bc:2f60:29e4 with SMTP id
+ 5b1f17b1804b1-4bd9e0ec4a3mr118263805e9.34.1797623656083; 
+ Fri, 18 Dec 2026 11:54:16 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bdae2f8c51sm17618335e9.6.2026.12.18.11.54.15
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 09:40:02 -0800 (PST)
-Date: Sat, 19 Dec 2026 01:39:57 +0800
-From: Kuan-Wei Chiu <visitorckw@gmail.com>
-To: Munkhbaatar Enkhbaatar <munkhuu0825@gmail.com>
-Cc: qemu-devel@nongnu.org, qemu-riscv@nongnu.org, qemu-stable@nongnu.org,
- palmer@dabbelt.com, alistair.francis@wdc.com, liwei1518@gmail.com,
- daniel.barboza@oss.qualcomm.com, zhiwei_liu@linux.alibaba.com,
- chao.liu@processmission.com
-Subject: Re: [PATCH] hw/riscv/cv1800b: Fix timebase frequency to match device
- tree
-Message-ID: <ayVv7b5C9rpFCKkx@google.com>
-References: <20261216100855.34564-1-munkhuu0825@gmail.com>
+ Fri, 18 Dec 2026 11:54:15 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id 51F855F7F1;
+ Fri, 18 Dec 2026 19:54:14 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: Karl Mehltretter <kmehltretter@gmail.com>
+Cc: qemu-devel@nongnu.org,  Richard Henderson
+ <richard.henderson@linaro.org>,  Paolo Bonzini <pbonzini@redhat.com>,
+ Peter Maydell <peter.maydell@linaro.org>,  Philippe =?utf-8?Q?Mathieu-Da?=
+ =?utf-8?Q?ud=C3=A9?=
+ <philmd@oss.qualcomm.com>,  David Hildenbrand <david@kernel.org>,  Eric
+ Farman <farman@linux.ibm.com>,  LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Bibo Mao <maobibo@loongson.cn>,  Palmer Dabbelt <palmer@dabbelt.com>,
+ Cornelia Huck <cohuck@redhat.com>,  Weiwei Li <liwei1518@gmail.com>,
+ Ilya Leoshkevich <iii@linux.ibm.com>,  Chao Liu
+ <chao.liu@processmission.com>,  qemu-s390x@nongnu.org,
+ qemu-riscv@nongnu.org,  Matthew Rosato <mjrosato@linux.ibm.com>,
+ Xianglai Li <lixianglai@loongson.cn>,  qemu-arm@nongnu.org,  Daniel
+ Henrique Barboza <daniel.barboza@oss.qualcomm.com>,  Xudong Zhang
+ <boxzxd@gmail.com>,  Ole =?utf-8?Q?Andr=C3=A9?= Vadla =?utf-8?Q?Ravn?=
+ =?utf-8?Q?=C3=A5s?= <oleavr@frida.re>,  Song Gao
+ <17746591750@163.com>,  Alistair Francis <alistair.francis@wdc.com>
+Subject: Re: [PATCH 5/9] accel/tcg: introduce STORE_GUARD and use in cputlb
+In-Reply-To: <20261218025650.52198-1-kmehltretter@gmail.com> (Karl
+ Mehltretter's message of "Fri, 18 Dec 2026 03:56:50 +0100")
+References: <20261217232203.679653-1-alex.bennee@linaro.org>
+ <20261217232203.679653-6-alex.bennee@linaro.org>
+ <20261218025650.52198-1-kmehltretter@gmail.com>
+User-Agent: mu4e 1.14.5-pre3; emacs 30.1
+Date: Fri, 18 Dec 2026 19:54:14 +0000
+Message-ID: <87cxqy9xg9.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216100855.34564-1-munkhuu0825@gmail.com>
-Received-SPF: pass client-ip=2607:f8b0:4864:20::736;
- envelope-from=visitorckw@gmail.com; helo=mail-qk1-x736.google.com
-X-Spam_score_int: 12
-X-Spam_score: 1.2
-X-Spam_bar: +
-X-Spam_report: (1.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- FSL_HELO_FAKE=3.296, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::435;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x435.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -105,77 +121,123 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FSL_HELO_FAKE,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Munkhbaatar,
+Karl Mehltretter <kmehltretter@gmail.com> writes:
 
-On Wed, Dec 16, 2026 at 06:08:55PM +0800, Munkhbaatar Enkhbaatar wrote:
-> While looking into the implementation of Milk-V Duo I found that its
+> On Thu, 17 Dec 2026 at 23:21, Alex Benn=C3=A9e <alex.bennee@linaro.org> w=
+rote:
+>> + * Mark the scope of a helper which stores to guest memory, whether via
+>> + * cpu_st*, atomics, or through a host address from a probe for
+>> + * MMU_DATA_STORE. Any code pages invalidated by those stores stay
+>> + * locked against new translations until the guard goes out of scope,
+>> + * so a stale TB can't be generated before the stores have landed.
+>
+> The guard in this patch can deadlock QEMU because the page lock and
+> the BQL can be taken in opposite orders:
+>
+> - On a vCPU: a store crosses from a RAM page with TBs into MMIO. The
+>   guard keeps the page lock from the RAM part, then do_st_mmio_leN()
+>   takes the BQL for the MMIO part.
+> - On a device: its I/O handler holds the BQL and does DMA into the
+>   same RAM page. tb_invalidate_phys_range() then waits for the page
+>   lock.
 
-Thanks for the patch.
-The code change itself looks good.
+When it gets hard to handle these weird cases we can always use step
+atomic:
 
-Just nitpicking, "While looking into the implementation of Milk-V Duo"
-feels a bit redundant, since we can tell from the subject prefix or
-diffstat that it modifies milk-d duo code.
+--8<---------------cut here---------------start------------->8---
+accel/tcg: fallback to cpu_loop_exit_atomic for split MMIO/RAM
 
-> timebase frequency 10MHz does not match the Linux timebase frequency
-> 25MHz.
-> 
-> https://github.com/torvalds/linux/blob/master/arch/riscv/boot/dts/sophgo/cv180x-cpus.dtsi
+Handling weird overlapping accesses to RAM and MMIO make avoiding a
+deadlock a lot harder. Hopefully this isn't something that happens a
+lot in real life but when the guest does something this deranged lets
+apply the serial execution hammer to make sure we don't screw up.
 
-Also just nitpicking, the file name or path in upstream Linux might
-change in the future, so I would prefer pointing to a specific version,
-such as:
+Signed-off-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
 
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/riscv/boot/dts/sophgo/cv180x-cpus.dtsi?h=v7.3
+1 file changed, 14 insertions(+)
+accel/tcg/cputlb.c | 14 ++++++++++++++
 
-and marking it with a Link: tag.
+modified   accel/tcg/cputlb.c
+@@ -1773,6 +1773,20 @@ static bool mmu_lookup(CPUState *cpu, vaddr addr, Me=
+mOpIdx oi,
+         }
+=20
+         flags =3D l->page[0].flags | l->page[1].flags;
++
++        /*
++         * A store that crosses between RAM and MMIO would hold the
++         * code page lock from notdirty_write() under STORE_GUARD while
++         * taking the BQL for the MMIO half. Device DMA takes those
++         * locks in the opposite order, so punt to the exclusive path.
++         */
++        if (unlikely(type =3D=3D MMU_DATA_STORE &&
++                     ((l->page[0].flags ^ l->page[1].flags) & TLB_MMIO) &&
++                     (flags & TLB_NOTDIRTY) &&
++                     !cpu_in_serial_context(cpu))) {
++            cpu_loop_exit_atomic(cpu, ra);
++        }
++
+         if (unlikely(flags & (TLB_WATCHPOINT | TLB_NOTDIRTY))) {
+             mmu_watch_or_dirty(cpu, &l->page[0], type, ra);
+             mmu_watch_or_dirty(cpu, &l->page[1], type, ra);
+--8<---------------cut here---------------end--------------->8---
+=20
 
-> 
-> Fixes: ec48d0112915 ("hw/riscv: Add Sophgo CV1800B SoC support")
-> Signed-off-by: Munkhbaatar Enkhbaatar <munkhuu0825@gmail.com>
 
-With the above changes:
+>
+> It needs both at once: one store from a RAM page that has TBs into
+> MMIO, and concurrent DMA into that page.
+>
+> I tested this with an x86_64 system test on the pc machine (-smp 4):
+> - CPU 3 keeps running code at 0x9f000.
+> - CPU 1 stores 8 bytes at 0x9fffc: 4 into RAM, 4 into the VGA window
+>   at 0xa0000.
+> - CPU 2 loops fw_cfg DMA reads into 0x9f800.
+>
+> Results:
+> - base: 20 of 20 runs pass, about 5 s each;
+> - patches 1-5 only: 5 of 5 hang;
+> - whole series: 20 of 20 hang.
+>
+> Stacks of a hung run, trimmed (655356 =3D 0x9fffc, 655360 =3D 0xa0000):
+>
+>   Thread 4 "CPU 1/TCG":
+>   #2  qemu_mutex_lock_impl (mutex=3D<bql>)
+>   #4  do_st_mmio_leN (addr=3D655360, size=3D4) at cputlb.c:2497
+>   #6  do_st8_mmu (addr=3D655356)
+>   Thread 3 "CPU 2/TCG":
+>   #0  qemu_spin_lock
+>   #1  page_lock
+>   #3  page_trylock_add (addr=3D651264)
+>   #5  tb_invalidate_phys_range (start=3D653312, last=3D653315)
+>   #15 fw_cfg_dma_transfer
+>   Thread 1 "qemu-system-x86":
+>   #2  qemu_mutex_lock_impl (mutex=3D<bql>)
+>   #3  os_host_main_loop_wait
+>
+> When it hits, QEMU hangs with one host CPU spinning. SIGTERM doesn't
+> end it because the main loop is waiting for the BQL; only SIGKILL
+> does.
+>
+> This was found during an LLM-assisted review with a TLA+ model of the
+> locking, which predicted the deadlock before the test showed it. The
+> model and reproducer are here:
+>
+> https://github.com/kmehltretter82/qemu-formal/tree/4669-store-guard-h1/46=
+69-store-guard
+>
+> Thanks,
+> Karl
 
-Reviewed-by: Kuan-Wei Chiu <visitorckw@gmail.com>
-
-Regards,
-Kuan-Wei
-
-> ---
->  hw/riscv/cv1800b.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/hw/riscv/cv1800b.c b/hw/riscv/cv1800b.c
-> index 9386c40de8..7fd971966d 100644
-> --- a/hw/riscv/cv1800b.c
-> +++ b/hw/riscv/cv1800b.c
-> @@ -19,6 +19,8 @@
->  #include "hw/sd/sdhci.h"
->  #include "hw/misc/unimp.h"
->  
-> +#define CV1800B_ACLINT_TIMEBASE_FREQ 25000000
-> +
->  const MemMapEntry cv1800b_memmap[] = {
->      [CV1800B_DEV_TOP_MISC]     = { 0x03000000,      0x1000 },
->      [CV1800B_DEV_PINMUX]       = { 0x03001000,      0x1000 },
-> @@ -79,7 +81,7 @@ static void cv1800b_soc_realize(DeviceState *dev, Error **errp)
->                                 RISCV_ACLINT_DEFAULT_MTIMER_SIZE,
->                                 0, num_harts, RISCV_ACLINT_DEFAULT_MTIMECMP,
->                                 RISCV_ACLINT_DEFAULT_MTIME,
-> -                               RISCV_ACLINT_DEFAULT_TIMEBASE_FREQ, true);
-> +                               CV1800B_ACLINT_TIMEBASE_FREQ, true);
->  
->      plic_hart_config = riscv_plic_hart_config_string(num_harts);
->      s->plic = sifive_plic_create(
-> -- 
-> 2.50.1 (Apple Git-155)
-> 
+--=20
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
 
