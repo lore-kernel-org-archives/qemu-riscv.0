@@ -1,75 +1,150 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 952A1606A32D
-	for <qemu-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 08:17:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28EE2606A334
+	for <qemu-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 08:42:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Lf/oikji
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=Ou8mSaJy
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xeT8K-0005h6-TX; Fri, 18 Dec 2026 03:16:08 -0500
+	id 1xeTX5-0005yx-Ow; Fri, 18 Dec 2026 03:41:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <2799485837@qq.com>)
- id 1xeT8B-0005eo-0k; Fri, 18 Dec 2026 03:16:04 -0500
-Received: from out203-205-221-192.mail.qq.com ([203.205.221.192])
+ (Exim 4.90_1) (envelope-from <nutty.liu@hotmail.com>)
+ id 1xeTWm-0005x4-QS; Fri, 18 Dec 2026 03:41:29 -0500
+Received: from mail-japanwestazolkn190120001.outbound.protection.outlook.com
+ ([2a01:111:f403:d406::1] helo=OS8PR02CU002.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <2799485837@qq.com>)
- id 1xeT86-0000g0-Pj; Fri, 18 Dec 2026 03:15:58 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1797581748; bh=D/y1rsMA5ogQMlHmR6/MSxhegQv++l+8ksUui1X54nc=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Lf/oikjiivcHHz22rFZnHE4NZb7Kl6C0Oz7I8S8hW72HyCsfGpxd7G710H5KgrHRq
- k6e8AHQVV12Ysf1MwD1mCB457n95aPd0t3XxaVJYRz7x2SOgrPBdxlUOfwXtIRi3dm
- Muc8E55NAOdaaIYuPTkHPCnpeSJVDZsk540F6mVQ=
-Received: from localhost.localdomain ([223.11.53.139])
- by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
- id 3E2B6A8C; Fri, 18 Dec 2026 16:15:34 +0800
-X-QQ-mid: xmsmtpt1797581745tzaxiorsg
-Message-ID: <tencent_3681C75DDA24079826BEA027C6937BD41308@qq.com>
-X-QQ-XMAILINFO: Miko49rXXy9QsiwGHddk2Ds48UR1a5yo65bLeCjS+oz5uENjDbgTXtOwwUrWlz
- m15emUt6euP2LhS1RMoSKbjpt2KO3Xv/IiOD+dWnCybDt6pFHwENUugPXV4EUko3v/PzykffRAO+
- BXQEuglH5c5N8jqJrKvtolVeei+lSxfqevQAeRYF8vIJKF2UnYNU+06oUtMXeawVZVQPa7L7XBMx
- dbXClcLbO4LEbwU5x8RP6QL1O0YwgaumMpUpYrUxSesqK1kyLdG4U+Ns9J0fle0IK7AKwL2aD7yJ
- /L3Zec+yYU2thG+qibZ3XzpOuIWrRhEwuhcVPaZxmk6HzloHu0M9tnfD+bo5fB8NRpLXGeBnKFBX
- 2Eetjj5OPm/iYFEP/8JM5YnAJ6Ey3DYOVkuoOb50Yd9LAxyyPrFtJJVa3+rjjbmOudKjgzg1f9NJ
- IMQC38R51NpzeXW+S8zvxBVE0oZ333/OzqixP3ADCs0AFfRJVD2Spyv2eCBBV69phmEUN36tMRaR
- fTJWX70XL6MWdOfAx9pF2N3LnFCEGAALYuAaG7MYx0jDyUazE3LW40H8cIZ8onoeki2Lr+jUZ0lN
- ci1loz8fDZu/mctc8e9UzBq6RgkuzjS1rbq40H45j2NIm8Z2UH7jYi8dM7UXGJy3sSAOSwLXP3DS
- gfpbzjUd35l5hD6l+I9ttIKoCdVH6rO6eAFW4tRVR0Jr/MDLJyojBMqxcCDqo+MVIhUcbswvvzip
- PPHhv2iVVYyZORfrgFr56sbZIBDGytIDHsDC6cTnz8t18ewBflRwDOA1Tsbj/1ICk13c1Y+C0pkn
- EGkwNovSgqAnuj9o4lTIXg5VxZ/jnAVSuC9FrJwZg4x9+gl+iHbw6pRel/7BEOi3oO0ajleja/6o
- 3DT1LnVvTI3TlRVlfcuyNzlPjf/nsPFI/sLqprlv5OsMT3oExux/aDz86DEpIkQ/he1UmnNcgsga
- cgsiN2hR2mj/5uF1piuQkTkJqAmM2lB90gCGjra3gTk6NxRGBzUkgszqr80dnneO7BkW6Y/h0Is3
- bP98JW8PTOBM9zZyBOp+TuoPqB1Zz438U3opWnCdCb97Dt13RU7I5bwvv/8xa8YOR8EaXGN8QJYG
- 65RiqQsLAy2AlYZpQmEItNnB771JieMOVvaviM1P5A5s0sJ5GEA572RO66Evmag3L4oeyYmeFRmC
- 5hiBo=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-From: Chunyao Li <2799485837@qq.com>
-To: qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
- Paolo Bonzini <pbonzini@redhat.com>, Weiwei Li <liwei1518@gmail.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>
-Subject: [PATCH RESEND 2/4] hw/riscv: Add the SpacemiT MusePi Pro machine
-Date: Fri, 18 Dec 2026 16:15:28 +0800
-X-OQ-MSGID: <20261218081530.3052570-2-2799485837@qq.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <tencent_B775D716C91AE6BE2FF489F12412F57D2006@qq.com>
-References: <tencent_B775D716C91AE6BE2FF489F12412F57D2006@qq.com>
+ (Exim 4.90_1) (envelope-from <nutty.liu@hotmail.com>)
+ id 1xeTWk-00010T-0l; Fri, 18 Dec 2026 03:41:24 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NPMMIQLJRJjLmUpKs85gOWQGQ7qo8dUYUH54bQ0nqqXWjuWfLfKW5CUxksK1bbZFfuFaaKLkZg4Cpu3oK/0F7VS/Hh12fMg42CqkavPpdrhbDwXP28DMPsBsoOdeknBASlcY79MrYKvEAXCD6DoNO+ZuoEUfPvzgtgxoCxPqQlbBsoEcFxkAvgMjY0VgUAdQ69g7dz+/SrdKAOnDu1R7kso2MUV2NgYULbhdIGKkkN/Jpzw2M28QlPc6Xq4xPYa35J4T5dfxWdqC6HHBl6EJLQ97OWWUnyN1F3pUrhkK1tfISmVK+4YrHEpQwUqxa1Uo0KzBKqzeOPhXNJW50obngA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=o4WV6+4jFn36+mREOv+39RZv+NIvgHiU9EwDYipFLGg=;
+ b=ftV9BKH9xYY0udNp5t0jJqGtHjkhd92dbo1DoChjFbyyDaQuPYqIfz17AfKyeBMdwQHru2DmXX5ceWAvt9Hw33AqTrykqQ6vH19XwFzCwTflB+6CD7/z6xT5KoYokqs4iharwkYzfInWnRFSQZErvz2uBrmJG5VleQT4X1rtJAc9OVW0jbW55IYeJzBy/yAigIZdv5+wPip1K7l8YhuLfiuj90/B2yPXyp8Z5cgJfiNbB3i881AoarXiRUAnYgzWrFgW+80lKf0qTIYu9HBEt53OmLyIhiwT3qbM/z7Sq4BzlD0rKCLmMok1+QHrh8PRViPIyPTeNYIuOpAJLBq4eQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=o4WV6+4jFn36+mREOv+39RZv+NIvgHiU9EwDYipFLGg=;
+ b=Ou8mSaJyWk6Q0+yYY4HyU6AgRLtl71U2a1DpGR7FX6cejPOhSvrXaMqddxzkXrdIn92QK+yHgi3Wp+vXBrQVDMQBFcJUowOoIS+3nobg3N9eAR8BKQJNTP2ayPnOO9R79F+bGD2c44YjNie82voZohr2VKcrRvyF2hXpauaffFdaKSsEl1harV9iCtx71+Hwg+m/88lxCatDrGHaCF4HOY3rA8ByLHxOwxBIiwjBuHM29Zx/PKpmVwZ9IS/t5Vv4corZWWiRgnzKYy0het3QtqiM55crphXHmAgsfmQiD+d1ImF3H5gq1UBpKVubdw0nMuFFke6pbjLps2go2KjBVg==
+Received: from TYZPR04MB7491.apcprd04.prod.outlook.com (2603:1096:405:40::7)
+ by SETPR04MB9715.apcprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
+ 2026 08:41:11 +0000
+Received: from TYZPR04MB7491.apcprd04.prod.outlook.com
+ ([fe80::a450:2576:3b21:6230]) by TYZPR04MB7491.apcprd04.prod.outlook.com
+ ([fe80::a450:2576:3b21:6230%3]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 08:41:11 +0000
+Message-ID: <TYZPR04MB749150B86CD737ABF07437B0F35C2@TYZPR04MB7491.apcprd04.prod.outlook.com>
+Date: Fri, 18 Dec 2026 16:41:04 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] target/riscv/tcg: Add support for Zibi extension
+To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ qemu-devel@nongnu.org
+Cc: qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com,
+ zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
+ hongzhibo@bytedance.com, Palmer Dabbelt <palmer@dabbelt.com>
+References: <20261217204855.14749-1-daniel.barboza@oss.qualcomm.com>
+ <20261217204855.14749-2-daniel.barboza@oss.qualcomm.com>
+Content-Language: en-US
+From: "Nutty.Liu" <nutty.liu@hotmail.com>
+In-Reply-To: <20261217204855.14749-2-daniel.barboza@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TP0P295CA0032.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:910:4::20) To TYZPR04MB7491.apcprd04.prod.outlook.com
+ (2603:1096:405:40::7)
+X-Microsoft-Original-Message-ID: <ccb06109-8be7-46f3-9a1b-b6de69a7ae99@hotmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=203.205.221.192; envelope-from=2799485837@qq.com;
- helo=out203-205-221-192.mail.qq.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HELO_STATIC_HOST=-0.001,
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: TYZPR04MB7491:EE_|SETPR04MB9715:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: d24baff7-69d1-40bc-85e3-7d6952ff0252
+request-id: 0c111b94-f027-433d-f1ef-08df5ce2aa5d
+X-MS-Office365-Filtering-Correlation-Id: 0c111b94-f027-433d-f1ef-08df5ce2aa5d
+X-Microsoft-Antispam: BCL:0;
+ ARA:14566002|15080799012|22091999003|55001999006|24121999003|23021999003|19101099003|5072599009|6090799003|41001999006|4140399003|25010399006|8060799015|19110799012|440099028|3412199025|12091999003|52005399003|40105399003;
+X-Microsoft-Antispam-Message-Info: =?utf-8?B?MVlIVHJ3SlpFM3dmRGNRY2xnQ2NDWUFqa1dPNmVpOUpsSzNSYks3VExNYjgw?=
+ =?utf-8?B?U2JSSUNiVFErWCs3QUFVSnc2eDFDVzAvSXpIcGJzeHJGU0RLV3RpNGJxUEcr?=
+ =?utf-8?B?QS9EZ3JkSjdkRk9nNzU1SUNWYVR2elk5YVhoZWRTT0ViVHJ6S3VzTUhmS0d6?=
+ =?utf-8?B?aXpqTjg3UVAwbElpcnhNUXV3eVRzLy9lMHJPK2lKYXpwZGZyM2p3bk9tWW1m?=
+ =?utf-8?B?OGJWdnRNNE00bWw0Q1Y4VlRUL2wzaDJEa0ZzM0UzeDYvamFhN09OZ202MEhz?=
+ =?utf-8?B?VE9ZU3FPc29DTkVETWNtenBHMWtITk9RUFNDWG9ZTGxmT3ZIbTBydGRXcUZv?=
+ =?utf-8?B?QnJPaHRLMGFvT2dyVUFxV1pBaCtQS3dPeURxY3dIVE1YaWdGNkNUeDFiQm1l?=
+ =?utf-8?B?eUI5bDIzSGhORGZSaU5Zc1dSSkFPNUpPWG9iTkVQcEFnTVExOEJLcXlGKzh5?=
+ =?utf-8?B?c05yQWxzdkFKNU1TUlN3RDV5OXY5a2QyeDZiYlE2ZHdhK0tiVzdZejlUOHU5?=
+ =?utf-8?B?eklxOEJkRGFZUHl1WmNHSUdFUFcvSmh3ZUVHMmJ5TjQ5ZVdsc3k3MWZmdjFj?=
+ =?utf-8?B?aURJQUpqak1LUWV6THJMZWxmNDlyTitmUmhGN01iN3AzMUdOcVlmU0Nsa1F3?=
+ =?utf-8?B?Vm9TZFkvQW8xVEd3Vlk5dmVZc1hXNzRLZlo4S080R2orbVBseWZqci9wbzJE?=
+ =?utf-8?B?OTFQNTZ2ZGNQVkVjbGdLNWtibkI2cTk4TTQzZGpVdlJrWUxickpBY0ZTQklX?=
+ =?utf-8?B?ckYzTkgxOXpFZWlNYWtUR0pWWnM2UDNLL3V0VTlFR3luNG5rM3JIU3pNdHhh?=
+ =?utf-8?B?V1Jwam9hTVREUUNhYno4bWlWa3FxYng3cndTTjVidjFpUG10bkVyb1FQMkRN?=
+ =?utf-8?B?bmNFMWJrVzh5NWltbmVPYkxtbHFWM3RlcUxjVUhCZVZIRGZtbEVlSVEvZEdN?=
+ =?utf-8?B?L2lORXFjT0p4R1VGajRYWUZkajV4bDdOWnA4cG5tKzdFejVmdFNSOXJ4WGJK?=
+ =?utf-8?B?VW5EWFRUOFRESkkyOWZtMkZyZ1o5SGVhazJ4VlJBYk9Ha0x2Tk1KSlBDbitw?=
+ =?utf-8?B?NFNma0JLVjhZMlUwaHNpVVpITmNEMWN2R1pmTU1qbVQ0THdUKy9ZVmJVOEVY?=
+ =?utf-8?B?STNleXF3RnBPVjdjTlVFa1NlL3FhOE1PaVFMOFZ4R3JRY25GTkdJaFpUL2lq?=
+ =?utf-8?B?cTY5c0pUOFlmcXo2S1lwQjgrSFJneWxmaEwzWm1GajVCSEd0SmYxaXRRMVlp?=
+ =?utf-8?B?RzdSdER6MFFqUFl1ZVhYMWN3WHdleWU1UjRKWWZEdUZ5Z0VrYXhpcXI3c3RR?=
+ =?utf-8?B?WHFXNVl0aHpQSVM1WnZ4ZnQwMnNVQkF5djZpaGlwR1luVHIzT0M0RVJXMWl1?=
+ =?utf-8?B?RHJLdnBFTE9WcjBQWlBDME12QmVKZHRGd2M4U1h1Uy9iK1FjK3JGL28zT1dE?=
+ =?utf-8?B?VTUrekwva1hvR01GWWlIZk5uMDc1UGdtVzBnN1RFYmsyNjFJQzRCU28wVlpO?=
+ =?utf-8?Q?WcR7dYZy5EhXN8rV3BsE7LMpRNH?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?T1cvdWpIQkk2bjdJclhrcDNVZ2VhUVo1VGloS2lCbzA3SGlVcFNpdWdrSkd4?=
+ =?utf-8?B?RURTL290K0w5Nyt2WWw3cUJ0MDdKclEva21QVzJqTjFlU1lLSGVuRWJ1NW9n?=
+ =?utf-8?B?aGlrSzFNM1p4TWVrUTA1L0ZpVG9UeEJ0YjNNZHQ2NHBEaXFvU1EydWIzSXVY?=
+ =?utf-8?B?clk2MkFVbEYyQkRTSTJwalFKS3hMLzhNTnlNeEFYOURwVmRNOVFtNTlDV1dD?=
+ =?utf-8?B?VTZ5Z2JSblJKYjhhOHNXL1lYWUVkWkdzOTE0NlJiN1kvL056b1RDYXBWT2Qx?=
+ =?utf-8?B?RXhVdWxCdDV1TGU3Sk9SRnl6cE5UTWJhVExQTkRJTndQNmZLMEZIeGZHVkg4?=
+ =?utf-8?B?S0dKeWs1WU1YM0I3RXFjM3gwOHlOZ2Z3cXQ4azQ0a3JKK2RXY1pPVnhpMmlX?=
+ =?utf-8?B?cmNEbzBKN2tvaklFNjlQWnF1TFd1b3lTbU1FeEJBb1U0bm92Zm9UTXo1Sjlu?=
+ =?utf-8?B?dTE1ckVxSm1XOEJSdnQyaE5yT2V3NkM1Q3pMVUtnVmE4cnFNRHRlN3ltV1R2?=
+ =?utf-8?B?blVQZXJkRlhCQmcvNUgrTWVwalpiTVpLYjFpck02VEVYU2ZCendGTFFZNTF4?=
+ =?utf-8?B?aUpVbHhhblN2My9CdlJjdHpxUXNBQmJSRWxab0F1eTRGbUlnUXM5S0p3dkhX?=
+ =?utf-8?B?Skt2ZFJLOXNpd3Rjc2M1UWNoOUduTk9kMGE4ZnBTN3pxT3VmTTgrbzBPbTBm?=
+ =?utf-8?B?aDdxRkRtamo5TW1QL0hvOW8rREZUWXRlY2hvS09oVWVSVCszOG1UOVhoamIw?=
+ =?utf-8?B?MVdWN2RmY1ZxOFk3VHhGU1AvNlIyVTVpTW5HUzhJYTdpKzNMdktZMTUzK1F6?=
+ =?utf-8?B?WThWZDVrSXN6TmtiNGgrcVkrVU9vb0prQk1rcWdpVHpqWGlCeVhRYXJ4bmZO?=
+ =?utf-8?B?aHE2SlhwOEU0R0hLdks5SkExNnQ0eXBDR3d0UlJoSnhDSFZaNWp2aFUxMXJD?=
+ =?utf-8?B?d2FlT1d5YXp5eXZKS2xvelI5dTZUWUM5NDZ2R3ozVkk0UklBL3djSFdIeXR6?=
+ =?utf-8?B?dmVpYTdDSS9ybHZtTVk3eTZaZ0laYjdGNTdpRzZQL0R0Q01WTE9iNVdPRGI5?=
+ =?utf-8?B?Z3FtNXRuamdlcG9zekNFTSs3bkVVajhBV2U1ZHlzT0RLL0NsOFdzWXl2WE1a?=
+ =?utf-8?B?MGRGTzU4ZGtPd2h0V2I2cXhqT08xK0V6OFJIK0VqRGZRbHMxc1VHMzlXa0xr?=
+ =?utf-8?B?V0k4OHRlZk1HL0tZTThzL0Jwb1hNK1NkR0ZQL1dlUGFzeUMrd2oweW5aOStN?=
+ =?utf-8?B?ekpCb3FhbGEvNm9vbTZyTS9ncE1WV2VMQy9rZ0l5WWhTZFpOY1FUOFNrZ0tm?=
+ =?utf-8?B?cjFsamxDNmIvcVB4L2l5cHR5Tk5QMEV6V1YwbU1jbFNrMnZEdURmVlg3eDRS?=
+ =?utf-8?B?WmFaeWRWN25LUTFMcnloa0pvK2FIdHBGVk9DWUdDL25QNUJhcnVoSE9iUVcw?=
+ =?utf-8?B?c1FXLy92czJIWnhaUWw1RWhZdThXUHRuZ2prS1RjZU1FMVRQeFRiNlZSL3da?=
+ =?utf-8?B?ZExxeEhuQ01xamUwN0p0MElvdUJyYzQ4S0Znc3g2ajdtb1lNdGxrbkhORFgz?=
+ =?utf-8?B?MVJzTEY2ZzZaeUZYQkFSa2F4d0o1cC9kZnZmYXdQZ01JSWw1UmNzS0VDSnlz?=
+ =?utf-8?B?enROYTBnRnpvQ1k3VkFHVHZYQXRjRXJQUW9sOFRmb2JBRGxTVVZublhHL3No?=
+ =?utf-8?B?cGhwYUxKT1h1QWF0V3ZsekdPY2o3cFhUajlzZVh4NWRoSm5QQW4yU3ZjY1h1?=
+ =?utf-8?B?dFhVUEJZVThYZjRXWGtVS1NzWUxHSGVKcVE3d1d0R0FJTHNPMEZIb3hWL1Yv?=
+ =?utf-8?B?WEw1bXl0MHdiVFNvTkJRYW5hdTE4dWY4cGk0aCt5amIrWGNsZmZnU3VyTlRv?=
+ =?utf-8?Q?Rrew8L0HE3n28?=
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-c3e7a.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0c111b94-f027-433d-f1ef-08df5ce2aa5d
+X-MS-Exchange-CrossTenant-AuthSource: TYZPR04MB7491.apcprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 08:41:11.4958 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SETPR04MB9715
+Received-SPF: pass client-ip=2a01:111:f403:d406::1;
+ envelope-from=nutty.liu@hotmail.com;
+ helo=OS8PR02CU002.outbound.protection.outlook.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -83,793 +158,296 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Model eight generic RV64 harts in two clusters of four on the
-SpacemiT K1 SoC. Implement the memory layout, PLIC, ACLINT and
-UART0 to support booting Linux with OpenSBI.
 
-Co-developed-by: Yapeng Wang <snowmantin@foxmail.com>
-Signed-off-by: Yapeng Wang <snowmantin@foxmail.com>
-Signed-off-by: Chunyao Li <2799485837@qq.com>
----
- MAINTAINERS                    |  10 +
- hw/riscv/Kconfig               |  10 +
- hw/riscv/meson.build           |   1 +
- hw/riscv/spacemit-k1.c         | 643 +++++++++++++++++++++++++++++++++
- include/hw/riscv/spacemit-k1.h |  52 +++
- 5 files changed, 716 insertions(+)
- create mode 100644 hw/riscv/spacemit-k1.c
- create mode 100644 include/hw/riscv/spacemit-k1.h
+On 12/18/2026 4:48 AM, Daniel Henrique Barboza wrote:
+> From: Zhibo Hong <hongzhibo@bytedance.com>
+>
+> Zibi, "Branch with Immediate", has been ratified on December 2026.  Time
+> to add TCG support for it.
+>
+> The translation code has been heavily inspired by the existing branch
+> code, i.e. gen_branch(), to inherit all the existing support.  There's a
+> chance to put everything into a single common helper to be shared
+> between zibi and other branch insns.  Something for a future follow-up.
+>
+> Signed-off-by: Zhibo Hong <hongzhibo@bytedance.com>
+> Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ad9dfc4..160f8a7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1913,6 +1913,16 @@ F: include/hw/riscv/cv1800b.h
- F: tests/functional/riscv64/test_milkv_duo.py
- F: tests/qtest/milkv-duo-test.c
- 
-+SpacemiT MusePi Pro
-+M: Chunyao Li <2799485837@qq.com>
-+L: qemu-riscv@nongnu.org
-+S: Maintained
-+F: docs/system/riscv/spacemit-k1.rst
-+F: hw/riscv/spacemit-k1.c
-+F: include/hw/riscv/spacemit-k1.h
-+F: tests/functional/riscv64/test_spacemit_k1.py
-+F: tests/qtest/spacemit-k1-test.c
-+
- RX Machines
- -----------
- rx-gdbsim
-diff --git a/hw/riscv/Kconfig b/hw/riscv/Kconfig
-index 807fcaa..dd77d25 100644
---- a/hw/riscv/Kconfig
-+++ b/hw/riscv/Kconfig
-@@ -133,6 +133,16 @@ config SIFIVE_U
-     select SSI_SD
-     select UNIMP
- 
-+config SPACEMIT_K1
-+    bool
-+    default y
-+    depends on RISCV64
-+    select CPU_CLUSTER
-+    select DEVICE_TREE
-+    select RISCV_ACLINT
-+    select SERIAL_MM
-+    select SIFIVE_PLIC
-+
- config SPIKE
-     bool
-     default y
-diff --git a/hw/riscv/meson.build b/hw/riscv/meson.build
-index b601087..a8cb822 100644
---- a/hw/riscv/meson.build
-+++ b/hw/riscv/meson.build
-@@ -9,6 +9,7 @@ riscv_ss.add(files('riscv_hart.c'))
- riscv_ss.add(when: 'CONFIG_OPENTITAN', if_true: files('opentitan.c'))
- riscv_ss.add(when: 'CONFIG_RISCV_VIRT', if_true: files('virt.c'))
- riscv_ss.add(when: 'CONFIG_RISCV_SERVER_PLATFORM_REF', if_true: files('server_platform_ref.c'))
-+riscv_ss.add(when: 'CONFIG_SPACEMIT_K1', if_true: files('spacemit-k1.c'))
- riscv_ss.add(when: 'CONFIG_SHAKTI_C', if_true: files('shakti_c.c'))
- riscv_ss.add(when: 'CONFIG_SIFIVE_E', if_true: files('sifive_e.c'))
- riscv_ss.add(when: 'CONFIG_SIFIVE_U', if_true: files('sifive_u.c'))
-diff --git a/hw/riscv/spacemit-k1.c b/hw/riscv/spacemit-k1.c
-new file mode 100644
-index 0000000..8246763
---- /dev/null
-+++ b/hw/riscv/spacemit-k1.c
-@@ -0,0 +1,643 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+/*
-+ * SpacemiT MusePi Pro machine
-+ *
-+ * This machine models the Linux boot path used by the eight-hart K1 SoC.
-+ * It intentionally uses QEMU's generic RV64 CPU rather than an X60 CPU model.
-+ */
-+
-+#include "qemu/osdep.h"
-+#include "qapi/error.h"
-+#include "qemu/error-report.h"
-+#include "qemu/units.h"
-+#include "hw/core/loader.h"
-+#include "hw/intc/riscv_aclint.h"
-+#include "hw/intc/sifive_plic.h"
-+#include "hw/riscv/boot.h"
-+#include "hw/riscv/spacemit-k1.h"
-+#include "system/address-spaces.h"
-+#include "system/device_tree.h"
-+#include "system/memory.h"
-+#include "system/system.h"
-+#include "target/riscv/cpu.h"
-+#include "target/riscv/cpu-qom.h"
-+
-+#include <libfdt.h>
-+
-+#define TYPE_MUSEPI_PRO_MACHINE MACHINE_TYPE_NAME("musepi-pro")
-+OBJECT_DECLARE_SIMPLE_TYPE(MusePiProMachineState, MUSEPI_PRO_MACHINE)
-+#define MUSEPI_PRO_UART0_PATH "/soc/dma-bus/serial@d4017000"
-+
-+#define MUSEPI_PRO_DEFAULT_RAM_SIZE         (8 * GiB)
-+#define MUSEPI_PRO_LARGE_RAM_SIZE           (16 * GiB)
-+
-+enum {
-+    MUSEPI_PRO_DEV_LOW_DRAM,
-+    MUSEPI_PRO_DEV_HIGH_DRAM,
-+    MUSEPI_PRO_DEV_NUM,
-+};
-+
-+static const MemMapEntry musepi_pro_memmap[MUSEPI_PRO_DEV_NUM] = {
-+    [MUSEPI_PRO_DEV_LOW_DRAM] = { .base = 0, .size = 2 * GiB },
-+    [MUSEPI_PRO_DEV_HIGH_DRAM] = { .base = 4 * GiB, .size = 0 },
-+};
-+
-+const MemMapEntry spacemit_k1_memmap[K1_DEV_NUM] = {
-+    [K1_DEV_SRAM] = { .base = 0xc0800000, .size = 0x40000 },
-+    [K1_DEV_UART0] = { .base = 0xd4017000, .size = 0x100 },
-+    [K1_DEV_PLIC] = { .base = 0xe0000000, .size = 0x4000000 },
-+    [K1_DEV_CLINT] = { .base = 0xe4000000, .size = 0x10000 },
-+};
-+
-+struct MusePiProMachineState {
-+    MachineState parent_obj;
-+
-+    SpacemitK1SoCState soc;
-+    MemoryRegion low_ram;
-+    MemoryRegion high_ram;
-+    int fdt_size;
-+};
-+
-+static RISCVCPU *musepi_pro_hart(MusePiProMachineState *s,
-+                                 unsigned int hartid)
-+{
-+    unsigned int cluster = hartid / SPACEMIT_K1_HARTS_PER_CLUSTER;
-+    unsigned int index = hartid % SPACEMIT_K1_HARTS_PER_CLUSTER;
-+
-+    return &s->soc.cpus[cluster].harts[index];
-+}
-+
-+static bool musepi_pro_fdt_check_reg(void *fdt, int node,
-+                                     const char *device,
-+                                     uint64_t base, uint64_t size,
-+                                     Error **errp)
-+{
-+    const fdt32_t *reg;
-+    uint64_t fdt_base, fdt_size;
-+    int len;
-+
-+    reg = fdt_getprop(fdt, node, "reg", &len);
-+    if (!reg || len != 4 * sizeof(*reg)) {
-+        error_setg(errp, "MusePi Pro DTB has an invalid %s reg property",
-+                   device);
-+        return false;
-+    }
-+
-+    fdt_base = ((uint64_t)fdt32_to_cpu(reg[0]) << 32) |
-+               fdt32_to_cpu(reg[1]);
-+    fdt_size = ((uint64_t)fdt32_to_cpu(reg[2]) << 32) |
-+               fdt32_to_cpu(reg[3]);
-+    if (fdt_base != base || fdt_size != size) {
-+        error_setg(errp, "MusePi Pro DTB %s must be at 0x%" PRIx64
-+                   " with size 0x%" PRIx64, device, base, size);
-+        return false;
-+    }
-+
-+    return true;
-+}
-+
-+static bool musepi_pro_fdt_set_memory(MachineState *machine, Error **errp)
-+{
-+    void *fdt = machine->fdt;
-+    const MemMapEntry *low_dram = &musepi_pro_memmap[MUSEPI_PRO_DEV_LOW_DRAM];
-+    const MemMapEntry *high_dram =
-+        &musepi_pro_memmap[MUSEPI_PRO_DEV_HIGH_DRAM];
-+    const fdt32_t reg[] = {
-+        cpu_to_fdt32(low_dram->base >> 32),
-+        cpu_to_fdt32((uint32_t)low_dram->base),
-+        cpu_to_fdt32(low_dram->size >> 32),
-+        cpu_to_fdt32((uint32_t)low_dram->size),
-+        cpu_to_fdt32(high_dram->base >> 32),
-+        cpu_to_fdt32((uint32_t)high_dram->base),
-+        cpu_to_fdt32((machine->ram_size - low_dram->size) >> 32),
-+        cpu_to_fdt32((uint32_t)(machine->ram_size -
-+                                low_dram->size)),
-+    };
-+    const fdt32_t *prop;
-+    int root = 0;
-+    int node = -1;
-+    int child;
-+    int len;
-+    int ret;
-+
-+    fdt_for_each_subnode(child, fdt, root) {
-+        const char *device_type = fdt_getprop(fdt, child, "device_type", &len);
-+
-+        if (device_type && len == sizeof("memory") &&
-+            !strcmp(device_type, "memory")) {
-+            if (node >= 0) {
-+                error_setg(errp, "MusePi Pro DTB has multiple memory nodes");
-+                return false;
-+            }
-+            node = child;
-+        }
-+    }
-+
-+    if (node < 0) {
-+        node = fdt_add_subnode(fdt, root, "memory@0");
-+        if (node < 0) {
-+            error_setg(errp, "cannot add MusePi Pro memory node: %s",
-+                       fdt_strerror(node));
-+            return false;
-+        }
-+    }
-+
-+    ret = fdt_setprop_string(fdt, node, "device_type", "memory");
-+    if (ret < 0) {
-+        error_setg(errp, "cannot set MusePi Pro memory device_type: %s",
-+                   fdt_strerror(ret));
-+        return false;
-+    }
-+
-+    prop = fdt_getprop(fdt, node, "reg", &len);
-+    if (!prop || len != sizeof(reg) || memcmp(prop, reg, sizeof(reg))) {
-+        ret = fdt_setprop(fdt, node, "reg", reg, sizeof(reg));
-+        if (ret < 0) {
-+            error_setg(errp, "cannot set MusePi Pro memory map: %s",
-+                       fdt_strerror(ret));
-+            return false;
-+        }
-+    }
-+
-+    return true;
-+}
-+
-+static bool musepi_pro_validate_fdt(MusePiProMachineState *s, Error **errp)
-+{
-+    MachineState *machine = MACHINE(s);
-+    void *fdt = machine->fdt;
-+    const fdt32_t *prop;
-+    int len;
-+    int cpus;
-+    int plic;
-+    int clint;
-+    int uart0;
-+    int cpu_child;
-+    unsigned int cpu_count = 0;
-+    unsigned int hartid;
-+    const MemMapEntry *plic_map = &spacemit_k1_memmap[K1_DEV_PLIC];
-+    const MemMapEntry *clint_map = &spacemit_k1_memmap[K1_DEV_CLINT];
-+    const MemMapEntry *uart0_map = &spacemit_k1_memmap[K1_DEV_UART0];
-+
-+    if (fdt_node_check_compatible(fdt, 0, "spacemit,musepi-pro") ||
-+        fdt_node_check_compatible(fdt, 0, "spacemit,k1")) {
-+        error_setg(errp, "MusePi Pro requires a DTB compatible with "
-+                   "spacemit,musepi-pro and spacemit,k1");
-+        return false;
-+    }
-+
-+    prop = fdt_getprop(fdt, 0, "#address-cells", &len);
-+    if (!prop || len != sizeof(*prop) || fdt32_to_cpu(*prop) != 2) {
-+        error_setg(errp, "MusePi Pro DTB root must use two address cells");
-+        return false;
-+    }
-+    prop = fdt_getprop(fdt, 0, "#size-cells", &len);
-+    if (!prop || len != sizeof(*prop) || fdt32_to_cpu(*prop) != 2) {
-+        error_setg(errp, "MusePi Pro DTB root must use two size cells");
-+        return false;
-+    }
-+
-+    cpus = fdt_path_offset(fdt, "/cpus");
-+    prop = cpus >= 0 ? fdt_getprop(fdt, cpus, "timebase-frequency",
-+                                   &len) : NULL;
-+    if (!prop || len != sizeof(*prop) ||
-+        fdt32_to_cpu(*prop) != SPACEMIT_K1_TIMEBASE_FREQ) {
-+        error_setg(errp, "MusePi Pro DTB must specify a 24 MHz timebase");
-+        return false;
-+    }
-+
-+    for (hartid = 0; hartid < SPACEMIT_K1_NUM_HARTS; hartid++) {
-+        g_autofree char *node = g_strdup_printf("/cpus/cpu@%x", hartid);
-+        int offset = fdt_path_offset(fdt, node);
-+        const fdt32_t *reg;
-+        const char *device_type;
-+        const char *status;
-+
-+        if (offset < 0) {
-+            error_setg(errp, "MusePi Pro DTB is missing hart %u", hartid);
-+            return false;
-+        }
-+        reg = fdt_getprop(fdt, offset, "reg", &len);
-+        if (!reg || len != sizeof(*reg) || fdt32_to_cpu(*reg) != hartid) {
-+            error_setg(errp, "MusePi Pro DTB hart %u has an invalid reg",
-+                       hartid);
-+            return false;
-+        }
-+        device_type = fdt_getprop(fdt, offset, "device_type", &len);
-+        if (!device_type || len != sizeof("cpu") ||
-+            strcmp(device_type, "cpu")) {
-+            error_setg(errp, "MusePi Pro DTB hart %u must have "
-+                       "device_type cpu", hartid);
-+            return false;
-+        }
-+        status = fdt_getprop(fdt, offset, "status", &len);
-+        if (status &&
-+            !((len == sizeof("okay") && !strcmp(status, "okay")) ||
-+              (len == sizeof("ok") && !strcmp(status, "ok")))) {
-+            error_setg(errp, "MusePi Pro DTB hart %u must be enabled",
-+                       hartid);
-+            return false;
-+        }
-+        riscv_isa_write_fdt(musepi_pro_hart(s, hartid), fdt, node);
-+
-+    }
-+
-+    fdt_for_each_subnode(cpu_child, fdt, cpus) {
-+        const char *name = fdt_get_name(fdt, cpu_child, NULL);
-+        int type_len;
-+        const char *device_type = fdt_getprop(fdt, cpu_child, "device_type",
-+                                              &type_len);
-+
-+        if ((name && g_str_has_prefix(name, "cpu@")) ||
-+            (device_type && type_len == sizeof("cpu") &&
-+             !strcmp(device_type, "cpu"))) {
-+            cpu_count++;
-+        }
-+    }
-+    if (cpu_count != SPACEMIT_K1_NUM_HARTS) {
-+        error_setg(errp, "MusePi Pro DTB must describe exactly eight harts");
-+        return false;
-+    }
-+
-+    plic = fdt_node_offset_by_compatible(fdt, -1, "spacemit,k1-plic");
-+    if (plic < 0 ||
-+        !musepi_pro_fdt_check_reg(fdt, plic, "PLIC", plic_map->base,
-+                                  plic_map->size, errp)) {
-+        if (plic < 0) {
-+            error_setg(errp, "MusePi Pro DTB is missing the K1 PLIC");
-+        }
-+        return false;
-+    }
-+    prop = fdt_getprop(fdt, plic, "riscv,ndev", &len);
-+    if (!prop || len != sizeof(*prop) || fdt32_to_cpu(*prop) != 159) {
-+        error_setg(errp, "MusePi Pro DTB PLIC must expose 159 sources");
-+        return false;
-+    }
-+
-+    clint = fdt_node_offset_by_compatible(fdt, -1, "spacemit,k1-clint");
-+    if (clint < 0 ||
-+        !musepi_pro_fdt_check_reg(fdt, clint, "CLINT", clint_map->base,
-+                                  clint_map->size, errp)) {
-+        if (clint < 0) {
-+            error_setg(errp, "MusePi Pro DTB is missing the K1 CLINT");
-+        }
-+        return false;
-+    }
-+
-+    uart0 = fdt_path_offset(fdt, MUSEPI_PRO_UART0_PATH);
-+    if (uart0 < 0) {
-+        error_setg(errp, "MusePi Pro DTB is missing UART0");
-+        return false;
-+    }
-+    if (fdt_node_check_compatible(fdt, uart0, "ns16550a") &&
-+        fdt_node_check_compatible(fdt, uart0, "spacemit,k1-uart")) {
-+        error_setg(errp, "MusePi Pro DTB UART0 must use a supported UART");
-+        return false;
-+    }
-+    if (!musepi_pro_fdt_check_reg(fdt, uart0, "UART0", uart0_map->base,
-+                                  uart0_map->size, errp)) {
-+        return false;
-+    }
-+    prop = fdt_getprop(fdt, uart0, "interrupts", &len);
-+    if (!prop || len != sizeof(*prop) ||
-+        fdt32_to_cpu(*prop) != SPACEMIT_K1_UART0_IRQ) {
-+        error_setg(errp, "MusePi Pro DTB UART0 must use interrupt 42");
-+        return false;
-+    }
-+    prop = fdt_getprop(fdt, uart0, "reg-shift", &len);
-+    if (!prop || len != sizeof(*prop) || fdt32_to_cpu(*prop) != 2) {
-+        error_setg(errp, "MusePi Pro DTB UART0 must use reg-shift 2");
-+        return false;
-+    }
-+    prop = fdt_getprop(fdt, uart0, "reg-io-width", &len);
-+    if (!prop || len != sizeof(*prop) || fdt32_to_cpu(*prop) != 4) {
-+        error_setg(errp, "MusePi Pro DTB UART0 must use 32-bit accesses");
-+        return false;
-+    }
-+
-+    if (!musepi_pro_fdt_set_memory(machine, errp)) {
-+        return false;
-+    }
-+
-+    if (fdt_path_offset(fdt, "/chosen") < 0 &&
-+        fdt_add_subnode(fdt, 0, "chosen") < 0) {
-+        error_setg(errp, "cannot add MusePi Pro /chosen node");
-+        return false;
-+    }
-+
-+    uart0 = fdt_path_offset(fdt, MUSEPI_PRO_UART0_PATH);
-+    prop = fdt_getprop(fdt, uart0, "clock-frequency", &len);
-+    if (!prop || len != sizeof(*prop) ||
-+        fdt32_to_cpu(*prop) != SPACEMIT_K1_UART0_CLOCK_FREQ) {
-+        error_setg(errp, "MusePi Pro DTB UART0 must use a 1.8432 MHz clock");
-+        return false;
-+    }
-+
-+    return true;
-+}
-+
-+static void musepi_pro_map_memory(MusePiProMachineState *s)
-+{
-+    MachineState *machine = MACHINE(s);
-+    MemoryRegion *system_memory = get_system_memory();
-+    const MemMapEntry *low_dram =
-+        &musepi_pro_memmap[MUSEPI_PRO_DEV_LOW_DRAM];
-+    const MemMapEntry *high_dram =
-+        &musepi_pro_memmap[MUSEPI_PRO_DEV_HIGH_DRAM];
-+    uint64_t low_size = MIN(machine->ram_size, low_dram->size);
-+    uint64_t high_size = machine->ram_size - low_size;
-+
-+    memory_region_init_alias(&s->low_ram, OBJECT(machine),
-+                             "musepi-pro.low-ram", machine->ram,
-+                             0, low_size);
-+    memory_region_add_subregion(system_memory, low_dram->base, &s->low_ram);
-+
-+    if (high_size) {
-+        memory_region_init_alias(&s->high_ram, OBJECT(machine),
-+                                 "musepi-pro.high-ram", machine->ram,
-+                                 low_size, high_size);
-+        memory_region_add_subregion(system_memory, high_dram->base,
-+                                    &s->high_ram);
-+    }
-+}
-+
-+static bool musepi_pro_validate_machine(MachineState *machine)
-+{
-+    const CpuTopology *smp = &machine->smp;
-+
-+    if (machine->cpu_type &&
-+        strcmp(machine->cpu_type, TYPE_RISCV_CPU_BASE64)) {
-+        error_report("musepi-pro requires the generic rv64 CPU model");
-+        return false;
-+    }
-+
-+    if (smp->cpus != SPACEMIT_K1_NUM_HARTS ||
-+        smp->max_cpus != SPACEMIT_K1_NUM_HARTS ||
-+        smp->sockets != 1 ||
-+        smp->clusters != SPACEMIT_K1_NUM_CLUSTERS ||
-+        smp->cores != SPACEMIT_K1_HARTS_PER_CLUSTER ||
-+        smp->threads != 1) {
-+        error_report("musepi-pro requires "
-+                     "cpus=8,sockets=1,clusters=2,cores=4,threads=1,maxcpus=8");
-+        return false;
-+    }
-+
-+    if (machine->ram_size != MUSEPI_PRO_DEFAULT_RAM_SIZE &&
-+        machine->ram_size != MUSEPI_PRO_LARGE_RAM_SIZE) {
-+        error_report("musepi-pro supports 8 GiB or 16 GiB of RAM");
-+        return false;
-+    }
-+
-+    return true;
-+}
-+
-+static void spacemit_k1_soc_realize(DeviceState *dev, Error **errp)
-+{
-+    SpacemitK1SoCState *s = SPACEMIT_K1_SOC(dev);
-+    MachineState *machine = MACHINE(qdev_get_machine());
-+    const MemMapEntry *sram = &spacemit_k1_memmap[K1_DEV_SRAM];
-+    const MemMapEntry *uart0 = &spacemit_k1_memmap[K1_DEV_UART0];
-+    const MemMapEntry *plic = &spacemit_k1_memmap[K1_DEV_PLIC];
-+    const MemMapEntry *clint = &spacemit_k1_memmap[K1_DEV_CLINT];
-+    unsigned int cluster;
-+    g_autofree char *plic_hart_config = NULL;
-+
-+    if (!memory_region_init_ram(&s->sram, OBJECT(dev), "spacemit-k1.sram",
-+                                sram->size, errp)) {
-+        return;
-+    }
-+    memory_region_add_subregion(get_system_memory(), sram->base, &s->sram);
-+
-+    for (cluster = 0; cluster < SPACEMIT_K1_NUM_CLUSTERS; cluster++) {
-+        qdev_prop_set_string(DEVICE(&s->cpus[cluster]), "cpu-type",
-+                             machine->cpu_type);
-+        if (!sysbus_realize(SYS_BUS_DEVICE(&s->cpus[cluster]), errp)) {
-+            return;
-+        }
-+    }
-+
-+    for (cluster = 0; cluster < SPACEMIT_K1_NUM_CLUSTERS; cluster++) {
-+        if (!qdev_realize(DEVICE(&s->clusters[cluster]), NULL, errp)) {
-+            return;
-+        }
-+    }
-+
-+    plic_hart_config = riscv_plic_hart_config_string(SPACEMIT_K1_NUM_HARTS);
-+    s->plic = sifive_plic_create(get_system_memory(),
-+        plic->base, plic_hart_config, SPACEMIT_K1_NUM_HARTS, 0,
-+        SPACEMIT_K1_PLIC_NUM_SOURCES,
-+        SPACEMIT_K1_PLIC_NUM_PRIORITIES,
-+        0x0, 0x1000, 0x2000, 0x80, 0x200000, 0x1000,
-+        plic->size);
-+
-+    s->swi = riscv_aclint_swi_create(get_system_memory(), clint->base, 0,
-+                                     SPACEMIT_K1_NUM_HARTS, false);
-+    s->mtimer = riscv_aclint_mtimer_create(get_system_memory(),
-+        clint->base + RISCV_ACLINT_SWI_SIZE,
-+        RISCV_ACLINT_DEFAULT_MTIMER_SIZE, 0, SPACEMIT_K1_NUM_HARTS,
-+        RISCV_ACLINT_DEFAULT_MTIMECMP, RISCV_ACLINT_DEFAULT_MTIME,
-+        SPACEMIT_K1_TIMEBASE_FREQ, true);
-+
-+    memory_region_init(&s->uart0_mem, OBJECT(dev), "spacemit-k1.uart0",
-+                       uart0->size);
-+    memory_region_add_subregion(get_system_memory(), uart0->base,
-+                                &s->uart0_mem);
-+    s->uart0 = serial_mm_init(
-+        &s->uart0_mem, 0, 2,
-+        qdev_get_gpio_in(s->plic, SPACEMIT_K1_UART0_IRQ),
-+        115200, serial_hd(0), DEVICE_LITTLE_ENDIAN);
-+}
-+
-+static void musepi_pro_machine_init(MachineState *machine)
-+{
-+    MusePiProMachineState *s = MUSEPI_PRO_MACHINE(machine);
-+    const MemMapEntry *low_dram =
-+        &musepi_pro_memmap[MUSEPI_PRO_DEV_LOW_DRAM];
-+    const MemMapEntry *sram = &spacemit_k1_memmap[K1_DEV_SRAM];
-+    RISCVBootInfo boot_info;
-+    hwaddr firmware_load_addr = 0;
-+    hwaddr firmware_end_addr;
-+    hwaddr fdt_load_addr = 0;
-+    uint64_t kernel_entry = 0;
-+    Error *local_err = NULL;
-+
-+    if (!musepi_pro_validate_machine(machine)) {
-+        exit(EXIT_FAILURE);
-+    }
-+
-+    musepi_pro_map_memory(s);
-+    if (!qdev_realize(DEVICE(&s->soc), NULL, &local_err)) {
-+        error_report_err(local_err);
-+        exit(EXIT_FAILURE);
-+    }
-+
-+    riscv_boot_info_init_discontig_mem(
-+        &boot_info, &s->soc.cpus[0], low_dram->base, low_dram->size);
-+
-+    if (machine->dtb) {
-+        machine->fdt = load_device_tree(machine->dtb, &s->fdt_size);
-+        if (!machine->fdt) {
-+            error_report("failed to load MusePi Pro device tree");
-+            exit(EXIT_FAILURE);
-+        }
-+        if (!musepi_pro_validate_fdt(s, &local_err)) {
-+            error_report_err(local_err);
-+            exit(EXIT_FAILURE);
-+        }
-+    } else if (machine->kernel_filename || !machine->firmware ||
-+               strcmp(machine->firmware, "none")) {
-+        error_report("musepi-pro firmware and Linux boot require -dtb");
-+        exit(EXIT_FAILURE);
-+    }
-+
-+    firmware_end_addr = riscv_find_and_load_firmware(
-+        machine, &boot_info, riscv_default_firmware_name(&s->soc.cpus[0]),
-+        &firmware_load_addr, NULL);
-+    if (firmware_end_addr > low_dram->base + low_dram->size ||
-+        firmware_end_addr < firmware_load_addr) {
-+        error_report("MusePi Pro firmware must fit in the low 2 GiB RAM bank");
-+        exit(EXIT_FAILURE);
-+    }
-+
-+    if (machine->kernel_filename) {
-+        if (machine->firmware && !strcmp(machine->firmware, "none")) {
-+            error_report("musepi-pro Linux boot requires OpenSBI firmware");
-+            exit(EXIT_FAILURE);
-+        }
-+        riscv_load_kernel(machine, &boot_info,
-+                          MAX(riscv_calc_kernel_start_addr(&boot_info,
-+                                                           firmware_end_addr),
-+                              low_dram->base),
-+                          true, NULL);
-+        if (boot_info.image_low_addr < firmware_end_addr ||
-+            boot_info.image_high_addr > low_dram->base + low_dram->size ||
-+            boot_info.image_high_addr < boot_info.image_low_addr) {
-+            error_report("MusePi Pro Linux image overlaps firmware or "
-+                         "does not fit in the low RAM bank");
-+            exit(EXIT_FAILURE);
-+        }
-+        if (boot_info.initrd_size &&
-+            (boot_info.initrd_start < boot_info.image_high_addr ||
-+             boot_info.initrd_start + boot_info.initrd_size >
-+                 low_dram->base + low_dram->size ||
-+             boot_info.initrd_start + boot_info.initrd_size <
-+                 boot_info.initrd_start)) {
-+            error_report("MusePi Pro initrd overlaps the Linux image or "
-+                         "does not fit in the low RAM bank");
-+            exit(EXIT_FAILURE);
-+        }
-+        kernel_entry = boot_info.image_low_addr;
-+    }
-+
-+    if (machine->fdt) {
-+        fdt_load_addr = riscv_compute_fdt_addr(
-+            low_dram->base, low_dram->size, machine, &boot_info);
-+        if (fdt_load_addr + fdt_totalsize(machine->fdt) >
-+                low_dram->base + low_dram->size) {
-+            error_report("MusePi Pro DTB does not fit in the low RAM bank");
-+            exit(EXIT_FAILURE);
-+        }
-+        if ((boot_info.kernel_size &&
-+             boot_info.image_high_addr > fdt_load_addr) ||
-+            (boot_info.initrd_size &&
-+             boot_info.initrd_start + boot_info.initrd_size >
-+                 fdt_load_addr)) {
-+            error_report("MusePi Pro DTB overlaps the Linux image or initrd");
-+            exit(EXIT_FAILURE);
-+        }
-+        riscv_load_fdt(fdt_load_addr, machine->fdt);
-+    }
-+
-+    riscv_setup_rom_reset_vec(machine, &s->soc.cpus[0], firmware_load_addr,
-+                              sram->base, sram->size,
-+                              kernel_entry, fdt_load_addr);
-+}
-+
-+static void musepi_pro_machine_instance_init(Object *obj)
-+{
-+    MusePiProMachineState *s = MUSEPI_PRO_MACHINE(obj);
-+    MachineState *machine = MACHINE(obj);
-+
-+    object_initialize_child(obj, "soc", &s->soc, TYPE_SPACEMIT_K1_SOC);
-+    machine->smp.cpus = SPACEMIT_K1_NUM_HARTS;
-+    machine->smp.max_cpus = SPACEMIT_K1_NUM_HARTS;
-+    machine->smp.sockets = 1;
-+    machine->smp.clusters = SPACEMIT_K1_NUM_CLUSTERS;
-+    machine->smp.cores = SPACEMIT_K1_HARTS_PER_CLUSTER;
-+    machine->smp.threads = 1;
-+}
-+
-+static void spacemit_k1_soc_instance_init(Object *obj)
-+{
-+    SpacemitK1SoCState *s = SPACEMIT_K1_SOC(obj);
-+    unsigned int cluster;
-+
-+    for (cluster = 0; cluster < SPACEMIT_K1_NUM_CLUSTERS; cluster++) {
-+        g_autofree char *cluster_name = g_strdup_printf("cluster%u", cluster);
-+
-+        object_initialize_child(obj, cluster_name, &s->clusters[cluster],
-+                                TYPE_CPU_CLUSTER);
-+        object_initialize_child(OBJECT(&s->clusters[cluster]), "cpus",
-+                                &s->cpus[cluster], TYPE_RISCV_HART_ARRAY);
-+        qdev_prop_set_uint32(DEVICE(&s->clusters[cluster]), "cluster-id",
-+                             cluster);
-+        qdev_prop_set_uint32(DEVICE(&s->cpus[cluster]), "num-harts",
-+                             SPACEMIT_K1_HARTS_PER_CLUSTER);
-+        qdev_prop_set_uint32(DEVICE(&s->cpus[cluster]), "hartid-base",
-+                             cluster * SPACEMIT_K1_HARTS_PER_CLUSTER);
-+        qdev_prop_set_uint64(DEVICE(&s->cpus[cluster]), "resetvec",
-+                             spacemit_k1_memmap[K1_DEV_SRAM].base);
-+    }
-+}
-+
-+static void musepi_pro_machine_class_init(ObjectClass *oc, const void *data)
-+{
-+    MachineClass *mc = MACHINE_CLASS(oc);
-+    static const char *const valid_cpu_types[] = {
-+        TYPE_RISCV_CPU_BASE64,
-+        NULL,
-+    };
-+
-+    mc->desc = "SpacemiT MusePi Pro (K1 Linux boot subset)";
-+    mc->init = musepi_pro_machine_init;
-+    mc->min_cpus = SPACEMIT_K1_NUM_HARTS;
-+    mc->max_cpus = SPACEMIT_K1_NUM_HARTS;
-+    mc->default_cpus = SPACEMIT_K1_NUM_HARTS;
-+    mc->default_cpu_type = TYPE_RISCV_CPU_BASE64;
-+    mc->valid_cpu_types = valid_cpu_types;
-+    mc->default_ram_size = MUSEPI_PRO_DEFAULT_RAM_SIZE;
-+    mc->default_ram_id = "musepi-pro.ram";
-+    mc->smp_props.clusters_supported = true;
-+}
-+
-+static const TypeInfo musepi_pro_machine_type = {
-+    .name = TYPE_MUSEPI_PRO_MACHINE,
-+    .parent = TYPE_MACHINE,
-+    .instance_size = sizeof(MusePiProMachineState),
-+    .instance_init = musepi_pro_machine_instance_init,
-+    .class_init = musepi_pro_machine_class_init,
-+};
-+
-+static void spacemit_k1_soc_class_init(ObjectClass *oc, const void *data)
-+{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+
-+    dc->realize = spacemit_k1_soc_realize;
-+    dc->user_creatable = false;
-+}
-+
-+static const TypeInfo spacemit_k1_soc_type = {
-+    .name = TYPE_SPACEMIT_K1_SOC,
-+    .parent = TYPE_DEVICE,
-+    .instance_size = sizeof(SpacemitK1SoCState),
-+    .instance_init = spacemit_k1_soc_instance_init,
-+    .class_init = spacemit_k1_soc_class_init,
-+};
-+
-+static void musepi_pro_machine_register_types(void)
-+{
-+    type_register_static(&spacemit_k1_soc_type);
-+    type_register_static(&musepi_pro_machine_type);
-+}
-+
-+type_init(musepi_pro_machine_register_types)
-diff --git a/include/hw/riscv/spacemit-k1.h b/include/hw/riscv/spacemit-k1.h
-new file mode 100644
-index 0000000..4d1b82b
---- /dev/null
-+++ b/include/hw/riscv/spacemit-k1.h
-@@ -0,0 +1,52 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+/*
-+ * SpacemiT K1 SoC
-+ */
-+
-+#ifndef HW_SPACEMIT_K1_H
-+#define HW_SPACEMIT_K1_H
-+
-+#include "exec/hwaddr.h"
-+#include "hw/char/serial-mm.h"
-+#include "hw/core/boards.h"
-+#include "hw/cpu/cluster.h"
-+#include "hw/riscv/riscv_hart.h"
-+#include "system/memory.h"
-+
-+#define SPACEMIT_K1_NUM_CLUSTERS       2
-+#define SPACEMIT_K1_HARTS_PER_CLUSTER  4
-+#define SPACEMIT_K1_NUM_HARTS          8
-+
-+#define SPACEMIT_K1_TIMEBASE_FREQ       24000000
-+#define SPACEMIT_K1_PLIC_NUM_SOURCES    160
-+#define SPACEMIT_K1_PLIC_NUM_PRIORITIES 7
-+#define SPACEMIT_K1_UART0_IRQ           42
-+#define SPACEMIT_K1_UART0_CLOCK_FREQ    1843200
-+
-+enum {
-+    K1_DEV_SRAM,
-+    K1_DEV_UART0,
-+    K1_DEV_PLIC,
-+    K1_DEV_CLINT,
-+    K1_DEV_NUM,
-+};
-+
-+extern const MemMapEntry spacemit_k1_memmap[K1_DEV_NUM];
-+
-+#define TYPE_SPACEMIT_K1_SOC "spacemit.k1.soc"
-+OBJECT_DECLARE_SIMPLE_TYPE(SpacemitK1SoCState, SPACEMIT_K1_SOC)
-+
-+struct SpacemitK1SoCState {
-+    DeviceState parent_obj;
-+
-+    CPUClusterState clusters[SPACEMIT_K1_NUM_CLUSTERS];
-+    RISCVHartArrayState cpus[SPACEMIT_K1_NUM_CLUSTERS];
-+    MemoryRegion sram;
-+    MemoryRegion uart0_mem;
-+    DeviceState *plic;
-+    DeviceState *swi;
-+    DeviceState *mtimer;
-+    SerialMM *uart0;
-+};
-+
-+#endif
--- 
-2.34.1
-
+Thanks,
+Nutty
+> ---
+>   disas/riscv-op.c.inc                          |  2 +
+>   disas/riscv.c                                 | 13 +++
+>   disas/riscv.h                                 |  2 +
+>   target/riscv/cpu.c                            |  1 +
+>   target/riscv/cpu_cfg_fields.h.inc             |  1 +
+>   target/riscv/insn32.decode                    |  8 ++
+>   .../riscv/tcg/insn_trans/trans_rvzibi.c.inc   | 86 +++++++++++++++++++
+>   target/riscv/tcg/translate.c                  |  6 ++
+>   8 files changed, 119 insertions(+)
+>   create mode 100644 target/riscv/tcg/insn_trans/trans_rvzibi.c.inc
+>
+> diff --git a/disas/riscv-op.c.inc b/disas/riscv-op.c.inc
+> index 425473ee61..94eb3deecc 100644
+> --- a/disas/riscv-op.c.inc
+> +++ b/disas/riscv-op.c.inc
+> @@ -73,6 +73,7 @@ OP(auipc, "auipc", rv_codec_u, rv_fmt_rd_uoffset)
+>   OP(bclr, "bclr", rv_codec_r, rv_fmt_rd_rs1_rs2)
+>   OP(bclri, "bclri", rv_codec_i_sh7, rv_fmt_rd_rs1_imm)
+>   OP(beq, "beq", rv_codec_sb, rv_fmt_rs1_rs2_offset, rvcp_beq)
+> +OP(beqi, "beqi", rv_codec_bi, rv_fmt_rs1_imm1_offset)
+>   OP(beqz, "beqz", rv_codec_illegal, rv_fmt_rs1_offset)
+>   OP(bext, "bext", rv_codec_r, rv_fmt_rd_rs1_rs2)
+>   OP(bexti, "bexti", rv_codec_i_sh7, rv_fmt_rd_rs1_imm)
+> @@ -87,6 +88,7 @@ OP(blt, "blt", rv_codec_sb, rv_fmt_rs1_rs2_offset, rvcp_blt)
+>   OP(bltu, "bltu", rv_codec_sb, rv_fmt_rs1_rs2_offset)
+>   OP(bltz, "bltz", rv_codec_illegal, rv_fmt_rs1_offset)
+>   OP(bne, "bne", rv_codec_sb, rv_fmt_rs1_rs2_offset, rvcp_bne)
+> +OP(bnei, "bnei", rv_codec_bi, rv_fmt_rs1_imm1_offset)
+>   OP(bnez, "bnez", rv_codec_illegal, rv_fmt_rs1_offset)
+>   OP(brev8, "brev8", rv_codec_r, rv_fmt_rd_rs1)
+>   OP(bset, "bset", rv_codec_r, rv_fmt_rd_rs1_rs2)
+> diff --git a/disas/riscv.c b/disas/riscv.c
+> index ca0d6e90b3..39c10eb58f 100644
+> --- a/disas/riscv.c
+> +++ b/disas/riscv.c
+> @@ -623,6 +623,12 @@ static uint32_t operand_imml(rv_inst inst)
+>       return extract32(inst, 20, 6);
+>   }
+>   
+> +static int32_t operand_bi(rv_inst inst)
+> +{
+> +    uint32_t cimm = extract32(inst, 20, 5);
+> +    return cimm == 0 ? -1 : cimm;
+> +}
+> +
+>   static uint32_t calculate_stack_adj(rv_isa isa, uint32_t rlist, uint32_t spimm)
+>   {
+>       int xlen_bytes_log2 = isa == rv64 ? 3 : 2;
+> @@ -2502,6 +2508,8 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
+>               switch ((inst >> 12) & 0b111) {
+>               case 0: return &op_beq;
+>               case 1: return &op_bne;
+> +            case 2: return &op_beqi;
+> +            case 3: return &op_bnei;
+>               case 4: return &op_blt;
+>               case 5: return &op_bge;
+>               case 6: return &op_bltu;
+> @@ -3105,6 +3113,11 @@ static void decode_inst_operands(rv_decode *dec, rv_isa isa,
+>           dec->rs2 = operand_rs2(inst);
+>           dec->imm = operand_mop_rr_imm(inst);
+>           break;
+> +    case rv_codec_bi:
+> +        dec->rs1 = operand_rs1(inst);
+> +        dec->imm = operand_sbimm12(inst);
+> +        dec->imm1 = operand_bi(inst);
+> +        break;
+>       default:
+>           g_assert_not_reached();
+>       }
+> diff --git a/disas/riscv.h b/disas/riscv.h
+> index 4f1ffc4ae0..799d236f8e 100644
+> --- a/disas/riscv.h
+> +++ b/disas/riscv.h
+> @@ -163,6 +163,7 @@ typedef enum {
+>       rv_codec_cmop_ss,
+>       rv_codec_mop_r,
+>       rv_codec_mop_rr,
+> +    rv_codec_bi,
+>   } rv_codec;
+>   
+>   /* structures */
+> @@ -291,5 +292,6 @@ typedef struct {
+>   #define rv_fmt_cmop                   "O.i"
+>   #define rv_fmt_mop_r                  "O.i\t0,1"
+>   #define rv_fmt_mop_rr                 "O.i\t0,1,2"
+> +#define rv_fmt_rs1_imm1_offset        "O\t1,j,o"
+>   
+>   #endif /* DISAS_RISCV_H */
+> diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
+> index 68ccd67acd..a0fb3c23d8 100644
+> --- a/target/riscv/cpu.c
+> +++ b/target/riscv/cpu.c
+> @@ -163,6 +163,7 @@ static void riscv_cpu_cfg_merge(RISCVCPUConfig *dest, const RISCVCPUConfig *src)
+>    * instead.
+>    */
+>   const RISCVIsaExtData isa_edata_arr[] = {
+> +    ISA_EXT_DATA_ENTRY(zibi, PRIV_VERSION_1_13_0, ext_zibi),
+>       ISA_INTERNAL_EXT_DATA_ENTRY(zic64b, PRIV_VERSION_1_12_0, ext_zic64b),
+>       ISA_EXT_DATA_ENTRY(zicbom, PRIV_VERSION_1_12_0, ext_zicbom),
+>       ISA_EXT_DATA_ENTRY(zicbop, PRIV_VERSION_1_12_0, ext_zicbop),
+> diff --git a/target/riscv/cpu_cfg_fields.h.inc b/target/riscv/cpu_cfg_fields.h.inc
+> index 85fc3ad8bb..12c5d33e00 100644
+> --- a/target/riscv/cpu_cfg_fields.h.inc
+> +++ b/target/riscv/cpu_cfg_fields.h.inc
+> @@ -30,6 +30,7 @@ BOOL_FIELD(ext_zks)
+>   BOOL_FIELD(ext_zksed)
+>   BOOL_FIELD(ext_zksh)
+>   BOOL_FIELD(ext_zkt)
+> +BOOL_FIELD(ext_zibi)
+>   BOOL_FIELD(ext_zifencei)
+>   BOOL_FIELD(ext_zicntr)
+>   BOOL_FIELD(ext_zicsr)
+> diff --git a/target/riscv/insn32.decode b/target/riscv/insn32.decode
+> index 795badc8a7..6805047e11 100644
+> --- a/target/riscv/insn32.decode
+> +++ b/target/riscv/insn32.decode
+> @@ -40,6 +40,7 @@
+>   %imm_z6   26:1 15:5
+>   %imm_mop5 30:1 26:2 20:2
+>   %imm_mop3 30:1 26:2
+> +%imm_bi   20:5                   !function=ex_bi
+>   
+>   # Argument sets:
+>   &empty
+> @@ -60,6 +61,7 @@
+>   &k_aes     shamt rs2 rs1 rd
+>   &mop5 imm rd rs1
+>   &mop3 imm rd rs1 rs2
+> +&bi   imm imm2 rs1
+>   
+>   # Formats 32:
+>   @r       .......   ..... ..... ... ..... ....... &r                %rs2 %rs1 %rd
+> @@ -111,6 +113,8 @@
+>   # Formats 128:
+>   @sh6       ...... ...... ..... ... ..... ....... &shift shamt=%sh6 %rs1 %rd
+>   
+> +@bi      ....... ..... ... .. ... ..... ....... &bi imm=%imm_b imm2=%imm_bi rs1=%rs1
+> +
+>   # *** Privileged Instructions ***
+>   ecall       000000000000     00000 000 00000 1110011
+>   ebreak      000000000001     00000 000 00000 1110011
+> @@ -1097,3 +1101,7 @@ vwabda_vv     111101 . ..... ..... 000 ..... 1010111 @r_vm
+>   vwabda_vx     111101 . ..... ..... 100 ..... 1010111 @r_vm
+>   vwabdau_vv    111110 . ..... ..... 000 ..... 1010111 @r_vm
+>   vwabdau_vx    111110 . ..... ..... 100 ..... 1010111 @r_vm
+> +
+> +# *** Zibi Extension ***
+> +beqi       ....... ..... ..... 010 ..... 1100011 @bi
+> +bnei       ....... ..... ..... 011 ..... 1100011 @bi
+> diff --git a/target/riscv/tcg/insn_trans/trans_rvzibi.c.inc b/target/riscv/tcg/insn_trans/trans_rvzibi.c.inc
+> new file mode 100644
+> index 0000000000..7110599a21
+> --- /dev/null
+> +++ b/target/riscv/tcg/insn_trans/trans_rvzibi.c.inc
+> @@ -0,0 +1,86 @@
+> +/*
+> + * RISC-V translation routines for the Zibi Extension.
+> + *
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + */
+> +
+> +#define REQUIRE_ZIBI(ctx) do {                  \
+> +    if (!ctx->cfg_ptr->ext_zibi) {              \
+> +        return false;                           \
+> +    }                                           \
+> +} while (0)
+> +
+> +static bool gen_immediate_branch(DisasContext *ctx, arg_bi *a, TCGCond cond)
+> +{
+> +    TCGLabel *l = gen_new_label();
+> +    TCGv src1 = get_gpr(ctx, a->rs1, EXT_SIGN);
+> +    TCGv imm2 = tcg_constant_tl(a->imm2);
+> +    target_ulong orig_pc_save = ctx->pc_save;
+> +
+> +    if (get_xl(ctx) == MXL_RV128) {
+> +        TCGv src1h = get_gprh(ctx, a->rs1);
+> +        TCGv imm2h = tcg_constant_tl(a->imm2 >= 0 ? 0 : -1);
+> +        TCGv tmp = tcg_temp_new();
+> +
+> +        cond = gen_compare_i128(false, tmp, src1, src1h, imm2, imm2h, cond);
+> +        tcg_gen_brcondi_tl(cond, tmp, 0, l);
+> +    } else {
+> +        tcg_gen_brcond_tl(cond, src1, imm2, l);
+> +    }
+> +
+> +#ifndef CONFIG_USER_ONLY
+> +    if (ctx->cfg_ptr->ext_smctr || ctx->cfg_ptr->ext_ssctr) {
+> +        TCGv type = tcg_constant_tl(CTRDATA_TYPE_NONTAKEN_BRANCH);
+> +        TCGv dest = tcg_temp_new();
+> +        TCGv src = tcg_temp_new();
+> +
+> +        gen_pc_plus_diff(src, ctx, 0);
+> +        gen_pc_plus_diff(dest, ctx, ctx->cur_insn_len);
+> +        gen_helper_ctr_add_entry(tcg_env, src, dest, type);
+> +    }
+> +#endif
+> +
+> +    gen_goto_tb(ctx, 1, ctx->cur_insn_len);
+> +    ctx->pc_save = orig_pc_save;
+> +
+> +    gen_set_label(l); /* branch taken */
+> +
+> +    if (!riscv_cpu_allow_16bit_insn(ctx->cfg_ptr,
+> +                                    ctx->priv_ver,
+> +                                    ctx->misa_ext) &&
+> +        (a->imm & 0x3)) {
+> +        /* misaligned */
+> +        TCGv target_pc = tcg_temp_new();
+> +        gen_pc_plus_diff(target_pc, ctx, a->imm);
+> +        gen_exception_inst_addr_mis(ctx, target_pc);
+> +    } else {
+> +#ifndef CONFIG_USER_ONLY
+> +        if (ctx->cfg_ptr->ext_smctr || ctx->cfg_ptr->ext_ssctr) {
+> +            TCGv type = tcg_constant_tl(CTRDATA_TYPE_TAKEN_BRANCH);
+> +            TCGv dest = tcg_temp_new();
+> +            TCGv src = tcg_temp_new();
+> +
+> +            gen_pc_plus_diff(src, ctx, 0);
+> +            gen_pc_plus_diff(dest, ctx, a->imm);
+> +            gen_helper_ctr_add_entry(tcg_env, src, dest, type);
+> +        }
+> +#endif
+> +        gen_goto_tb(ctx, 0, a->imm);
+> +    }
+> +    ctx->pc_save = -1;
+> +    ctx->base.is_jmp = DISAS_NORETURN;
+> +
+> +    return true;
+> +}
+> +
+> +static bool trans_beqi(DisasContext *ctx, arg_beqi *a)
+> +{
+> +    REQUIRE_ZIBI(ctx);
+> +    return gen_immediate_branch(ctx, a, TCG_COND_EQ);
+> +}
+> +
+> +static bool trans_bnei(DisasContext *ctx, arg_bnei *a)
+> +{
+> +    REQUIRE_ZIBI(ctx);
+> +    return gen_immediate_branch(ctx, a, TCG_COND_NE);
+> +}
+> diff --git a/target/riscv/tcg/translate.c b/target/riscv/tcg/translate.c
+> index fdf9c39bef..11ff0387ac 100644
+> --- a/target/riscv/tcg/translate.c
+> +++ b/target/riscv/tcg/translate.c
+> @@ -870,6 +870,11 @@ static int ex_rvc_shiftri(DisasContext *ctx, int imm)
+>       return imm;
+>   }
+>   
+> +static int ex_bi(DisasContext *ctx, int imm)
+> +{
+> +    return imm == 0 ? -1 : imm;
+> +}
+> +
+>   /* Include the auto-generated decoder for 32 bit insn */
+>   #include "decode-insn32.c.inc"
+>   
+> @@ -1233,6 +1238,7 @@ static uint32_t opcode_at(DisasContextBase *dcbase, target_ulong pc)
+>   #include "insn_trans/trans_xmips.c.inc"
+>   #include "insn_trans/trans_xlrbr.c.inc"
+>   #include "insn_trans/trans_xsf.c.inc"
+> +#include "insn_trans/trans_rvzibi.c.inc"
+>   
+>   /* Include the auto-generated decoder for 16 bit insn */
+>   #include "decode-insn16.c.inc"
 
