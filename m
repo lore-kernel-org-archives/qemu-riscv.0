@@ -1,150 +1,144 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE64C606A32D
-	for <qemu-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 09:19:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B1E606A32E
+	for <qemu-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 11:49:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=bLjfVz4D
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=neBg1sUc;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ak20U9mf
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xeU7H-0006kY-D6; Fri, 18 Dec 2026 04:19:07 -0500
+	id 1xeWSC-000636-E1; Fri, 18 Dec 2026 06:48:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <nutty.liu@hotmail.com>)
- id 1xeU7D-0006jo-P3; Fri, 18 Dec 2026 04:19:05 -0500
-Received: from mail-japaneastazolkn190130003.outbound.protection.outlook.com
- ([2a01:111:f403:d405::3] helo=TYDPR03CU002.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xeWSB-00062G-8X
+ for qemu-riscv@nongnu.org; Fri, 18 Dec 2026 06:48:51 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <nutty.liu@hotmail.com>)
- id 1xeU7B-0004IF-Nj; Fri, 18 Dec 2026 04:19:03 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nbJoLCbqKGZaZaN01mZW3du2Qwa7Wy/cqCN/PIKRRrMgKhUVaNV4to8IqJIC/w3utFFPx9P9STSrg1zAjSiscVCLcD+XDvLjRQLiXd6L2TSU7/Nn025yr5EphRsm3iV26xP0U8z9Nw9sMjItHiVSxmJhu+Afx6r8JHgflrwjoMtAggOf1UH7+wnyWjnpw7kTXc9SKblf0RPFSV6DFQpiniYgDZvD4mSJ7xW65qY8llJIiZVpGEpTdTV9dD3k4+CnAFUWp/4PKHUN9W6+QVSCcS1wckviMA5+E3VUMNHD1dmbbYP+8gZ1Kskoh3nxdwK4FYrcIdw/kiJBarxKFRhegQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Cu+KL1X57h/edYnHcjQofImSfdCbVn/hfNqNDpGLN6Y=;
- b=JsdNB62fCEoWchSffmzQ3rLecBMgY4OQkoIObymlCMyETz9El/v2blh6ByA0fmCDRz1Q02Dx/8bwk/x4O8CPMnA3NsvyEGYHX/LROUULtL0606Q7QbzP9IQPyZ71Nvw7j/rO/2HvxqFmtqxWVXM2nfoPG7rOOAeRxfK1sdmgiDgW2CH6vLejtzyKvBXmKXTEqoAF1RfW08M3BY95q71rxOzozAE0OHBB0vJU1UUYs2Azaf3GLN221Hq+TKRe6g/G70QOntm8gUvR1WnmFHdqEm4VdBedaXZ+ubfOccPr+obPFe08qZrrQs5Z+j2WGSmLOobr9qUAuWEYYUCjcKCO0w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Cu+KL1X57h/edYnHcjQofImSfdCbVn/hfNqNDpGLN6Y=;
- b=bLjfVz4D9criMhOA4PNHhoaiA1vhRML1ueMnQWe5TDxzuBrJZ0oECCfiMFLX1D7iPoXD2b2JGB1mlsj1IpDofPNh5kHtm9FT8zV9mlcKtXsSnNHXeUbJVBKxbfM7efhJIFtoNe2e3O1CgMPC+171nZH255tLH6pM1/RjdoUyqoiQBSoKmBvxzRwTDlu9V5iCqWPCKAtG3fYj4az9xU9Y3yxsQW/L6vt7T1YkOuUS5MrltHo9I7owoQbR7dbpn/1FTvLQgXhhMG0H1WMqrqaTF+OsHo3G4s9pKKpletgx1IUlv+bFWiNcemJaho+CxpvM+z9MKEt+jFo+sQRpNty4XQ==
-Received: from TYZPR04MB7491.apcprd04.prod.outlook.com (2603:1096:405:40::7)
- by TY2PPF73CE2D68A.apcprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 09:18:54 +0000
-Received: from TYZPR04MB7491.apcprd04.prod.outlook.com
- ([fe80::a450:2576:3b21:6230]) by TYZPR04MB7491.apcprd04.prod.outlook.com
- ([fe80::a450:2576:3b21:6230%3]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 09:18:54 +0000
-Message-ID: <TYZPR04MB74917DC77BB15F217F949408F35C2@TYZPR04MB7491.apcprd04.prod.outlook.com>
-Date: Fri, 18 Dec 2026 17:18:47 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] tests/tcg/riscv64: add zibi extension tests
-To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com,
- zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
- hongzhibo@bytedance.com, Palmer Dabbelt <palmer@dabbelt.com>
-References: <20261217204855.14749-1-daniel.barboza@oss.qualcomm.com>
- <20261217204855.14749-3-daniel.barboza@oss.qualcomm.com>
-Content-Language: en-US
-From: "Nutty.Liu" <nutty.liu@hotmail.com>
-In-Reply-To: <20261217204855.14749-3-daniel.barboza@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SGAP274CA0006.SGPP274.PROD.OUTLOOK.COM (2603:1096:4:b6::18)
- To TYZPR04MB7491.apcprd04.prod.outlook.com
- (2603:1096:405:40::7)
-X-Microsoft-Original-Message-ID: <569b0b2a-7e63-42e1-8266-d11242d33994@hotmail.com>
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xeWS9-0004iy-9k
+ for qemu-riscv@nongnu.org; Fri, 18 Dec 2026 06:48:51 -0500
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BIBfsX82436770
+ for <qemu-riscv@nongnu.org>; Fri, 18 Dec 2026 11:48:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ WAEB+8CLRBYaU2JYJPlEz1YWwAuRH4ikO+hZ/GM5ugM=; b=neBg1sUcr13afGC7
+ zuq8iot5Ekq0jXL2lUUUWyQKZV31NqFPfWxyNGibvO+q6/Z9ysk+TViKniz8EwGD
+ Pl8NdaIXxZOY+aiG15ycBMDshqqHwoc/kTwSMoTflWJJPyHbPXnzsVTCUYr5b1YV
+ BmlGmdVsrYBN3E9odtzlQq28G36hrXj3uZeMaUZuMNnn6sTslIod/S0E9ZU9edX6
+ +cpBR8A6qywqpx4y9lEbyfMLS9DvR9/y2CXEXH+t4xslVsWIt0yECPARhZuj5jpN
+ aoCjqaL6L9kvzfZXaXUBS9VAg1r3f++3F4gja5rjh4qlJL+7mQSEprjh9eJGhrSw
+ N7n+0w==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
+ [209.85.222.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmt4a2e15-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-riscv@nongnu.org>; Fri, 18 Dec 2026 11:48:46 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id
+ af79cd13be357-94a7d3639f5so341186385a.0
+ for <qemu-riscv@nongnu.org>; Fri, 18 Dec 2026 03:48:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797594526; x=1798199326; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=WAEB+8CLRBYaU2JYJPlEz1YWwAuRH4ikO+hZ/GM5ugM=;
+ b=Ak20U9mf5HlWoBR0XknFxkkWESjosCLBBf+EDV6X3WTMmLIJS97cHhY93s0Y14Kq8a
+ IKuQ0RdG9ne78xF3D764vWHZQ7V+Nyb/7zQjZz9qj2s6NCfcXhOT8W+BPFVRGeneo7ig
+ bBqlWDaJIjIg5yE3hksjGn0Lm6hwbS2LLPQky1o0wR2KZGXn7hEqWt9fKxWNnHjDaB9J
+ euKn5mWds2OtrxCcrtAyVVUa3z6q/2B/xS5GD+A4uvqJwFN/+KMm5RPHNoLPmuzz7Swx
+ I9EwHBIrirgfozb2qYmctT+bamRVxVF5lDCtCO+6C/6FGBvLV5onyaCVYit/kSMocVwX
+ NWBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797594526; x=1798199326;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=WAEB+8CLRBYaU2JYJPlEz1YWwAuRH4ikO+hZ/GM5ugM=;
+ b=fawbfH6MA+HqHNhqhgoG57amADWAmhNhOOk3hrFt5j3trH8dA4TrD6DYe5KaiSKpla
+ 8bs1fcA2VDw4ugqHOr/w+ifyy1bIswZ6PlWN7CsZG5rfEY31KgUBVNr+BmTmKXa+oFUX
+ ib6xM4uZGHbGaSw7F+OyFHzwoY3vL4bNdRKFX+UK9Hw2WO4cqtC9SK0RNqN/7aVEZLby
+ l62oT9gC639jex+mujiICwQc9kuruGWn2/Bxr37nVKJcHNIuG7snCOmAYth55HiuPcom
+ BJNjN0ATETjVTZlyqAva51ZsU/5b7gS//1p0JL2xfF7HS9MX2HKLGHjwg5DbkANU9aut
+ HPVQ==
+X-Gm-Message-State: AB4q+uESghIvu5inUpQ7SI/MiKqdDtE5czsZtQmpEi8fLW0EJNY5cozw
+ rONejMkqhgdbKDpUDYTq0emvSf6rP7vzrb58BcX5sedmkiTKo1T4TiA/k3P+YddzWY4gT9oH6P+
+ PaAojuJaMl6qPO4p0Jky9vocfO2YKCM20vYsIxcwXmUVSmRBOWxoJBL7ngQ==
+X-Gm-Gg: AZFdTZcYMVB8/VZBOPRgZso6a5sZ1pIAE67ZUgf06ryYRaAjqL9Mss0R/pBokZ4etY5
+ YqtwfYMmJ76/QUQvpK5f2rU5M9dn0bvJfVIdZtvdiDu9oTaEmDaUjWbOKHZbRQwWV/oT+6XjwOm
+ wftpimv6d3ipXd2wSD+GfoZQOogWBUzMcX2+9frIN3083vjY2FtpF/iRc430Tv+Nh0nZz9rRvzS
+ 56tzx9NJ+oIMucJ3ONmyu0Dvb/qU0Qj9lkD4zyzOJZ+cnK+/z72iSL/mceLbl4tqhFWCwIhN77f
+ hFWBaQ4qU1RaNhkwJNAwzMTjUvj8VRNyMhJYjLYi2mQviUPwbmnQL/2Z9kMIfHooQ7+rfijV97T
+ iMOlnO32fFVe5fH8lvdzvdkvLl3YrPoGBaS9yXbm23yKK6Ebaakp1XC9+3OYW1XfWqjIc1NUV7s
+ S1SibVl7UMuBv+2dUwIIdFhrYxcPXPplTAdivd+A6NX8TpEZfA+eo=
+X-Received: by 2002:a05:620a:2888:b0:947:7f5e:2b63 with SMTP id
+ af79cd13be357-94f116217demr897333885a.34.1797594525863; 
+ Fri, 18 Dec 2026 03:48:45 -0800 (PST)
+X-Received: by 2002:a05:620a:2888:b0:947:7f5e:2b63 with SMTP id
+ af79cd13be357-94f116217demr897331185a.34.1797594525381; 
+ Fri, 18 Dec 2026 03:48:45 -0800 (PST)
+Received: from [192.168.68.102] (189-68-253-95.dsl.telesp.net.br.
+ [189.68.253.95]) by smtp.gmail.com with ESMTPSA id
+ 6a1803df08f44-9243d9de52asm57547676d6.36.2026.12.18.03.48.43
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 18 Dec 2026 03:48:44 -0800 (PST)
+Message-ID: <ded6fdbd-314f-4203-9a67-7e4a0002f295@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 08:48:40 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: TYZPR04MB7491:EE_|TY2PPF73CE2D68A:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 6a922e7a-fbca-4a13-b836-ae7a690f098c
-request-id: d79ced7a-6021-4dc0-dce7-08df5ce7ef41
-X-MS-Office365-Filtering-Correlation-Id: d79ced7a-6021-4dc0-dce7-08df5ce7ef41
-X-Microsoft-Antispam: BCL:0;
- ARA:14566002|55001999006|19101099003|25010399006|4140399003|41001999006|51005399006|23021999003|19110799012|24121999003|22091999003|8060799015|15080799012|6090799003|5072599009|40105399003|440099028|3412199025;
-X-Microsoft-Antispam-Message-Info: =?utf-8?B?N2d2OUNmRndnR3d4NDdrbkU2RDdVdlhoeStkRDJlUWZ6U3hJV085WkNTWU5M?=
- =?utf-8?B?MWlqUHdPT1FML3ZVcDdGaEoxSXhYdmdvR1RDYXB1dEhRd3U1MERuTXNRaEFi?=
- =?utf-8?B?L2gwUjYyOWQ0aTU1R0hwOWg0a3Z3RStRUGoxK3Z5aU1mMnQwQ0xNaExLNDdx?=
- =?utf-8?B?UlJEYXJsdTJYVTVNSFhFcjc3UWZFMjV6T0gyd2U3YUxwV0ZEakVmY3RLK0tv?=
- =?utf-8?B?MEFNdGpuVkE4YXVJd0FYNmZUeUIwU2RkSEsvYVlqRDdiZ25uWUg0R1oyY2dj?=
- =?utf-8?B?WmRHSkN3NVFBSFNKemNDbEk3ckpLV2xJZExMb2hkeDNDc3BBR0lGT3VhVlhC?=
- =?utf-8?B?Rlo4ank3K0NROXo5MC9Jc0dnS2Eva3BISk1lVFQreS9HVCs0TlhFeVdDbzZN?=
- =?utf-8?B?K2dvMmhaWWwwZng1Yzh3VDFiNnRwY05DUStjRUNGaVRiNS9SSWFUOXlFTnNa?=
- =?utf-8?B?SFByQW1yWmorMjhiUE4wRERTT1FWUWNmRXB0cGQzZ3g5VW5BdVpWbkEyMmJs?=
- =?utf-8?B?WmUxU0hRaG14YTNScXJIeVJIQ0JmZ0IrbTI2Nm5lMnFmNTBBWXFkdDE5Mjcv?=
- =?utf-8?B?anBQY09qc2thWXN4L0t3RkxCQ2ZPZDk4ZlVKWVI0d2RtcGlkTzNRd2prOURZ?=
- =?utf-8?B?bVBPWjBrbVFEN1JTSW1yVjJTQStPZ1pXQkpNUitJekNMRGh4S2VxamtTb0RZ?=
- =?utf-8?B?b29JdVZyWHVUWHpRSzVZdmN2NEkrK2R0NDd6YllySFBiVnp4TkwydFNlRlRs?=
- =?utf-8?B?R1pTREhCN0U1L1dmTHlLR1VpVXNiRjBDYXIwbW1qZklnQmhrMDhFRVFHQnFC?=
- =?utf-8?B?bXRtajdmSFdpQ2hKZnhqaFlHVDhTbkdkcjJFa3BlUWtVRExYWXFHZnlqaGNN?=
- =?utf-8?B?Vi9CdWQxdGwrL2VXcktzVk9VdU93WldSZElGb00rbUtQVlJoZWZndnM1QzI3?=
- =?utf-8?B?a2FQUWNwZi95SXVPYXFOZmRpMnlNVGw2eUtqT2gxbTlCVkU2OTNoL2trekwz?=
- =?utf-8?B?ZnFWK2hqUjB2MzFYUFFLb3BHTUJHMTA3eElUejBoT1dGSW1yamNHSkdjYnNz?=
- =?utf-8?B?WEFJUDUxcjJjV0lBTDErMFFkRGc2ZDVmaUdNUzBwU1NWRWtKd09NOTh6dU5C?=
- =?utf-8?B?NEJqanI1MnlVOGN5Tjd6M3pFVm4xUVE5YUZCWExVQlNCODQramZkYUE5d04y?=
- =?utf-8?B?bU8vZWtNejVNM1NDcEc5N09VYXNzZHNLbDFtRC9qTW9JMHdyQm03ZGJGamxL?=
- =?utf-8?B?bXI5Y1dZSGdJNWdXR1NOYVhaSU45MjVGdjFFTHBOM0NyQy9MTVMyWlRaMDF2?=
- =?utf-8?B?RHJSYng3bXBWS3RmTjJmS1hldlFlOW9uSHRnMUZPK1FTRG9HbVUzVDdSVklW?=
- =?utf-8?B?WTY1YnZORnY1SFZYbGVwQkJDZXU5aHYweFQ2V1hTaDNaNFR2OWpUSkVXd0pN?=
- =?utf-8?B?S0dNZGE5bkFITC80aFJqSHdCZWthcmloWndGS2ZnPT0=?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Vk9jL0tXVElHeHVZZXF0OTdOUGF1MWQ5VkVOMVM3Q2laTEh0NzB4b2FBN3hQ?=
- =?utf-8?B?dkdXb2Z4VXViM2pqLzJsZmgwcW1VRHFKY2dLT0V1T3J4ZVlDRCtWL3hGUE9J?=
- =?utf-8?B?TmhWd0U5UW44OUtUYm1oeFVqNWFlaUY2ZXI3MFkzZzJxSEdHZ1FyWWtzNGFE?=
- =?utf-8?B?MVhIWkg3V0hCK1hNbGhZalRSckZHTVlCZG0rQjgrRTdqMHUxQnlHbTI5cklv?=
- =?utf-8?B?VFVCNWdOWE9iYTR6NElvb3pxQXNCREFSdXl3VHRUS3ZkRlhGZVZwUEV6K3Vh?=
- =?utf-8?B?OWlodzIvZnM4eitCdnFhSTU5RGJISmV6RkxFRDhFaWV4V0RpM2pxdUZMSzZU?=
- =?utf-8?B?QSs0Z1Z2YVBBQmt2RFd5bGhYL25BaGszM292c2hUZmIvb0IvZG9icHRRazQv?=
- =?utf-8?B?Mk45Z1RDYlRwbFBjM3lGTXloUmJBeTZQRUZrVDQwL1lMbC84bVk1Q05QNUZt?=
- =?utf-8?B?UVJKQmp6c0lsanVWR0U5Z2dEVm4waTc0UU1jVFpSWDNUNzFnSElQVUMydnA5?=
- =?utf-8?B?dXB3THBqK3BVbVdOcml5azJWY21XMWl6YitDN2x5NmpVSENoYlUzT3FtSThT?=
- =?utf-8?B?RFFxV3JaWXlhN2tieFVERkVzd2dvNG9heXVlUWx6cjJybUN4RG55bDh1dlVW?=
- =?utf-8?B?V3h6Nyt2amRtU1UyVno1OU5kUG0yMDQ1d2k3YTRmbHFRYTM3ZWlTNUtXdzZY?=
- =?utf-8?B?MUhLY2NWcmloNVNkcS9EZ1lsNGdzV2FadXY2R3pHeldQcHBtNWI2UE5kQXRX?=
- =?utf-8?B?eFhUaE5HZmJWQk5XYkIvTlZXOHp2OHZybkZMVDBoNjhzOU1nWTBUU1ZsTDk0?=
- =?utf-8?B?aG5UdHZCeTdCY2syMFREWkhhU3F6K1huell1L0FjZWRDS2VrZlRtWE1uNnhy?=
- =?utf-8?B?c1ZYbFRENnpvQUtIczRPblo4cndtdmVpdWZBb0lzWEk3aGt3WnFIbU5vUzI2?=
- =?utf-8?B?VUJiLzZpZzJuTnFkb1BYTWNaSTRkVXg0bE9YZ01rOGM4dkNUU0d4Zm91RlEy?=
- =?utf-8?B?ZklwVWk3K2dyR0luNWdBVlFSR1UzeUIyMkJCWVBRL204Z3RtNGZuN2JSeXJH?=
- =?utf-8?B?TGxrUjRPeEg4OWVzVmdRSm5wNWNHTERLb2hGdDN0RXR0MithdVVmajNLaEts?=
- =?utf-8?B?MG10K29qK2JHQkV5S2NpQ0YrQUx5aHFtRmNWZ1psZlF3WHROTVg5WFdQRlZm?=
- =?utf-8?B?VHQ1ZHphcXA1OSt4Ui9zclZ1WmhFUGpIV1pUbDdHZ1ZhNjROMUJZNjVlZWFT?=
- =?utf-8?B?bmtSMVdEMDRiWlplYzRpOUx1aUJYN081bnA5ZDRnV1lzb1c4SDZzUHRmRGxT?=
- =?utf-8?B?M2tscWVPVmNVN0J6WHdmdW5taDBXam5PVVVNR3dabDBLSEdEcmsvbXdBZDh6?=
- =?utf-8?B?bThUTXhEVHNXNTM1V1RITmcrT1FwZzFBY0tQTHhzaXZVa0xiNnFLc0FsZ3Fp?=
- =?utf-8?B?K0wrNkRhMzFKYXF4R016SitVQ0l0ZHdPRERNeDBndXpYMHl4S2FYVWZmTE1V?=
- =?utf-8?B?ZTR4YlVoSTl3QjlmTUYrUmNCdXlTNHRQTjJBOGFXQzNoL3hEZWpTdzRJdGpM?=
- =?utf-8?B?ZGtEMDI5Qm9UVHZJam1FUFdZTEdNQVNmakE3bWNoYVBVY3Q2UDZubERxd0Uy?=
- =?utf-8?B?TmI1aE9GTVQ1STRab1NycEc3TXlXYlpXOTF6SzNFZUhhbjl2aGR2UFdkbnpp?=
- =?utf-8?B?WVpuVHZGUW1SVEN6enRKbU9Yck1YVCsxSG1SSkJBWkZ2RFU1V2thQXc2VjlV?=
- =?utf-8?B?eUdPUXh6OXVBZlNHTVVTZmZidloyTkpnSm0rTDY1RDZXRThsbkM1dTFPaS9j?=
- =?utf-8?B?N2V4bDZlM2ttbDJhV3oxRDJIY3I0REFTS0E1L1VocnYyRWI4NEZaV1hiV2RD?=
- =?utf-8?Q?2fWrhU4uwlymE?=
-X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-c3e7a.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: d79ced7a-6021-4dc0-dce7-08df5ce7ef41
-X-MS-Exchange-CrossTenant-AuthSource: TYZPR04MB7491.apcprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 09:18:54.4267 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY2PPF73CE2D68A
-Received-SPF: pass client-ip=2a01:111:f403:d405::3;
- envelope-from=nutty.liu@hotmail.com;
- helo=TYDPR03CU002.outbound.protection.outlook.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 00/11] target/riscv: Gitlab fixes super pack 2.0
+To: qemu-devel@nongnu.org
+Cc: qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com,
+ zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com
+References: <20261216003935.8783-1-daniel.barboza@oss.qualcomm.com>
+From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <20261216003935.8783-1-daniel.barboza@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=Kf9HIgYD c=1 sm=1 tr=0 ts=6b251d9f cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=NtVUOMCVa3bbQ7DgozQNHA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=VrWp2L7k0lmEk8hSy-EA:9 a=QEXdDO2ut3YA:10
+ a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfXyrZVDby7izP8
+ Gwd9kOzCk8vOlEXpje0FtaRyzTmyXz/cZVCBVAU1HOgPW0orr1R622KVRtEcMSfLEJbVS56eX/R
+ lcK7+Fkiwauy2tCi01a91hvR6QAd4Qyl2LDR/a7AATGhYNCewOozEYfcepUkVXKbJ0BzGdKdj3y
+ LMWPrXxQ4VT59AH5utqYT+AOhJ43s7O/qFSLIB2r1VOglSBj+Qimb9LIA577HxnZ9QR2cKh543/
+ OhCLuM0A0GiMHgmLz8dTzfQQ8ojzxUoc7+d3Es2TAiewJAc0RdD2d0iVhl5YWZi9vUBpL/iegQJ
+ 208pyuGHGBDuxdK7UNXrArl9CGcKPCeKbF316PDk9riWdKR/yB4t8Rp5PoqijiEAYEiJ8bkpsQG
+ y9q/QDGQ8M3pNGsfFT8c3Kh4JdrE+nXxj7IN7wSfoirylQJ15dk+n1nH0gvqjtALm0DKfsDfv0p
+ oOpX+3nE8V8gGyQaesQ==
+X-Proofpoint-ORIG-GUID: Vix7zmNAWtUxvQm4QQrDPkFSUx7Eb_cH
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfXwhWKOmrvYOyM
+ VMYW+U7hTJcq/0W5C1nmNE7zUdZGQPnzzg0RkhHu2DnuDuxZYKLfAZZtgpQP6zt8ASwir4cFsNZ
+ kSUbF9YwvV/JmgG1yMZ6DcM20Jq0Hlk=
+X-Proofpoint-GUID: Vix7zmNAWtUxvQm4QQrDPkFSUx7Eb_cH
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 malwarescore=0 bulkscore=0 priorityscore=1501 impostorscore=0
+ adultscore=0 lowpriorityscore=0 phishscore=0 spamscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180046
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -156,114 +150,81 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi,
 
-On 12/18/2026 4:48 AM, Daniel Henrique Barboza wrote:
-> Add a simple riscv64 test for 'beqi' and 'bnei', both added in the zibi
-> extension.
->
-> Note that we're having to emit them via .word directives since toolchain
-> support for it isn't available in distros yet.
->
-> Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
+Alistair, when you queue this up can you please also queue:
+
+[PATCH v2] target/riscv: fix VS-mode sireg access to a counter exception
+
+it is already acked.  The reason is that I have another fix train ready to go
+that uses code from that patch.
+
 
 Thanks,
-Nutty
-> ---
->   tests/tcg/riscv64/system/meson.build |  5 +++
->   tests/tcg/riscv64/test-zibi.S        | 61 ++++++++++++++++++++++++++++
->   2 files changed, 66 insertions(+)
->   create mode 100644 tests/tcg/riscv64/test-zibi.S
->
-> diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
-> index c6968dc37a..5c4d4fe8d1 100644
-> --- a/tests/tcg/riscv64/system/meson.build
-> +++ b/tests/tcg/riscv64/system/meson.build
-> @@ -176,6 +176,11 @@ tests += {
->       'cflags': cflags,
->       'qemu_args': ['-cpu', 'max', qemu_args],
->     },
-> +
-> +  'test-zibi.S': {
-> +    'cflags': cflags + ['-march=rv64gcv'],
-> +    'qemu_args': ['-cpu', 'rv64,zibi=on', qemu_args],
-> +  },
->   }
->   
->   if 'qemu-system-riscv64' in emulators
-> diff --git a/tests/tcg/riscv64/test-zibi.S b/tests/tcg/riscv64/test-zibi.S
-> new file mode 100644
-> index 0000000000..13f7908312
-> --- /dev/null
-> +++ b/tests/tcg/riscv64/test-zibi.S
-> @@ -0,0 +1,61 @@
-> +/*
-> + * RISC-V zibi extension tests.
-> + *
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + * SPDX-License-Identifier: GPL-2.0-or-later
-> + */
-> +
-> +	.option norvc
-> +	.text
-> +
-> +	.global _start
-> +
-> +_start:
-> +	lla	t0, trap
-> +	csrw	mtvec, t0
-> +
-> +	li	s0, 7
-> +
-> +	/*
-> +	 * This is "beqi s0, 7, 12".  "12" is a 3 insn offset,
-> +	 * i.e. the "_continue" label (we need to count the
-> +	 * current insn too).
-> +	 */
-> +	.word 0x00742663
-> +	li	a0, 1
-> +	j	_exit
-> +
-> +_continue:
-> +	/*
-> +	 * This is "bnei s0, 5, 12".  Likewise, "12" is a 3
-> +	 * insn offset, i.e. the "_pass" label.
-> +	 */
-> +	.word 0x00543663
-> +	li	a0, 1
-> +	j	_exit
-> +
-> +_pass:
-> +	li	a0, 0
-> +	j	_exit
-> +
-> +trap:
-> +	# Any trap is a fail code 1
-> +	li	a0, 1
-> +
-> +/* Exit through the semihosting SYS_EXIT_EXTENDED call with a0 as the code. */
-> +_exit:
-> +	la	a1, semiargs
-> +	li	t0, 0x20026	/* ADP_Stopped_ApplicationExit */
-> +	sd	t0, 0(a1)
-> +	sd	a0, 8(a1)
-> +	li	a0, 0x20	/* TARGET_SYS_EXIT_EXTENDED */
-> +	.balign	16
-> +	slli	zero, zero, 0x1f
-> +	ebreak
-> +	srai	zero, zero, 0x7
-> +	j	.
-> +
-> +	.data
-> +	.balign	8
-> +semiargs:
-> +	.space	16
+Daniel
+
+
+On 12/15/2026 9:39 PM, Daniel Henrique Barboza wrote:
+> Hi,
+> 
+> In this version we removed references to AI model names from patches 9
+> and 10.
+> 
+> No other changes made.  Patches based on alistair/riscv-to-apply.next.
+> 
+> Changes in v3:
+> - patches 9, 10:
+>    - do not mention AI model/brand in code and commit msg
+> - v2 link: https://lore.kernel.org/qemu-devel/20261214162923.3653-1-daniel.barboza@oss.qualcomm.com/
+> 
+> Daniel Henrique Barboza (11):
+>    target/riscv/csr.c: make htinst writable
+>    target/riscv: do not write hstatus WPRI bits
+>    target/riscv/pmp.c: move pmpaddr read masking to pmpaddr_csr_read()
+>    target/riscv/tcg/pmp.c: mask WARL zero bits in pmpaddr_csr_write()
+>    target/riscv: remove fault_pte_addr from get_physical_address()
+>    target/riscv: check excp_cause before using env->guest_phys_fault_addr
+>    target/riscv/tcg/cpu_helper.c: set write_gva for EXCP_BREAKPOINT
+>    target/riscv/tcg: use 'write_gva' to write mstatus.GVA
+>    target/riscv/tcg: do not change hstatus/htinval/htinst in VS-mode
+>      traps
+>    target/riscv/tcg: check HENVCFG_(ADUE|PBMTE) for HLV and friends
+>    target/riscv: accept zfh and zvfh for fli.h
+> 
+>   target/riscv/cpu_bits.h                       |  11 +-
+>   target/riscv/tcg/cpu_helper.c                 |  84 ++++++----
+>   target/riscv/tcg/csr.c                        |  30 ++--
+>   target/riscv/tcg/insn_trans/trans_rvzfa.c.inc |   6 +-
+>   target/riscv/tcg/pmp.c                        |  31 ++++
+>   tests/tcg/riscv64/system/meson.build          |  50 ++++++
+>   tests/tcg/riscv64/test-fli.S                  |  89 +++++++++++
+>   tests/tcg/riscv64/test-hlv-henvcfg-adue.S     | 113 ++++++++++++++
+>   tests/tcg/riscv64/test-hs-csrs-vs-trap.S      | 129 ++++++++++++++++
+>   tests/tcg/riscv64/test-hstatus-gva-ebreak.S   |  84 ++++++++++
+>   tests/tcg/riscv64/test-hstatus-wpri.S         |  53 +++++++
+>   tests/tcg/riscv64/test-htinst-w.S             |  54 +++++++
+>   .../riscv64/test-htval-zero-access-fault.S    | 143 ++++++++++++++++++
+>   tests/tcg/riscv64/test-mstatus-gva-hlv.S      |  91 +++++++++++
+>   tests/tcg/riscv64/test-mstatus-gva-illegal.S  | 113 ++++++++++++++
+>   tests/tcg/riscv64/test-pmpaddr-reserved.S     |  72 +++++++++
+>   16 files changed, 1105 insertions(+), 48 deletions(-)
+>   create mode 100644 tests/tcg/riscv64/test-fli.S
+>   create mode 100644 tests/tcg/riscv64/test-hlv-henvcfg-adue.S
+>   create mode 100644 tests/tcg/riscv64/test-hs-csrs-vs-trap.S
+>   create mode 100644 tests/tcg/riscv64/test-hstatus-gva-ebreak.S
+>   create mode 100644 tests/tcg/riscv64/test-hstatus-wpri.S
+>   create mode 100644 tests/tcg/riscv64/test-htinst-w.S
+>   create mode 100644 tests/tcg/riscv64/test-htval-zero-access-fault.S
+>   create mode 100644 tests/tcg/riscv64/test-mstatus-gva-hlv.S
+>   create mode 100644 tests/tcg/riscv64/test-mstatus-gva-illegal.S
+>   create mode 100644 tests/tcg/riscv64/test-pmpaddr-reserved.S
+> 
+
 
