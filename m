@@ -1,154 +1,114 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 605BB606A69B
-	for <qemu-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 15:25:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A08C9606A32D
+	for <qemu-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 17:27:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HjhUS+WH;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fHCTbsuU
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=YDKXBp3C
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xeZp7-0000Ux-84; Fri, 18 Dec 2026 10:24:45 -0500
+	id 1xebj1-00068D-Am; Fri, 18 Dec 2026 12:26:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <himanshu.chauhan@oss.qualcomm.com>)
- id 1xeZoz-0000UK-QR
- for qemu-riscv@nongnu.org; Fri, 18 Dec 2026 10:24:39 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <himanshu.chauhan@oss.qualcomm.com>)
- id 1xeZou-0001x2-CB
- for qemu-riscv@nongnu.org; Fri, 18 Dec 2026 10:24:36 -0500
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BIEbiWc4192694
- for <qemu-riscv@nongnu.org>; Fri, 18 Dec 2026 15:24:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- W4AMxNr32QJi0zne5V7aSS0ogjSuFZMn6xaSu1IML1I=; b=HjhUS+WHfvCA3e13
- oqj5EB12/p9+5aavw51BpoUfNKdQjMQsfRgIDYm9WGpJpHng9czYJHPWVnvBUeyf
- qRI6okJh4p1DjiHUv6HZ5S2YXOovvQAW5x8onG0hfilGlxYgyQ7xuNYPTLBlxAhc
- 7uzYMEI9D946PQIGKgPStTYsNa3C71xSqe6IYa0ZRaMoJBymQ673k46PZWjKLdPR
- JVlW3VsaWuHOse9JJgC5Z90jHJJl7MVERRYKPAaHUG4A9dxITnj+vVv/Ljbn3RYe
- Eib2Q+eSKQhHRFwbxWkz+PI6q/BpSZByC6jm2NRqZsg3yHHKGAem4vEXrXJSZEE5
- LmX3VQ==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
- [74.125.82.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn5angj6u-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Fri, 18 Dec 2026 15:24:31 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id
- 5a478bee46e88-386a65fca25so2427915eec.0
- for <qemu-riscv@nongnu.org>; Fri, 18 Dec 2026 07:24:30 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xebix-000644-2X
+ for qemu-riscv@nongnu.org; Fri, 18 Dec 2026 12:26:31 -0500
+Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xebiq-0001H2-9G
+ for qemu-riscv@nongnu.org; Fri, 18 Dec 2026 12:26:30 -0500
+Received: by mail-wr1-x42f.google.com with SMTP id
+ ffacd0b85a97d-4ed8035aad4so509607f8f.2
+ for <qemu-riscv@nongnu.org>; Fri, 18 Dec 2026 09:26:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797607470; x=1798212270; darn=nongnu.org;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=W4AMxNr32QJi0zne5V7aSS0ogjSuFZMn6xaSu1IML1I=;
- b=fHCTbsuU9cz2KTY/MwtrNosQ21Y8OjRNFUp9R/d6wvPEAd9q10HgA2NMjSZi5YsMJg
- E09986wf6ca1fvTF7BJNAvmJq4NmA0ib+QQ8ZEzI+RzY8RNw/7OFRFQTEt3Prnmo6wxm
- b7xHV4xEA3M26dVPPoWwjSNev31eWcvzBiTZ7irfcOQTPwaU2MHYgNeaYu8mbj0S3HKT
- RO5UrTsqTh1wULpu0AR+yMC+s5Pxpu6E8J1dXZ3E+bEWdyvLHXh+91rXNO71W4N7WdP4
- d8A2BXRdzIsCTrMhKgwKWPh0p5CfHAOX6Q1ZuJY82YRyjODWY7NFqJ8bLYTDGkqibBke
- 8fsg==
+ d=linaro.org; s=google; t=1797614765; x=1798219565; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=lOnN7ZM6aL9rB+ihdlyI8z/COoANc9x5ISTfukmBBck=;
+ b=YDKXBp3CT6hMeHS30Z4W8iagKH+ji82gOnLbkrOLQIFbPmaFWJkb+egrHEX1PfE/Ka
+ SSaisvI8ydgHbWZ2SEMs7228dnhQN2WUOVuou7kepMQOmXBP54+NW0lf42Kn3QA30MS4
+ yyNyA0adoauy6SlpVyYP6UgkMIcP+sQr4TuI6QtVMdAYwxEll8b0N8PBbORBcfDKS6Q2
+ HLi1byTdEkG293IzTE2u/sIBXNMX0SSrukyI6R3xtD+2nMA0dPgP7m/EC5SSvai+hZL3
+ 3ezbOj1gw5HwfIIUFZtAa62BHa0STnVVaYHxPQ1xTrTgWFSLwOQ6I98BAq3u19X/jRG7
+ XgOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797607470; x=1798212270;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=W4AMxNr32QJi0zne5V7aSS0ogjSuFZMn6xaSu1IML1I=;
- b=lvo2SnWEPBHWtghiRpx4lMhpWa1Aju1k7IrOLIeWPA1G9DIz2t3LTKGSV8risf4eFK
- u+8be/Vy7w4nilLWqgP6GwcmFQDAJIprE6BFVvVnTpPgMInAdYOvIgSD3oGSeUsYHnkm
- yWq1a00p/BjOtQDabtN8MqKxEZWI87SkmxhqRMuDpuiLUuLJTjo3yPWFIMfgfus7FoOG
- IDLZeLXc+rhvT10FtPjyypjU4sqCmhrR1fhOJiA7zpnf67Q27dXID1XJIPmtPGMfyl/A
- o7k2hAI20IPaVVebm157u5Wd4xS3zDumY8eSB1kwbyuI869USvzne+5zc4Uu/Wym1Wx+
- swUA==
+ d=1e100.net; s=20260707; t=1797614765; x=1798219565;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=lOnN7ZM6aL9rB+ihdlyI8z/COoANc9x5ISTfukmBBck=;
+ b=ijL98T5I1PGbzvdx8x6Zfkai6A9t4InXrzkBAn1kD1rCbOyhdAsEeeTmtM1aZYo4B1
+ fwBKrjN8XxsoDeKcz5kPAa7GDUqel9eU2DxSGeaqWz85L4WtZ+hX6forkyEWjyTzoy9m
+ 9wXvJdrX/vUXwpORt6rFR+k/sevmMa7atZQlk8kmWAzE31vNBGtM6P2eq8gDJHyUKQP/
+ RSN/3OiymvWeahZNPopGz/assytqLNjdlpX+LiBs5Qe/XMT974ygY/fqdjSnMk9DWGll
+ 5oTAUg934IpHjqGUfBFFKPiRPR+FbMLyABQwPun98nR71a9rAmsXEmgQo2aXOKL0+0CW
+ ZpSw==
 X-Forwarded-Encrypted: i=1;
- AL+hErG61Cn1OWrzpmsTxWV8em2jrJN/zMCIyKSqIgZpCEymp5cFQxwk6SuDQhPZRetSp4muwkG72nIRjQmS@nongnu.org
-X-Gm-Message-State: AB4q+uFGcTGqzOJepV922Jft62PL9nNIzMckrfFCc7SrmRgcuqw/K2qP
- Qde1B0rQ4+acNFXP3Azjnbtz9Cz9YR1f/bf3l0OgejTZfS3DkDsS5gUN/L33QvUSUoBDIPxfXZI
- dlpYwqNRwGA9CkfKtBxBhZUF8jBhLw+xd2Ec6M01RfTgyxDK3JMB4Jz7ZUg==
-X-Gm-Gg: AZFdTZcqIgv+DTagTa+Wl5qESNL6vXc/oMx8t7HMguZwQxymkOFGmNj+CQdiq8DdKNw
- PwCTpPB2TYz/6RYC8mOPA085ccUTMZQvcmtaudk4ORuY+pcWg6cixVo7UpWgRNVCM5uvxwxY0mA
- ZrwQ4pqPJ65L+f0VHENKN5K9WRrV+FsC8f55Txfdc8+xd0Tvtbgmioe43QBUErPR5EIQiGYAUnF
- J0hwbZMw6rWyKtcxErvIyph0ddMJrAdfmHES/t27+J38ziiIkCsB/0GJB0dg6dGZF9HioYPtXeT
- lx2X0sQJpe5ta2EZjxWHDfPth3b8NZmcpwgRRyv3OLykDn4qbk1+b3SPzulKM8aQ/MeW1QXDW5+
- KY7sAOgKv2kb43CAA3oSH1w8nYdaqWuoBLC8PUDWW1f5S4gsK7E+rAI9MDLWgiL9kx7vew2IoWq
- hyN9Pkg4kQxq+cCXH31x5Kn7iAEBEuXC8OTPdIHcJLndc6iiK9Qo9xHPOL+dMV0S8Tlm/i0thEK
- SK5IGMNtHUp
-X-Received: by 2002:a05:7300:8c2a:b0:361:167c:2364 with SMTP id
- 5a478bee46e88-38a725a4b5dmr7128991eec.8.1797607469785; 
- Fri, 18 Dec 2026 07:24:29 -0800 (PST)
-X-Received: by 2002:a05:7300:8c2a:b0:361:167c:2364 with SMTP id
- 5a478bee46e88-38a725a4b5dmr7128955eec.8.1797607469055; 
- Fri, 18 Dec 2026 07:24:29 -0800 (PST)
-Received: from hu-himchau-blr.qualcomm.com
- (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a5a05ec8dsm22827515eec.21.2026.12.18.07.24.25
+ AL+hErGU7M/yTwOfFCWO8ubMGabHDMF4+hGiqsraWJwnbzrI5GcZ3r52yYlgs75ZJ6JrphEoec60QRQ1yeVw@nongnu.org
+X-Gm-Message-State: AB4q+uGS/kQppN5nsGsR9DIDeF65dSvcgaLRKUK2m4HGfA0aDHQm85uO
+ 4v+4Y0s+ImJNlhX/4sDgW99c0rBgZYOWL2YBbD/9kCU9UxEILOMx7gxBAdvCrg1Y4vc=
+X-Gm-Gg: AZFdTZfS+80QspGaNnaItdglD3kv680UJm8H+b8+NWBsbCwHLhSt+OvW/+I95cHWAoS
+ dC+squ3YUpsXiSC3Fof2sGQByQVjU/+UaRz9FiyNq1QgZ8+MPe4yeUs28QM+Y4XKeIyub6jdInO
+ hUqh3QnrgpvyzBOd3dpYOnr31RL3j94rZsPeCcor5iRBJfi+HGvB6wvBz9UY4Og1qqEmnhSLLqW
+ nTIoT5O5MaUszcgijJmTlPdSt8rFcaaXeAIghM91ShFrFaDDUR6lV2drruN/5Kbtm//reTeWg2n
+ hJAqTYJX0D4q5+xkucf+WICZ8adOrxc3smHYUXvWIOxwzMP4vJTgHtleUrA7J4pS+7ZnMQaSukM
+ mQKkqcJCZ2cT97/GwGHYVIqIRu79ldmtS8aYqpCCKzeNYfwFxs4SXHYGga3eV2OrMT6emxHzUz3
+ FH2KKtmKN9rPbtHz/WvgO1dJhhX4zECule7uZo3rUGowEp77vlY/M7ptcyODeTIG4x3QMrEciX8
+ PSQtT0/ALxxUpXkzQVK00SIictcDikItO8jDoiIpNyLLSgsL+e8Zo82xk38iJnTdE6fwhCtbz0S
+ nh2rqrd4mkUIP0gvMbrQJvCxeHZlmoF7vhNf7aNw3adsWncAEw==
+X-Received: by 2002:a05:6000:2c05:b0:48f:bf71:2ad9 with SMTP id
+ ffacd0b85a97d-4ec1d6a63damr11903056f8f.41.1797614765371; 
+ Fri, 18 Dec 2026 09:26:05 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ea5c32805bsm20049341f8f.41.2026.12.18.09.26.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 07:24:28 -0800 (PST)
-Date: Fri, 18 Dec 2026 20:54:23 +0530
-From: Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
-To: Alistair <alistair@alistair23.me>
-Cc: qemu-devel@nongnu.org, Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Weiwei Li <liwei1518@gmail.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org
-Subject: Re: [PATCH v3 2/2] target/riscv: Fix icount trigger exception PC
-Message-ID: <ayVQJydNkSmalM8_@hu-himchau-blr.qualcomm.com>
-References: <20261113084622.738278-1-himanshu.chauhan@oss.qualcomm.com>
- <20261113084622.738278-3-himanshu.chauhan@oss.qualcomm.com>
- <535d64c3980feaf382d2217dc334e7b285974117.camel@alistair23.me>
+ Fri, 18 Dec 2026 09:26:04 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id 9313E5F7F1;
+ Fri, 18 Dec 2026 17:26:03 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: Karl Mehltretter <kmehltretter@gmail.com>
+Cc: qemu-devel@nongnu.org,  Richard Henderson
+ <richard.henderson@linaro.org>,  Paolo Bonzini <pbonzini@redhat.com>,
+ Peter Maydell <peter.maydell@linaro.org>,  Philippe =?utf-8?Q?Mathieu-Da?=
+ =?utf-8?Q?ud=C3=A9?=
+ <philmd@oss.qualcomm.com>,  David Hildenbrand <david@kernel.org>,  Eric
+ Farman <farman@linux.ibm.com>,  LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Bibo Mao <maobibo@loongson.cn>,  Palmer Dabbelt <palmer@dabbelt.com>,
+ Cornelia Huck <cohuck@redhat.com>,  Weiwei Li <liwei1518@gmail.com>,
+ Ilya Leoshkevich <iii@linux.ibm.com>,  Chao Liu
+ <chao.liu@processmission.com>,  qemu-s390x@nongnu.org,
+ qemu-riscv@nongnu.org,  Matthew Rosato <mjrosato@linux.ibm.com>,
+ Xianglai Li <lixianglai@loongson.cn>,  qemu-arm@nongnu.org,  Daniel
+ Henrique Barboza <daniel.barboza@oss.qualcomm.com>,  Xudong Zhang
+ <boxzxd@gmail.com>,  Ole =?utf-8?Q?Andr=C3=A9?= Vadla =?utf-8?Q?Ravn?=
+ =?utf-8?Q?=C3=A5s?= <oleavr@frida.re>,  Song Gao
+ <17746591750@163.com>,  Alistair Francis <alistair.francis@wdc.com>
+Subject: Re: [PATCH 0/9] accel/tcg: attempt to fix TB invalidation for #4669
+In-Reply-To: <20261218144613.4022-1-kmehltretter@gmail.com> (Karl
+ Mehltretter's message of "Fri, 18 Dec 2026 15:46:13 +0100")
+References: <20261217232203.679653-1-alex.bennee@linaro.org>
+ <20261218144613.4022-1-kmehltretter@gmail.com>
+User-Agent: mu4e 1.14.5-pre3; emacs 30.1
+Date: Fri, 18 Dec 2026 17:26:03 +0000
+Message-ID: <87ik0qa4b8.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <535d64c3980feaf382d2217dc334e7b285974117.camel@alistair23.me>
-X-Authority-Analysis: v=2.4 cv=Q4JHcI2a c=1 sm=1 tr=0 ts=6b25502f cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=p0WdMEafAAAA:8 a=EUspDBNiAAAA:8 a=_XgLfpfCwPmufaGXlnMA:9 a=3ZKOabzyN94A:10
- a=wPNLvfGTeEIA:10 a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2MSBTYWx0ZWRfX43V4Rs4BADmX
- k1WNkvyOYay34bepsHpOn42tzrSAIR00Uev1yIggiFORTPzLNK7hHmJ6khf4cTsZyRUrN0eIFHi
- 5acd+dVZXJhzLeGyK4rUhwDAEke6iKcKl+UowvLokRtiOVDCSUoDkIhEowb2ZIE1qteDpErYrua
- C7gwxcamXLtXeWjxtbtRyCZz3LtNVv+VDKY0h1F5Svb4Ig4kw0EoB+TxAPi1iXqEHYGlxPb25DQ
- yv/NDUYy1H8Fj+UcUu02pLZLxBOTTI+4ZKpztVATTWvObERgDgIuIkUpWzB0XI0OG7AeoP+a1CJ
- IusoSBG9DE4A7Tqd9ktrRh7ThttImNl8dZBaTqFBDezGXll+F3WMDV/f9WOOUI9DJgWw0/co9Fs
- U/vsL8ExibR5Rys0BPugC/I6rk+tDLsjBdJ5k+fLQ0lWbpcQ8PMf3j7MkCW0+KkO1//V0i45B+T
- nQt29G7sv15CW1eXlHw==
-X-Proofpoint-ORIG-GUID: ie0csNvHx2iO8aiuRolksV6PlUpGfxtA
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2MSBTYWx0ZWRfXweI8YSdPMzAM
- +3Fv21Gjq4YxpkxAy3sJChAYx+YEsFfDRtId/wPiUoBcLzh87IKotlA8wBPbF6Y0D21ZL2LSD+F
- 8wYRcYErQqptXxNyXD7Tm0PcZdETKjw=
-X-Proofpoint-GUID: ie0csNvHx2iO8aiuRolksV6PlUpGfxtA
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015 suspectscore=0
- priorityscore=1501 malwarescore=0 phishscore=0 bulkscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180061
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=himanshu.chauhan@oss.qualcomm.com;
- helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::42f;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x42f.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -160,445 +120,65 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 03:47:37PM +1000, Alistair wrote:
-> On Fri, 2026-11-13 at 14:16 +0530, Himanshu Chauhan wrote:
-> > Per the Sdtrig specification, on a breakpoint exception with icount,
-> > xepc
-> > must contain the virtual address of the next instruction to execute
-> > so
-> > program flow is preserved. A one-instruction trigger must therefore
-> > fire
-> > only after the counted instruction retires, and xepc must contain the
-> > architectural successor PC: the branch target for a taken branch, or
-> > the
-> > fallthrough PC otherwise.
-> > 
-> > QEMU previously disabled the translated-block trigger flag when
-> > icount was
-> > enabled and relied on timer and privilege-change callbacks to update
-> > the
-> > count. That allowed the trigger to fire outside instruction
-> > retirement
-> > before the guest PC advanced, causing Linux to observe the old PC and
-> > re-enter the same breakpoint while single-stepping with icount.
-> > 
-> > Fix this by publishing the icount trigger flag in translated blocks
-> > even
-> > with icount enabled. The translated helper now decrements the trigger
-> > count
-> > after the instruction has committed its successor PC and raises the
-> > trigger
-> > action only then. Privilege-mode changes, context CSR writes and
-> > migration
-> > post-load refresh the cached enabled state because icount trigger
-> > matching
-> > depends on the current mode and context.
-> > 
-> > Remove the old itrigger timers because instruction counting is now
-> > tied
-> > to translated instruction retirement instead of virtual-time
-> > callbacks.
-> > 
-> > Fixes: 5a4ae64cac49 ("target/riscv: Add itrigger support when icount
-> > is enabled")
-> > Signed-off-by: Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
-> 
-> This causes a CI failure:
-> 
-> https://gitlab.com/alistair23/qemu/-/jobs/19065241146
+Karl Mehltretter <kmehltretter@gmail.com> writes:
+
+> On Thu, 17 Dec 2026 at 23:21, Alex Benn=C3=A9e <alex.bennee@linaro.org> w=
+rote:
+> [...]
+>>   accel/tcg: introduce STORE_GUARD and use in cputlb
+>>   accel/tcg: always protect code pages before we translate
+> [...]
+>>   tests/tcg: add testcases for bug #4669
 >
+> With this series (tip fba0e962f1a1), a two-writer variant of the
+> riscv64 smc-cross-modify test from patch 9 still executes stale code,
+> in about 1% of runs on an arm64 host (also seen on x86_64).
+>
+> Diagnostic builds and a TLA+ model (not traced in QEMU) point to a
+> store that checks the code protection without the page lock and lands
+> after another vCPU has protected and translated the page. There are two
+> ways in:
 
-I have sent v4 fixing the CI. The CI error is with KVM-only build
-which doesn't build tcg and thus debug.c is not built. debug.c provides the symbol missing. The body in debug_post_load is not guarded.
-
-Regards
-Himanshu
 
 
-> Alistair
-> 
-> > ---
-> >  target/riscv/cpu.h            |   5 +-
-> >  target/riscv/machine.c        |   5 +-
-> >  target/riscv/tcg/cpu_helper.c |  10 +--
-> >  target/riscv/tcg/csr.c        |   3 +
-> >  target/riscv/tcg/debug.c      | 121 +++++---------------------------
-> > --
-> >  target/riscv/tcg/tcg-cpu.c    |   7 +-
-> >  6 files changed, 33 insertions(+), 118 deletions(-)
-> > 
-> > diff --git a/target/riscv/cpu.h b/target/riscv/cpu.h
-> > index 49a1186bdb..3109d71470 100644
-> > --- a/target/riscv/cpu.h
-> > +++ b/target/riscv/cpu.h
-> > @@ -484,8 +484,7 @@ struct CPUArchState {
-> >      uint8_t trigger_cur;
-> >      /*
-> >       * num_triggers is the length of tdata1, tdata2, tdata3,
-> > -     * cpu_breakpoint, cpu_watchpoint and itrigger_timer
-> > -     * arrays.
-> > +     * cpu_breakpoint and cpu_watchpoint arrays.
-> >       */
-> >      uint32_t num_triggers;
-> >      uint64_t *tdata1;
-> > @@ -493,8 +492,6 @@ struct CPUArchState {
-> >      uint64_t *tdata3;
-> >      struct CPUBreakpoint **cpu_breakpoint;
-> >      struct CPUWatchpoint **cpu_watchpoint;
-> > -    QEMUTimer **itrigger_timer;
-> > -    int64_t last_icount;
-> >      bool itrigger_enabled;
-> >  
-> >      /* machine specific rdtime callback */
-> > diff --git a/target/riscv/machine.c b/target/riscv/machine.c
-> > index 0de06e9588..74176e7c6e 100644
-> > --- a/target/riscv/machine.c
-> > +++ b/target/riscv/machine.c
-> > @@ -22,7 +22,6 @@
-> >  #include "system/kvm.h"
-> >  #include "system/tcg.h"
-> >  #include "migration/cpu.h"
-> > -#include "exec/icount.h"
-> >  #include "target/riscv/tcg/debug.h"
-> >  #ifdef CONFIG_KVM
-> >  #include "kvm/kvm_riscv.h"
-> > @@ -339,9 +338,7 @@ static int debug_post_load(void *opaque, int
-> > version_id)
-> >      RISCVCPU *cpu = opaque;
-> >      CPURISCVState *env = &cpu->env;
-> >  
-> > -    if (icount_enabled()) {
-> > -        env->itrigger_enabled = riscv_itrigger_enabled(env);
-> > -    }
-> > +    env->itrigger_enabled = riscv_itrigger_enabled(env);
-> >  
-> >      return 0;
-> >  }
-> > diff --git a/target/riscv/tcg/cpu_helper.c
-> > b/target/riscv/tcg/cpu_helper.c
-> > index 58e98e975c..0375b930be 100644
-> > --- a/target/riscv/tcg/cpu_helper.c
-> > +++ b/target/riscv/tcg/cpu_helper.c
-> > @@ -940,10 +940,6 @@ void riscv_cpu_set_mode(CPURISCVState *env,
-> > privilege_mode_t newpriv,
-> >      g_assert(newpriv <= PRV_M && newpriv != PRV_RESERVED);
-> >  
-> >      if (newpriv != env->priv || env->virt_enabled != virt_en) {
-> > -        if (icount_enabled()) {
-> > -            riscv_itrigger_update_priv(env);
-> > -        }
-> > -
-> >          riscv_pmu_update_fixed_ctrs(env, newpriv, virt_en);
-> >      }
-> >  
-> > @@ -982,6 +978,12 @@ void riscv_cpu_set_mode(CPURISCVState *env,
-> > privilege_mode_t newpriv,
-> >              riscv_cpu_interrupt(env);
-> >          }
-> >      }
-> > +
-> > +    /*
-> > +     * Icount triggers are scoped by U/S/M and VU/VS mode bits. 
-> > Refresh the
-> > +     * cached translated-block flag after privilege or
-> > virtualization changes.
-> > +     */
-> > +    riscv_itrigger_update_priv(env);
-> >  }
-> >  
-> >  /*
-> > diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
-> > index af444e3e6f..7c05c866fd 100644
-> > --- a/target/riscv/tcg/csr.c
-> > +++ b/target/riscv/tcg/csr.c
-> > @@ -5732,6 +5732,9 @@ static RISCVException
-> > write_mcontext(CPURISCVState *env, int csrno,
-> >      }
-> >  
-> >      env->mcontext = val & mask;
-> > +#if !defined(CONFIG_USER_ONLY)
-> > +    env->itrigger_enabled = riscv_itrigger_enabled(env);
-> > +#endif
-> >      return RISCV_EXCP_NONE;
-> >  }
-> >  
-> > diff --git a/target/riscv/tcg/debug.c b/target/riscv/tcg/debug.c
-> > index 2067657c81..a84d8eb4cf 100644
-> > --- a/target/riscv/tcg/debug.c
-> > +++ b/target/riscv/tcg/debug.c
-> > @@ -32,8 +32,6 @@
-> >  #include "trace.h"
-> >  #include "exec/helper-proto.h"
-> >  #include "exec/watchpoint.h"
-> > -#include "system/cpu-timers.h"
-> > -#include "exec/icount.h"
-> >  #include "accel/tcg/cpu-loop.h"
-> >  
-> >  /*
-> > @@ -768,21 +766,6 @@ itrigger_set_pending(CPURISCVState *env, int
-> > index, int val)
-> >                                     ITRIGGER_PENDING, val);
-> >  }
-> >  
-> > -static bool check_itrigger_priv(CPURISCVState *env, int index)
-> > -{
-> > -    target_ulong tdata1 = env->tdata1[index];
-> > -    if (env->virt_enabled) {
-> > -        /* check VU/VS bit against current privilege level */
-> > -        return (get_field(tdata1, ITRIGGER_VS) == env->priv) ||
-> > -               (get_field(tdata1, ITRIGGER_VU) == env->priv);
-> > -    } else {
-> > -        /* check U/S/M bit against current privilege level */
-> > -        return (get_field(tdata1, ITRIGGER_M) == env->priv) ||
-> > -               (get_field(tdata1, ITRIGGER_S) == env->priv) ||
-> > -               (get_field(tdata1, ITRIGGER_U) == env->priv);
-> > -    }
-> > -}
-> > -
-> >  bool riscv_itrigger_enabled(CPURISCVState *env)
-> >  {
-> >      int count;
-> > @@ -790,7 +773,7 @@ bool riscv_itrigger_enabled(CPURISCVState *env)
-> >          if (get_trigger_type(env, i) != TRIGGER_TYPE_INST_CNT) {
-> >              continue;
-> >          }
-> > -        if (check_itrigger_priv(env, i)) {
-> > +        if (!trigger_common_match(env, TRIGGER_TYPE_INST_CNT, i)) {
-> >              continue;
-> >          }
-> >          count = itrigger_get_count(env, i);
-> > @@ -817,7 +800,12 @@ void HELPER(itrigger_match)(CPURISCVState *env)
-> >          if (!count) {
-> >              continue;
-> >          }
-> > -        itrigger_set_count(env, i, count--);
-> > +        /*
-> > +         * This helper is emitted at TB exit after one guest
-> > instruction and
-> > +         * after the translator has committed env->pc to the
-> > successor PC.
-> > +         */
-> > +        count--;
-> > +        itrigger_set_count(env, i, count);
-> >          if (!count) {
-> >              /*
-> >               * From the 1.0 spec: "When pending is set, the trigger
-> > @@ -832,6 +820,9 @@ void HELPER(itrigger_match)(CPURISCVState *env)
-> >               *
-> >               * Note that itrigger_set_pending() is a no-op if we're
-> >               * running debug 0.13.
-> > +             *
-> > +             * Software writes still validate pending as a read-only
-> > field;
-> > +             * QEMU only toggles it internally around the trigger
-> > action.
-> >               */
-> >              itrigger_set_pending(env, i, 1);
-> >  
-> > @@ -844,53 +835,13 @@ void HELPER(itrigger_match)(CPURISCVState *env)
-> >  
-> >  static void riscv_itrigger_update_count(CPURISCVState *env)
-> >  {
-> > -    int count, executed;
-> >      /*
-> > -     * Record last icount, so that we can evaluate the executed
-> > instructions
-> > -     * since last privilege mode change or timer expire.
-> > +     * Icount triggers are matched from translated code after an
-> > instruction
-> > +     * has committed its successor PC.  Timer and privilege-change
-> > callbacks
-> > +     * therefore must not decrement count or fire the action here;
-> > they only
-> > +     * refresh the cached TB flag state.
-> >       */
-> > -    int64_t last_icount = env->last_icount, current_icount;
-> > -    current_icount = env->last_icount = icount_get_raw();
-> > -
-> > -    for (int i = 0; i < env->num_triggers; i++) {
-> > -        if (get_trigger_type(env, i) != TRIGGER_TYPE_INST_CNT) {
-> > -            continue;
-> > -        }
-> > -        count = itrigger_get_count(env, i);
-> > -        if (!count) {
-> > -            continue;
-> > -        }
-> > -        /*
-> > -         * Only when privilege is changed or itrigger timer expires,
-> > -         * the count field in itrigger tdata1 register is updated.
-> > -         * And the count field in itrigger only contains remaining
-> > value.
-> > -         */
-> > -        if (check_itrigger_priv(env, i)) {
-> > -            /*
-> > -             * If itrigger enabled in this privilege mode, the
-> > number of
-> > -             * executed instructions since last privilege change
-> > -             * should be reduced from current itrigger count.
-> > -             */
-> > -            executed = current_icount - last_icount;
-> > -            itrigger_set_count(env, i, count - executed);
-> > -            if (count == executed) {
-> > -                do_trigger_action(env, i);
-> > -            }
-> > -        } else {
-> > -            /*
-> > -             * If itrigger is not enabled in this privilege mode,
-> > -             * the number of executed instructions will be discard
-> > and
-> > -             * the count field in itrigger will not change.
-> > -             */
-> > -            timer_mod(env->itrigger_timer[i],
-> > -                      current_icount + count);
-> > -        }
-> > -    }
-> > -}
-> > -
-> > -static void riscv_itrigger_timer_cb(void *opaque)
-> > -{
-> > -    riscv_itrigger_update_count((CPURISCVState *)opaque);
-> > +    env->itrigger_enabled = riscv_itrigger_enabled(env);
-> >  }
-> >  
-> >  void riscv_itrigger_update_priv(CPURISCVState *env)
-> > @@ -925,18 +876,10 @@ static void itrigger_reg_write(CPURISCVState
-> > *env, target_ulong index,
-> >  
-> >      switch (tdata_index) {
-> >      case TDATA1:
-> > -        /* set timer for icount */
-> >          new_val = itrigger_validate(env, val);
-> >          if (new_val != env->tdata1[index]) {
-> >              env->tdata1[index] = new_val;
-> > -            if (icount_enabled()) {
-> > -                env->last_icount = icount_get_raw();
-> > -                /* set the count to timer */
-> > -                timer_mod(env->itrigger_timer[index],
-> > -                          env->last_icount + itrigger_get_count(env,
-> > index));
-> > -            } else {
-> > -                env->itrigger_enabled = riscv_itrigger_enabled(env);
-> > -            }
-> > +            env->itrigger_enabled = riscv_itrigger_enabled(env);
-> >          }
-> >          break;
-> >      case TDATA2:
-> > @@ -945,33 +888,17 @@ static void itrigger_reg_write(CPURISCVState
-> > *env, target_ulong index,
-> >          break;
-> >      case TDATA3:
-> >          env->tdata3[index] = textra_validate(env, val);
-> > +        env->itrigger_enabled = riscv_itrigger_enabled(env);
-> >          break;
-> >      default:
-> >          g_assert_not_reached();
-> >      }
-> >  }
-> >  
-> > -static int itrigger_get_adjust_count(CPURISCVState *env)
-> > -{
-> > -    int count = itrigger_get_count(env, env->trigger_cur), executed;
-> > -    if ((count != 0) && check_itrigger_priv(env, env->trigger_cur))
-> > {
-> > -        executed = icount_get_raw() - env->last_icount;
-> > -        count += executed;
-> > -    }
-> > -    return count;
-> > -}
-> > -
-> >  target_ulong tdata_csr_read(CPURISCVState *env, int tdata_index)
-> >  {
-> > -    int trigger_type;
-> >      switch (tdata_index) {
-> >      case TDATA1:
-> > -        trigger_type = extract_trigger_type(env,
-> > -                                            env->tdata1[env-
-> > >trigger_cur]);
-> > -        if ((trigger_type == TRIGGER_TYPE_INST_CNT) &&
-> > icount_enabled()) {
-> > -            return deposit64(env->tdata1[env->trigger_cur], 10, 14,
-> > -                             itrigger_get_adjust_count(env));
-> > -        }
-> >          return env->tdata1[env->trigger_cur];
-> >      case TDATA2:
-> >          return env->tdata2[env->trigger_cur];
-> > @@ -1163,8 +1090,6 @@ bool riscv_cpu_debug_check_watchpoint(CPUState
-> > *cs, CPUWatchpoint *wp)
-> >  
-> >  void riscv_trigger_realize(CPURISCVState *env)
-> >  {
-> > -    int i;
-> > -
-> >      if (env->num_triggers > RV_MAX_TRIGGERS) {
-> >          error_report(
-> >                  "Invalid configuration: 'num-triggers' must be less
-> > than %u",
-> > @@ -1177,12 +1102,6 @@ void riscv_trigger_realize(CPURISCVState *env)
-> >      env->tdata3 = g_new0(uint64_t, env->num_triggers);
-> >      env->cpu_breakpoint = g_new0(struct CPUBreakpoint *, env-
-> > >num_triggers);
-> >      env->cpu_watchpoint = g_new0(struct CPUWatchpoint *, env-
-> > >num_triggers);
-> > -    env->itrigger_timer = g_new0(QEMUTimer *, env->num_triggers);
-> > -
-> > -    for (i = 0; i < env->num_triggers; i++) {
-> > -        env->itrigger_timer[i] = timer_new_ns(QEMU_CLOCK_VIRTUAL,
-> > -                                             
-> > riscv_itrigger_timer_cb, env);
-> > -    }
-> >  }
-> >  
-> >  void riscv_trigger_unrealize(CPURISCVState *env)
-> > @@ -1193,11 +1112,6 @@ void riscv_trigger_unrealize(CPURISCVState
-> > *env)
-> >  
-> >      g_free(env->cpu_breakpoint);
-> >      g_free(env->cpu_watchpoint);
-> > -
-> > -    for (int i = 0; i < env->num_triggers; i++) {
-> > -        timer_free(env->itrigger_timer[i]);
-> > -    }
-> > -    g_free(env->itrigger_timer);
-> >  }
-> >  
-> >  void riscv_trigger_reset_hold(CPURISCVState *env)
-> > @@ -1225,7 +1139,6 @@ void riscv_trigger_reset_hold(CPURISCVState
-> > *env)
-> >          env->tdata3[i] = 0;
-> >          env->cpu_breakpoint[i] = NULL;
-> >          env->cpu_watchpoint[i] = NULL;
-> > -        timer_del(env->itrigger_timer[i]);
-> >      }
-> >  
-> >      env->mcontext = 0;
-> > diff --git a/target/riscv/tcg/tcg-cpu.c b/target/riscv/tcg/tcg-cpu.c
-> > index 5834ec1524..027fe5b46a 100644
-> > --- a/target/riscv/tcg/tcg-cpu.c
-> > +++ b/target/riscv/tcg/tcg-cpu.c
-> > @@ -181,8 +181,11 @@ static TCGTBCPUState
-> > riscv_get_tb_cpu_state(CPUState *cs)
-> >               ? EXT_STATUS_DIRTY : EXT_STATUS_DISABLED;
-> >      }
-> >  
-> > -    if ((cpu->cfg.debug || cpu->cfg.ext_sdtrig)
-> > -        && !icount_enabled()) {
-> > +    /*
-> > +     * Publish itrigger state even when QEMU icount is enabled.  The
-> > helper
-> > +     * runs from translated code after committing the guest
-> > successor PC.
-> > +     */
-> > +    if (cpu->cfg.debug || cpu->cfg.ext_sdtrig) {
-> >          flags = FIELD_DP32(flags, TB_FLAGS, ITRIGGER, env-
-> > >itrigger_enabled);
-> >      }
-> >  #endif
+>
+> 1. The TLB fast path: this is what fails with the series as posted.
+>    With every RAM store forced through notdirty_write() and the
+>    DIRTY_MEMORY_CODE test done under the page lock, 0 of 1200 runs went
+>    stale, against 16 of 1200 with only the locked test.
+> 2. The DIRTY_MEMORY_CODE test in notdirty_write() runs without the page
+>    lock: when it says "not code", STORE_GUARD has nothing to hold. It
+>    fails in 179 of 400 runs once every store goes through
+>    notdirty_write().
+>
+> Daniil Shushkov's skip-unprotect-code.patch from #4669 also removes the
+> failures in this test (0 of 400 vs 9 of 400 with the flag off), at
+> nearly twice the median run time here.
+
+Hmm so I guess this is another tlb_protect race - just on the other
+side. However it's quite expensive to keep a no longer code page to
+continue to force the slow path just on the off-chance.
+
+When running a full-system emulation it's quite likely a lot of pages
+will have had code in them at some point.
+
+>
+> The test, the diagnostic diffs, the run data and the details:
+>
+> https://github.com/kmehltretter82/qemu-formal/tree/4669-store-guard-h4-x8=
+6/4669-store-guard
+>
+> Regards,
+> Karl
+
+--=20
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
 
