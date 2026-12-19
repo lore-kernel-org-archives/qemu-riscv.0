@@ -1,81 +1,80 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3476E606A32E
-	for <qemu-riscv@archiver.kernel.org>; Sat, 19 Dec 2026 02:32:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC63606A32D
+	for <qemu-riscv@archiver.kernel.org>; Sat, 19 Dec 2026 02:32:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HUJD5feX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DnQOwXm/
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xekF1-0004TP-2A; Fri, 18 Dec 2026 21:32:11 -0500
+	id 1xekF5-0004UN-QW; Fri, 18 Dec 2026 21:32:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xekEz-0004So-8v
- for qemu-riscv@nongnu.org; Fri, 18 Dec 2026 21:32:09 -0500
-Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
+ id 1xekF3-0004Ty-Ht
+ for qemu-riscv@nongnu.org; Fri, 18 Dec 2026 21:32:13 -0500
+Received: from mail-pl1-x62e.google.com ([2607:f8b0:4864:20::62e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xekEw-0002hp-UE
- for qemu-riscv@nongnu.org; Fri, 18 Dec 2026 21:32:08 -0500
-Received: by mail-pl1-x62d.google.com with SMTP id
- d9443c01a7336-2f53ee71e36so15592115ad.2
- for <qemu-riscv@nongnu.org>; Fri, 18 Dec 2026 18:32:06 -0800 (PST)
+ id 1xekF1-0003lY-JC
+ for qemu-riscv@nongnu.org; Fri, 18 Dec 2026 21:32:13 -0500
+Received: by mail-pl1-x62e.google.com with SMTP id
+ d9443c01a7336-2f55f911e36so8686765ad.0
+ for <qemu-riscv@nongnu.org>; Fri, 18 Dec 2026 18:32:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797647525; x=1798252325; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797647530; x=1798252330; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=iuFskEcC8z85R1yVD0RurQOdSlgXfgCMU7c0t7I3Ycc=;
- b=HUJD5feXTG4TJfpXjXdQYoymJWc/dW5yIYwjaIdBOOmzZa6icyMhPBItxxFTAPE1er
- hr2eb+AWEGnV+T8MKAIWBRQQwbJmlwRHCmt0AdDRoWX8N91b0rZmgjSWTQ4oqUDOja8/
- D0mxnlFRrzW/tb0WngFxs8Xit96HNegLG+UUowrQzdNFduUKsss/hUCiiaxPMcHcVlVc
- eRricRsvP8aj8lGZeNRjiHZj6PxAauxZpUNQscnUXy0dfO+65kN42GanGd1upTDktwKr
- MesW8nPE+nzf3ZH61v7C2VvwwXwcoK3lWODM4cQdRMtZfvjJRLKiGo8bzArf9fAEsldH
- buDg==
+ bh=neHBVqLapZfgugu5NSbKfJ0WixzelLg718lARmMPn4w=;
+ b=DnQOwXm/V3wo8MmiogYoTndJNymlL1S3tSOqAtyHXWIphN8DU9U4nDx/dPjIPzo/HG
+ LSHh7GMWL6bMusSZw7QMs7GAu2tRbUTI6s87lDzsx3KjNSuLcG3x62Hn5qp3iCgYnWQ0
+ hBgpuC/0BfavOG/i6bnCbT/f35ijqkk0/RouEEONuWH7iX+SO8MpZTz4oB4ZD3G8vFDC
+ CIjLMcFq3SeBYnlPUSnYL3L6v/oobZyHWq8nY3eIB+uNBboulEFA+SR2ke/jSaY7BC9m
+ nhkXYNPDZgGT3tdF6q3rVyuTwz4B2Pnl953hVNpwPf9UJ1TGQk8MqVKWzLr7amAKMMDY
+ vFdQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797647525; x=1798252325;
+ d=1e100.net; s=20260707; t=1797647530; x=1798252330;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=iuFskEcC8z85R1yVD0RurQOdSlgXfgCMU7c0t7I3Ycc=;
- b=LhSqLFgowPdHPFCjFX0MOaXbqnjYUMH4SEPKfV3zuzMdCVFVIYPSZkv45CQwPWhYR/
- J5OAwqzJ/+DkJn+US5H5+9JFa7m+gJ+NqKs2TDtLoYd1SywKudSdCNy/g25x8n2nTAZT
- nJ1gtzfgmVpyB7crZQycnpBVK7R1epdm/sbPR/GrDvfvMEany5qaURGtvvMFKUApuN8I
- daQtgKQpUbY/ZXaMQ1+Bvz5xrSvib+uH2YcLb/UWBlKhoJshNPb6TYBTm4DXl7/wJ3O0
- tcKycYvyKzSu+XSIa1rLURCS8bPGzG1U/QOL9eSIstabdOHMC7CCC67+AB7Ymr3QuQgc
- r+NQ==
+ bh=neHBVqLapZfgugu5NSbKfJ0WixzelLg718lARmMPn4w=;
+ b=n6tCMjKdg4Y3h04O+HP7im7RsLe7Kdymw3kOoKuk/KkFa4w0XFdcwl1dnOSMWhjaGF
+ vqdzinPL6JHQp+n3xiU8l18JT3e9thVf7CwMMs5q9Zzhm7t3kQuU/43dZFGUkEWFWain
+ 7XgbgTx8TGl9elygM+JUCrQaWSpRC1zzO2jzdFtRzBgKIQdqmrqqG8tylbOGitTPz/0I
+ hLVcYld9nj1NBfX/NAdYL2eYDkQia4Yf/AN0cTQ0sp3qExDCUT/UNXkpuaPvWG0+PPN6
+ qr3YTghgNTxi/eHJPdVH54uzsNTe5lElMH//i6tK7pLgU5ONVy4bJ8nytq+9S2KcCg2R
+ RPxA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEydUGRnfNpkFqxZEdi0lutAHl3sml2cXRaULsvriXrRaSq6cBxE/afD2CQh7SgjwTAUtk8sVxSin7T@nongnu.org
-X-Gm-Message-State: AB4q+uFQG7WRoopM5GFM2nqxdcabx3K9BtbzbhVNwU2zODAMx9/2gbup
- agQuFnju2AFfkHqw+93pQy3nXHHCx7QMHLuPzyGg+wXdbP7UfoAgeh4B
-X-Gm-Gg: AZFdTZca4M703BT0RWEKNqgJBF5F5Aob3nSqWdjOz4VtTL1o4SLZX+Aud/SVvxOoRZA
- +oQa3XOF1pklTCggk7ChddtuW8WQSGolTj+SoKgMCIiu48IkoeseLthxkQIO0ladxN7FBT3wHro
- M3bWkr5oUKk9lD11mJMK9l7m+v8aVjg/ripPZqVMJXxrcC/lhwSVICyGA82DUGX/pdEaVR62FkL
- D1SMdlpkDdWWun+V7ikmKSLXCwZo7XF/pdBfs/p0Gt8vILt/y4Tqp3j61ZItNnyCbXafWF3zT/T
- 8pmjLodqcE7Y2cTNfSPPpMtUtuv7/HJvXZhMZVv8R1Auev4MTHrjyUxjrqmTCebmvP2yOi0HkB1
- sasP5DbQMfuSmRFIWK2EDO9XqovHyrbU+AWwl46ZVpN6o4ktDaTZH5j7+PPkwuyn5HqkoXRliBn
- zRFFt/jd8JavAD4UIxH9+d2CNdmWlxR40QSrB5TCLWC1M60rGzn2+hUsHBiiIuiMBa+Qg+hXgVR
- /MBMdMXTV7chmP/YgoXRPyGRGzsH8s3GEEriDmg+gq0VXhjLu9ies87gaAspIUYBbiE9pDAeRFW
- 5r7lMah41zpnfEN+asfNrCuvadgbsiBZl3xJpSxUBZJwnicNBQ==
-X-Received: by 2002:a17:903:434d:b0:2ef:f656:2db8 with SMTP id
- d9443c01a7336-2f58ccae24dmr2298215ad.30.1797647525344; 
- Fri, 18 Dec 2026 18:32:05 -0800 (PST)
+ AL+hErHbog42lws7ShpkFu+G15lNAMQsXT97NOKa0QuR79vp6TG5zWgqyVcOrD46+SdHpBrQVFSHjONxJ/mF@nongnu.org
+X-Gm-Message-State: AB4q+uGaxF+IzjAV0BG8zzxyY83iiU8YRQk0B8J2vOFW8x4+/FmdH2gx
+ ZgCuzlqWhTUDvwe9mVqfKakMgFw7KyL7mq8eU4UEOaiplL+6GW2y57S0
+X-Gm-Gg: AZFdTZenIRyRMQUQZ3UcDCFwcahRCiG5qPq81Z5dV3BLrezYWI9+bAT2KPAvfkY+Bft
+ 9+F/2cLq4D67OLZE54Y9OajIn34eh8pOZgW0rphV02dzxab7FJuv94J2CqqPvlpoMI3ykASMX0g
+ /INmXOXJPNucz0UylSV2YxuKVLYOT8Xroe5MxdPnEOZc/4vJgElUs1v7HaPgp2xxNEYOr23bvPO
+ SXhatzWyzCC8jquODpHgM013Cz5Rz8TvmNxA1jvHrFw1HX+fA7Eosr6KD380ckGHNLIdv06gd0Z
+ uRjUp+hT3/pfWG5L2sSbdzG2aBiFlRhz+Fsc79BtJ/DIm/Wlrg/5WCw9MwZCTjUbcHbgqDiXgUx
+ LFjMDT3OHXH7fWRkPJ5FnwXgncLknosklbFRo+Ex5EvvbHYubS/tZdEvhm8mGIXlY3v22LzJDsv
+ 15QCIjVgn4p2LYvcl08QKsG+0ZQO1bJlKE0I2eBJGcbwgfJszup+V0yeICs4KOA3par+Fbz5ycq
+ 9Dq8+7qX2YQIQcTcSmi4BwT+afDpvkw1SEi+Q6Hf45Sbk2uZSGT5MOxTPhN0GQYSI4z/daMg32E
+ luf1KMyaqkplrUOE/wAEG82tfzbDzs36JM4D5T37Dnq6VTC9
+X-Received: by 2002:a17:903:38d0:b0:2f4:dceb:d726 with SMTP id
+ d9443c01a7336-2f58ccb018bmr2331475ad.11.1797647530198; 
+ Fri, 18 Dec 2026 18:32:10 -0800 (PST)
 Received: from [127.0.1.1] ([14.19.74.200]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f58a212a89sm2179295ad.24.2026.12.18.18.32.00
+ d9443c01a7336-2f58a212a89sm2179295ad.24.2026.12.18.18.32.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 18:32:03 -0800 (PST)
+ Fri, 18 Dec 2026 18:32:08 -0800 (PST)
 From: WX Chen <wxchen0913@gmail.com>
-Date: Sat, 19 Dec 2026 10:27:14 +0800
-Subject: [PATCH 4/5] tests/tcg/riscv64: test Ztso with FP and
- whole-register RVV accesses
+Date: Sat, 19 Dec 2026 10:27:15 +0800
+Subject: [PATCH 5/5] tests/tcg/riscv64: test Zalasr load release ordering
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-fix-riscv-memory-ordering-20261211-v1-4-f14e5172d1bb@gmail.com>
+Message-Id: <20261219-fix-riscv-memory-ordering-20261211-v1-5-f14e5172d1bb@gmail.com>
 References: <20261219-fix-riscv-memory-ordering-20261211-v1-0-f14e5172d1bb@gmail.com>
 In-Reply-To: <20261219-fix-riscv-memory-ordering-20261211-v1-0-f14e5172d1bb@gmail.com>
 To: qemu-devel@nongnu.org
@@ -88,15 +87,15 @@ Cc: Palmer Dabbelt <palmer@dabbelt.com>,
  Tao Tang <tangtao1634@phytium.com.cn>, qemu-riscv@nongnu.org, 
  WX Chen <wxchen0913@gmail.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797647502; l=8716;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797647502; l=5617;
  i=wxchen0913@gmail.com; s=20260725; h=from:subject:message-id;
- bh=L4EGzfFksbOQPCHk3X2r1TkTJi5nwDveaasLjSdobBE=;
- b=RFxCo9RQ83EZtAWKIYqc3QCL3V7En2bC3/7Vg14WjqladDpGa8+SYQbwVsuP8aRC7dFdr5ZhE
- Qt7fQ0IrEZ/Ah7+GblMHhuZImV5wmuWOPGjtXhPk6ZYTxTFCOwaRT9G
+ bh=F3XhgpMFzbJtu6jvYwqkK3h22PgTvs+HHCsxmcAuYQc=;
+ b=TtQoWU/SEsEDy8nV5MOQ333/rc/yuHK/Zub0iv+t6ozY3z/aHCC7/M0iUv2WzmG57UrZqHMAV
+ 2FQkd/QhloBA8BtichziST/0B6k6nQBVmm+Ylyu4ZYpeM1iXoaRRWtc
 X-Developer-Key: i=wxchen0913@gmail.com; a=ed25519;
  pk=FX63IRxmtz1BCNzHxOOWDPTo8L/D0YUxlIKc1WKi7wo=
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62d;
- envelope-from=wxchen0913@gmail.com; helo=mail-pl1-x62d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62e;
+ envelope-from=wxchen0913@gmail.com; helo=mail-pl1-x62e.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -124,78 +123,54 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a test for Ztso memory ordering, which requires R->R, R->W
-and W->W ordering.
+Add tests for zalasr load release ordering, which requires R->R and
+W->R ordering. The corresponding instruction is l{b,h,w,d}.aqrl.
+SB(Store Buffering) for W->R.
+MP(Message Passing) for R->R.
 
-MP(Message Passing) litmus for W->W and R->R.
-LB(Load Buffering) litmus for R->W.
-
-Run this test on RK3576, Aarch64 Linux 6.1.118, 200000 iterations.
+Run this test on RK3576, Aarch64 Linux 6.1.118, 1000000 iterations.
 Here's the result:
-MP:
         Before fix          After fix
-FP      98502 (49.251%)     0 (0%)
-RVV     87566 (43.783%)     0 (0%)
-
-No forbidden outcomes were observed in the LB test, even after
-increasing the number of iterations to 20000000.
+SB      24804 (2.4804%)     0 (0%)
+MP        818 (0.0818%)     0 (0%)
 
 AI-used-for: tests
 Signed-off-by: WX Chen <wxchen0913@gmail.com>
 ---
- tests/tcg/riscv64/meson.build |  20 ++++
- tests/tcg/riscv64/test-ztso.c | 216 ++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 236 insertions(+)
+ tests/tcg/riscv64/meson.build   |   4 ++
+ tests/tcg/riscv64/test-zalasr.c | 150 ++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 154 insertions(+)
 
 diff --git a/tests/tcg/riscv64/meson.build b/tests/tcg/riscv64/meson.build
-index 68157aceec500b8c76c768c9b3f8eadde3049835..0eae651d7b91472c323aecfee3faa58a8e28810e 100644
+index 0eae651d7b91472c323aecfee3faa58a8e28810e..07e695b9fe2b1485c614a7e04381cab8e174c0c9 100644
 --- a/tests/tcg/riscv64/meson.build
 +++ b/tests/tcg/riscv64/meson.build
-@@ -19,6 +19,23 @@ tests += {
+@@ -17,6 +17,10 @@ tests += {
+     'cflags': ['-nostdlib'],
+     'qemu_args': ['-cpu', 'rv64,c=false'],
    },
++  'test-zalasr.c': {
++    'cflags': ['-pthread'],
++    'qemu_args': ['-cpu', 'rv64,zalasr=true,ztso=false'],
++  },
  }
  
-+tests += {
-+  'test-ztso.c': {
-+    'exe_name': 'test-ztso-fp',
-+    'cflags': ['-pthread', '-DTEST_FP'],
-+    'qemu_args': ['-cpu', 'rv64,ztso=true'],
-+  },
-+}
-+
-+tests += {
-+  'test-ztso.c': {
-+    'exe_name': 'test-ztso-vec',
-+    'cflags': ['-pthread', '-DTEST_VECTOR'],
-+    'cc_feat': 'v',
-+    'qemu_args': ['-cpu', 'rv64,ztso=true,v=true,vlen=128'],
-+  },
-+}
-+
- if 'qemu-riscv64' in emulators
-   tcg_tests += {
-     'riscv64-linux-user': {
-@@ -28,6 +45,9 @@ if 'qemu-riscv64' in emulators
-       'folder': 'riscv64',
-       'gdb_arch': 'riscv64',
-       'qemu': emulators['qemu-riscv64'],
-+      'cc_feat_cflags': {
-+        'v': ['-march=rv64gcv'],
-+      },
-       'tests': tests,
-     }
-   }
-diff --git a/tests/tcg/riscv64/test-ztso.c b/tests/tcg/riscv64/test-ztso.c
+ tests += {
+diff --git a/tests/tcg/riscv64/test-zalasr.c b/tests/tcg/riscv64/test-zalasr.c
 new file mode 100644
-index 0000000000000000000000000000000000000000..3ce05a73e65cedc29597ece9b0c88ded9d021118
+index 0000000000000000000000000000000000000000..cb0bea89ecf41282a8acad6d9ed2f9d614ed11e0
 --- /dev/null
-+++ b/tests/tcg/riscv64/test-ztso.c
-@@ -0,0 +1,216 @@
++++ b/tests/tcg/riscv64/test-zalasr.c
+@@ -0,0 +1,150 @@
 +/*
-+ * Ztso ordering with floating-point or vector memory accesses.
-+ * Ztso provides default memory ordering of R->R, R->W and W->W.
-+ * Message passing (MP) exercises W->W and R->R.
-+ * Load buffering (LB) exercises R->W.
++ * Test release ordering of Zalasr loads (RVWMO rule 6).
++ *
++ * Store buffering (W->R): each thread stores 1 to one location and
++ * reads the other with lw.aqrl. Both loads cannot read zero.
++ *
++ * Message passing (R->R): the writer orders its stores to x and y
++ * with fence w,w. If the reader sees y = 1, its subsequent lw.aqrl
++ * must see x = 1.
 + *
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + */
@@ -206,34 +181,18 @@ index 0000000000000000000000000000000000000000..3ce05a73e65cedc29597ece9b0c88ded
 +#include <pthread.h>
 +#include <sched.h>
 +
-+#if defined(TEST_FP) == defined(TEST_VECTOR)
-+#error "Define exactly one of TEST_FP or TEST_VECTOR"
-+#endif
++#define ROUNDS 100000
 +
-+#define ROUNDS 200000
++static _Alignas(128) uint32_t x;
++static _Alignas(128) uint32_t y;
 +
-+/*
-+ * Keep the locations on separate cache lines. Whole-register accesses
-+ * transfer 16 bytes at VLEN=128, but only the first word is observed.
-+ */
-+static _Alignas(128) uint32_t data[4];
-+static _Alignas(128) uint32_t flag[4];
-+
-+/* Two peers are cache line aligned. */
 +static struct {
 +    _Alignas(128) unsigned int seq;
 +    uint32_t value;
 +} peer[2];
 +
-+static unsigned int mp_failures, lb_failures;
++static unsigned int sb_failures, mp_failures;
 +
-+/*
-+ * Two threads wait for each other before starting a test and before
-+ * reset flag & data.
-+ *
-+ * thread_id: current thread id.
-+ * seq: current thread token, which another thread is waiting for.
-+ */
 +static void sync_peer(unsigned int thread_id, unsigned int seq)
 +{
 +    unsigned int spins = 0;
@@ -249,110 +208,78 @@ index 0000000000000000000000000000000000000000..3ce05a73e65cedc29597ece9b0c88ded
 +}
 +
 +/*
-+ * Delay the first memory access without changing its address.
-+ * This increases the likelihood of observing a memory ordering
-+ * violation if the required ordering is not enforced.
++ * Delay the first access without changing its address. Keep the
++ * address of the following lw.aqrl independent of the multiplies.
 + */
 +static const volatile uintptr_t factor = 1;
 +#define DELAY_ADDR ".rept 8\n\t"                    \
 +                   "mul %[addr], %[addr], %[k]\n\t" \
 +                   ".endr\n\t"
 +
-+static void mp_write(void)
++static uint32_t sb_access(const uint32_t *src, uint32_t *dst)
 +{
-+    uint32_t *addr = data;
++    uint32_t value;
 +
-+#ifdef TEST_VECTOR
-+    asm volatile("vsetivli zero, 4, e32, m1, ta, ma\n\t"
-+                 "vmv.v.i v8, 1\n\t"
-+                 DELAY_ADDR
++    /* Encode lw.aqrl %[value], (%[src]) for assemblers without Zalasr. */
++    asm volatile(DELAY_ADDR
 +                 "sw %[one], 0(%[addr])\n\t"
-+                 "vs1r.v v8, (%[flag])"
-+                 : [addr] "+&r" (addr)
-+                 : [k] "r" (factor), [one] "r" (1), [flag] "r" (flag)
-+                 : "v8", "memory");
-+#elif defined(TEST_FP)
-+    asm volatile("fmv.w.x ft0, %[one]\n\t"
-+                 DELAY_ADDR
-+                 "sw %[one], 0(%[addr])\n\t"
-+                 "fsw ft0, 0(%[flag])"
-+                 : [addr] "+&r" (addr)
-+                 : [k] "r" (factor), [one] "r" (1), [flag] "r" (flag)
-+                 : "ft0", "memory");
-+#endif
++                 ".insn r 0x2f, 2, 0x1b, %[value], %[src], x0"
++                 : [addr] "+&r" (dst), [value] "=r" (value)
++                 : [k] "r" (factor), [one] "r" (1), [src] "r" (src)
++                 : "memory");
++    return value;
 +}
 +
 +static void mp_read(void)
 +{
-+    uint32_t *addr = flag;
-+    uint32_t seen_flag, seen_data;
++    uint32_t *addr = &y;
++    uint32_t r0, r1;
 +
-+#ifdef TEST_VECTOR
-+    asm volatile("vsetivli zero, 4, e32, m1, ta, ma\n\t"
-+                 DELAY_ADDR
-+                 "vl1re32.v v8, (%[addr])\n\t"
-+                 "lw %[data], 0(%[data_addr])\n\t"
-+                 "vmv.x.s %[flag], v8"
-+                 : [addr] "+&r" (addr), [flag] "=r" (seen_flag),
-+                   [data] "=r" (seen_data)
-+                 : [k] "r" (factor), [data_addr] "r" (data)
-+                 : "v8", "memory");
-+#elif defined(TEST_FP)
++    /* The release annotation on lw.aqrl must order the two loads. */
 +    asm volatile(DELAY_ADDR
-+                 "flw ft0, 0(%[addr])\n\t"
-+                 "lw %[data], 0(%[data_addr])\n\t"
-+                 "fmv.x.w %[flag], ft0"
-+                 : [addr] "+&r" (addr), [flag] "=r" (seen_flag),
-+                   [data] "=r" (seen_data)
-+                 : [k] "r" (factor), [data_addr] "r" (data)
-+                 : "ft0", "memory");
-+#endif
++                 "lw %[r0], 0(%[addr])\n\t"
++                 ".insn r 0x2f, 2, 0x1b, %[r1], %[x], x0"
++                 : [addr] "+&r" (addr), [r0] "=&r" (r0), [r1] "=r" (r1)
++                 : [k] "r" (factor), [x] "r" (&x)
++                 : "memory");
 +
-+    if (seen_flag == 1 && seen_data == 0) {
++    if (r0 == 1 && r1 == 0) {
 +        mp_failures++;
 +    }
 +}
 +
-+/*
-+ * LB: each thread reads one location and writes 1 to the other.
-+ */
-+static uint32_t lb_access(const uint32_t *src, uint32_t *dst)
++static void mp_write(void)
 +{
-+    uint32_t value;
-+
-+#ifdef TEST_VECTOR
-+    asm volatile("vsetivli zero, 4, e32, m1, ta, ma\n\t"
-+                 "vmv.v.i v9, 1\n\t"
-+                 DELAY_ADDR
-+                 "vl1re32.v v8, (%[addr])\n\t"
-+                 "vs1r.v v9, (%[dst])\n\t"
-+                 "vmv.x.s %[value], v8"
-+                 : [addr] "+&r" (src), [value] "=r" (value)
-+                 : [k] "r" (factor), [dst] "r" (dst)
-+                 : "v8", "v9", "memory");
-+#elif defined(TEST_FP)
-+    asm volatile("fmv.w.x ft1, %[one]\n\t"
-+                 DELAY_ADDR
-+                 "flw ft0, 0(%[addr])\n\t"
-+                 "fsw ft1, 0(%[dst])\n\t"
-+                 "fmv.x.w %[value], ft0"
-+                 : [addr] "+&r" (src), [value] "=r" (value)
-+                 : [k] "r" (factor), [dst] "r" (dst), [one] "r" (1)
-+                 : "ft0", "ft1", "memory");
-+#endif
-+    return value;
++    asm volatile("sw %[one], 0(%[x])\n\t"
++                 "fence w, w\n\t"
++                 "sw %[one], 0(%[y])\n\t"
++                 :
++                 : [one] "r" (1), [x] "r" (&x), [y] "r" (&y)
++                 : "memory");
 +}
 +
 +static void *worker(void *arg)
 +{
 +    unsigned int id = (uintptr_t)arg;
 +    unsigned int seq = 0;
-+    uint32_t *src = id ? flag : data;
-+    uint32_t *dst = id ? data : flag;
++    uint32_t *src = id ? &x : &y;
++    uint32_t *dst = id ? &y : &x;
 +
-+    for (int round = 0; round < ROUNDS; round++) {
-+        /* Let the reader own the data line and the writer own the flag. */
-+        *dst = 0;
++    for (int round = 0; round < ROUNDS; ++round) {
++        *src = 0;
++        sync_peer(id, ++seq);
++
++        peer[id].value = sb_access(src, dst);
++
++        sync_peer(id, ++seq);
++
++        if (!id && peer[0].value == 0 && peer[1].value == 0) {
++            sb_failures++;
++        }
++    }
++
++    for (int round = 0; round < ROUNDS; ++round) {
++        *src = 0;
 +        sync_peer(id, ++seq);
 +        if (id) {
 +            mp_read();
@@ -360,18 +287,6 @@ index 0000000000000000000000000000000000000000..3ce05a73e65cedc29597ece9b0c88ded
 +            mp_write();
 +        }
 +        sync_peer(id, ++seq);
-+    }
-+
-+    for (int round = 0; round < ROUNDS; round++) {
-+        *dst = 0;
-+        sync_peer(id, ++seq);
-+        peer[id].value = lb_access(src, dst);
-+        sync_peer(id, ++seq);
-+
-+        /* Under Ztso at least one load must see the initial zero. */
-+        if (!id && peer[0].value == 1 && peer[1].value == 1) {
-+            lb_failures++;
-+        }
 +    }
 +    return NULL;
 +}
@@ -381,31 +296,21 @@ index 0000000000000000000000000000000000000000..3ce05a73e65cedc29597ece9b0c88ded
 +    pthread_t thread;
 +    int ret;
 +
-+#ifdef TEST_VECTOR
-+    uintptr_t vlenb;
-+
-+    asm volatile("csrr %0, vlenb" : "=r" (vlenb));
-+    if (vlenb != sizeof(flag)) {
-+        fprintf(stderr, "Ztso vector test requires VLEN=128\n");
-+        return 1;
-+    }
-+#endif
-+
 +    ret = pthread_create(&thread, NULL, worker, (void *)1);
 +    assert(ret == 0);
 +    worker(NULL);
 +    ret = pthread_join(thread, NULL);
 +    assert(ret == 0);
 +
++    if (sb_failures) {
++        fprintf(stderr, "Zalasr SB: r1=0, r2=0 in %u of %d samples\n",
++                sb_failures, ROUNDS);
++    }
 +    if (mp_failures) {
-+        fprintf(stderr, "Ztso MP: flag=1, data=0 in %u of %d samples\n",
++        fprintf(stderr, "Zalasr MP: y=1, x=0 in %u of %d samples\n",
 +                mp_failures, ROUNDS);
 +    }
-+    if (lb_failures) {
-+        fprintf(stderr, "Ztso LB: r1=1, r2=1 in %u of %d samples\n",
-+                lb_failures, ROUNDS);
-+    }
-+    return mp_failures || lb_failures;
++    return sb_failures || mp_failures;
 +}
 
 -- 
