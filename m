@@ -1,71 +1,71 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E66B606A31A
-	for <qemu-riscv@archiver.kernel.org>; Sun, 20 Dec 2026 16:49:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E446606A31A
+	for <qemu-riscv@archiver.kernel.org>; Sun, 20 Dec 2026 16:49:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NTUZN7PB
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=umcqnj4w
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xfK65-0006gJ-HH; Sun, 20 Dec 2026 11:49:23 -0500
+	id 1xfK5x-0006bg-SZ; Sun, 20 Dec 2026 11:49:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <163wangjack@gmail.com>)
- id 1xfK5V-0006FC-Cu
- for qemu-riscv@nongnu.org; Sun, 20 Dec 2026 11:48:48 -0500
-Received: from mail-pg1-x533.google.com ([2607:f8b0:4864:20::533])
+ id 1xfK5Q-0006CZ-IM
+ for qemu-riscv@nongnu.org; Sun, 20 Dec 2026 11:48:41 -0500
+Received: from mail-pf1-x42f.google.com ([2607:f8b0:4864:20::42f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <163wangjack@gmail.com>)
- id 1xfK5T-0002E4-5x
- for qemu-riscv@nongnu.org; Sun, 20 Dec 2026 11:48:45 -0500
-Received: by mail-pg1-x533.google.com with SMTP id
- 41be03b00d2f7-ce1d4b727daso1118727a12.1
- for <qemu-riscv@nongnu.org>; Sun, 20 Dec 2026 08:48:42 -0800 (PST)
+ id 1xfK5M-00018L-6H
+ for qemu-riscv@nongnu.org; Sun, 20 Dec 2026 11:48:40 -0500
+Received: by mail-pf1-x42f.google.com with SMTP id
+ d2e1a72fcca58-8f262056765so14735b3a.0
+ for <qemu-riscv@nongnu.org>; Sun, 20 Dec 2026 08:48:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797785321; x=1798390121; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797785314; x=1798390114; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=fO5KG2xbnkt+d6xcVDXkWVn+TSwRCD+bOHpec2wEHHA=;
- b=NTUZN7PBHFIZXeZxhquVGcl60XJvMJhx7ESTQRoCHba+cNZqJ2Rt4dx8AzwVjVJIjN
- SfkK4DvlPjG3keV2nI5nnPcLHWg9pHapTN1x1mbKtGW4pd2NbsqcorYrRw48t+Z+PK1a
- y2WY8iOlOKbXyznD2tAUKSW05eXdV2RFINJ2JsrbNVBR0cSn3hUVbU0uDQAEQrOEFUbv
- p26/fY/cp+/wzPZUpiIluRwkxL1hHts8mPR3jy+qcJ+/KHUzrhtTqhY7M7oCm4WAGPxk
- qEvcP/zCqGFrz4EcO7TH/4lViK7k6vwejO/vnQJ5+iZTT+iAJ6ghZi31U17+P2mKp3Dx
- SQMQ==
+ bh=rHGJ1ib+wdNLTE4UyCmvpzdZDLyumSR9j6j2uBe3raQ=;
+ b=umcqnj4wFq42Le0/F0NlNOrqc0trcoJKSDXCzYETXpI3AnHuXA2CxW3hImnhcNqWV4
+ lq5ye/16qyfM/oMT1TurikOjtb1BeqgxWwVeL8zJQ6W3qTLxtE5IJbkO3Bbq6LWEv6PA
+ r3aI0QgPdAhqqHOOFXwklPC6G0qKr+YKjv4q+PtUt6pmsJUjsWQwKMicsoZMmekXPyDb
+ f1J+nCPVXAB9yqs3ckbHgc0MsnJvGR4Qf20SECC/uL/Xvau1jqDV4bmkc1Y8a/iClD0z
+ n9bI88/kCzyd1Vs5QM0yeflUz/2j16X+em4w+LsH5FgTxA2JmIYG9SWagJZ0wUWOi0D8
+ /Xmw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797785321; x=1798390121;
+ d=1e100.net; s=20260707; t=1797785314; x=1798390114;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=fO5KG2xbnkt+d6xcVDXkWVn+TSwRCD+bOHpec2wEHHA=;
- b=u8BPUVaZJeyArRxlamHrEn9/EBHLiVYGDFfS4RdDv8/OPuNGv7w+fnAnvUGgvMwFrt
- iloBMcn6HNW6iEo+yOG1WeCPsq0onuQeaTu8I/5XPAXF+wUZRfKYrm5FzP9MGNbElAtu
- Hmo/71cKp1i0rmMTsSj4pAfS4Q11K/fq06Q2txFZnBwR+tlOFwU1O3bgRZu5l9BF0Ism
- nLabpAj9am8zBfHtQjbiee4T5vYInx1Fh0gfL0Vxa4KTsMMHZ3Xjhmri/sK4l1EPGsAX
- EfTCLybVfHI5iOPWT9AMHMaXzSRHhzlThmWhQ52YSy5y/2OREaHRfzYTCUxM+6mZPlaI
- NM9Q==
-X-Gm-Message-State: AB4q+uEGWQQQZxpsl/RGrwzmbLRuwd2/NZgAbfg1oouOr1K4o8DwEalm
- U7jFC7WeuVYQm2dAL++CDOPvslepGhiXN07IIvg5UC29hrru5h5oie4H
-X-Gm-Gg: AZFdTZepSfowo8LQIBk076YW/UeenkXP669LnKS3URW93lANiBVhORl7wxOUvHSq+Cg
- ZNkyxGLS9FVY9HQzk/CSOhPAmxuqAoue2j4JB9c2jRER0Oen3Ye2+C/l8wJUfXc/wwumGqehhmL
- 555fJdgaAuxCy2DvrsFCWIAtRniJfExyvsAuhgd7Vi8Bwb1geW/8JiWkKYtK+x80Luu0EdZp7lS
- 0DX7yNaKCaaL5Bd6aO/kLC/aZl/XIZDqOOY+GzcvhI0cIUP2fLhclGqmKcDOez10UdtG+M9QpUB
- trnUGxagTlhFsSsIjKux9mEXJ0G6v0ZxZmmXBZrNxY/kfXH/XWOHFy54BGpzIa41GmEvfEX+2ns
- SisYvKLOFm1geCFgqEzHDxPr9mo87MTsMbUjwAdq7SQWrKLZgqzJy6x2bclunQLrwrwj8GbGRQf
- b7SWci6OGakFRkg/HJ6lTKFQblLNfTQDpq16K4Y2aZtLIEsP27r9ACQnyBHb2WpSAg3f+/SgriG
- yfM7fInx7rUqhP/u829MEfSLEGQu9ePQlBNr7EMh5a1DiMUbYDVLXKaVGfczQU4ztgviXtnlaoJ
- 2dCvIZFzLYbBAQvxkwCdyvbk2gWBHBCwnQ23/v4ygQtPXjj5G40fDLTGAMGyVMcAWKy54TiWBw7
- xHLoOSVTy5G+CX7gV+poVWIIT
-X-Received: by 2002:a05:6a21:398e:b0:42f:2d4f:1e00 with SMTP id
- adf61e73a8af0-42f2d4f2217mr26349637.1.1797785321200; 
- Sun, 20 Dec 2026 08:48:41 -0800 (PST)
+ bh=rHGJ1ib+wdNLTE4UyCmvpzdZDLyumSR9j6j2uBe3raQ=;
+ b=GIQhqj1EOHzrALl1pPypGMyhBc/PU6H1V+/vaDeSnFsiEaXzFgt9wYDh6xAua0Vq1+
+ fBhfr7Tux4Fo+CSp3Xt7OCWSYb1s5yG3Nn+pm5SLCd3Lspf30UG0yA7FJ8J6uxfzVt2K
+ +O+4RTs5lBaXMczIjNs3e5/6RpMR0RZHINDZ2C+MceAH96p0/GmrM7tLQ84zYNTFUrbs
+ ppSpyt0xfgk0Xy7xZ95e9lFctz+6xAhgpjHrNNG1mxo9g0Uky8Zxv4B6X7Zf6Uieeh/d
+ 3ph3s8sEBnwVNPZoMs9FEP2OzNRU8fVeVAKzEKxdHL41ckz6VV5gMJD/EDP0FcQnwKF+
+ 9isw==
+X-Gm-Message-State: AB4q+uE4TU/+/VByd/AP01bUrbtol3KSMJLN0LGfL7ztmhVv159re3Yw
+ u+S2xJ/l5+16rTOMLr86TOLZu+8eSPsaol1Xe5z80SYloeCQ5ogWoXDI
+X-Gm-Gg: AZFdTZc9E9+7YN/xu6cu7KU3auyzXg/0sIc7QDk3QGJPe6I+YoXktDLUKVu5nZTJRF3
+ hh/yXSwWU6JAZPAcZLTKryEbit89CvFzHjSA/YBaKybquQ/9Obr8aDVq6Tu6gUt3S2Dp4Ed2cv3
+ VhxgKYNgHfR/9T7SAc5M7Vg1a+Xvicbgj3peZ5FTOdTQ1OTr/YcxsDitSIGmXL4dQkcCOlXKd2a
+ bqLoMeySQ6DGpHuw1SyMUmn0MRFkl0KR9yBspIp5Uo3Zwmma7rrGvGbqd1sF4d87ANXf57cVZ9a
+ mU6ZMTiMqb5TH8O0BlkAL16rn2sFV1EoPiYVuJ6d37+QZrLE6r+yTMnKmqau5Y7G8PMmV9wkGa9
+ B9OlZ3ZTuyzxYibJhOZtAY53zshZxpcSE+dezSiCEdk+M4z4FpIyC/wgFFj2c679HNLSCGRE3se
+ Xn8kg2Wc6Bp3/36lm4UXu+BoY5IAU/0nCxYrgeUyF1fyjkQGdiElLMYMneoHDTS7042lJdZQgB/
+ gKIr/zKTw8por7U8qhNARbys+WxLvddlj2Eo9FJpGivJTeVldUZVzHe09O4ijs+n3K2Na2ptXsj
+ GjZoYrLsVWwld+I1KR9J98qdmCAWr77P29J9x+Q51U41NKFSrMGfOfWL7evibpd+F47X2lWaXdo
+ Drb4=
+X-Received: by 2002:a05:6372:45a5:b0:3fa:6965:fbd7 with SMTP id
+ adf61e73a8af0-42cb6baee56mr3526690637.43.1797785314093; 
+ Sun, 20 Dec 2026 08:48:34 -0800 (PST)
 Received: from localhost.localdomain ([223.160.192.192])
  by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce41d363218sm3754739a12.29.2026.12.20.08.48.34
+ 41be03b00d2f7-ce41d363218sm3754739a12.29.2026.12.20.08.48.28
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Sun, 20 Dec 2026 08:48:40 -0800 (PST)
+ Sun, 20 Dec 2026 08:48:33 -0800 (PST)
 From: Jack Wang <163wangjack@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, Chao Liu <chao.liu@processmission.com>,
@@ -76,17 +76,18 @@ Cc: qemu-riscv@nongnu.org, Chao Liu <chao.liu@processmission.com>,
  Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
  Paolo Bonzini <pbonzini@redhat.com>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Subject: [PATCH v3 2/2] hw/riscv/k230: wire up the RMU device
-Date: Mon, 21 Dec 2026 00:48:17 +0800
-Message-ID: <20261220164817.24633-3-163wangjack@gmail.com>
+Subject: [PATCH v3 1/2] hw/misc/k230_rmu: add Kendryte K230 Reset Management
+ Unit model
+Date: Mon, 21 Dec 2026 00:48:16 +0800
+Message-ID: <20261220164817.24633-2-163wangjack@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220164817.24633-1-163wangjack@gmail.com>
 References: <20261220164817.24633-1-163wangjack@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::533;
- envelope-from=163wangjack@gmail.com; helo=mail-pg1-x533.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42f;
+ envelope-from=163wangjack@gmail.com; helo=mail-pf1-x42f.google.com
 X-Spam_score_int: -13
 X-Spam_score: -1.4
 X-Spam_bar: -
@@ -105,333 +106,528 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	FROM_STARTS_WITH_NUMS,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Instantiate and map the K230 RMU device at 0x91101000 in the K230 SoC,
-replacing the previous unimplemented stub. Connect both K230 watchdogs via
-the RMU "wdt0"/"wdt1" QOM links, update docs/system/riscv/k230.rst and
-MAINTAINERS, and add the k230-rmu-test qtest.
+Add a basic model for the Kendryte K230 Reset Management Unit (RMU)
+mapped at 0x91101000, cross-checked against the K230 TRM V0.3.1 and
+Linux drivers/reset/reset-k230.c.
+
+The model covers the five K230 reset control patterns as well as the
+*_RST_TIM timing registers. Hardware reset latency is collapsed to zero
+while preserving guest-visible ordering, and every modelled register
+initializes to its documented per-bit reset value with reserved bits
+masked out.
 
 Signed-off-by: Jack Wang <163wangjack@gmail.com>
 ---
- MAINTAINERS                 |   1 +
- docs/system/riscv/k230.rst  |   1 +
- hw/riscv/Kconfig            |   1 +
- hw/riscv/k230.c             |  14 ++-
- include/hw/riscv/k230.h     |   2 +
- tests/qtest/k230-rmu-test.c | 186 ++++++++++++++++++++++++++++++++++++
- tests/qtest/meson.build     |   3 +-
- 7 files changed, 204 insertions(+), 4 deletions(-)
- create mode 100644 tests/qtest/k230-rmu-test.c
+ MAINTAINERS                |   2 +
+ hw/misc/Kconfig            |   3 +
+ hw/misc/k230_rmu.c         | 329 +++++++++++++++++++++++++++++++++++++
+ hw/misc/meson.build        |   1 +
+ hw/misc/trace-events       |   7 +
+ include/hw/misc/k230_rmu.h |  91 ++++++++++
+ 6 files changed, 433 insertions(+)
+ create mode 100644 hw/misc/k230_rmu.c
+ create mode 100644 include/hw/misc/k230_rmu.h
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index d496d28331..b08e4d5c83 100644
+index 1a9248e4ed..d496d28331 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -1910,6 +1910,7 @@ F: include/hw/dma/k230_gsdma.h
- F: include/hw/misc/k230_decomp_gzip.h
- F: tests/functional/riscv64/test_k230.py
- F: tests/qtest/k230-ddr-test.c
-+F: tests/qtest/k230-rmu-test.c
- F: tests/qtest/k230-wdt-test.c
- F: tests/qtest/k230-gsdma-test.c
- F: tests/qtest/k230-decomp-gzip-test.c
-diff --git a/docs/system/riscv/k230.rst b/docs/system/riscv/k230.rst
-index 237611eddf..80a3f7d01e 100644
---- a/docs/system/riscv/k230.rst
-+++ b/docs/system/riscv/k230.rst
-@@ -19,6 +19,7 @@ The ``k230`` machine supports the following devices:
- * Core Local Interruptor (CLINT)
- * Platform-Level Interrupt Controller (PLIC)
- * 2 K230 Watchdog Timer
-+* K230 Reset Management Unit (RMU)
- * 5 UART
- * K230 DDRC CFG and DDR PHY
- * System Direct Memory Access (SDMA)
-diff --git a/hw/riscv/Kconfig b/hw/riscv/Kconfig
-index 807fcaaf28..cbb84e4eef 100644
---- a/hw/riscv/Kconfig
-+++ b/hw/riscv/Kconfig
-@@ -185,6 +185,7 @@ config K230
-     select SERIAL_MM
-     select UNIMP
-     select K230_WDT
-+    select K230_RMU
-     select K230_GSDMA
-     select K230_DECOMP_GZIP
+@@ -1897,11 +1897,13 @@ L: qemu-riscv@nongnu.org
+ S: Maintained
+ F: docs/system/riscv/k230.rst
+ F: hw/misc/k230_ddr.c
++F: hw/misc/k230_rmu.c
+ F: hw/riscv/k230.c
+ F: hw/watchdog/k230_wdt.c
+ F: hw/dma/k230_gsdma.c
+ F: hw/misc/k230_decomp_gzip.c
+ F: include/hw/misc/k230_ddr.h
++F: include/hw/misc/k230_rmu.h
+ F: include/hw/riscv/k230.h
+ F: include/hw/watchdog/k230_wdt.h
+ F: include/hw/dma/k230_gsdma.h
+diff --git a/hw/misc/Kconfig b/hw/misc/Kconfig
+index 685b7ff1e7..40c8f378e7 100644
+--- a/hw/misc/Kconfig
++++ b/hw/misc/Kconfig
+@@ -284,6 +284,9 @@ config DJMEMC
+ config IOSB
+     bool
  
-diff --git a/hw/riscv/k230.c b/hw/riscv/k230.c
-index 1e4ca38579..59cefadcd4 100644
---- a/hw/riscv/k230.c
-+++ b/hw/riscv/k230.c
-@@ -115,6 +115,7 @@ static void k230_soc_init(Object *obj)
-     s->ddr_cfg.phy = &s->ddr_phy;
-     object_initialize_child(obj, "k230-wdt0", &s->wdt[0], TYPE_K230_WDT);
-     object_initialize_child(obj, "k230-wdt1", &s->wdt[1], TYPE_K230_WDT);
-+    object_initialize_child(obj, "k230-rmu", &s->rmu, TYPE_K230_RMU);
-     object_initialize_child(obj, "k230-gsdma", &s->gsdma, TYPE_K230_GSDMA);
-     object_initialize_child(obj, "k230-decomp-gzip", &s->decomp_gzip,
-                             TYPE_K230_DECOMP_GZIP);
-@@ -227,6 +228,16 @@ static void k230_soc_realize(DeviceState *dev, Error **errp)
-     sysbus_connect_irq(SYS_BUS_DEVICE(&s->wdt[1]), 0,
-                        qdev_get_gpio_in(DEVICE(s->c908_plic), K230_WDT1_IRQ));
- 
-+    /* RMU */
-+    object_property_set_link(OBJECT(&s->rmu), "wdt0",
-+                             OBJECT(&s->wdt[0]), &error_abort);
-+    object_property_set_link(OBJECT(&s->rmu), "wdt1",
-+                             OBJECT(&s->wdt[1]), &error_abort);
-+    if (!sysbus_realize(SYS_BUS_DEVICE(&s->rmu), errp)) {
-+        return;
-+    }
-+    sysbus_mmio_map(SYS_BUS_DEVICE(&s->rmu), 0, memmap[K230_DEV_RMU].base);
++config K230_RMU
++    bool
 +
-     /* Gsdma */
-     if (!sysbus_realize(SYS_BUS_DEVICE(&s->gsdma), errp)) {
-         return;
-@@ -310,9 +321,6 @@ static void k230_soc_realize(DeviceState *dev, Error **errp)
-     create_unimplemented_device("cmu", memmap[K230_DEV_CMU].base,
-                                 memmap[K230_DEV_CMU].size);
+ config XLNX_VERSAL_TRNG
+     bool
  
--    create_unimplemented_device("rmu", memmap[K230_DEV_RMU].base,
--                                memmap[K230_DEV_RMU].size);
--
-     create_unimplemented_device("boot", memmap[K230_DEV_BOOT].base,
-                                 memmap[K230_DEV_BOOT].size);
- 
-diff --git a/include/hw/riscv/k230.h b/include/hw/riscv/k230.h
-index 8679d09891..5ced153e7e 100644
---- a/include/hw/riscv/k230.h
-+++ b/include/hw/riscv/k230.h
-@@ -21,6 +21,7 @@
- #include "hw/watchdog/k230_wdt.h"
- #include "hw/dma/k230_gsdma.h"
- #include "hw/misc/k230_decomp_gzip.h"
-+#include "hw/misc/k230_rmu.h"
- 
- #define C908_CPU_HARTID   (0)
- 
-@@ -38,6 +39,7 @@ typedef struct K230SoCState {
-     K230DDRCfgState ddr_cfg;
-     K230DDRPhyState ddr_phy;
-     K230WdtState wdt[2];
-+    K230RmuState rmu;
-     K230GSDMAState gsdma;
-     K230DecompGzipState decomp_gzip;
-     MemoryRegion sram;
-diff --git a/tests/qtest/k230-rmu-test.c b/tests/qtest/k230-rmu-test.c
+diff --git a/hw/misc/k230_rmu.c b/hw/misc/k230_rmu.c
 new file mode 100644
-index 0000000000..afbe42ee3a
+index 0000000000..b5b12979aa
 --- /dev/null
-+++ b/tests/qtest/k230-rmu-test.c
-@@ -0,0 +1,186 @@
++++ b/hw/misc/k230_rmu.c
+@@ -0,0 +1,329 @@
 +/*
-+ * QTest for the K230 Reset Management Unit.
++ * K230 Reset Management Unit (RMU / SYSCTL_RST)
++ *
++ * Models the K230 RMU register bank at 0x91101000 against the K230 TRM
++ * V0.3.1 (chapter 2.1 "Reset") and Linux drivers/reset/reset-k230.c.
++ *
++ * Hardware reset latency is collapsed to zero: asserting a reset bit latches
++ * its done bit in the same access and auto-clears self-clearing requests,
++ * while timing registers (*_RST_TIM) act as plain read/write storage.
++ * Watchdog reset bits in PERI0 additionally call device_cold_reset() on the
++ * linked WDT devices.
++ *
++ * Copyright (c) 2026 Jack Wang <163wangjack@gmail.com>
 + *
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + */
++
 +#include "qemu/osdep.h"
 +#include "qemu/bitops.h"
-+#include "libqtest.h"
++#include "qemu/log.h"
++#include "qemu/module.h"
++#include "migration/vmstate.h"
++#include "hw/core/qdev.h"
++#include "hw/core/qdev-properties.h"
 +#include "hw/misc/k230_rmu.h"
++#include "trace.h"
 +
-+#define K230_RMU_BASE  0x91101000ULL
-+#define K230_WDT0_BASE 0x91106000ULL
-+#define K230_WDT_TORR  0x04
++#define K230_RMU_NO_DONE  0xff
 +
-+static inline uint32_t rd(QTestState *qts, uint64_t off)
++typedef struct {
++    uint8_t reset_bit;
++    uint8_t done_bit;
++    bool    self_clear;
++} K230RmuPair;
++
++typedef struct {
++    hwaddr             offset;
++    bool               has_we;
++    const K230RmuPair *pairs;
++    unsigned           n_pairs;
++    uint32_t           reset_val;
++    uint32_t           writable_mask;
++} K230RmuReg;
++
++static const K230RmuPair pairs_cpu0[]    = { {0, 12, true},
++                                             {4, K230_RMU_NO_DONE, true} };
++/* CPU1 reset bit0 is NOT self-clearing: assert and deassert are two steps. */
++static const K230RmuPair pairs_cpu1[]    = { {0, 12, false},
++                                             {4, K230_RMU_NO_DONE, true} };
++static const K230RmuPair pairs_ai[]      = { {0, 31, true} };
++static const K230RmuPair pairs_vpu[]     = { {0, 31, true} };
++static const K230RmuPair pairs_hisys[]   = { {0, 4, true}, {1, 5, true} };
++static const K230RmuPair pairs_sdio[]    = { {0, 28, true}, {1, 29, true},
++                                             {2, 30, true} };
++static const K230RmuPair pairs_usb[]     = { {0, 28, true}, {1, 29, true},
++                                             {0, 30, true}, {1, 31, true} };
++static const K230RmuPair pairs_spi[]     = { {0, 28, true}, {1, 29, true},
++                                             {2, 30, true} };
++static const K230RmuPair pairs_sec[]     = { {0, 31, true} };
++static const K230RmuPair pairs_dma[]     = { {0, 28, true}, {1, 29, true} };
++static const K230RmuPair pairs_decomp[]  = { {0, 31, true} };
++static const K230RmuPair pairs_sram[]    = { {0, 28, true}, {2, 30, true},
++                                             {3, 31, true} };
++static const K230RmuPair pairs_nonai2d[] = { {0, 31, true} };
++static const K230RmuPair pairs_mctl[]    = { {0, 31, true} };
++static const K230RmuPair pairs_isp[]     = { {6, 29, true}, {5, 28, true} };
++static const K230RmuPair pairs_dpu[]     = { {0, 31, true} };
++static const K230RmuPair pairs_disp[]    = { {0, 31, true} };
++static const K230RmuPair pairs_gpu[]     = { {0, 31, true} };
++static const K230RmuPair pairs_audio[]   = { {0, 31, true} };
++
++/*
++ * Reset values use the per-bit "Reset" column in K230 TRM chapter 2.1.5
++ * (*_rst_done status bits reset to 0, differing from "Total Reset Value").
++ */
++#define K230_RMU_REG(off, we, p, rst, wmask) \
++    { (off), (we), (p), ARRAY_SIZE(p), (rst), (wmask) }
++#define K230_RMU_SW(off, rst, wmask) \
++    { (off), false, NULL, 0, (rst), (wmask) }
++#define K230_RMU_TIM(off, rst) \
++    { (off), false, NULL, 0, (rst), 0xffffffffu }
++
++static const K230RmuReg k230_rmu_regs[] = {
++    K230_RMU_REG(K230_RMU_CPU0_CTRL, true, pairs_cpu0, 0x00000000, 0x0000701f),
++    K230_RMU_REG(K230_RMU_CPU1_CTRL, true, pairs_cpu1, 0x00000001, 0x00003011),
++    K230_RMU_REG(K230_RMU_AI_CTRL, false, pairs_ai, 0x00000000, 0x80000001),
++    K230_RMU_REG(K230_RMU_VPU_CTRL, false, pairs_vpu, 0x00000000, 0x80000001),
++    K230_RMU_SW(K230_RMU_PERI0_CTRL, 0x000ff0ff, 0x000ff0ff),
++    K230_RMU_SW(K230_RMU_PERI1_CTRL, 0x007e7fff, 0x007e7fff),
++    K230_RMU_REG(K230_RMU_HISYS_CTRL, false, pairs_hisys, 0x00000000, 0x33),
++    K230_RMU_REG(K230_RMU_SDIO_CTRL, false, pairs_sdio, 0x00000000, 0x70000007),
++    K230_RMU_REG(K230_RMU_USB_CTRL, false, pairs_usb, 0x00000000, 0xf0000003),
++    K230_RMU_REG(K230_RMU_SPI_CTRL, false, pairs_spi, 0x00000000, 0x70000007),
++    K230_RMU_REG(K230_RMU_SEC_CTRL, false, pairs_sec, 0x00000000, 0x80000001),
++    K230_RMU_REG(K230_RMU_DMA_CTRL, false, pairs_dma, 0x00000000, 0x30000003),
++    K230_RMU_REG(K230_RMU_DECOMP_CTRL, false, pairs_decomp, 0x0, 0x80000001),
++    K230_RMU_REG(K230_RMU_SRAM_CTRL, false, pairs_sram, 0x00000002, 0xd000000f),
++    K230_RMU_REG(K230_RMU_NONAI2D_CTRL, false, pairs_nonai2d, 0x0, 0x80000001),
++    K230_RMU_REG(K230_RMU_MCTL_CTRL, false, pairs_mctl, 0x00000000, 0x80000001),
++    K230_RMU_REG(K230_RMU_ISP_CTRL, false, pairs_isp, 0x0000039f, 0x300003ff),
++    K230_RMU_REG(K230_RMU_DPU_CTRL, false, pairs_dpu, 0x00000000, 0x80000001),
++    K230_RMU_REG(K230_RMU_DISP_CTRL, false, pairs_disp, 0x00000000, 0x80000001),
++    K230_RMU_REG(K230_RMU_GPU_CTRL, false, pairs_gpu, 0x00000000, 0x80000001),
++    K230_RMU_REG(K230_RMU_AUDIO_CTRL, false, pairs_audio, 0x0, 0x80000001),
++    K230_RMU_SW(K230_RMU_SPI2AXI_CTRL, 0x00000000, 0xffffffff),
++
++    K230_RMU_TIM(K230_RMU_CPU0_TIM, 0x00fff880),
++    K230_RMU_TIM(K230_RMU_CPU1_TIM, 0x00066660),
++    K230_RMU_TIM(K230_RMU_AI_TIM, 0x00000880),
++    K230_RMU_TIM(K230_RMU_VPU_TIM, 0x00000880),
++    K230_RMU_TIM(K230_RMU_HISYS_TIM, 0x00080800),
++    K230_RMU_TIM(K230_RMU_SDCTL_TIM, 0x00080800),
++    K230_RMU_TIM(K230_RMU_USB_TIM, 0x0008d288),
++    K230_RMU_TIM(K230_RMU_SPI_TIM, 0x00080c00),
++    K230_RMU_TIM(K230_RMU_SEC_TIM, 0x00080800),
++    K230_RMU_TIM(K230_RMU_DMAC_TIM, 0x00040400),
++    K230_RMU_TIM(K230_RMU_DECOMP_TIM, 0x00040400),
++    K230_RMU_TIM(K230_RMU_SRAM_TIM, 0x00020200),
++    K230_RMU_TIM(K230_RMU_NONAI2D_TIM, 0x00020200),
++    K230_RMU_TIM(K230_RMU_MCTL_TIM, 0x00000304),
++    K230_RMU_TIM(K230_RMU_ISP_TIM, 0x00030202),
++    K230_RMU_TIM(K230_RMU_ISP_DW_TIM, 0x00020202),
++    K230_RMU_TIM(K230_RMU_DPU_TIM, 0x00020200),
++    K230_RMU_TIM(K230_RMU_DISP_TIM, 0x00040404),
++    K230_RMU_TIM(K230_RMU_V2P5D_TIM, 0x00040404),
++    K230_RMU_TIM(K230_RMU_AUDIO_TIM, 0x00000880),
++};
++
++static const K230RmuReg *k230_rmu_lookup(hwaddr offset)
 +{
-+    return qtest_readl(qts, K230_RMU_BASE + off);
++    for (size_t i = 0; i < ARRAY_SIZE(k230_rmu_regs); i++) {
++        if (k230_rmu_regs[i].offset == offset) {
++            return &k230_rmu_regs[i];
++        }
++    }
++    return NULL;
 +}
 +
-+static inline void wr(QTestState *qts, uint64_t off, uint32_t val)
++static void k230_rmu_propagate(K230RmuState *s, hwaddr offset,
++                               uint32_t old, uint32_t new_val)
 +{
-+    qtest_writel(qts, K230_RMU_BASE + off, val);
++    if (offset != K230_RMU_PERI0_CTRL) {
++        return;
++    }
++    if ((old & K230_RMU_PERI0_WDT0_RST) &&
++        !(new_val & K230_RMU_PERI0_WDT0_RST) && s->reset_targets[0]) {
++        trace_k230_rmu_target_reset(offset, 0);
++        device_cold_reset(s->reset_targets[0]);
++    }
++    if ((old & K230_RMU_PERI0_WDT1_RST) &&
++        !(new_val & K230_RMU_PERI0_WDT1_RST) && s->reset_targets[1]) {
++        trace_k230_rmu_target_reset(offset, 1);
++        device_cold_reset(s->reset_targets[1]);
++    }
 +}
 +
-+/* Per-bit "Reset" column from K230 TRM ch. 2.1.5 (*_rst_done resets to 0). */
-+static void test_reset_values(void)
++static uint64_t k230_rmu_read(void *opaque, hwaddr offset, unsigned size)
 +{
-+    QTestState *qts = qtest_init("-machine k230");
++    K230RmuState *s = K230_RMU(opaque);
++    uint32_t value;
 +
-+    g_assert_cmphex(rd(qts, K230_RMU_CPU0_CTRL),  ==, 0x00000000);
-+    g_assert_cmphex(rd(qts, K230_RMU_CPU1_CTRL),  ==, 0x00000001);
-+    g_assert_cmphex(rd(qts, K230_RMU_AI_CTRL),    ==, 0x00000000);
-+    g_assert_cmphex(rd(qts, K230_RMU_PERI0_CTRL), ==, 0x000ff0ff);
-+    g_assert_cmphex(rd(qts, K230_RMU_PERI1_CTRL), ==, 0x007e7fff);
-+    g_assert_cmphex(rd(qts, K230_RMU_HISYS_CTRL), ==, 0x00000000);
-+    g_assert_cmphex(rd(qts, K230_RMU_SRAM_CTRL),  ==, 0x00000002);
-+    g_assert_cmphex(rd(qts, K230_RMU_ISP_CTRL),   ==, 0x0000039f);
-+
-+    g_assert_cmphex(rd(qts, K230_RMU_CPU0_TIM),   ==, 0x00fff880);
-+    g_assert_cmphex(rd(qts, K230_RMU_USB_TIM),    ==, 0x0008d288);
-+
-+    qtest_quit(qts);
-+}
-+
-+static void test_tim_storage(void)
-+{
-+    QTestState *qts = qtest_init("-machine k230");
-+
-+    g_assert_cmphex(rd(qts, K230_RMU_MCTL_TIM), ==, 0x00000304);
-+    wr(qts, K230_RMU_MCTL_TIM, 0x12345678);
-+    g_assert_cmphex(rd(qts, K230_RMU_MCTL_TIM), ==, 0x12345678);
-+
-+    qtest_quit(qts);
-+}
-+
-+static void test_reserved_bits(void)
-+{
-+    QTestState *qts = qtest_init("-machine k230");
-+    uint32_t before = rd(qts, K230_RMU_ISP_CTRL);
-+
-+    wr(qts, K230_RMU_ISP_CTRL, before | BIT(15));
-+    g_assert_cmphex(rd(qts, K230_RMU_ISP_CTRL) & BIT(15), ==, 0);
-+
-+    qtest_quit(qts);
-+}
-+
-+static void test_cpu_write_enable(void)
-+{
-+    QTestState *qts = qtest_init("-machine k230");
-+
-+    wr(qts, K230_RMU_CPU0_CTRL, K230_RMU_CPU_RESET);
-+    g_assert_cmphex(rd(qts, K230_RMU_CPU0_CTRL), ==, 0);
-+
-+    wr(qts, K230_RMU_CPU0_CTRL,
-+       K230_RMU_CPU_RESET | (K230_RMU_CPU_RESET << K230_RMU_WE_SHIFT));
-+    g_assert_cmphex(rd(qts, K230_RMU_CPU0_CTRL), ==, K230_RMU_CPU_DONE);
-+
-+    qtest_quit(qts);
-+}
-+
-+static void test_hw_done_and_w1c(void)
-+{
-+    QTestState *qts = qtest_init("-machine k230");
-+    uint32_t v;
-+
-+    wr(qts, K230_RMU_HISYS_CTRL, BIT(0));
-+    v = rd(qts, K230_RMU_HISYS_CTRL);
-+    g_assert_cmphex(v & BIT(4), ==, BIT(4));
-+    g_assert_cmphex(v & BIT(0), ==, 0);
-+
-+    wr(qts, K230_RMU_HISYS_CTRL, BIT(4));
-+    g_assert_cmphex(rd(qts, K230_RMU_HISYS_CTRL) & BIT(4), ==, 0);
-+
-+    qtest_quit(qts);
-+}
-+
-+static void test_repeat_reset(void)
-+{
-+    QTestState *qts = qtest_init("-machine k230");
-+
-+    for (int i = 0; i < 3; i++) {
-+        wr(qts, K230_RMU_AI_CTRL, BIT(0));
-+        g_assert_cmphex(rd(qts, K230_RMU_AI_CTRL) & BIT(31), ==, BIT(31));
-+        wr(qts, K230_RMU_AI_CTRL, BIT(31));
-+        g_assert_cmphex(rd(qts, K230_RMU_AI_CTRL) & BIT(31), ==, 0);
++    if ((offset & 0x3) || offset >= K230_RMU_MMIO_SIZE) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "%s: bad read offset 0x%" HWADDR_PRIx "\n",
++                      __func__, offset);
++        return 0;
 +    }
 +
-+    qtest_quit(qts);
++    value = s->regs[offset / 4];
++    trace_k230_rmu_read(offset, value);
++    return value;
 +}
 +
-+static void test_flush_auto_clear(void)
++static void k230_rmu_write(void *opaque, hwaddr offset,
++                           uint64_t val64, unsigned size)
 +{
-+    QTestState *qts = qtest_init("-machine k230");
++    K230RmuState *s = K230_RMU(opaque);
++    const K230RmuReg *r;
++    uint32_t v = (uint32_t)val64;
++    uint32_t old, new_val, we_gate, done_gate;
++    uint32_t reset_mask = 0, done_mask = 0, persist_mask = 0, sw_mask;
 +
-+    wr(qts, K230_RMU_CPU0_CTRL,
-+       K230_RMU_CPU_FLUSH | (K230_RMU_CPU_FLUSH << K230_RMU_WE_SHIFT));
-+    g_assert_cmphex(rd(qts, K230_RMU_CPU0_CTRL) & K230_RMU_CPU_FLUSH, ==, 0);
++    if ((offset & 0x3) || offset >= K230_RMU_MMIO_SIZE) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "%s: bad write offset 0x%" HWADDR_PRIx "\n",
++                      __func__, offset);
++        return;
++    }
 +
-+    qtest_quit(qts);
++    trace_k230_rmu_write(offset, v);
++    old = s->regs[offset / 4];
++    r = k230_rmu_lookup(offset);
++
++    if (!r) {
++        qemu_log_mask(LOG_UNIMP,
++                      "%s: write to unmodelled offset 0x%" HWADDR_PRIx
++                      " = 0x%08x\n", __func__, offset, v);
++        s->regs[offset / 4] = v;
++        return;
++    }
++
++    for (unsigned i = 0; i < r->n_pairs; i++) {
++        reset_mask |= BIT(r->pairs[i].reset_bit);
++        if (r->pairs[i].done_bit != K230_RMU_NO_DONE) {
++            done_mask |= BIT(r->pairs[i].done_bit);
++        }
++        if (!r->pairs[i].self_clear) {
++            persist_mask |= BIT(r->pairs[i].reset_bit);
++        }
++    }
++
++    /* High 16 bits gate writes to the low 16 bits on CPU0/CPU1 registers. */
++    we_gate = r->has_we ? ((v >> K230_RMU_WE_SHIFT) & 0xffffu) : 0xffffffffu;
++
++    new_val = old;
++
++    sw_mask = ((~reset_mask & ~done_mask) | persist_mask)
++              & we_gate & r->writable_mask;
++    new_val = (new_val & ~sw_mask) | (v & sw_mask);
++
++    /* Done bits are W1C (and write-enable gated on CPU0/CPU1). */
++    done_gate = r->has_we ? (done_mask & we_gate) : done_mask;
++    new_val &= ~(v & done_gate);
++
++    for (unsigned i = 0; i < r->n_pairs; i++) {
++        uint32_t rbit = BIT(r->pairs[i].reset_bit);
++        bool fire = (v & rbit) &&
++                    (!r->has_we || (v & (rbit << K230_RMU_WE_SHIFT)));
++
++        if (fire) {
++            if (r->pairs[i].done_bit != K230_RMU_NO_DONE) {
++                new_val |= BIT(r->pairs[i].done_bit);
++            } else {
++                trace_k230_rmu_flush(offset);
++            }
++            if (r->pairs[i].self_clear) {
++                new_val &= ~rbit;
++            }
++        }
++    }
++
++    s->regs[offset / 4] = new_val;
++    k230_rmu_propagate(s, offset, old, new_val);
 +}
 +
-+static void test_sw_done_storage(void)
++static const MemoryRegionOps k230_rmu_ops = {
++    .read       = k230_rmu_read,
++    .write      = k230_rmu_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .impl = {
++        .min_access_size = 4,
++        .max_access_size = 4,
++        .unaligned       = false,
++    },
++    .valid = {
++        .min_access_size = 4,
++        .max_access_size = 4,
++    },
++};
++
++static void k230_rmu_reset_hold(Object *obj, ResetType type)
 +{
-+    QTestState *qts = qtest_init("-machine k230");
++    K230RmuState *s = K230_RMU(obj);
 +
-+    wr(qts, K230_RMU_PERI0_CTRL, BIT(12) | BIT(13));
-+    g_assert_cmphex(rd(qts, K230_RMU_PERI0_CTRL), ==, (BIT(12) | BIT(13)));
-+
-+    qtest_quit(qts);
++    trace_k230_rmu_reset_device();
++    memset(s->regs, 0, sizeof(s->regs));
++    for (size_t i = 0; i < ARRAY_SIZE(k230_rmu_regs); i++) {
++        s->regs[k230_rmu_regs[i].offset / 4] = k230_rmu_regs[i].reset_val;
++    }
 +}
 +
-+/* CPU1 reset bit0 does not self-clear: assert and deassert are separate. */
-+static void test_cpu1_two_step(void)
++static void k230_rmu_realize(DeviceState *dev, Error **errp)
 +{
-+    QTestState *qts = qtest_init("-machine k230");
++    K230RmuState *s = K230_RMU(dev);
++    SysBusDevice *sbd = SYS_BUS_DEVICE(dev);
 +
-+    wr(qts, K230_RMU_CPU1_CTRL,
-+       K230_RMU_CPU_RESET | (K230_RMU_CPU_RESET << K230_RMU_WE_SHIFT));
-+    g_assert_cmphex(rd(qts, K230_RMU_CPU1_CTRL), ==,
-+                    K230_RMU_CPU_RESET | K230_RMU_CPU_DONE);
-+
-+    wr(qts, K230_RMU_CPU1_CTRL, K230_RMU_CPU_RESET << K230_RMU_WE_SHIFT);
-+    g_assert_cmphex(rd(qts, K230_RMU_CPU1_CTRL), ==, K230_RMU_CPU_DONE);
-+
-+    wr(qts, K230_RMU_CPU1_CTRL,
-+       K230_RMU_CPU_DONE | (K230_RMU_CPU_DONE << K230_RMU_WE_SHIFT));
-+    g_assert_cmphex(rd(qts, K230_RMU_CPU1_CTRL), ==, 0);
-+
-+    qtest_quit(qts);
++    memory_region_init_io(&s->mmio, OBJECT(dev), &k230_rmu_ops, s,
++                          TYPE_K230_RMU, K230_RMU_MMIO_SIZE);
++    sysbus_init_mmio(sbd, &s->mmio);
 +}
 +
-+static void test_wdt_reset_propagation(void)
++static void k230_rmu_init(Object *obj)
 +{
-+    QTestState *qts = qtest_init("-machine k230");
-+    uint32_t peri0 = rd(qts, K230_RMU_PERI0_CTRL);
++    K230RmuState *s = K230_RMU(obj);
 +
-+    qtest_writel(qts, K230_WDT0_BASE + K230_WDT_TORR, 0xf);
-+    g_assert_cmphex(qtest_readl(qts, K230_WDT0_BASE + K230_WDT_TORR), ==, 0xf);
-+
-+    /* Assert active-low WDT0 reset (1 -> 0) and then deassert. */
-+    wr(qts, K230_RMU_PERI0_CTRL, peri0 & ~K230_RMU_PERI0_WDT0_RST);
-+    g_assert_cmphex(qtest_readl(qts, K230_WDT0_BASE + K230_WDT_TORR), ==, 0);
-+
-+    wr(qts, K230_RMU_PERI0_CTRL, peri0);
-+    g_assert_cmphex(rd(qts, K230_RMU_PERI0_CTRL), ==, peri0);
-+
-+    qtest_quit(qts);
++    object_property_add_link(obj, "wdt0", TYPE_DEVICE,
++                             (Object **)&s->reset_targets[0],
++                             qdev_prop_allow_set_link_before_realize,
++                             OBJ_PROP_LINK_STRONG);
++    object_property_add_link(obj, "wdt1", TYPE_DEVICE,
++                             (Object **)&s->reset_targets[1],
++                             qdev_prop_allow_set_link_before_realize,
++                             OBJ_PROP_LINK_STRONG);
 +}
 +
-+int main(int argc, char **argv)
++static const VMStateDescription vmstate_k230_rmu = {
++    .name               = "k230.rmu",
++    .version_id         = 1,
++    .minimum_version_id = 1,
++    .fields = (const VMStateField[]) {
++        VMSTATE_UINT32_ARRAY(regs, K230RmuState, K230_RMU_NUM_REGS),
++        VMSTATE_END_OF_LIST()
++    },
++};
++
++static void k230_rmu_class_init(ObjectClass *klass, const void *data)
 +{
-+    g_test_init(&argc, &argv, NULL);
++    DeviceClass *dc = DEVICE_CLASS(klass);
++    ResettableClass *rc = RESETTABLE_CLASS(klass);
 +
-+    qtest_add_func("/k230/rmu/reset_values",   test_reset_values);
-+    qtest_add_func("/k230/rmu/tim_storage",    test_tim_storage);
-+    qtest_add_func("/k230/rmu/reserved_bits",  test_reserved_bits);
-+    qtest_add_func("/k230/rmu/cpu_we",         test_cpu_write_enable);
-+    qtest_add_func("/k230/rmu/cpu1_two_step",  test_cpu1_two_step);
-+    qtest_add_func("/k230/rmu/hw_done_w1c",    test_hw_done_and_w1c);
-+    qtest_add_func("/k230/rmu/repeat_reset",   test_repeat_reset);
-+    qtest_add_func("/k230/rmu/flush",          test_flush_auto_clear);
-+    qtest_add_func("/k230/rmu/sw_done",        test_sw_done_storage);
-+    qtest_add_func("/k230/rmu/wdt_reset_prop", test_wdt_reset_propagation);
-+
-+    return g_test_run();
++    dc->realize = k230_rmu_realize;
++    rc->phases.hold = k230_rmu_reset_hold;
++    dc->vmsd = &vmstate_k230_rmu;
++    dc->desc = "K230 Reset Management Unit";
 +}
-diff --git a/tests/qtest/meson.build b/tests/qtest/meson.build
-index 7a96b49cd5..51c383a6f6 100644
---- a/tests/qtest/meson.build
-+++ b/tests/qtest/meson.build
-@@ -328,7 +328,8 @@ qtests_riscv64 = ['riscv-csr-test'] + \
-    config_all_devices.has_key('CONFIG_RISCV_IOMMU') ?
-    ['iommu-riscv-test'] : []) + \
-   (config_all_devices.has_key('CONFIG_K230') ?
--   ['k230-ddr-test', 'k230-wdt-test', 'k230-gsdma-test', 'k230-decomp-gzip-test'] : []) + \
-+   ['k230-ddr-test', 'k230-rmu-test', 'k230-wdt-test',
-+    'k230-gsdma-test', 'k230-decomp-gzip-test'] : []) + \
-    ['milkv-duo-test']
- 
- qtests_hexagon = ['boot-serial-test', 'hexagon-config-test', 'l2vic-test',
++
++static const TypeInfo k230_rmu_info = {
++    .name          = TYPE_K230_RMU,
++    .parent        = TYPE_SYS_BUS_DEVICE,
++    .instance_size = sizeof(K230RmuState),
++    .instance_init = k230_rmu_init,
++    .class_init    = k230_rmu_class_init,
++};
++
++static void k230_rmu_register_type(void)
++{
++    type_register_static(&k230_rmu_info);
++}
++type_init(k230_rmu_register_type)
+diff --git a/hw/misc/meson.build b/hw/misc/meson.build
+index 7a071af82b..9cb7b12f74 100644
+--- a/hw/misc/meson.build
++++ b/hw/misc/meson.build
+@@ -116,6 +116,7 @@ system_ss.add(when: 'CONFIG_XLNX_VERSAL', if_true: files(
+ system_ss.add(when: 'CONFIG_XLNX_VERSAL_TRNG', if_true: files(
+   'xlnx-versal-trng.c',
+ ))
++system_ss.add(when: 'CONFIG_K230_RMU', if_true: files('k230_rmu.c'))
+ system_ss.add(when: 'CONFIG_STM32_RCC', if_true: files('stm32_rcc.c'))
+ system_ss.add(when: 'CONFIG_STM32F2XX_SYSCFG', if_true: files('stm32f2xx_syscfg.c'))
+ system_ss.add(when: 'CONFIG_STM32F4XX_SYSCFG', if_true: files('stm32f4xx_syscfg.c'))
+diff --git a/hw/misc/trace-events b/hw/misc/trace-events
+index 6c425ce8da..adf9325cfd 100644
+--- a/hw/misc/trace-events
++++ b/hw/misc/trace-events
+@@ -474,3 +474,10 @@ restore_host_x86_igvm(void) ""
+ # tt_atlantis_prcm.c
+ tt_atlantis_prcm_read(uint32_t domain, uint64_t offset, uint64_t data) "domain 0x%02x offset 0x%" PRIx64 " data 0x%" PRIx64
+ tt_atlantis_prcm_write(uint32_t domain, uint64_t offset, uint64_t data) "domain 0x%02x offset 0x%" PRIx64 " data 0x%" PRIx64
++
++# k230_rmu.c
++k230_rmu_read(uint64_t offset, uint32_t value) "K230 RMU read:  [0x%" PRIx64 "] -> 0x%08" PRIx32
++k230_rmu_write(uint64_t offset, uint32_t value) "K230 RMU write: [0x%" PRIx64 "] <- 0x%08" PRIx32
++k230_rmu_flush(uint64_t offset) "K230 RMU flush auto-clear at offset 0x%" PRIx64
++k230_rmu_reset_device(void) "K230 RMU device reset"
++k230_rmu_target_reset(uint64_t offset, unsigned target) "K230 RMU cold-reset target at offset 0x%" PRIx64 " target %u"
+diff --git a/include/hw/misc/k230_rmu.h b/include/hw/misc/k230_rmu.h
+new file mode 100644
+index 0000000000..6499244198
+--- /dev/null
++++ b/include/hw/misc/k230_rmu.h
+@@ -0,0 +1,91 @@
++/*
++ * K230 Reset Management Unit (RMU / SYSCTL_RST)
++ *
++ * K230 Technical Reference Manual V0.3.1 (2024-11-18):
++ * https://github.com/revyos/external-docs/blob/master/K230/en-us/K230_Technical_Reference_Manual_V0.3.1_20241118.pdf
++ *
++ * Copyright (c) 2026 Jack Wang <163wangjack@gmail.com>
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#ifndef HW_MISC_K230_RMU_H
++#define HW_MISC_K230_RMU_H
++
++#include "qemu/bitops.h"
++#include "hw/core/sysbus.h"
++#include "qom/object.h"
++
++#define TYPE_K230_RMU "riscv.k230.rmu"
++OBJECT_DECLARE_SIMPLE_TYPE(K230RmuState, K230_RMU)
++
++#define K230_RMU_MMIO_SIZE   0x1000   /* 4 KiB MMIO window */
++#define K230_RMU_NUM_REGS    (K230_RMU_MMIO_SIZE / 4)
++
++/* Control registers (offsets match TRM *_RST_CTL). */
++#define K230_RMU_CPU0_CTRL     0x04
++#define K230_RMU_CPU1_CTRL     0x0C
++#define K230_RMU_AI_CTRL       0x14
++#define K230_RMU_VPU_CTRL      0x1C
++#define K230_RMU_PERI0_CTRL    0x20   /* SOC_CTL_RST_CTL */
++/* Active-low WDT core reset bits in PERI0 (0 = assert, 1 = deassert). */
++#define K230_RMU_PERI0_WDT0_RST  BIT(12)
++#define K230_RMU_PERI0_WDT1_RST  BIT(13)
++#define K230_RMU_PERI1_CTRL    0x24   /* LOSYS_RST_CTL */
++#define K230_RMU_HISYS_CTRL    0x2C
++#define K230_RMU_SDIO_CTRL     0x34
++#define K230_RMU_USB_CTRL      0x3C
++#define K230_RMU_SPI_CTRL      0x44
++#define K230_RMU_SEC_CTRL      0x4C
++#define K230_RMU_DMA_CTRL      0x54
++#define K230_RMU_DECOMP_CTRL   0x5C
++#define K230_RMU_SRAM_CTRL     0x64
++#define K230_RMU_NONAI2D_CTRL  0x6C
++#define K230_RMU_MCTL_CTRL     0x74
++#define K230_RMU_ISP_CTRL      0x80
++#define K230_RMU_DPU_CTRL      0x88
++#define K230_RMU_DISP_CTRL     0x90
++#define K230_RMU_GPU_CTRL      0x98   /* V2P5D_RST_CTL */
++#define K230_RMU_AUDIO_CTRL    0xA4
++#define K230_RMU_SPI2AXI_CTRL  0xA8   /* SW_DONE (not in TRM) */
++
++/* Reset-time-control registers (*_RST_TIM, plain storage). */
++#define K230_RMU_CPU0_TIM      0x00
++#define K230_RMU_CPU1_TIM      0x08
++#define K230_RMU_AI_TIM        0x10
++#define K230_RMU_VPU_TIM       0x18
++#define K230_RMU_HISYS_TIM     0x28
++#define K230_RMU_SDCTL_TIM     0x30
++#define K230_RMU_USB_TIM       0x38
++#define K230_RMU_SPI_TIM       0x40
++#define K230_RMU_SEC_TIM       0x48
++#define K230_RMU_DMAC_TIM      0x50
++#define K230_RMU_DECOMP_TIM    0x58
++#define K230_RMU_SRAM_TIM      0x60
++#define K230_RMU_NONAI2D_TIM   0x68
++#define K230_RMU_MCTL_TIM      0x70
++#define K230_RMU_ISP_TIM       0x78
++#define K230_RMU_ISP_DW_TIM    0x7C
++#define K230_RMU_DPU_TIM       0x84
++#define K230_RMU_DISP_TIM      0x8C
++#define K230_RMU_V2P5D_TIM     0x94
++#define K230_RMU_AUDIO_TIM     0xA0
++
++#define K230_RMU_CPU_RESET     BIT(0)
++#define K230_RMU_CPU_FLUSH     BIT(4)
++#define K230_RMU_CPU_DONE      BIT(12)
++
++#define K230_RMU_WE_SHIFT      16
++#define K230_RMU_NUM_TARGETS   2
++
++struct K230RmuState {
++    /* private */
++    SysBusDevice parent_obj;
++
++    /* public */
++    MemoryRegion mmio;
++    uint32_t regs[K230_RMU_NUM_REGS];
++    DeviceState *reset_targets[K230_RMU_NUM_TARGETS];
++};
++
++#endif /* HW_MISC_K230_RMU_H */
 -- 
 2.53.0
 
