@@ -1,86 +1,84 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED26606A31A
-	for <qemu-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 22:10:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C52F606A31A
+	for <qemu-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 22:10:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=DxyqKev6
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=P8TQRQjQ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xflZw-0000cN-FU; Mon, 21 Dec 2026 17:10:00 -0500
+	id 1xflZy-0000ec-Nn; Mon, 21 Dec 2026 17:10:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xflZv-0000c0-29
- for qemu-riscv@nongnu.org; Mon, 21 Dec 2026 17:09:59 -0500
-Received: from mail-yw1-x112d.google.com ([2607:f8b0:4864:20::112d])
+ id 1xflZx-0000cy-59
+ for qemu-riscv@nongnu.org; Mon, 21 Dec 2026 17:10:01 -0500
+Received: from mail-yw1-x112b.google.com ([2607:f8b0:4864:20::112b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xflZs-00009r-RA
- for qemu-riscv@nongnu.org; Mon, 21 Dec 2026 17:09:58 -0500
-Received: by mail-yw1-x112d.google.com with SMTP id
- 00721157ae682-8b7d5547177so1814287b3.0
- for <qemu-riscv@nongnu.org>; Mon, 21 Dec 2026 14:09:56 -0800 (PST)
+ id 1xflZu-0000Fg-Al
+ for qemu-riscv@nongnu.org; Mon, 21 Dec 2026 17:10:00 -0500
+Received: by mail-yw1-x112b.google.com with SMTP id
+ 00721157ae682-8b8f73b7093so1892097b3.1
+ for <qemu-riscv@nongnu.org>; Mon, 21 Dec 2026 14:09:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1797890995; x=1798495795; darn=nongnu.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=spiA2XIiFKoSXah3nTDFmwfNrkRTmitjnXO4gg0ZB6M=;
- b=DxyqKev6MbmLZMemiMLThDjejBlQXpWGTiPK3C0Wx+fQ9NgyLXFf9loa4btUfr3DlY
- Wf19cuLlX4Z/YRBd31c3/SyCS/6NNie3UxR7999U+8nFoPsoIDHuezfb3VNHfhmv0Voa
- ESi7SmaK/yogna5gl+eAxuVHqhtIKiln6diPtAMdxGG9eyWbPZRCcTvscWMTJONM+Uv5
- mCYdsssqwx2+HbcYopnUCYIECyQMWPfUYx2Grmx3CAOW3yozJaaUU+enxRf0yngftjKT
- VBa6gwecWzu72fsXphRo2L/xG+NtriQK+mnSuyPVSaLX5gMTsbbMRvpIy6f0ClO+F1S3
- 0iXA==
+ d=tenstorrent.com; s=google; t=1797890996; x=1798495796; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=FKEBYvwPVqoxsDrK/JJfmFbUCWGu0/+DKoHm3rd3GVw=;
+ b=P8TQRQjQuHbJBMG61qL2L/0sDFpAT9AbiiSc1egJWd5diM8EFp1YmhE616/nHxZn5K
+ VJYr8sXd1mGr3KFvXRbb2GaW7ma2Pjz6G7rWZHydO9+LPS6lhnBfnGepkfJjN59EU3n7
+ DIVxwrWlrPk2HqQ1ggeUk4K1PtXtMdAh3nIdlUuoVEAUdo5KRV5ugZrmKTAwDy1j9woD
+ lXZH4kcvsCw45AfNMLza4VBY5H9PA//WK6gt5hrhpK7calAV3sVfVMxcvPyPmIbHR7rf
+ o8lRZ0RD80Q8SKI1aioESA/p661K4RDI8fzO5UGG3mtplh9ZC6+UFpo8827GD90KreUx
+ N+7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797890995; x=1798495795;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=spiA2XIiFKoSXah3nTDFmwfNrkRTmitjnXO4gg0ZB6M=;
- b=WBR0kVEfBGDMqepjKXVKHiro4iDQiXZ2IgKYKmMGwsw3BpeE5IhP63jBb6D0EBTXRP
- 8GBU4MvTt9bRrlZI3hUyBPxt0CoI7XnTzYPaPM8I3SGVsFH58iRIotdYWTHwvhUCqycD
- y/Xy0XalgILd5YCZfHKGI7PqF0vkuukC1ld/DQGPUiL/EQtuIEddagdWAOECYtS4fUrb
- C6X4ZMArFhpbOGWIM5EMImGIRxCjqPfuIyvUFMhEE23RbSAIF9CuioKA4e8tj0wE9LFs
- Clmnhwpo4z5PL+YSmp7z/fVh9vyR+NJKp3JRQq9D4iJiHQ/mSCZEnvOjSYlc15QQh7RY
- TicQ==
+ d=1e100.net; s=20260707; t=1797890996; x=1798495796;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=FKEBYvwPVqoxsDrK/JJfmFbUCWGu0/+DKoHm3rd3GVw=;
+ b=1d/+00EbGC1mPlGwExFwjRFxq5gN52M9M1/bR5uc4AO6thZRMiD2nGwY1GgMI2KXVc
+ GZ8m1KCV86Xw7e8+O6u3HKBHWQ/4sltTnAujbVoYDMU1sOrT/JbsMn6g9tLVPGKd41qN
+ nCTIipwDXpvuM8IVhcaaFDMYqnobAiI9Yfdqil7Fq20roMJ3Q+fmgDdp1rs+q16cHO+T
+ ywu18Mr1BileURtJrPgnpEmH8cw3rw6OxiSy/yK0OuB/DVy/MxGlSUyd7YdM9O2nF1Ie
+ wnFOWi00coFda2kb6pa2s+Nyi2I+nLyWRY85OD8XI8TBnqDGSnul3wMjAy4V1CLxVzmR
+ P8EA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHLsCfYPBDXBsZcadxzpTl24et3wlq/n1xvCY9spkMgrJFO/c6wt916a4IFXsj9xUIRDRkN86z+murw@nongnu.org
-X-Gm-Message-State: AB4q+uFsNOEHLOP6vZleoQUQlUfyU5IdfyCDaaTY4hR5juU9yFf4itRG
- mS517clSnVYz2+s78jir3wDyxaAG9zFJ8VpRkvFp/6Dorp2sUp1OHdyBQwE0bPzPVjI=
-X-Gm-Gg: AZFdTZccotWmySES6hr2kglTPNAND1WPTEO1rJzdhlZmiYrMts4HD9HfRVMC55/6fkE
- DKqgsIv0C9sBNxIGdrb7bc8gB1u+zGbee8nxynyL4fu2tZBxFxPm2NXhxmN9xZZ3b1cRUlNYXFO
- MK7Yv5WCUofLjQGRX+bzHNNV87S8idQa99XaE4H5KEe8UgTw/YuNPybDtUGzOVdEo6CiPWCF4bl
- mMwj3Z+CVjsiqcvvFR6XQ9Ox5mqlhFiLMAxrXUETf3UsqlUb7m3dvCrkknciIMPSCVjzsODglb8
- njA19Z5T3kPVecgJ5s954KyHrgXdwD28QTgudfop/dHzBFGhnjMLfAvje1feWsM1B8l5NlEJEUB
- BYnr8VvsaoG5drKnxpNKX7zoL39RrPNuHoOcaRc9Jyf/PNrgIs8RJz4YdC68FWmMbNEtWnAgOcq
- oUu9K0HJRE3kuCc8f3PzZvWPGt1JotlY86O0sP8DhoB7uE0krlpn8/tcn7/gohw5xyRd4oTRPKy
- snP0NNfWKZo+tMJfR8KhNwjS9tgJs5mpRdBKDaEMkTGgvTv73uZAqbE87/u8LT7VluFw0YTYTMb
- 6HMveGGEkJDiYBZ7k5nt/+TqIwaAnq1YFX3NurZSidJwXVvt54yiFhHCJa7nZdnIL2IlUfq1ulg
- JWnVTOji+hppbO52vTxKl8Q6eZyN1/Q==
-X-Received: by 2002:a05:690c:4ca5:b0:8b8:f6eb:4f86 with SMTP id
- 00721157ae682-8b8f6eb50cemr17157337b3.62.1797890995473; 
- Mon, 21 Dec 2026 14:09:55 -0800 (PST)
+ AL+hErH0lpbgtfpxi4F9y3ELIcjVC2ZsxDl99HRQbnDvJa0Y8OfSO4PmCzOCU3/esOd9agxVJg7lEabYSike@nongnu.org
+X-Gm-Message-State: AB4q+uEBQxFozfBKgaaVkCmwkrmFbgfzv6aI+sb8Wo9z1c9O0gMVLMIW
+ vQv9qxBw+fA6reHLpIjXPJEzDEx7R26FZLWFNyRwJL4ntEWx/Ai+5ORqkkoT+awV7UM=
+X-Gm-Gg: AZFdTZdraDbeDhv1w+j24YWH9jGz88vHP2GssJFRS3yllU1NWWcWcYvo1HW5WSWl+1n
+ 9JHY2cbrOnHqXbP22M0C69Fqf3QDKwEOWcT/leHk8pj+oRSY09Ykd6rndmEX9wTv3vnFmqf/Zl+
+ RQ+OF0dJQQFWmFbMRL6N1by8nD7LYG7igh7cgWyNXleEyR6AG7PeZ7/BB/22JxZic/Kfm3dHwOr
+ 0zqkp3uf22xsi8fLXsXsFH7Xvph5QHZ1szbSXfudsab+arVzenkkugtDwBK5fgRH87qqzlR91Y2
+ PANj2Qy1Yj3e9hz9K7Mg8lBHVkz/O2FaVM2GU8aPMiW34D33W94zdUi5CbFnGHu0J0KMTDwe+jY
+ 7vCMLyNUDno9oqyU6TPSR+MI2npPYU7Hxgxt84QWbvu5BpdYbYfKbJNSRpJzpWHQERUpCrALSNz
+ P/0kso38FhCOL8UGKrWKin2qIIguBkE1IPrR8rNeC0KtSDVFjz+SF2ciMrtBIX/4WGMKzL+PhOd
+ zzbc/ZotzebpNL9zR5HTQIY6wBwi731XL9ZtsoTem7NpQAdBicJyapXmCS2OkdxoID6MuC+p2Eq
+ 84YKmlquaPVlPyYhyLIzKL9/O6IZn66TQ/7IJhLckw84fo25NkI8GpYPe64XZo++EGJ1GPjn+m0
+ /AaRLXKZa2Gx9mGeBJO4tic07AIC+jA==
+X-Received: by 2002:a05:690c:6808:b0:8b8:f6eb:4f6d with SMTP id
+ 00721157ae682-8b8f6eb51f2mr17588927b3.74.1797890996435; 
+ Mon, 21 Dec 2026 14:09:56 -0800 (PST)
 Received: from [192.168.2.129] ([2600:1700:220:59e0:ab11:99cd:85e4:d8b2])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b8f6cbab58sm26919177b3.8.2026.12.21.14.09.54
+ 00721157ae682-8b8f6cbab58sm26919177b3.8.2026.12.21.14.09.55
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 14:09:55 -0800 (PST)
+ Mon, 21 Dec 2026 14:09:56 -0800 (PST)
 From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Subject: [PATCH v3 0/9] Add Spacemit K3 Machine
-Date: Mon, 21 Dec 2026 16:09:32 -0600
-Message-Id: <20261221-spacemit_k3-v3-0-aa515cbd887b@oss.tenstorrent.com>
+Date: Mon, 21 Dec 2026 16:09:33 -0600
+Subject: [PATCH v3 1/9] target/riscv: Add Spacemit X100 CPU type
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAJyjKWsC/1WOQQ6CMBBFr0K6tqTTlgKuuIcxBnCARmlJ26CGc
- HcLxkSX70/++7MQj06jJ8dkIQ5n7bU1EcQhIe1Qmx6pvkYmnHEFwDn1U93iqMPlJqjqStEgNgC
- yJrExOez0c7edzpEH7YN1r10+w5Z+PYpxkTFIpWKFLCjQB4gsk1keL1U/1vqetnYkm2Tmv8Xy7
- 4GZU0al4i3LC6kElpX1Pg1otl2HJnws67q+AVlTvpDpAAAA
-X-Change-ID: 20261122-spacemit_k3-6f93beeb114a
+Message-Id: <20261221-spacemit_k3-v3-1-aa515cbd887b@oss.tenstorrent.com>
+References: <20261221-spacemit_k3-v3-0-aa515cbd887b@oss.tenstorrent.com>
+In-Reply-To: <20261221-spacemit_k3-v3-0-aa515cbd887b@oss.tenstorrent.com>
 To: qemu-devel@nongnu.org
 Cc: Palmer Dabbelt <palmer@dabbelt.com>, 
  Alistair Francis <alistair.francis@wdc.com>, 
@@ -97,8 +95,8 @@ Cc: Palmer Dabbelt <palmer@dabbelt.com>,
  Junhui Liu <junhui.liu@pigmoral.tech>, 
  =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
 X-Mailer: b4 0.15.1
-Received-SPF: pass client-ip=2607:f8b0:4864:20::112d;
- envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x112d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112b;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x112b.google.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
@@ -123,109 +121,289 @@ X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds a spacemit-k3 machine to QEMU. The main intended usage
-of this machine is for firmware develeopment. This series models 8 X100
-harts, has SMP support, uart output, minimal implementation of syscons/
-clock controllers needed to boot, 4 types of boot media (SPI NOR, SD
-EMMC, UFS) and boot mode selection.
+Adds a CPU definition for the X100 cores present in the Spacemit K3 SoC.
+The CPU definition is based on information from datasheet[1] and Linux
+device tree. The custom CSRs are based on what the Spacemit K3 bootrom,
+U-Boot SPL and OpenSBI write to during the boot process.
 
-The machine allows the user to boot with the bootrom dumped from real
-spacemit k3 hardware. If the user doesn't supply this, QEMU emulates the
-bootrom and loads the next stage from boot media in the same manner in
-which the bootrom would.
+[1] https://github.com/spacemit-com/docs-chip/tree/main/en/key_stone/k3
 
-SMP support was somewhat complicated to implement because the K3 doesn't
-have one clear way to do so. A single hart is released at reset, and the
-remaining can be woken up by M-mode IPIs or writes to a wakeup register.
-One of the syscons applies an overlay over the M-IMSIC to intercept IPIs
-while in reset and wake up the non-boot harts.
-
-If there are better ways to implement the bootrom emultion/boot media
-loading and the SMP support patch, please let me know.
-
-The model does not implement the 8 A100 harts, I2C, PCIe, networking.
-
-UFS doesn't work properly in linux yet, and requires some fixes to
-QEMU's UFS implementation, which will be sent separately.
-
-This series[1] is needed for the SPI controller to work in EDK2
-properly.
-
-A sample boot log is here[2].
-
-[1] https://lore.kernel.org/qemu-devel/20261123-m25p80_write_enable_fix-v2-0-0ac94f99e91f@oss.tenstorrent.com/
-[2] https://gist.github.com/asrinivasanTT/77e692e00d305051533c828fbb2d1ecc
-
+Acked-by: Alistair Francis <alistair.francis@wdc.com>
+Tested-by: Trevor Gamblin <tgamblin@baylibre.com>
+Tested-by: Zixin Wang <w1355457260@gmail.com>
 Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 ---
-Changes in v3:
-- Added missing CPU extensions to x100 cpu definition
-- Updated SPDX copyright header for all files to have TT copyright
-- Renamed spacemit_k3_spi controller -> fsl_qspi controller. The linux/u-boot driver is called that
-- Fixed AHB reads in QSPI controller in linux/upstream u-boot (and implemented additional LUT15 needed for that)
-- Updated syscon model to return early on log unimp
-- Remove short lived contexts/moved variable declarations to top in spacemit_k3_machine_init()
-- Added read op for mimsic_overlay region to match imsic's implementation
-- Moved boot mode/boot dev register selection to machine code. syscon code only handles setting the register.
-- Rebase on master latest master (that has incorporated UFS fixes to enable num-lanes=2 in k3 UFS controller)
-- Set num-lanes=2 in UFS controller
-- Link to v2: https://lore.kernel.org/qemu-devel/20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com
+ MAINTAINERS                     |  6 +++
+ target/riscv/cpu-qom.h          |  1 +
+ target/riscv/cpu.c              | 92 +++++++++++++++++++++++++++++++++++++++++
+ target/riscv/cpu_vendorid.h     |  4 ++
+ target/riscv/tcg/csr.h          |  3 ++
+ target/riscv/tcg/meson.build    |  1 +
+ target/riscv/tcg/spacemit_csr.c | 83 +++++++++++++++++++++++++++++++++++++
+ 7 files changed, 190 insertions(+)
 
-Changes in v2:
-- Fixed a bug where BOOT_DEV_FLAG_REG wasn't set properly, resulting in boot not working when bootrom wasn't supplied
-- Improved SPI controller to support interrupts for transfer completion
-- Add docs on how to boot linux and a linux boot test
-- Limit memory selection to 16G as boot fw defaults to that without an EEPROM to read DDR info from
-- Added sdtrig ext to cpu definition
-- Link to v1: https://lore.kernel.org/qemu-devel/20261126023501.460848-1-w1355457260@gmail.com
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 1a9248e4ed..49e03f9e2e 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1863,6 +1863,12 @@ F: hw/*/*sifive*.c
+ F: include/hw/*/*sifive*.h
+ F: tests/functional/riscv64/test_sifive_u.py
+ 
++Spacemit Machines
++M: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
++L: qemu-riscv@nongnu.org
++S: Supported
++F: target/riscv/tcg/spacemit_csr.c
++
+ Tenstorrent Machines
+ M: Joel Stanley <joel@jms.id.au>
+ M: Nicholas Piggin <npiggin@gmail.com>
+diff --git a/target/riscv/cpu-qom.h b/target/riscv/cpu-qom.h
+index 61234842e3..d88a56f514 100644
+--- a/target/riscv/cpu-qom.h
++++ b/target/riscv/cpu-qom.h
+@@ -56,6 +56,7 @@
+ #define TYPE_RISCV_CPU_THEAD_C908       RISCV_CPU_TYPE_NAME("thead-c908")
+ #define TYPE_RISCV_CPU_THEAD_C908V      RISCV_CPU_TYPE_NAME("thead-c908v")
+ #define TYPE_RISCV_CPU_VEYRON_V1        RISCV_CPU_TYPE_NAME("veyron-v1")
++#define TYPE_RISCV_CPU_SPACEMIT_X100    RISCV_CPU_TYPE_NAME("spacemit-x100")
+ #define TYPE_RISCV_CPU_TT_ASCALON       RISCV_CPU_TYPE_NAME("tt-ascalon")
+ #define TYPE_RISCV_CPU_XIANGSHAN_NANHU  RISCV_CPU_TYPE_NAME("xiangshan-nanhu")
+ #define TYPE_RISCV_CPU_XIANGSHAN_KMH    RISCV_CPU_TYPE_NAME("xiangshan-kunminghu")
+diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
+index 15c27f4ce4..fa6cdfc79b 100644
+--- a/target/riscv/cpu.c
++++ b/target/riscv/cpu.c
+@@ -3616,6 +3616,98 @@ static const TypeInfo riscv_cpu_type_infos[] = {
+         .misa_mxl_max = MXL_RV64,
+     ),
+ 
++    DEFINE_RISCV_CPU(TYPE_RISCV_CPU_SPACEMIT_X100, TYPE_RISCV_VENDOR_CPU,
++        .misa_mxl_max = MXL_RV64,
++        .misa_ext = RVG | RVB | RVC | RVS | RVU | RVH | RVV,
++        .priv_spec = PRIV_VERSION_1_13_0,
++        .vext_spec = VEXT_VERSION_1_00_0,
++#if !defined(CONFIG_USER_ONLY)
++        .cfg.pmp_granularity = 1 << 12,
++        /*
++         * QEMU doesn't allow setting this yet
++         * .cfg.pmp_addr_bits = 38,
++         */
++        .custom_csrs = spacemit_csr_list,
++        .num_triggers = 4,
++        .cfg.ext_sdtrig = true,
++#endif
++
++        /* ISA extensions */
++        .cfg.mmu = true,
++        .cfg.vlenb = 256 >> 3,
++        .cfg.elen = 64,
++        .cfg.pmp = true,
++        .cfg.pmp_regions = 16,
++        .cfg.cbom_blocksize = 64,
++        .cfg.cbop_blocksize = 64,
++        .cfg.cboz_blocksize = 64,
++        .cfg.ext_zic64b = true,
++        .cfg.ext_zicbom = true,
++        .cfg.ext_zicbop = true,
++        .cfg.ext_zicboz = true,
++        .cfg.ext_zicclsm = true,
++        .cfg.ext_zicntr = true,
++        .cfg.ext_zicond = true,
++        .cfg.ext_zicsr = true,
++        .cfg.ext_zifencei = true,
++        .cfg.ext_zihintntl = true,
++        .cfg.ext_zihintpause = true,
++        .cfg.ext_zihpm = true,
++        .cfg.ext_zimop = true,
++        .cfg.ext_zawrs = true,
++        .cfg.ext_zfa = true,
++        .cfg.ext_zfbfmin = true,
++        .cfg.ext_zfh = true,
++        .cfg.ext_zfhmin = true,
++        .cfg.ext_zcb = true,
++        .cfg.ext_zcmop = true,
++        .cfg.ext_zba = true,
++        .cfg.ext_zbb = true,
++        .cfg.ext_zbc = true,
++        .cfg.ext_zbs = true,
++        .cfg.ext_zcd = true,
++        .cfg.ext_zkt = true,
++        .cfg.ext_zvbb = true,
++        .cfg.ext_zvbc = true,
++        .cfg.ext_zvfbfmin = true,
++        .cfg.ext_zvfbfwma = true,
++        .cfg.ext_zvfh = true,
++        .cfg.ext_zvfhmin = true,
++        .cfg.ext_zvkb = true,
++        .cfg.ext_zvkg = true,
++        .cfg.ext_zvkn = true,
++        .cfg.ext_zvknc = true,
++        .cfg.ext_zvkned = true,
++        .cfg.ext_zvkng = true,
++        .cfg.ext_zvknha = true,
++        .cfg.ext_zvknhb = true,
++        .cfg.ext_zvks = true,
++        .cfg.ext_zvksc = true,
++        .cfg.ext_zvksed = true,
++        .cfg.ext_zvksg = true,
++        .cfg.ext_zvksh = true,
++        .cfg.ext_zvkt = true,
++        .cfg.ext_smaia = true,
++        .cfg.ext_smcntrpmf = true,
++        .cfg.ext_smstateen = true,
++        .cfg.ext_ssaia = true,
++        .cfg.ext_sscofpmf = true,
++        .cfg.ext_ssnpm = true,
++        .cfg.ext_sstc = true,
++        .cfg.ext_svade = true,
++        .cfg.ext_svinval = true,
++        .cfg.ext_svnapot = true,
++        .cfg.ext_svpbmt = true,
++
++        .cfg.mvendorid = SPACEMIT_VENDOR_ID,
++        .cfg.marchid = SPACEMIT_X100_MARCHID,
++        .cfg.mimpid = SPACEMIT_X100_MIMPID,
++
++        .cfg.pmu_mask = MAKE_64BIT_MASK(3, 16),
++
++        .cfg.max_satp_mode = VM_1_10_SV39,
++    ),
++
+     DEFINE_RISCV_CPU(TYPE_RISCV_CPU_THEAD_C906, TYPE_RISCV_VENDOR_CPU,
+         .misa_mxl_max = MXL_RV64,
+         .misa_ext = RVG | RVC | RVS | RVU,
+diff --git a/target/riscv/cpu_vendorid.h b/target/riscv/cpu_vendorid.h
+index 751a13aace..885604604d 100644
+--- a/target/riscv/cpu_vendorid.h
++++ b/target/riscv/cpu_vendorid.h
+@@ -10,4 +10,8 @@
+ 
+ #define TENSTORRENT_VENDOR_ID   0x7a1
+ 
++#define SPACEMIT_VENDOR_ID      0x710
++#define SPACEMIT_X100_MARCHID   0x8000000058000002
++#define SPACEMIT_X100_MIMPID    0x33d8a600
++
+ #endif /*  TARGET_RISCV_CPU_VENDORID_H */
+diff --git a/target/riscv/tcg/csr.h b/target/riscv/tcg/csr.h
+index 53ba3b4a4d..e2515a9e4c 100644
+--- a/target/riscv/tcg/csr.h
++++ b/target/riscv/tcg/csr.h
+@@ -81,6 +81,9 @@ bool riscv_csr_is_vpu(int csrno);
+ void riscv_get_csr_ops(int csrno, riscv_csr_operations *ops);
+ void riscv_set_csr_ops(int csrno, const riscv_csr_operations *ops);
+ 
++/* In spacemit_csr.c */
++extern const RISCVCSR spacemit_csr_list[];
++
+ /* In th_csr.c */
+ extern const RISCVCSR th_csr_list[];
+ 
+diff --git a/target/riscv/tcg/meson.build b/target/riscv/tcg/meson.build
+index 86805b30cb..3d7fc5fcc7 100644
+--- a/target/riscv/tcg/meson.build
++++ b/target/riscv/tcg/meson.build
+@@ -24,6 +24,7 @@ riscv_system_ss.add(files(
+   'mips_csr.c',
+   'pmp.c',
+   'pmu.c',
++  'spacemit_csr.c',
+   'th_csr.c',
+ ))
+ 
+diff --git a/target/riscv/tcg/spacemit_csr.c b/target/riscv/tcg/spacemit_csr.c
+new file mode 100644
+index 0000000000..1813d9f669
+--- /dev/null
++++ b/target/riscv/tcg/spacemit_csr.c
+@@ -0,0 +1,83 @@
++/*
++ * Spacemit X100 CSRs
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ *
++ * Copyright 2026 Tenstorrent
++ * Authors: Anirudh Srinivasan
++ */
++
++#include "qemu/osdep.h"
++#include "cpu.h"
++#include "cpu_vendorid.h"
++#include "csr.h"
++
++#define CSR_SPACEMIT_TCMCFG   0x5db
++#define CSR_SPACEMIT_MSETUP   0x7c0
++#define CSR_SPACEMIT_MHCR     0x7c1
++#define CSR_SPACEMIT_MHCOR    0x7c2
++#define CSR_SPACEMIT_PMACFG0  0x7de
++#define CSR_SPACEMIT_PMAADDR8 0x7e8
++#define CSR_SPACEMIT_ML2SETUP 0x7f0
++#define CSR_SPACEMIT_ML2HINT  0x7f7
++#define CSR_SPACEMIT_MVMD1    0xbf9
++
++static RISCVException read_zero(CPURISCVState *env, int csrno,
++                                target_ulong *val)
++{
++    *val = 0;
++
++    return RISCV_EXCP_NONE;
++}
++
++static RISCVException write_none(CPURISCVState *env, int csrno,
++                                 target_ulong val, uintptr_t ra)
++{
++    return RISCV_EXCP_NONE;
++}
++
++static RISCVException any_x100(CPURISCVState *env, int csrno)
++{
++    if (env_archcpu(env)->cfg.mimpid != SPACEMIT_X100_MIMPID ||
++      env_archcpu(env)->cfg.marchid != SPACEMIT_X100_MARCHID) {
++        return RISCV_EXCP_ILLEGAL_INST;
++    }
++
++    return RISCV_EXCP_NONE;
++}
++
++static bool test_spacemit_mvendorid(RISCVCPU *cpu)
++{
++    return cpu->cfg.mvendorid == SPACEMIT_VENDOR_ID;
++}
++
++const RISCVCSR spacemit_csr_list[] = {
++    { .csrno = CSR_SPACEMIT_TCMCFG,
++      .insertion_test = test_spacemit_mvendorid,
++      .csr_ops = { "tcmcfg", any_x100, read_zero, write_none } },
++    { .csrno = CSR_SPACEMIT_MSETUP,
++      .insertion_test = test_spacemit_mvendorid,
++      .csr_ops = { "msetup", any_x100, read_zero, write_none } },
++    { .csrno = CSR_SPACEMIT_MHCR,
++      .insertion_test = test_spacemit_mvendorid,
++      .csr_ops = { "mhcr", any_x100, read_zero, write_none } },
++    { .csrno = CSR_SPACEMIT_MHCOR,
++      .insertion_test = test_spacemit_mvendorid,
++      .csr_ops = { "mhcor", any_x100, read_zero, write_none } },
++    { .csrno = CSR_SPACEMIT_PMACFG0,
++      .insertion_test = test_spacemit_mvendorid,
++      .csr_ops = { "pmacfg0", any_x100, read_zero, write_none } },
++    { .csrno = CSR_SPACEMIT_PMAADDR8,
++      .insertion_test = test_spacemit_mvendorid,
++      .csr_ops = { "pmaaddr8", any_x100, read_zero, write_none } },
++    { .csrno = CSR_SPACEMIT_ML2SETUP,
++      .insertion_test = test_spacemit_mvendorid,
++      .csr_ops = { "ml2setup", any_x100, read_zero, write_none } },
++    { .csrno = CSR_SPACEMIT_ML2HINT,
++      .insertion_test = test_spacemit_mvendorid,
++      .csr_ops = { "ml2hint", any_x100, read_zero, write_none } },
++    { .csrno = CSR_SPACEMIT_MVMD1,
++      .insertion_test = test_spacemit_mvendorid,
++      .csr_ops = { "mvmd1", any_x100, read_zero, write_none } },
++    { }
++};
 
----
-Anirudh Srinivasan (9):
-      target/riscv: Add Spacemit X100 CPU type
-      hw/ufs: Add Spacemit K3 UFS controller
-      hw/ssi: Add Freescale QSPI controller
-      hw/misc: Add a model for Spacemit K3 syscons
-      riscv: Add Spacemit K3 machine
-      hw/riscv/spacemit-k3: Load next stage from boot media if bootrom is not supplied
-      hw/riscv/spacemit-k3: SMP support for Spacemit K3 machine
-      docs: Document spacemit-k3 machine
-      tests/functional/riscv64: Add spacemit-k3 tests
-
- MAINTAINERS                                  |  15 +
- docs/system/riscv/spacemit_k3.rst            | 283 ++++++++++
- docs/system/target-riscv.rst                 |   1 +
- hw/misc/meson.build                          |   1 +
- hw/misc/spacemit_k3_syscon.c                 | 499 ++++++++++++++++
- hw/misc/trace-events                         |  11 +
- hw/riscv/Kconfig                             |  16 +
- hw/riscv/meson.build                         |   1 +
- hw/riscv/spacemit_k3.c                       | 817 +++++++++++++++++++++++++++
- hw/ssi/Kconfig                               |   4 +
- hw/ssi/fsl_qspi.c                            | 339 +++++++++++
- hw/ssi/meson.build                           |   1 +
- hw/ssi/trace-events                          |   5 +
- hw/ufs/meson.build                           |   1 +
- hw/ufs/spacemit_k3_ufs.c                     | 114 ++++
- hw/ufs/spacemit_k3_ufs.h                     |  28 +
- hw/ufs/trace-events                          |   4 +
- include/hw/misc/spacemit_k3_syscon.h         |  86 +++
- include/hw/riscv/spacemit_k3.h               | 121 ++++
- include/hw/ssi/fsl_qspi.h                    |  56 ++
- target/riscv/cpu-qom.h                       |   1 +
- target/riscv/cpu.c                           |  92 +++
- target/riscv/cpu_vendorid.h                  |   4 +
- target/riscv/tcg/csr.h                       |   3 +
- target/riscv/tcg/meson.build                 |   1 +
- target/riscv/tcg/spacemit_csr.c              |  83 +++
- tests/functional/riscv64/meson.build         |   1 +
- tests/functional/riscv64/test_spacemit_k3.py | 140 +++++
- 28 files changed, 2728 insertions(+)
----
-base-commit: a9b089acb7d35d7966896e3ce227a8213b9c48d0
-change-id: 20261122-spacemit_k3-6f93beeb114a
-
-Best regards,
---  
-Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+-- 
+2.43.0
 
 
