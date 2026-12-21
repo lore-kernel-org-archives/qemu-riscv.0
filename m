@@ -1,97 +1,104 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2496073523
-	for <qemu-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 18:46:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED26606A31A
+	for <qemu-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 22:10:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=YERn3ORE
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=DxyqKev6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xfiNl-00079U-Ej; Mon, 21 Dec 2026 13:45:13 -0500
+	id 1xflZw-0000cN-FU; Mon, 21 Dec 2026 17:10:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xfiNe-000713-IR
- for qemu-riscv@nongnu.org; Mon, 21 Dec 2026 13:45:06 -0500
-Received: from mail-yw1-x112f.google.com ([2607:f8b0:4864:20::112f])
+ id 1xflZv-0000c0-29
+ for qemu-riscv@nongnu.org; Mon, 21 Dec 2026 17:09:59 -0500
+Received: from mail-yw1-x112d.google.com ([2607:f8b0:4864:20::112d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xfiNc-0007no-Jp
- for qemu-riscv@nongnu.org; Mon, 21 Dec 2026 13:45:06 -0500
-Received: by mail-yw1-x112f.google.com with SMTP id
- 00721157ae682-8b8dd58ed59so247167b3.2
- for <qemu-riscv@nongnu.org>; Mon, 21 Dec 2026 10:45:03 -0800 (PST)
+ id 1xflZs-00009r-RA
+ for qemu-riscv@nongnu.org; Mon, 21 Dec 2026 17:09:58 -0500
+Received: by mail-yw1-x112d.google.com with SMTP id
+ 00721157ae682-8b7d5547177so1814287b3.0
+ for <qemu-riscv@nongnu.org>; Mon, 21 Dec 2026 14:09:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1797878703; x=1798483503; darn=nongnu.org;
- h=message-id:date:references:in-reply-to:cc:to:from:subject
- :content-transfer-encoding:content-type:mime-version:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=O6VH2qh05tkZMy3xhBzz/9PzXveHz25Molq1jNsOTK0=;
- b=YERn3OREqtMEg2qS24/+eQ4+yPBeWVSoU/b7rdZVEvskSR4YQ9R70HJp7GRMIKGJDl
- 4wVzQFqd7kNKLl2S9Z+lTRlzUpFsEpLEVyLk3XuWC0+5GgvsNziyqzhuDDcN0Cxg50Qa
- vENCEeY2JVVCZJN+5oetSXl/OlZU1L5M0JWhpbsbOM77gNytj0BeQw0wCdh4C2ECgYTC
- 1RkLe3SoAS6rMWq8zYYiV7xe+sGIJdzmcFsOYDvLsGmrLagTJx/YW/jsDnX0nOGQ0rfH
- 2UPZBAF5J7eLUBOADZBQW4Sg7/UQUDeZqmZQZDeHMMG0h0gD2SDp/mkuD/suoipjNBfi
- CNmQ==
+ d=tenstorrent.com; s=google; t=1797890995; x=1798495795; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=spiA2XIiFKoSXah3nTDFmwfNrkRTmitjnXO4gg0ZB6M=;
+ b=DxyqKev6MbmLZMemiMLThDjejBlQXpWGTiPK3C0Wx+fQ9NgyLXFf9loa4btUfr3DlY
+ Wf19cuLlX4Z/YRBd31c3/SyCS/6NNie3UxR7999U+8nFoPsoIDHuezfb3VNHfhmv0Voa
+ ESi7SmaK/yogna5gl+eAxuVHqhtIKiln6diPtAMdxGG9eyWbPZRCcTvscWMTJONM+Uv5
+ mCYdsssqwx2+HbcYopnUCYIECyQMWPfUYx2Grmx3CAOW3yozJaaUU+enxRf0yngftjKT
+ VBa6gwecWzu72fsXphRo2L/xG+NtriQK+mnSuyPVSaLX5gMTsbbMRvpIy6f0ClO+F1S3
+ 0iXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797878703; x=1798483503;
- h=message-id:date:references:in-reply-to:cc:to:from:subject
- :content-transfer-encoding:content-type:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=O6VH2qh05tkZMy3xhBzz/9PzXveHz25Molq1jNsOTK0=;
- b=tpyPg0/PXD5zv0NB84UOYwqvnUCnEKrsZagsEAY1OkmrMVmJivSJPMlh/Ywy3SlWVn
- cYptN1K0hf3Pn8wULsg/ZIhtw8p9RaXInoZNa4tzC6XLMR0VlII3zPkzqufQNFMvbXDP
- JQ/4Qkc5DMf2sR+F3RV37vQ57N36ZEU7v/VWtGEQ7ihC8lUKk+sRNWtDuxwoePyjoqxy
- UhcIwfMPs/TcJ1Hrf1DhVMBeQ3XdTKzhvw06zjCpKYgG7ZqlALabZDERgRxglZ+8/VYP
- ufffhYLqQWZTAAndu2WrOBCcsdQ34f6QG6uf/O4060VeQE/oNLv8pxgJ+x4h9ANdFLln
- I8Pw==
+ d=1e100.net; s=20260707; t=1797890995; x=1798495795;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=spiA2XIiFKoSXah3nTDFmwfNrkRTmitjnXO4gg0ZB6M=;
+ b=WBR0kVEfBGDMqepjKXVKHiro4iDQiXZ2IgKYKmMGwsw3BpeE5IhP63jBb6D0EBTXRP
+ 8GBU4MvTt9bRrlZI3hUyBPxt0CoI7XnTzYPaPM8I3SGVsFH58iRIotdYWTHwvhUCqycD
+ y/Xy0XalgILd5YCZfHKGI7PqF0vkuukC1ld/DQGPUiL/EQtuIEddagdWAOECYtS4fUrb
+ C6X4ZMArFhpbOGWIM5EMImGIRxCjqPfuIyvUFMhEE23RbSAIF9CuioKA4e8tj0wE9LFs
+ Clmnhwpo4z5PL+YSmp7z/fVh9vyR+NJKp3JRQq9D4iJiHQ/mSCZEnvOjSYlc15QQh7RY
+ TicQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGnb8o8TTqyFVdNuG1cJkSaGrD/9M6TPBatHocT4BV9RC67xNBS0hbBSRuK3ED1K9ORPUsdrTRPPcUR@nongnu.org
-X-Gm-Message-State: AB4q+uGqsigx7jppzfWIHli605xae7yCbWUiyVddYdMPGsMVLHTKzjhI
- aQGWwAgOWlbDrw4U5KX21kz7rWVlxlaFP0J6I/f+5ku+yaSYiTgdBjZgI26R16toVeA=
-X-Gm-Gg: AZFdTZd0OQJfWxa5dv7RmTss03O25Fgdq+fzffZrdSqQ4jgAUK62y00i6ffHGrV/VpL
- J/UsgE2Wlh324V3bsVmDGlNCwbojBds0eal6x8/LlUL9lfHTHbEwNHtAbBIk1gRIbXoTiUaX+cN
- MPDnFZkUkyOH2L1NyPzff4ktPzZZUhjuh5pMuBnQfKAHu4kT6HJhE61cjdVJ6fzdYt+zhkbhLEL
- y0xF3GdrOuM8zZz97ZcEmJVQcZcbE0Hcd/Cn8TEVkHtvtbEyQnPyKg6G/KA4KYUGfd8RSlVOBTn
- fwTiLYP36YNxBxX4/ZkwEj2mt+eOnTsmQY/w+Sy2ZJwkhc3lZumNhYs/3C1COyTeA2k+ixDT0/O
- /QYowgY7DVZ90pv8LL0/Tc0lgMQn8ym9tUlvyoCgBt8H/3752c5ALIDGf7PxSR3Z89kelLRpagE
- nbNnhCuswJ5ARBzjR10kZHdXMVxn6SwIYzQCpWKLfTTeik434YrYROm7cKLkqLkXxI4kw74ArJm
- WTKcLFZ0w8syga2t4LWQ2iUdCMHgcGK/3p0ptGRnNC8pypN0KpSZpOAH4dTjU3o4+K37H+5Q6qF
- 44D44kXZJkeADNiE7OGDuCEcaX5jfejYi8ljICL43nZQNTP61ISYvFTq4c7n9Qdxd0iReIqYN/H
- oWFbTU8lti7sGd5hB3fbyVzDpvSv2ugU=
-X-Received: by 2002:a05:690c:78c:b0:8b7:84cb:c0e9 with SMTP id
- 00721157ae682-8b8e344e71dmr25161357b3.88.1797878702766; 
- Mon, 21 Dec 2026 10:45:02 -0800 (PST)
-Received: from [192.168.2.129] ([2600:1700:220:59e0:2edd:6d24:e1e2:db5a])
+ AL+hErHLsCfYPBDXBsZcadxzpTl24et3wlq/n1xvCY9spkMgrJFO/c6wt916a4IFXsj9xUIRDRkN86z+murw@nongnu.org
+X-Gm-Message-State: AB4q+uFsNOEHLOP6vZleoQUQlUfyU5IdfyCDaaTY4hR5juU9yFf4itRG
+ mS517clSnVYz2+s78jir3wDyxaAG9zFJ8VpRkvFp/6Dorp2sUp1OHdyBQwE0bPzPVjI=
+X-Gm-Gg: AZFdTZccotWmySES6hr2kglTPNAND1WPTEO1rJzdhlZmiYrMts4HD9HfRVMC55/6fkE
+ DKqgsIv0C9sBNxIGdrb7bc8gB1u+zGbee8nxynyL4fu2tZBxFxPm2NXhxmN9xZZ3b1cRUlNYXFO
+ MK7Yv5WCUofLjQGRX+bzHNNV87S8idQa99XaE4H5KEe8UgTw/YuNPybDtUGzOVdEo6CiPWCF4bl
+ mMwj3Z+CVjsiqcvvFR6XQ9Ox5mqlhFiLMAxrXUETf3UsqlUb7m3dvCrkknciIMPSCVjzsODglb8
+ njA19Z5T3kPVecgJ5s954KyHrgXdwD28QTgudfop/dHzBFGhnjMLfAvje1feWsM1B8l5NlEJEUB
+ BYnr8VvsaoG5drKnxpNKX7zoL39RrPNuHoOcaRc9Jyf/PNrgIs8RJz4YdC68FWmMbNEtWnAgOcq
+ oUu9K0HJRE3kuCc8f3PzZvWPGt1JotlY86O0sP8DhoB7uE0krlpn8/tcn7/gohw5xyRd4oTRPKy
+ snP0NNfWKZo+tMJfR8KhNwjS9tgJs5mpRdBKDaEMkTGgvTv73uZAqbE87/u8LT7VluFw0YTYTMb
+ 6HMveGGEkJDiYBZ7k5nt/+TqIwaAnq1YFX3NurZSidJwXVvt54yiFhHCJa7nZdnIL2IlUfq1ulg
+ JWnVTOji+hppbO52vTxKl8Q6eZyN1/Q==
+X-Received: by 2002:a05:690c:4ca5:b0:8b8:f6eb:4f86 with SMTP id
+ 00721157ae682-8b8f6eb50cemr17157337b3.62.1797890995473; 
+ Mon, 21 Dec 2026 14:09:55 -0800 (PST)
+Received: from [192.168.2.129] ([2600:1700:220:59e0:ab11:99cd:85e4:d8b2])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b900c2d90bsm16127277b3.13.2026.12.21.10.45.02
+ 00721157ae682-8b8f6cbab58sm26919177b3.8.2026.12.21.14.09.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 10:45:02 -0800 (PST)
+ Mon, 21 Dec 2026 14:09:55 -0800 (PST)
+From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Subject: [PATCH v3 0/9] Add Spacemit K3 Machine
+Date: Mon, 21 Dec 2026 16:09:32 -0600
+Message-Id: <20261221-spacemit_k3-v3-0-aa515cbd887b@oss.tenstorrent.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH RESEND 1/4] docs/system/riscv: Document the SpacemiT
- MusePi Pro board
-From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-To: Chunyao Li <2799485837@qq.com>
-Cc: qemu-devel@nongnu.org, qemu-riscv@nongnu.org, palmer@dabbelt.com, 
- alistair.francis@wdc.com, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
+X-B4-Tracking: v=1; b=H4sIAJyjKWsC/1WOQQ6CMBBFr0K6tqTTlgKuuIcxBnCARmlJ26CGc
+ HcLxkSX70/++7MQj06jJ8dkIQ5n7bU1EcQhIe1Qmx6pvkYmnHEFwDn1U93iqMPlJqjqStEgNgC
+ yJrExOez0c7edzpEH7YN1r10+w5Z+PYpxkTFIpWKFLCjQB4gsk1keL1U/1vqetnYkm2Tmv8Xy7
+ 4GZU0al4i3LC6kElpX1Pg1otl2HJnws67q+AVlTvpDpAAAA
+X-Change-ID: 20261122-spacemit_k3-6f93beeb114a
+To: qemu-devel@nongnu.org
+Cc: Palmer Dabbelt <palmer@dabbelt.com>, 
+ Alistair Francis <alistair.francis@wdc.com>, 
  Weiwei Li <liwei1518@gmail.com>, 
  Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Chao Liu <chao.liu@processmission.com>
-In-Reply-To: <tencent_7C984DBE7927FC93D3D4AC81645D77242908@qq.com>
-References: <tencent_B775D716C91AE6BE2FF489F12412F57D2006@qq.com>
- <tencent_7C984DBE7927FC93D3D4AC81645D77242908@qq.com>
-Date: Mon, 21 Dec 2026 12:44:50 -0600
-Message-Id: <179787869016.2639237.26233980276907714.b4-review@b4>
+ Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
+ Chao Liu <chao.liu@processmission.com>, 
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, qemu-riscv@nongnu.org, 
+ Jeuk Kim <jeuk20.kim@samsung.com>, 
+ Alistair Francis <alistair@alistair23.me>, 
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, mps@arvanta.net, 
+ tgamblin@baylibre.com, w1355457260@gmail.com, 
+ Junhui Liu <junhui.liu@pigmoral.tech>, 
+ =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
 X-Mailer: b4 0.15.1
-Received-SPF: pass client-ip=2607:f8b0:4864:20::112f;
- envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x112f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112d;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x112d.google.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
@@ -109,75 +116,116 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 18 Dec 2026 16:15:27 +0800, Chunyao Li <2799485837@qq.com> wrote:
-> diff --git a/docs/system/riscv/spacemit-k1.rst b/docs/system/riscv/spacemit-k1.rst
-> new file mode 100644
-> index 0000000000..59ce9a66aa
-> --- /dev/null
-> +++ b/docs/system/riscv/spacemit-k1.rst
-> @@ -0,0 +1,84 @@
-> [ ... skip 31 lines ... ]
-> +------------
-> +
-> +Firmware and Linux boot require an external QEMU-specific MusePi Pro DTB.
-> +The DTB must describe the eight K1 harts and the PLIC, CLINT, and UART0 at the
-> +addresses listed above.  The default RAM size and eight-hart topology should
-> +be used; the only supported RAM override is ``-m 16G``.
+This series adds a spacemit-k3 machine to QEMU. The main intended usage
+of this machine is for firmware develeopment. This series models 8 X100
+harts, has SMP support, uart output, minimal implementation of syscons/
+clock controllers needed to boot, 4 types of boot media (SPI NOR, SD
+EMMC, UFS) and boot mode selection.
 
-Does this boot the unmodified upstream DT? I don't think you need to describe
-components that are already in the upstream DT (PLIC, CLINT, UART, 8 HARTS,
-etc..) If anything needs to be disabled, you can mention those.
+The machine allows the user to boot with the bootrom dumped from real
+spacemit k3 hardware. If the user doesn't supply this, QEMU emulates the
+bootrom and loads the next stage from boot media in the same manner in
+which the bootrom would.
 
-> [ ... skip 25 lines ... ]
-> +
-> +For this QEMU model, build generic OpenSBI with
-> +``PLATFORM_SPACEMIT_K1``, ``PLATFORM_SPACEMIT_K3``, and
-> +``FDT_HSM_SPACEMIT`` disabled.  This leaves OpenSBI's generic hart-start path
-> +to use IPIs for harts already running in firmware.  This path has booted
-> +Linux 7.3.7 with eight harts and a serial console on ``musepi-pro``.
+SMP support was somewhat complicated to implement because the K3 doesn't
+have one clear way to do so. A single hart is released at reset, and the
+remaining can be woken up by M-mode IPIs or writes to a wakeup register.
+One of the syscons applies an overlay over the M-IMSIC to intercept IPIs
+while in reset and wake up the non-boot harts.
 
-I think you could shorten/summarize the last 2 paragaphs a bit. You could just
-refer to the OpenSBI config (no need for links), and mention what options need
-to be enabled/disabled to get it to work.
+If there are better ways to implement the bootrom emultion/boot media
+loading and the SMP support patch, please let me know.
 
-> +
-> +An alternative tested firmware is built from the SpacemiT OpenSBI K1 branch
-> +at commit ``fe3b1fbb9a216d23a70988ee516ee60771417a7e`` using a generic
-> +configuration.  That source also needs QEMU-specific guards around private
-> +CSR and cache operations in common code; disabling the platform options
-> +alone is insufficient.  The guarded firmware is intended for this QEMU
-> +model and has booted Linux with eight harts and an interactive serial shell.
+The model does not implement the 8 A100 harts, I2C, PCIe, networking.
 
-What guards are these? Missing custom CSRs? Please document them. If getting
-the vendor OpenSBI to work is not straightforward, you could even skip this
-section.
+UFS doesn't work properly in linux yet, and requires some fixes to
+QEMU's UFS implementation, which will be sent separately.
 
->
-> diff --git a/docs/system/target-riscv.rst b/docs/system/target-riscv.rst
-> index cc0ef4b64f..4bd4e661cf 100644
-> --- a/docs/system/target-riscv.rst
-> +++ b/docs/system/target-riscv.rst
-> @@ -74,6 +74,7 @@ undocumented; you can get a complete list by running
->     riscv/riscv-server-ref
->     riscv/shakti-c
->     riscv/sifive_u
-> +   riscv/spacemit-k1
->     riscv/tt_atlantis
->     riscv/virt
->     riscv/xiangshan-kunminghu
+This series[1] is needed for the SPI controller to work in EDK2
+properly.
 
-From looking around, I don't think this exercises OpenSBI's HSM                                                                                                                                                                                                                                                         
-driver for the K1. All harts are released at reset, which is                                                                                                                                                                                                                                                            
-different from the real SoC's behaviour. Can you document this                                                                                                                                                                                                                                                          
-somewhere?
+A sample boot log is here[2].
 
--- 
+[1] https://lore.kernel.org/qemu-devel/20261123-m25p80_write_enable_fix-v2-0-0ac94f99e91f@oss.tenstorrent.com/
+[2] https://gist.github.com/asrinivasanTT/77e692e00d305051533c828fbb2d1ecc
+
+Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+---
+Changes in v3:
+- Added missing CPU extensions to x100 cpu definition
+- Updated SPDX copyright header for all files to have TT copyright
+- Renamed spacemit_k3_spi controller -> fsl_qspi controller. The linux/u-boot driver is called that
+- Fixed AHB reads in QSPI controller in linux/upstream u-boot (and implemented additional LUT15 needed for that)
+- Updated syscon model to return early on log unimp
+- Remove short lived contexts/moved variable declarations to top in spacemit_k3_machine_init()
+- Added read op for mimsic_overlay region to match imsic's implementation
+- Moved boot mode/boot dev register selection to machine code. syscon code only handles setting the register.
+- Rebase on master latest master (that has incorporated UFS fixes to enable num-lanes=2 in k3 UFS controller)
+- Set num-lanes=2 in UFS controller
+- Link to v2: https://lore.kernel.org/qemu-devel/20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com
+
+Changes in v2:
+- Fixed a bug where BOOT_DEV_FLAG_REG wasn't set properly, resulting in boot not working when bootrom wasn't supplied
+- Improved SPI controller to support interrupts for transfer completion
+- Add docs on how to boot linux and a linux boot test
+- Limit memory selection to 16G as boot fw defaults to that without an EEPROM to read DDR info from
+- Added sdtrig ext to cpu definition
+- Link to v1: https://lore.kernel.org/qemu-devel/20261126023501.460848-1-w1355457260@gmail.com
+
+---
+Anirudh Srinivasan (9):
+      target/riscv: Add Spacemit X100 CPU type
+      hw/ufs: Add Spacemit K3 UFS controller
+      hw/ssi: Add Freescale QSPI controller
+      hw/misc: Add a model for Spacemit K3 syscons
+      riscv: Add Spacemit K3 machine
+      hw/riscv/spacemit-k3: Load next stage from boot media if bootrom is not supplied
+      hw/riscv/spacemit-k3: SMP support for Spacemit K3 machine
+      docs: Document spacemit-k3 machine
+      tests/functional/riscv64: Add spacemit-k3 tests
+
+ MAINTAINERS                                  |  15 +
+ docs/system/riscv/spacemit_k3.rst            | 283 ++++++++++
+ docs/system/target-riscv.rst                 |   1 +
+ hw/misc/meson.build                          |   1 +
+ hw/misc/spacemit_k3_syscon.c                 | 499 ++++++++++++++++
+ hw/misc/trace-events                         |  11 +
+ hw/riscv/Kconfig                             |  16 +
+ hw/riscv/meson.build                         |   1 +
+ hw/riscv/spacemit_k3.c                       | 817 +++++++++++++++++++++++++++
+ hw/ssi/Kconfig                               |   4 +
+ hw/ssi/fsl_qspi.c                            | 339 +++++++++++
+ hw/ssi/meson.build                           |   1 +
+ hw/ssi/trace-events                          |   5 +
+ hw/ufs/meson.build                           |   1 +
+ hw/ufs/spacemit_k3_ufs.c                     | 114 ++++
+ hw/ufs/spacemit_k3_ufs.h                     |  28 +
+ hw/ufs/trace-events                          |   4 +
+ include/hw/misc/spacemit_k3_syscon.h         |  86 +++
+ include/hw/riscv/spacemit_k3.h               | 121 ++++
+ include/hw/ssi/fsl_qspi.h                    |  56 ++
+ target/riscv/cpu-qom.h                       |   1 +
+ target/riscv/cpu.c                           |  92 +++
+ target/riscv/cpu_vendorid.h                  |   4 +
+ target/riscv/tcg/csr.h                       |   3 +
+ target/riscv/tcg/meson.build                 |   1 +
+ target/riscv/tcg/spacemit_csr.c              |  83 +++
+ tests/functional/riscv64/meson.build         |   1 +
+ tests/functional/riscv64/test_spacemit_k3.py | 140 +++++
+ 28 files changed, 2728 insertions(+)
+---
+base-commit: a9b089acb7d35d7966896e3ce227a8213b9c48d0
+change-id: 20261122-spacemit_k3-6f93beeb114a
+
+Best regards,
+--  
 Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+
 
