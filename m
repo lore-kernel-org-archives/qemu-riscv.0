@@ -1,148 +1,148 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E0B1606A31A
-	for <qemu-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 13:47:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CACB7606A31A
+	for <qemu-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 13:55:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GzY0XFpz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gg7fjjqm
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=knvityid;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fYORWEhw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xfdj8-0006S4-0r; Mon, 21 Dec 2026 08:47:00 -0500
+	id 1xfdrU-0007pJ-3t; Mon, 21 Dec 2026 08:55:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xfdiZ-0006QS-Vm
- for qemu-riscv@nongnu.org; Mon, 21 Dec 2026 08:46:29 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ id 1xfdrC-0007eq-55
+ for qemu-riscv@nongnu.org; Mon, 21 Dec 2026 08:55:21 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xfdiW-0003i3-IN
- for qemu-riscv@nongnu.org; Mon, 21 Dec 2026 08:46:22 -0500
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+ id 1xfdqi-0005QW-B4
+ for qemu-riscv@nongnu.org; Mon, 21 Dec 2026 08:54:52 -0500
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BLBV6p92925644
- for <qemu-riscv@nongnu.org>; Mon, 21 Dec 2026 13:46:18 GMT
+ 6BLBVMEg1886895
+ for <qemu-riscv@nongnu.org>; Mon, 21 Dec 2026 13:54:42 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- pqn04x2TLee6cLnjMYQivaivqcMSjaMsk4JFE3sOYz0=; b=GzY0XFpzqCT88qp6
- 1HLlEuKSgmaeAZAUsnOoLfBGkkE2lRDpLhWVvsDd8JEZeoKvcChAzoonNCzrzlV/
- 2BEHLF7hQDgde1PRnjcoMX7mlKztIk18xd2h6Tolso49bLwyjLBrZDZ1NomsSvSm
- PB+TUZ4c7o8+kgoDdoG+CbRHkKxKhObhlui4SY7IrfQ1FYTUUI0kQxr9utuAWz/M
- 53UKcGQnVvjqhsj4BKMVCkuXWsjJSEFX5UtzSJ7GsFvMUoM3fOavNlEirw9eU5BG
- xRTpg4eUuvr/Ft3t9QdYHKWtZrC3pQPsxTcgERb+sakM47bu/KG9Ape5F0YYoIGt
- qZymOQ==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3jscue-1
+ Iunxdt3AyjwxdAwXYtZxkFF1gF3mHADOKkCQ+dxFLmQ=; b=knvityidalQRCgfq
+ cRY8XfoqB0BZ5aeYTxGb1fKoezQGVHko7oz8ON3rhrnY64JDu29OCW1Z0YZQN0XT
+ OuPod6yCdMGScWIvDupO/2wBjCWFyiN75sEQqc7DHHeuFNUfEk9xmCcpEkaUcq3k
+ NAIQTuHkJ4QG47oVhn7VxhYhWZx81z5ZxJCbtgMbD9xo75zvbSUFphNAtljvp+B4
+ MScdr63M6tGb2GZLnJR6XhzIVNJ0OgOxEQ38Qmoous9JPaCAVkzFcScvMSK76282
+ 6NRld0VTH7W0HzopaJpOibBYDLc1ZFjmCu+eZnbEy3Ocbv3WBrt6JV0KeUv2Xqj/
+ WbrDMQ==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
+ [209.85.222.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq16xgwt4-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Mon, 21 Dec 2026 13:46:18 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id
- af79cd13be357-94d50bd21f9so907074185a.1
- for <qemu-riscv@nongnu.org>; Mon, 21 Dec 2026 05:46:18 -0800 (PST)
+ for <qemu-riscv@nongnu.org>; Mon, 21 Dec 2026 13:54:42 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id
+ af79cd13be357-94c91069873so897308285a.2
+ for <qemu-riscv@nongnu.org>; Mon, 21 Dec 2026 05:54:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797860778; x=1798465578; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1797861282; x=1798466082; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=pqn04x2TLee6cLnjMYQivaivqcMSjaMsk4JFE3sOYz0=;
- b=gg7fjjqmoPM6vCW+BU3YUfGxkYo9YYhs9rE6EKeeq27RdjL0hHTsjVCTseOyqmYDTV
- KOq+03zQuDKNsbB9aAzjFDjYJA14juf0INME7k7yr1he3dIDW+0t7l0D92QQxisz1WQF
- LuDSwxYjh6bVI4HN4OFF4H1DdAvtzfxGO9ZfSBu4jmYuyGugjYBnR+wHu/kjw/ZqDH7R
- /oc9nWAqvkaV3vKDmeFVczObqj6Tp16dqa3NlpFSGb5vsKqXnnzoZ7Cvi15EqBf4Do8W
- 2g1cWdV9c3T8QAmS7EuQfQnhPhQmOcwwQABHOR7rRqflAWMmxRO5XG1FDT5l949r+HP7
- 1i8g==
+ bh=Iunxdt3AyjwxdAwXYtZxkFF1gF3mHADOKkCQ+dxFLmQ=;
+ b=fYORWEhwbyQFepD9nl15e3qX8QbOMe+c8lI9OMFXTOicfAK94jWo1jFVICCVYKlEiK
+ FsR4NPqzbHVAMlCvcSQx4Fn/BYoOGtdNjvvkOl4kUREwwmQV8Ek4AubAqpRv3GeKHhV7
+ JHoFG33foch8AeXhrLiv+i3168M8+LmVgPmrEPAANz07DzgIpof09I2ukbRf/rXvlX9E
+ Hgj/TYDUPf7vtcSMjgklHBPm5L/xGKkBklZ6wZxpvyrtlqnaG2EK+XrescnIrfx4JTiI
+ xwuVM3Sjft98vhAcuRpcR7LFj1oiUFwRK/cHi2Ke8jH2xmIkSg9pUR9wWgepoV7mApaj
+ k6+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797860778; x=1798465578;
+ d=1e100.net; s=20260707; t=1797861282; x=1798466082;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=pqn04x2TLee6cLnjMYQivaivqcMSjaMsk4JFE3sOYz0=;
- b=zcxRdk/zBA61okEtJRUD1XE9zlKMB1gRPxVL5+TzggWiNf7DUv8KREWHzwYgkINiN0
- fHxdPqH/qQELShT/maW5t1UlLtmZJDJo2uMLtzsw+tseUnUP3XCG2xLbkS57ZLmJuFZ3
- 0qFnrkCi6nIgLcm/0zSb6qBGLy2K2QV+sS7FIZ/Z7sn875gGMTVTu97/eJkr4jfn+ToF
- Xfshznu7EoHqUFLk7ue2xK45C4hkr8Q1B0BQ/1ftFMtE9aX4wzBLFjOUSwGBURZN+lEb
- f1NP+Am2HWJZLyH3Pnqt66xSy0l6ruCbLN6SVkFwg9dYLk41FORb8cHynYVQ9kHxlPDe
- oMbw==
-X-Gm-Message-State: AB4q+uGhr69H6zXz3Cr5K813X5uyNop0k6SsLmS77uHC/UfbHWnY3jvA
- Z1DoxzG0PICJ9GuC5s2TXDBp7rcFk2GOJjabrp+YvjL7J+zDD9QzkL1Rw9tPs3IrZwAZvolXQjQ
- +ZrgUgJVtI28UfXAtIRCtu8Cy9sQ/2Kjd7zSW8DHnhotP/qfBRctKUJRTcw==
-X-Gm-Gg: AZFdTZeaDiCae0mZc0kvUT/CT5CpggAzJteYQoQclwNRgLPIUq0CFWTsNuoAN0I0Kwk
- MJ1daG0oHWqF2i8Di1pPS88Cp6bczNhprkV8C1Out0HWPoGeR0uUCXLYbvasgeTM/deB4sV97ST
- s+fmc0y2ZpP/i38xqW/U5F8iSrQXPnGZUNKP12tswvMqLsnj4caZyTyJpN+KMS/qGOdYHxagMYu
- woGWoVQRc7LJ4MyS14aEAjGsXcaqPLyDoNt/LA95hRA2j/pTTBGiT8x47y8gWQbgqkU24vUGbJG
- uXDgHVmh/X8tSx6Sx+KwHNWOrJByexfO2F+dxQHLE2HCw3d3pwP37NbSbZm8puOrRtExWJFVt2s
- ZAtvJUDOgVIwFyhKWhjO8NLgsOvpyGuPYhvj3bnLo7gW6LmjAbxj8knYe/RFDkf7DuqAfbQtE5y
- 67AXgnKjHOmbieGxvifg==
-X-Received: by 2002:a05:620a:40c7:b0:94c:a27a:6000 with SMTP id
- af79cd13be357-951de278c68mr1328124285a.76.1797860777563; 
- Mon, 21 Dec 2026 05:46:17 -0800 (PST)
-X-Received: by 2002:a05:620a:40c7:b0:94c:a27a:6000 with SMTP id
- af79cd13be357-951de278c68mr1328120685a.76.1797860777212; 
- Mon, 21 Dec 2026 05:46:17 -0800 (PST)
+ bh=Iunxdt3AyjwxdAwXYtZxkFF1gF3mHADOKkCQ+dxFLmQ=;
+ b=z96KijylIzP4A3RNG4T4uj23SpuZiKW0yo5zflEtMYgEddvKexYVS0dYW5Q9040fjD
+ 5mfhqgwaPRJrwOWfAK6ZaeQjOhyzS2w0GnqX2dzrAU9xsss7ugUVhTDfi0z8TfuF723g
+ aak4A6SFCGoof7/i0WEPTiOWCxb3tx+vG09LqAOwb9AZujiw0NQm5gHFsoepyhY4srji
+ nJw9KMNJ2/mq7LFuvCUZV4yCj8jDP+R65ModquvlflZ0+iXmmcHR1NU5e0M7lNSGoAnp
+ FPd9XMHLmx5MyLQPIIvUpq15CY4TBojVa6OzICmE6QB+OWN9qoBbCkuvNdm8H6M6bzI2
+ AgPw==
+X-Gm-Message-State: AB4q+uGMoa3tfwjh4NRxFrF7i5fUhgQgqEMEJOfN1lG1XR46TpsMwvPb
+ 8yRh6LClx6YqfdAf4Eu9VfGf3mzXbwrZQxlj0MWmexauLyPSZXaem9JyGrrXiqg9ashdR+zY8Gz
+ rHFX7j0krh/T6tkMSZgCJklI3uS+hHZkZR9gfQPlr7JzRMRcKvqPcrodVxg==
+X-Gm-Gg: AZFdTZelMR3UBgHbh+1LwS9KCn7eO1eUo9SgiUMLR5fNLDRd6477zgy5KurMnWra9P6
+ h8RAjm6UBqjkD6kpdxOfs+0gs06PotaTp+ILxaGUpF+pdO+jf2Jn4k5q3KZc4tztI/CC0M02ju2
+ 3zElWRLNswEu8hoeZc4zi33POmjnHkIy8K2LlxJABPujN8SIoDVf1nSZPBqy4HZ3syYrO60+g+r
+ H5FK5ciphadPCi1kt3gqRwxBfsPlR0sneZI5T9vBhAQCR/n8Lvj3zuBIhFPbpX/eeAC8j6JUr+c
+ vEtLkwaVebl9IFcRhCTPcxgoGSD+Z4TJojfEBPjDfwaqhWKsQJ7X2mSdgtTIpASnVRMrhtL7Q/H
+ Zoa624IvSLeUNzFAxFBc+7su8Hkb3A2uo9367opTEvddDs12MYHAzi9xEimv3IibVJGkc11ZHLA
+ uFZHWQM79DAY8L96iN7g==
+X-Received: by 2002:a05:620a:461f:b0:955:3a35:63c9 with SMTP id
+ af79cd13be357-9553a3565c0mr192173585a.29.1797861281665; 
+ Mon, 21 Dec 2026 05:54:41 -0800 (PST)
+X-Received: by 2002:a05:620a:461f:b0:955:3a35:63c9 with SMTP id
+ af79cd13be357-9553a3565c0mr192168685a.29.1797861281108; 
+ Mon, 21 Dec 2026 05:54:41 -0800 (PST)
 Received: from [192.168.68.102] ([191.8.109.223])
  by smtp.gmail.com with ESMTPSA id
- af79cd13be357-95262f128dasm488731985a.31.2026.12.21.05.46.15
+ af79cd13be357-9526c2bca86sm484319285a.14.2026.12.21.05.54.38
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 21 Dec 2026 05:46:16 -0800 (PST)
-Message-ID: <151803f8-e30f-4122-87ea-2d6351a4d5bb@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 10:46:13 -0300
+ Mon, 21 Dec 2026 05:54:40 -0800 (PST)
+Message-ID: <5a913113-6a14-4370-884c-63c2d2906d5a@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 10:54:37 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND 4/4] tests/functional: Test Linux boot on MusePi Pro
+Subject: Re: [PATCH RESEND 3/4] tests/qtest: Add tests for the SpacemiT K1
+ machine
 To: Chunyao Li <2799485837@qq.com>, qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
- Weiwei Li <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>
+ Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
+ Paolo Bonzini <pbonzini@redhat.com>
 References: <tencent_B775D716C91AE6BE2FF489F12412F57D2006@qq.com>
- <tencent_1874099060603AF81A9DB84D8651DB06520A@qq.com>
+ <tencent_1165328C7A2CF0B7EB81240E73D957F12405@qq.com>
 From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Content-Language: en-US
-In-Reply-To: <tencent_1874099060603AF81A9DB84D8651DB06520A@qq.com>
+In-Reply-To: <tencent_1165328C7A2CF0B7EB81240E73D957F12405@qq.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: ClETr1f-x0bDbzFbQ8Yc2LgemJQzV4tC
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMiBTYWx0ZWRfX/z/tIJ7+0yaK
- MPcyOwnr1LfXFA5DUaHr+oqEeVqoLQM8stAqMsqsOz5Xz8+I0UqXlIuyBq9usEn81F1QjoB/VPe
- krzZxoTe3peTCJ60VDosisdKSq7tlpE=
-X-Authority-Analysis: v=2.4 cv=PuoG/AM3 c=1 sm=1 tr=0 ts=6b292daa cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=qIIKOz99e4yQwZhHQXdaRw==:17
+X-Authority-Analysis: v=2.4 cv=NZ5zRGD4 c=1 sm=1 tr=0 ts=6b292fa2 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=qIIKOz99e4yQwZhHQXdaRw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=OGPkCyniAAAA:20 a=bDN84i_9AAAA:8 a=dZbOZ2KzAAAA:8 a=EUspDBNiAAAA:8
- a=G14NGjFGO7ISdSrQr3cA:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
- a=J2PsDwZO0S0EpbpLmD-j:22 a=bA3UWDv6hWIuX7UZL3qL:22
-X-Proofpoint-ORIG-GUID: ClETr1f-x0bDbzFbQ8Yc2LgemJQzV4tC
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMiBTYWx0ZWRfX0c6egXr9wQQB
- wwZHrxGQ8oIKTqnV/wy4f7kymu8+6aLobPYYhT5DQvKwBIKZC4CVfg0KfecEM1i+InPc111pT4C
- X+EWc8YxNgVvOLt3vw86+mebnO5DJdtAKhJy+ieHJ1M4ZgMfc1bIAvbZ3/H63Z2ixM9kovGFDnz
- 8p9f/zASNitTcsvjmkNEvUvAhEEwOwp8Bn1nrj8RpFJ4IG3rKuPHa8345qh48wxRFg0mTUWmlah
- YPt6NGwOWpY90pF0P6Uy3lN50aW/caoHD+yzeM2iHOdUrjKlXeROLzDuITgi2YRPnmWGP4Qlog8
- YZ3oiedCbLCj7DPyyiaI7ZQzwDgwWjSBbQf3oIEeV9is/IP53iQX3r+TDBgfxVlf4jsiRXphUW0
- mkdV8+HffDED0aMIONZBXvk1881UvSKC15+E/n+A+6Lta+rEuYcqeWYMAsE2xQNNzSommz4fdv0
- KuL4MkKAAwGr9ZdxQ8Q==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=bDN84i_9AAAA:8 a=dZbOZ2KzAAAA:8 a=EUspDBNiAAAA:8 a=lwkrIyHaAYOR2SLaFCUA:9
+ a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22 a=J2PsDwZO0S0EpbpLmD-j:22
+X-Proofpoint-ORIG-GUID: 4ah7CjXglEEbiHtQljInLjsGKBk-BVUe
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfX6dV4RODRHSGY
+ Pite+U3bKPYaB8GRLik82Tqvb1yK16WyOPWz0AAK3RwKMSWuyZpj0yl/PFhYQjJCJJK5deIJDGY
+ ak5e6ufd4PM525FYYK2BmYAx+s6CotY6TfTnrCH9yMkPYhuPz4nmP3DdNQ1YQvrtj/6uTVr7JK4
+ yVpzBGsssb7UTMu8f57RB6SJr7MCI2LKOap4dbIgsGCHTgKLV7z71Q6sR6tfhuX5mi+PUuhd/Xi
+ LgFBiiVvWsXvLO0XgiWK2Jfc4SEJwpWU5IhhexJ1GSkEoJIEBOxaQABTuJlmJsBOjaeHJ0PJSJE
+ +RwlyXXV0cvIcyoEkx0br8ZKzIbBLrFjL8ciNkuWIPrQcobnwWmsoTXMr2Ss3lrFDTIsK4kd3pr
+ UFeWbM2SZtA3lhOFQVsTMFVVwNNkOMnjdYZ6JPYA/krhhsozwKOPFFyA2WW1B+Rx0ouHeIRZMpz
+ fhbbKqIZu0XQ6QJYYng==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfX8igG2dM8yvxo
+ LBh2SxBMV0gRFRTBiudk2tc1CC3T9VjWVIoqY7/s6e55RBEJo9/+puy935EoIWudIumrbqe8SUR
+ HcqLvQaZUWq9IqotZNL3KrPUG63yWp4=
+X-Proofpoint-GUID: 4ah7CjXglEEbiHtQljInLjsGKBk-BVUe
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 bulkscore=0 impostorscore=0 phishscore=0 spamscore=0
- malwarescore=0 suspectscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ priorityscore=1501 lowpriorityscore=0 suspectscore=0 bulkscore=0
+ clxscore=1015 malwarescore=0 phishscore=0 adultscore=0 spamscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210032
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+ definitions=main-2612210033
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -154,20 +154,22 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
 On 12/18/2026 5:15 AM, Chunyao Li wrote:
-> Boot Linux 7.3.7 using OpenSBI, an external device tree and
-> an initramfs. Verify that all eight CPUs come online and that
-> uname -a can be executed from the serial console shell.
+> Add six qtests covering CPU topology, memory layout, UART
+> register access and interrupt outputs from the ACLINT and PLIC.
+> 
+> Verify the device tree passed to the guest and the handling
+> of invalid configurations.
 > 
 > Co-developed-by: Yapeng Wang <snowmantin@foxmail.com>
 > Signed-off-by: Yapeng Wang <snowmantin@foxmail.com>
@@ -176,94 +178,499 @@ On 12/18/2026 5:15 AM, Chunyao Li wrote:
 
 Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
->   tests/functional/riscv64/meson.build         |  2 +
->   tests/functional/riscv64/test_spacemit_k1.py | 58 ++++++++++++++++++++
->   2 files changed, 60 insertions(+)
->   create mode 100644 tests/functional/riscv64/test_spacemit_k1.py
+>   tests/qtest/meson.build        |   3 +
+>   tests/qtest/spacemit-k1-test.c | 462 +++++++++++++++++++++++++++++++++
+>   2 files changed, 465 insertions(+)
+>   create mode 100644 tests/qtest/spacemit-k1-test.c
 > 
-> diff --git a/tests/functional/riscv64/meson.build b/tests/functional/riscv64/meson.build
-> index 211ea9a..f62c225 100644
-> --- a/tests/functional/riscv64/meson.build
-> +++ b/tests/functional/riscv64/meson.build
-> @@ -4,6 +4,7 @@ test_riscv64_timeouts = {
->     'boston' : 120,
->     'k230' : 120,
->     'server_ref' : 120,
-> +  'spacemit_k1' : 180,
->     'tuxrun' : 120,
->   }
+> diff --git a/tests/qtest/meson.build b/tests/qtest/meson.build
+> index 6e2938d..481f8b5 100644
+> --- a/tests/qtest/meson.build
+> +++ b/tests/qtest/meson.build
+> @@ -320,6 +320,8 @@ qtests_riscv32 = \
+>     (config_all_devices.has_key('CONFIG_SIFIVE_E_AON') ? ['sifive-e-aon-watchdog-test'] : [])
 >   
-> @@ -18,6 +19,7 @@ tests_riscv64_system_thorough = [
->     'k230',
->     'server_ref',
->     'sifive_u',
-> +  'spacemit_k1',
->     'tt_atlantis',
->     'tuxrun',
->     'milkv_duo',
-> diff --git a/tests/functional/riscv64/test_spacemit_k1.py b/tests/functional/riscv64/test_spacemit_k1.py
+>   qtests_riscv64 = ['riscv-csr-test'] + \
+> +  (config_all_devices.has_key('CONFIG_SPACEMIT_K1') ?
+> +   ['spacemit-k1-test'] : []) + \
+>     (unpack_edk2_blobs ? ['bios-tables-test'] : []) + \
+>     (config_all_devices.has_key('CONFIG_IOMMU_TESTDEV') and
+>      config_all_devices.has_key('CONFIG_RISCV_IOMMU') ?
+> @@ -446,6 +448,7 @@ qtests = {
+>     'pnv-xive2-test': files('pnv-xive2-common.c', 'pnv-xive2-flush-sync.c',
+>                             'pnv-xive2-nvpg_bar.c'),
+>     'qos-test': [chardev, io, qos_test_ss.apply({}).sources()],
+> +  'spacemit-k1-test': [fdt],
+>     'tpm-crb-swtpm-test': [io, tpmemu_files],
+>     'tpm-crb-test': [io, tpmemu_files],
+>     'tpm-tis-swtpm-test': [io, tpmemu_files, 'tpm-tis-util.c'],
+> diff --git a/tests/qtest/spacemit-k1-test.c b/tests/qtest/spacemit-k1-test.c
 > new file mode 100644
-> index 0000000..02f7bc7
+> index 0000000..5cd272f
 > --- /dev/null
-> +++ b/tests/functional/riscv64/test_spacemit_k1.py
-> @@ -0,0 +1,58 @@
-> +#!/usr/bin/env python3
-> +#
-> +# Functional test for the SpacemiT K1 MusePi Pro machine
-> +#
-> +# SPDX-License-Identifier: GPL-2.0-or-later
+> +++ b/tests/qtest/spacemit-k1-test.c
+> @@ -0,0 +1,462 @@
+> +/*
+> + * QTest for the SpacemiT MusePi Pro machine
+> + *
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + */
 > +
-> +"""Boot pinned SpacemiT QEMU firmware and Linux assets from a GitHub release."""
+> +#include "qemu/osdep.h"
+> +#include <glib/gstdio.h>
+> +#include <libfdt.h>
+> +#include "libqtest.h"
+> +#include "qobject/qdict.h"
+> +#include "qobject/qlist.h"
 > +
-> +from shutil import which
+> +#define K1_NUM_HARTS              8
+> +#define K1_HARTS_PER_CLUSTER      4
+> +#define K1_TIMEBASE_FREQ          24000000
+> +#define K1_FDT_MAX_SIZE           (64 * 1024)
 > +
-> +from qemu_test import Asset, QemuSystemTest
-> +from qemu_test import exec_command_and_wait_for_pattern
-> +from qemu_test import wait_for_console_pattern
+> +#define K1_LOW_RAM_SIZE           UINT64_C(0x80000000)
+> +#define K1_HIGH_RAM_BASE          UINT64_C(0x100000000)
+> +#define K1_HIGH_RAM_SIZE          UINT64_C(0x180000000)
+> +#define K1_FDT_ADDR               UINT64_C(0x7fe00000)
+> +#define K1_SRAM_BASE              UINT64_C(0xc0800000)
+> +#define K1_SRAM_SIZE              UINT64_C(0x40000)
+> +#define K1_UART0_BASE             UINT64_C(0xd4017000)
+> +#define K1_PLIC_BASE              UINT64_C(0xe0000000)
+> +#define K1_CLINT_BASE             UINT64_C(0xe4000000)
+> +#define K1_UART0_IRQ              42
 > +
+> +#define UART_RBR                  0x00
+> +#define UART_IER                  0x04
+> +#define UART_LSR                  0x14
+> +#define UART_LSR_DR               0x01
+> +#define UART_LSR_EMPTY            0x60
 > +
-> +class SpacemitK1Test(QemuSystemTest):
-> +    """Test the QEMU-configured vendor firmware and Linux boot path."""
+> +#define PLIC_PRIORITY(irq)        (4 * (irq))
+> +#define PLIC_ENABLE_M0            0x2000
+> +#define PLIC_CONTEXT_M0           0x200000
+> +#define PLIC_CLAIM                0x04
+> +#define ACLINT_MTIME              0xbff8
 > +
-> +    ASSET_IMAGES = Asset(
-> +        'https://github.com/processmission/qemu-machine-images/releases/'
-> +        'download/v1.3.0/riscv64-musepi-pro-v1.3.0.tar.zst',
-> +        '08e0aa5b3837370b328dfa44e32f4ad7f34eba9a5c18d311896de8c8f57a6348')
+> +typedef enum K1FdtFault {
+> +    K1_FDT_OK,
+> +    K1_FDT_BAD_COMPATIBLE,
+> +    K1_FDT_BAD_CPU_REG,
+> +    K1_FDT_EXTRA_CPU,
+> +} K1FdtFault;
 > +
-> +    def test_linux_boot(self):
-> +        if which('zstd') is None:
-> +            self.skipTest('zstd not found in $PATH')
-> +        archive = self.uncompress(self.ASSET_IMAGES)
-> +        self.archive_extract(archive, format='tar')
-> +        self.set_machine('musepi-pro')
-> +        self.vm.add_args('-m', '8G',
-> +                         '-bios', self.scratch_file('images/fw_dynamic.bin'),
-> +                         '-kernel', self.scratch_file('images/Image'),
-> +                         '-initrd', self.scratch_file('images/rootfs.cpio'),
-> +                         '-dtb',
-> +                         self.scratch_file('images/k1-musepi-pro-qemu.dtb'),
-> +                         '-append',
-> +                         'console=ttyS0,115200 '
-> +                         'earlycon=uart8250,mmio32,0xd4017000,115200 '
-> +                         'rdinit=/init',
-> +                         '-no-reboot')
-> +        self.vm.set_console()
-> +        self.vm.launch()
+> +static int k1_add_node(void *fdt, const char *parent, const char *name)
+> +{
+> +    int parent_offset = fdt_path_offset(fdt, parent);
+> +    int node;
 > +
-> +        panic = 'Kernel panic - not syncing'
-> +        for pattern in ('OpenSBI v1.3',
-> +                        'Machine model: SpacemiT MusePi Pro',
-> +                        'SBI implementation ID=0x1',
-> +                        'smp: Brought up 1 node, 8 CPUs',
-> +                        'K1 MusePi Pro Linux interactive shell',
-> +                        '~ #'):
-> +            wait_for_console_pattern(self, pattern, panic)
+> +    g_assert_cmpint(parent_offset, >=, 0);
+> +    node = fdt_add_subnode(fdt, parent_offset, name);
+> +    g_assert_cmpint(node, >=, 0);
+> +    return node;
+> +}
 > +
-> +        exec_command_and_wait_for_pattern(self, 'uname -a',
-> +                                         'Linux (none) 7.3.7', panic)
+> +static void k1_set_reg(void *fdt, int node, uint64_t base, uint64_t size)
+> +{
+> +    const fdt32_t reg[] = {
+> +        cpu_to_fdt32(base >> 32), cpu_to_fdt32((uint32_t)base),
+> +        cpu_to_fdt32(size >> 32), cpu_to_fdt32((uint32_t)size),
+> +    };
 > +
+> +    g_assert_cmpint(fdt_setprop(fdt, node, "reg", reg, sizeof(reg)), ==, 0);
+> +}
 > +
-> +if __name__ == '__main__':
-> +    QemuSystemTest.main()
+> +static char *k1_create_fdt(K1FdtFault fault)
+> +{
+> +    static const char board_compatible[] =
+> +        "spacemit,musepi-pro\0spacemit,k1";
+> +    static const char cpu_compatible[] = "riscv";
+> +    static const char plic_compatible[] =
+> +        "spacemit,k1-plic\0sifive,plic-1.0.0";
+> +    static const char clint_compatible[] =
+> +        "spacemit,k1-clint\0sifive,clint0";
+> +    static const char uart_compatible[] =
+> +        "ns16550a";
+> +    g_autofree uint8_t *fdt = g_malloc0(K1_FDT_MAX_SIZE);
+> +    g_autoptr(GError) error = NULL;
+> +    char *path = NULL;
+> +    int node;
+> +    int fd;
+> +
+> +    g_assert_cmpint(fdt_create_empty_tree(fdt, K1_FDT_MAX_SIZE), ==, 0);
+> +    g_assert_cmpint(fdt_setprop(fdt, 0, "compatible",
+> +                                fault != K1_FDT_BAD_COMPATIBLE ?
+> +                                board_compatible :
+> +                                "spacemit,k1",
+> +                                fault != K1_FDT_BAD_COMPATIBLE ?
+> +                                sizeof(board_compatible) :
+> +                                sizeof("spacemit,k1")), ==, 0);
+> +    g_assert_cmpint(fdt_setprop_u32(fdt, 0, "#address-cells", 2), ==, 0);
+> +    g_assert_cmpint(fdt_setprop_u32(fdt, 0, "#size-cells", 2), ==, 0);
+> +
+> +    node = k1_add_node(fdt, "/", "cpus");
+> +    g_assert_cmpint(fdt_setprop_u32(fdt, node, "timebase-frequency",
+> +                                    K1_TIMEBASE_FREQ), ==, 0);
+> +    for (unsigned int hartid = 0; hartid < K1_NUM_HARTS; hartid++) {
+> +        g_autofree char *name = g_strdup_printf("cpu@%x", hartid);
+> +
+> +        node = k1_add_node(fdt, "/cpus", name);
+> +        g_assert_cmpint(fdt_setprop(fdt, node, "compatible", cpu_compatible,
+> +                                    sizeof(cpu_compatible)), ==, 0);
+> +        g_assert_cmpint(fdt_setprop_string(fdt, node, "device_type",
+> +                                            "cpu"), ==, 0);
+> +        g_assert_cmpint(fdt_setprop_u32(fdt, node, "reg",
+> +                                        fault == K1_FDT_BAD_CPU_REG &&
+> +                                        hartid == 0 ? 8 : hartid), ==, 0);
+> +    }
+> +    if (fault == K1_FDT_EXTRA_CPU) {
+> +        node = k1_add_node(fdt, "/cpus", "cpu@8");
+> +        g_assert_cmpint(fdt_setprop_string(fdt, node, "device_type",
+> +                                            "cpu"), ==, 0);
+> +        g_assert_cmpint(fdt_setprop_u32(fdt, node, "reg", 8), ==, 0);
+> +    }
+> +
+> +    node = k1_add_node(fdt, "/", "memory@0");
+> +    g_assert_cmpint(fdt_setprop_string(fdt, node, "device_type", "memory"),
+> +                    ==, 0);
+> +    k1_set_reg(fdt, node, 0, 1ULL << 30);
+> +
+> +    node = k1_add_node(fdt, "/", "soc");
+> +    g_assert_cmpint(fdt_setprop_string(fdt, node, "compatible",
+> +                                        "simple-bus"), ==, 0);
+> +
+> +    node = k1_add_node(fdt, "/soc", "interrupt-controller@e0000000");
+> +    g_assert_cmpint(fdt_setprop(fdt, node, "compatible", plic_compatible,
+> +                                sizeof(plic_compatible)), ==, 0);
+> +    k1_set_reg(fdt, node, K1_PLIC_BASE, 0x4000000);
+> +    g_assert_cmpint(fdt_setprop_u32(fdt, node, "riscv,ndev", 159), ==, 0);
+> +
+> +    node = k1_add_node(fdt, "/soc", "timer@e4000000");
+> +    g_assert_cmpint(fdt_setprop(fdt, node, "compatible", clint_compatible,
+> +                                sizeof(clint_compatible)), ==, 0);
+> +    k1_set_reg(fdt, node, K1_CLINT_BASE, 0x10000);
+> +
+> +    /* A compatible UART appears before UART0; lookup must use the path. */
+> +    node = k1_add_node(fdt, "/soc", "serial@d4017100");
+> +    g_assert_cmpint(fdt_setprop(fdt, node, "compatible", uart_compatible,
+> +                                sizeof(uart_compatible)), ==, 0);
+> +    k1_set_reg(fdt, node, K1_UART0_BASE + 0x100, 0x100);
+> +
+> +    node = k1_add_node(fdt, "/soc", "dma-bus");
+> +    g_assert_cmpint(fdt_setprop_string(fdt, node, "compatible",
+> +                                        "simple-bus"), ==, 0);
+> +    g_assert_cmpint(fdt_setprop(fdt, node, "ranges", NULL, 0), ==, 0);
+> +
+> +    node = k1_add_node(fdt, "/soc/dma-bus", "serial@d4017000");
+> +    g_assert_cmpint(fdt_setprop(fdt, node, "compatible", uart_compatible,
+> +                                sizeof(uart_compatible)), ==, 0);
+> +    k1_set_reg(fdt, node, K1_UART0_BASE, 0x100);
+> +    g_assert_cmpint(fdt_setprop_u32(fdt, node, "interrupts",
+> +                                    K1_UART0_IRQ), ==, 0);
+> +    g_assert_cmpint(fdt_setprop_u32(fdt, node, "reg-shift", 2), ==, 0);
+> +    g_assert_cmpint(fdt_setprop_u32(fdt, node, "reg-io-width", 4), ==, 0);
+> +    g_assert_cmpint(fdt_setprop_u32(fdt, node, "clock-frequency", 1843200),
+> +                    ==, 0);
+> +    g_assert_cmpint(fdt_setprop_string(fdt, node, "status", "okay"), ==, 0);
+> +
+> +    g_assert_cmpint(fdt_pack(fdt), ==, 0);
+> +    fd = g_file_open_tmp("spacemit-k1-dtb-XXXXXX", &path, &error);
+> +    g_assert_no_error(error);
+> +    g_assert_cmpint(fd, >=, 0);
+> +    close(fd);
+> +    g_assert_true(g_file_set_contents(path, (const char *)fdt,
+> +                                      fdt_totalsize(fdt), &error));
+> +    g_assert_no_error(error);
+> +    return path;
+> +}
+> +
+> +static QTestState *k1_qtest_init(void)
+> +{
+> +    return qtest_init("-machine musepi-pro -bios none -display none "
+> +                      "-nodefaults");
+> +}
+> +
+> +static char *k1_unattached_device_path(QTestState *qts, const char *type)
+> +{
+> +    g_autoptr(QDict) response = qtest_qmp(qts,
+> +        "{ 'execute': 'qom-list',"
+> +        "  'arguments': { 'path': '/machine/unattached' } }");
+> +    g_autofree char *child_type = g_strdup_printf("child<%s>", type);
+> +    QList *properties = qdict_get_qlist(response, "return");
+> +    QListEntry *entry;
+> +    char *path = NULL;
+> +
+> +    QLIST_FOREACH_ENTRY(properties, entry) {
+> +        QDict *property = qobject_to(QDict, entry->value);
+> +
+> +        if (g_str_equal(qdict_get_str(property, "type"), child_type)) {
+> +            g_assert_null(path);
+> +            path = g_strdup_printf("/machine/unattached/%s",
+> +                                   qdict_get_str(property, "name"));
+> +        }
+> +    }
+> +    g_assert_nonnull(path);
+> +    return path;
+> +}
+> +
+> +static void test_topology(void)
+> +{
+> +    QTestState *qts = k1_qtest_init();
+> +    QDict *response = qtest_qmp(qts, "{ 'execute': 'query-cpus-fast' }");
+> +    QList *cpus = qdict_get_qlist(response, "return");
+> +    QListEntry *entry;
+> +    bool seen[K1_NUM_HARTS] = { false };
+> +
+> +    g_assert_nonnull(cpus);
+> +    g_assert_cmpuint(qlist_size(cpus), ==, K1_NUM_HARTS);
+> +    QLIST_FOREACH_ENTRY(cpus, entry) {
+> +        QDict *cpu = qobject_to(QDict, entry->value);
+> +        unsigned int index = qdict_get_int(cpu, "cpu-index");
+> +        g_autofree char *path = NULL;
+> +
+> +        g_assert_cmpuint(index, <, K1_NUM_HARTS);
+> +        g_assert_false(seen[index]);
+> +        seen[index] = true;
+> +        path = g_strdup_printf("/machine/soc/cluster%u/cpus/harts[%u]",
+> +                               index / K1_HARTS_PER_CLUSTER,
+> +                               index % K1_HARTS_PER_CLUSTER);
+> +        g_assert_cmpstr(qdict_get_str(cpu, "qom-path"), ==, path);
+> +    }
+> +    for (unsigned int i = 0; i < K1_NUM_HARTS; i++) {
+> +        g_assert_true(seen[i]);
+> +    }
+> +    qobject_unref(response);
+> +    qtest_quit(qts);
+> +}
+> +
+> +static void test_memory_and_uart(void)
+> +{
+> +    QTestState *qts = k1_qtest_init();
+> +
+> +    qtest_writeq(qts, K1_LOW_RAM_SIZE - 8, UINT64_C(0x123456789abcdef0));
+> +    qtest_writeq(qts, K1_HIGH_RAM_BASE + K1_HIGH_RAM_SIZE - 8,
+> +                 UINT64_C(0xfedcba9876543210));
+> +    g_assert_cmphex(qtest_readq(qts, K1_LOW_RAM_SIZE - 8), ==,
+> +                    UINT64_C(0x123456789abcdef0));
+> +    g_assert_cmphex(qtest_readq(qts, K1_HIGH_RAM_BASE + K1_HIGH_RAM_SIZE - 8),
+> +                    ==, UINT64_C(0xfedcba9876543210));
+> +    g_assert_cmphex(qtest_readl(qts, K1_SRAM_BASE), ==, 0x00000297);
+> +    qtest_writel(qts, K1_SRAM_BASE + K1_SRAM_SIZE - 4, 0x5a5a5a5a);
+> +    g_assert_cmphex(qtest_readl(qts, K1_SRAM_BASE + K1_SRAM_SIZE - 4), ==,
+> +                    0x5a5a5a5a);
+> +    g_assert_cmphex(qtest_readl(qts, K1_UART0_BASE + UART_LSR), ==,
+> +                    UART_LSR_EMPTY);
+> +    qtest_writel(qts, K1_UART0_BASE + UART_IER, 1);
+> +    g_assert_cmphex(qtest_readl(qts, K1_UART0_BASE + UART_IER), ==, 1);
+> +    qtest_quit(qts);
+> +}
+> +
+> +static void test_aclint(void)
+> +{
+> +    QTestState *qts = k1_qtest_init();
+> +    g_autofree char *swi_path = k1_unattached_device_path(qts,
+> +                                                          "riscv.aclint.swi");
+> +    uint64_t before = qtest_readq(qts, K1_CLINT_BASE + ACLINT_MTIME);
+> +
+> +    qtest_irq_intercept_out(qts, swi_path);
+> +    qtest_clock_step(qts, 1000000);
+> +    g_assert_cmpuint(qtest_readq(qts, K1_CLINT_BASE + ACLINT_MTIME) - before,
+> +                     ==, K1_TIMEBASE_FREQ / 1000);
+> +    qtest_writel(qts, K1_CLINT_BASE + 4 * 7, 1);
+> +    g_assert_true(qtest_get_irq(qts, 7));
+> +    g_assert_false(qtest_get_irq(qts, 0));
+> +    qtest_writel(qts, K1_CLINT_BASE + 4 * 7, 0);
+> +    g_assert_false(qtest_get_irq(qts, 7));
+> +    qtest_quit(qts);
+> +}
+> +
+> +static void test_uart_plic(void)
+> +{
+> +    const uint32_t irq_mask = 1U << (K1_UART0_IRQ % 32);
+> +    int serial_fd;
+> +    QTestState *qts = qtest_init_with_serial(
+> +        "-machine musepi-pro -bios none -display none -nodefaults",
+> +        &serial_fd);
+> +    g_autofree char *plic_path = k1_unattached_device_path(qts,
+> +                                                          "riscv.sifive.plic");
+> +    bool received = false;
+> +
+> +    qtest_irq_intercept_out(qts, plic_path);
+> +    qtest_writel(qts, K1_PLIC_BASE + PLIC_PRIORITY(K1_UART0_IRQ), 3);
+> +    g_assert_cmphex(qtest_readl(qts, K1_PLIC_BASE +
+> +                                PLIC_PRIORITY(K1_UART0_IRQ)), ==, 3);
+> +    /* qtest does not realize the ISA, so the PLIC has M contexts only. */
+> +    qtest_writel(qts, K1_PLIC_BASE + PLIC_ENABLE_M0 +
+> +                       4 * (K1_UART0_IRQ / 32), irq_mask);
+> +    g_assert_cmphex(qtest_readl(qts, K1_PLIC_BASE + PLIC_ENABLE_M0 +
+> +                                4 * (K1_UART0_IRQ / 32)), ==, irq_mask);
+> +    qtest_writel(qts, K1_PLIC_BASE + PLIC_CONTEXT_M0, 0);
+> +    qtest_writel(qts, K1_UART0_BASE + UART_IER, 1);
+> +    g_assert_cmpint(send(serial_fd, "K", 1, 0), ==, 1);
+> +    for (unsigned int i = 0; i < 10000; i++) {
+> +        if (qtest_readl(qts, K1_UART0_BASE + UART_LSR) & UART_LSR_DR) {
+> +            received = true;
+> +            break;
+> +        }
+> +        g_usleep(100);
+> +    }
+> +    g_assert_true(received);
+> +    /* PLIC exports supervisor lines first, then machine lines. */
+> +    g_assert_true(qtest_get_irq(qts, K1_NUM_HARTS));
+> +    g_assert_cmphex(qtest_readl(qts, K1_UART0_BASE + UART_RBR), ==, 'K');
+> +    g_assert_cmphex(qtest_readl(qts, K1_PLIC_BASE + PLIC_CONTEXT_M0 +
+> +                                PLIC_CLAIM), ==, K1_UART0_IRQ);
+> +    qtest_writel(qts, K1_PLIC_BASE + PLIC_CONTEXT_M0 + PLIC_CLAIM,
+> +                 K1_UART0_IRQ);
+> +    g_assert_false(qtest_get_irq(qts, K1_NUM_HARTS));
+> +
+> +    close(serial_fd);
+> +    qtest_quit(qts);
+> +}
+> +
+> +static void test_fdt_adaptation(void)
+> +{
+> +    g_autofree char *path = k1_create_fdt(K1_FDT_OK);
+> +    QTestState *qts = qtest_initf(
+> +        "-machine musepi-pro -bios none -display none -nodefaults -dtb %s",
+> +        path);
+> +    struct fdt_header header;
+> +    g_autofree void *fdt = NULL;
+> +    const fdt32_t *reg;
+> +    const char *value;
+> +    int node, len;
+> +    uint32_t size;
+> +
+> +    qtest_memread(qts, K1_FDT_ADDR, &header, sizeof(header));
+> +    size = fdt_totalsize(&header);
+> +    g_assert_cmpuint(size, <=, K1_FDT_MAX_SIZE);
+> +    fdt = g_malloc(size);
+> +    qtest_memread(qts, K1_FDT_ADDR, fdt, size);
+> +    g_assert_cmpint(fdt_check_header(fdt), ==, 0);
+> +    g_assert_cmpint(fdt_node_check_compatible(fdt, 0,
+> +                                              "spacemit,musepi-pro"), ==, 0);
+> +
+> +    for (unsigned int hartid = 0; hartid < K1_NUM_HARTS; hartid++) {
+> +        g_autofree char *name = g_strdup_printf("/cpus/cpu@%x", hartid);
+> +
+> +        node = fdt_path_offset(fdt, name);
+> +        g_assert_cmpint(node, >=, 0);
+> +        g_assert_cmpint(fdt_node_check_compatible(fdt, node, "riscv"), ==,
+> +                        0);
+> +        g_assert_cmpint(fdt_node_check_compatible(fdt, node,
+> +                                                  "spacemit,x60"), !=, 0);
+> +        value = fdt_getprop(fdt, node, "riscv,isa", &len);
+> +        g_assert_nonnull(value);
+> +        g_assert_true(g_str_has_prefix(value, "rv64"));
+> +        g_assert_null(fdt_getprop(fdt, node, "clocks", NULL));
+> +        g_assert_null(fdt_getprop(fdt, node, "cpu-supply", NULL));
+> +        g_assert_null(fdt_getprop(fdt, node, "operating-points-v2", NULL));
+> +    }
+> +
+> +    node = fdt_path_offset(fdt, "/memory@0");
+> +    g_assert_cmpint(node, >=, 0);
+> +    reg = fdt_getprop(fdt, node, "reg", &len);
+> +    g_assert_nonnull(reg);
+> +    g_assert_cmpint(len, ==, 8 * sizeof(*reg));
+> +    g_assert_cmphex(fdt32_to_cpu(reg[0]), ==, 0);
+> +    g_assert_cmphex(fdt32_to_cpu(reg[1]), ==, 0);
+> +    g_assert_cmphex(fdt32_to_cpu(reg[2]), ==, 0);
+> +    g_assert_cmphex(fdt32_to_cpu(reg[3]), ==, K1_LOW_RAM_SIZE);
+> +    g_assert_cmphex(fdt32_to_cpu(reg[4]), ==, 1);
+> +    g_assert_cmphex(fdt32_to_cpu(reg[5]), ==, 0);
+> +    g_assert_cmphex(fdt32_to_cpu(reg[6]), ==, 1);
+> +    g_assert_cmphex(fdt32_to_cpu(reg[7]), ==, 0x80000000);
+> +
+> +    node = fdt_path_offset(fdt, "/soc/dma-bus/serial@d4017000");
+> +    g_assert_cmpint(node, >=, 0);
+> +    g_assert_cmpint(fdt_node_check_compatible(fdt, node, "ns16550a"), ==,
+> +                    0);
+> +    g_assert_cmpint(fdt_node_check_compatible(fdt, node,
+> +                                              "intel,xscale-uart"), !=, 0);
+> +    value = fdt_getprop(fdt, node, "status", NULL);
+> +    g_assert_cmpstr(value, ==, "okay");
+> +    reg = fdt_getprop(fdt, node, "clock-frequency", &len);
+> +    g_assert_nonnull(reg);
+> +    g_assert_cmpint(len, ==, sizeof(*reg));
+> +    g_assert_cmpuint(fdt32_to_cpu(*reg), ==, 1843200);
+> +    g_assert_null(fdt_getprop(fdt, node, "clocks", NULL));
+> +    g_assert_null(fdt_getprop(fdt, node, "resets", NULL));
+> +    g_assert_null(fdt_getprop(fdt, node, "pinctrl-0", NULL));
+> +    g_assert_null(fdt_getprop(fdt, node, "pinctrl-names", NULL));
+> +
+> +    qtest_quit(qts);
+> +    g_assert_cmpint(g_unlink(path), ==, 0);
+> +}
+> +
+> +static void k1_assert_invalid(const char *const *argv, const char *message)
+> +{
+> +    g_autofree char *stderr_buf = NULL;
+> +    g_autoptr(GError) error = NULL;
+> +    int status;
+> +
+> +    g_assert_true(g_spawn_sync(NULL, (char **)argv, NULL,
+> +                               G_SPAWN_STDOUT_TO_DEV_NULL, NULL, NULL,
+> +                               NULL, &stderr_buf, &status, &error));
+> +    g_assert_no_error(error);
+> +    g_assert_false(g_spawn_check_exit_status(status, NULL));
+> +    g_assert_nonnull(strstr(stderr_buf, message));
+> +}
+> +
+> +static void test_invalid_config(void)
+> +{
+> +    g_autofree char *path = k1_create_fdt(K1_FDT_BAD_COMPATIBLE);
+> +    g_autofree char *bad_reg = k1_create_fdt(K1_FDT_BAD_CPU_REG);
+> +    g_autofree char *extra_cpu = k1_create_fdt(K1_FDT_EXTRA_CPU);
+> +    const char *const invalid_ram[] = {
+> +        qtest_qemu_binary(NULL), "-machine", "musepi-pro", "-m", "4G",
+> +        "-bios", "none", "-display", "none", "-nodefaults",
+> +        "-device", "spacemit-k1-test-invalid", NULL,
+> +    };
+> +    const char *const invalid_topology[] = {
+> +        qtest_qemu_binary(NULL), "-machine", "musepi-pro",
+> +        "-smp", "8,clusters=1,cores=8", "-bios", "none",
+> +        "-display", "none", "-nodefaults",
+> +        "-device", "spacemit-k1-test-invalid", NULL,
+> +    };
+> +    const char *const invalid_fdt[] = {
+> +        qtest_qemu_binary(NULL), "-machine", "musepi-pro",
+> +        "-bios", "none", "-dtb", path, "-display", "none",
+> +        "-nodefaults", "-device", "spacemit-k1-test-invalid", NULL,
+> +    };
+> +    const char *const invalid_reg[] = {
+> +        qtest_qemu_binary(NULL), "-machine", "musepi-pro",
+> +        "-bios", "none", "-dtb", bad_reg, "-display", "none",
+> +        "-nodefaults", "-device", "spacemit-k1-test-invalid", NULL,
+> +    };
+> +    const char *const invalid_extra_cpu[] = {
+> +        qtest_qemu_binary(NULL), "-machine", "musepi-pro",
+> +        "-bios", "none", "-dtb", extra_cpu, "-display", "none",
+> +        "-nodefaults", "-device", "spacemit-k1-test-invalid", NULL,
+> +    };
+> +
+> +    k1_assert_invalid(invalid_ram, "supports 8 GiB or 16 GiB");
+> +    k1_assert_invalid(invalid_topology, "requires cpus=8");
+> +    k1_assert_invalid(invalid_fdt, "requires a DTB compatible with");
+> +    k1_assert_invalid(invalid_reg, "hart 0");
+> +    k1_assert_invalid(invalid_extra_cpu, "exactly eight harts");
+> +    g_assert_cmpint(g_unlink(path), ==, 0);
+> +    g_assert_cmpint(g_unlink(bad_reg), ==, 0);
+> +    g_assert_cmpint(g_unlink(extra_cpu), ==, 0);
+> +}
+> +
+> +int main(int argc, char **argv)
+> +{
+> +    g_test_init(&argc, &argv, NULL);
+> +
+> +    if (qtest_has_machine("musepi-pro")) {
+> +        qtest_add_func("/spacemit-k1/topology", test_topology);
+> +        qtest_add_func("/spacemit-k1/memory-uart", test_memory_and_uart);
+> +        qtest_add_func("/spacemit-k1/aclint", test_aclint);
+> +        qtest_add_func("/spacemit-k1/uart-plic", test_uart_plic);
+> +        qtest_add_func("/spacemit-k1/fdt-adaptation", test_fdt_adaptation);
+> +        qtest_add_func("/spacemit-k1/invalid-config", test_invalid_config);
+> +    }
+> +
+> +    return g_test_run();
+> +}
 
 
