@@ -1,82 +1,82 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2404F606A31A
-	for <qemu-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 22:12:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F0D7606A330
+	for <qemu-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 22:12:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=EmU2VRkh
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=Wm78UpHz
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xfla6-0000ny-CI; Mon, 21 Dec 2026 17:10:10 -0500
+	id 1xfla7-0000py-E2; Mon, 21 Dec 2026 17:10:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xfla4-0000lh-N9
- for qemu-riscv@nongnu.org; Mon, 21 Dec 2026 17:10:08 -0500
-Received: from mail-yw1-x1132.google.com ([2607:f8b0:4864:20::1132])
+ id 1xfla5-0000ml-MR
+ for qemu-riscv@nongnu.org; Mon, 21 Dec 2026 17:10:09 -0500
+Received: from mail-yw1-x1133.google.com ([2607:f8b0:4864:20::1133])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xfla0-0000m3-C7
- for qemu-riscv@nongnu.org; Mon, 21 Dec 2026 17:10:08 -0500
-Received: by mail-yw1-x1132.google.com with SMTP id
- 00721157ae682-8b90daf44d5so2005157b3.2
- for <qemu-riscv@nongnu.org>; Mon, 21 Dec 2026 14:10:03 -0800 (PST)
+ id 1xfla1-0000pv-9N
+ for qemu-riscv@nongnu.org; Mon, 21 Dec 2026 17:10:09 -0500
+Received: by mail-yw1-x1133.google.com with SMTP id
+ 00721157ae682-8b7a47e4595so2152227b3.0
+ for <qemu-riscv@nongnu.org>; Mon, 21 Dec 2026 14:10:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1797891003; x=1798495803; darn=nongnu.org;
+ d=tenstorrent.com; s=google; t=1797891004; x=1798495804; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=wHtU4VNv6WVY6ctep2TK/xoIhn72IUpzQNFct8XstRM=;
- b=EmU2VRkhbDfJV+0QFmuodpCHssiY8MFPLAjYLGa0WnkP3s87Rew1JK2Bp6RFAAK+BQ
- Grc4peuAtnH3dogiz/kyVGUJX9bRW5UYn4cq2pmBBKQahzunFnvXRfH30XCy6gUfBKCS
- zMgDZce7cAPjj6G0+1lU24h825+W4rj13LQ9SFdBDgDPOGQQc21DQ+w/jPnioq2dUD7w
- 7XN5Z68lUL++mB0OaG4WKnjjTP5oDPcPjXUWOqBVA1xxTSetb0egzMtNlXke6H3VzJDs
- xrgFaonIJk2BMOG7cPer40v6Uj46jPIUDaP8SE2BKEihQjzEMuc/90/0IJXFnzueN+I7
- 3Kng==
+ bh=xeyAQdNqMqkJ/Lw1s8ibmefT/O8ClhmvlYKoaur7rHU=;
+ b=Wm78UpHzaN2C/5P8EUgKYXeM3Qf/9mWNZlZCVaRYEsTjIZUEisHzpB2ox+l12LNohF
+ zOElbNGVbC+klbvCIxMN4Mtzq847LuxHr9ByG0lMrNKYe10sRM+DWaeNl+XjE2kpUbIN
+ UFGdwVUHvs4Yn8+U2qlAdjoKzLynCkjvElzV0ZwnRIxNc2gdU+Y8ZKrStLma2mzgzFU8
+ MZgKxTAokBLiDTYXcApDmaePMhB4V1Mcx0FgDkFpvPVc2xoBG14mu5nAP35ddlFMCnIy
+ b3K6Wrn0CYAQpe3+g3YjmjtlXYxXl6TO2+Zg4n4GWQ12P21d1E2oksVtpYKZiTsR3U5I
+ RXcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797891003; x=1798495803;
+ d=1e100.net; s=20260707; t=1797891004; x=1798495804;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=wHtU4VNv6WVY6ctep2TK/xoIhn72IUpzQNFct8XstRM=;
- b=MrGKWQqLTV+mXem3e/SMjWrGLx7zpc1SsLcNDOfIP+hoaJmnX121x7topFapvBMO37
- KCtCKowwhIPhX9gKp/wDAm8RghEc50TBdusbrqTx0+D2Jh3kH9B08SUk/euo4YwWWsye
- XwakYnRysVKeWzHSia6TyPkpufIUpeTGRlpcaHx7bkp/kCjL5llFsRDOO0ReZgDrOypN
- xV3faJ3Hq+JZGreglTukaVtypICrR+DjMdodOYa4/uKRrC8ojouDmDZ4ULdaFyDN8fcl
- 49If+veKF1SOBApMMfDPYXMqsempwqL5RH8oTqRtXw3KT5NDo72c0xJOmJw+NwAVf9zA
- O8jQ==
+ bh=xeyAQdNqMqkJ/Lw1s8ibmefT/O8ClhmvlYKoaur7rHU=;
+ b=ZIkKmVGRTAZMA045kdXI44bcgQhBmbRfXyZ2xzMFdxLJ1YwLC/NcSIvIT7IcmOvGqN
+ mGQ+GzpeZbje6ClT/Fy6sT+24gXAEQ/jBOUj+Cmgps5/bwe4kifqGsHOQArGxBAGRdKo
+ snKi52EmNzJ2puDf+4zAEmn7bd9NS+M/JsZmRXkT4lFXpRceWEYmd3nLtjB3u6yUO2aW
+ D1jg7Aw4ka9Bx427OrMIwHPcvdnA75aG7ycJLw9P3Ky30buE5fTkVTmtq3GjY5bek5cf
+ GCbG2i+H6cyxtegXVUISSAWMRjCKK+N5lS0pOfaDBpbYPaluS1hGcMvJZjD/5uk0ra1L
+ QM0Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErFUCrulpzjHhikyNvhdk+Z1bMsEM9T6y06bJfuit5N6wgX9TbuZM62Klcy4Okp6oZgJVidPUr36kqtR@nongnu.org
-X-Gm-Message-State: AB4q+uGgFOlIEG2WKgbyuETFxJ6jUiGsykPW8YqQnD/ukVsP75s9P6Yb
- Bllv5W4LS5jSsQBxy1is+lX41u8z9+DCeUamO6RokCPgxnBa9K+Cfkq5mGSr/U2KLqQ=
-X-Gm-Gg: AZFdTZeGk4LRdlVDA5V7VZpb1rOxzcVWguA2hxwmqOSDn/OntqQhn1fz4MrXt9k7REY
- lcUSl4mqbL1ktxGBfn8fePXeRyYLhO3to8AJKNDbKBNlzymSfw55rfqhAHPbdNKDiJW3IHnBKTM
- OpvfdtxSPwVuGyjpovwQCMj7KEWAMJSxQZUWYigBK31pxrGEKbcIeUWvhRx/SRlAVTfFHO5MRh4
- 8Mpw/8DpAfcNqkzpuaKVUKFJT47pwTBOlIablq8tBdDTjW4jDB/uplxv8GuaueaAeuQDIbWQlIP
- 9qEAb3pfvvlntB+yUceokJExpX1PHYXHf0IMA6KUaFJ6Sho3xQ9Y/ZXZVoLhu7dXU1mM2t6GD1z
- Cy1WwYakFP4NgNngSBi/wAg1ipN2C/GDdUiLbZPaczERB66mM36TJeEXwPJNzhfG5EB6nScNBKp
- 8O61HmPnSu6D3QCwUSoiQ4jIAR1xz12/5sBz/8XoipYHFLJsdn0DRaIN2OVkBwueCKWBehf3zM5
- ST3By5LW978zGVfgy0cLKbzgaFYT6ur4aiePFbsQiiZ0SmUcST9yJD6UiCIj2ZMjBVDDHssQmek
- 1UVNmhnzu1qxF7phKU6tgH9zfDUz5G2618QMBQL0FNmFKOmj6UCmEML0jl4ScyTUypOh02cHrnm
- YA5TFG8oQKqs+zn3yXdVQwkF4ICAA0A==
-X-Received: by 2002:a05:690c:c0d4:b0:8b5:104f:a613 with SMTP id
- 00721157ae682-8b8e33ddd2emr22577007b3.65.1797891003216; 
- Mon, 21 Dec 2026 14:10:03 -0800 (PST)
+ AL+hErEzf0UOBnO/0ob2nNbjfgyAUs347bKnQcf3TWKR3vogGwQElr+AEZ8U9UV6HTmnH3C9lfeGIG/QCBss@nongnu.org
+X-Gm-Message-State: AB4q+uFrcSJDeF52LXZIn1rrGCC5/ze6z4CWVRAXTkSbnXkrw56+EgJb
+ xcKIIIuTbWC15a4xXP1zwRzi7NPoh90AB9DloqiwMVlVb/od1GC+bGOs545c9e1cljs=
+X-Gm-Gg: AZFdTZcFtVLPgCDqe5XQxp1IuHnxLAHo3ZrlLl6Gvp//GnSaBP++ZC1ayqsHl3ENRN6
+ Nr74uPP44Z2uRHWAcz4cANvRFJ/2OfNXmJTHgwuwS9Ms6KJdDECM0Da8y3aia2c3myRtge8lYGU
+ q5oqxvkYrdQqlgYUI/4daUhVns0eLcaA/LucfcxIu9SOO811VuuWjbCNiOrJ+/SE2pJYhFaWznM
+ A/FEx+0ouboJnGa3e9LzeicMu4U03GR8ITUC7uWGadbtZjcj3DCjPUO87ji3OT/rk5YiXafdbry
+ 23QiVBp+M7rynRWQaumXU8Yb0Xc4JzBQXH+EZZ4tiXQwZW2zdQb+gNhckJSHIFehDfm0rodZ8Up
+ gw5paGh1vG4pETkoJNOtu3T8gMRJ8CEqsZO53FLDTdB5oheL3Cmptclok4KOgj3WKND9WQB/iw/
+ DmK+uGkdKW8mxP+VwFT52LsV/pBsxZlNUfpCB9M02yHrLgDKpOAXOauY1fQl9fCgjj4jbV7t/V9
+ 3l+FshYNX1HKcb4vFYIgzAFTl7eNeWu9cqeqpDNta0EgkRvLvqyLoNJsxNc4xJN2FJPURVqKMUP
+ +kbr3JFJq48pWeouXTJzd1WFhRQGuhLdaqD4OlqUzzdUrl2V7UaEe8e+28kDFWNVNfeGK2DBJS/
+ iAVPo2hC0UUabGDrBcF1vTCspiu6fRLo=
+X-Received: by 2002:a05:690c:47c6:b0:8b9:130a:c1a1 with SMTP id
+ 00721157ae682-8b9130ac475mr3196577b3.32.1797891004128; 
+ Mon, 21 Dec 2026 14:10:04 -0800 (PST)
 Received: from [192.168.2.129] ([2600:1700:220:59e0:ab11:99cd:85e4:d8b2])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b8f6cbab58sm26919177b3.8.2026.12.21.14.10.02
+ 00721157ae682-8b8f6cbab58sm26919177b3.8.2026.12.21.14.10.03
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 14:10:02 -0800 (PST)
+ Mon, 21 Dec 2026 14:10:03 -0800 (PST)
 From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Date: Mon, 21 Dec 2026 16:09:40 -0600
-Subject: [PATCH v3 8/9] docs: Document spacemit-k3 machine
+Date: Mon, 21 Dec 2026 16:09:41 -0600
+Subject: [PATCH v3 9/9] tests/functional/riscv64: Add spacemit-k3 tests
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-spacemit_k3-v3-8-aa515cbd887b@oss.tenstorrent.com>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261221-spacemit_k3-v3-9-aa515cbd887b@oss.tenstorrent.com>
 References: <20261221-spacemit_k3-v3-0-aa515cbd887b@oss.tenstorrent.com>
 In-Reply-To: <20261221-spacemit_k3-v3-0-aa515cbd887b@oss.tenstorrent.com>
 To: qemu-devel@nongnu.org
@@ -95,14 +95,14 @@ Cc: Palmer Dabbelt <palmer@dabbelt.com>,
  Junhui Liu <junhui.liu@pigmoral.tech>, 
  =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
 X-Mailer: b4 0.15.1
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1132;
- envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x1132.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1133;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x1133.google.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
 X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -117,336 +117,193 @@ Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document spacemit-k3 machine, how to build boot media for it and
-how to boot it using the different boot modes it supports.
+Add tests for the spacemit-k3 machine that test SD/NOR boot, Linux boot
+with SMP and the UFS controller.
 
+Tested-by: Milan P. Stanić <mps@arvanta.net>
 Tested-by: Trevor Gamblin <tgamblin@baylibre.com>
 Tested-by: Zixin Wang <w1355457260@gmail.com>
 Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 ---
- MAINTAINERS                       |   1 +
- docs/system/riscv/spacemit_k3.rst | 283 ++++++++++++++++++++++++++++++++++++++
- docs/system/target-riscv.rst      |   1 +
- 3 files changed, 285 insertions(+)
+ MAINTAINERS                                  |   1 +
+ tests/functional/riscv64/meson.build         |   1 +
+ tests/functional/riscv64/test_spacemit_k3.py | 140 +++++++++++++++++++++++++++
+ 3 files changed, 142 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 674e63d31f..259632492e 100644
+index 259632492e..99592b37d4 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -1867,6 +1867,7 @@ Spacemit Machines
- M: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
- L: qemu-riscv@nongnu.org
- S: Supported
-+F: docs/system/riscv/spacemit_*.rst
- F: hw/misc/spacemit_*.c
- F: hw/riscv/spacemit_*.c
- F: hw/ssi/fsl_qspi.c
-diff --git a/docs/system/riscv/spacemit_k3.rst b/docs/system/riscv/spacemit_k3.rst
-new file mode 100644
-index 0000000000..3ea7d4a810
+@@ -1876,6 +1876,7 @@ F: include/hw/misc/spacemit_*.h
+ F: include/hw/riscv/spacemit_*.h
+ F: include/hw/ssi/fsl_qspi.h
+ F: target/riscv/tcg/spacemit_csr.c
++F: tests/functional/riscv64/test_spacemit_*.py
+ 
+ Tenstorrent Machines
+ M: Joel Stanley <joel@jms.id.au>
+diff --git a/tests/functional/riscv64/meson.build b/tests/functional/riscv64/meson.build
+index 211ea9acfc..8bb89763fe 100644
+--- a/tests/functional/riscv64/meson.build
++++ b/tests/functional/riscv64/meson.build
+@@ -18,6 +18,7 @@ tests_riscv64_system_thorough = [
+   'k230',
+   'server_ref',
+   'sifive_u',
++  'spacemit_k3',
+   'tt_atlantis',
+   'tuxrun',
+   'milkv_duo',
+diff --git a/tests/functional/riscv64/test_spacemit_k3.py b/tests/functional/riscv64/test_spacemit_k3.py
+new file mode 100755
+index 0000000000..bcefa8f060
 --- /dev/null
-+++ b/docs/system/riscv/spacemit_k3.rst
-@@ -0,0 +1,283 @@
-+Spacemit K3 (``spacemit-k3``)
-+======================================
-+
-+The Spacemit K3 is a RISC-V SoC from Spacemit, containing 8 RVA23 compliant
-+X100 cores, 8 A100 cores with large vector len (1024), a real-time cpu (RCPU)
-+and RISC-V AIA.
-+
-+The ``spacemit-k3`` QEMU machine can be used for firmware and OS development.
-+This machine supports the same boot paths that real hardware does and can
-+serve as a tool to test firmware images without access to hardware. It is
-+possible to boot U-Boot SPL, OpenSBI and U-Boot/EDK2. Linux boot (defconfig
-+kernel + busybox initrd) with UART is also possible, but most of the other
-+peripherals (most notably UFS) don't work in Linux yet.
-+
-+spacemit-k3 QEMU model features
-+-------------------------------
-+
-+* 8 Spacemit X100 Cores
-+* RISC-V compliant Advanced Interrupt Architecture
-+* 16550A compatible UART
-+* Syscon/Clock Controllers
-+* 1 QSPI Controller with NOR Flash
-+* 2 SD and 1 EMMC Controllers
-+* 1 UFS Controller
-+
-+Known limitations
-+-----------------
-+
-+The 8 A100 cores and the Realtime CPU on the K3 SoC are not modelled.
-+I2C, Networking and PCIe are not modelled. UFS doesn't work properly
-+in Linux yet.
-+
-+Bootrom
-+-------
-+
-+The spacemit-k3 machine optionally accepts a bootrom binary dumped
-+from hardware via ``-bios``. If this file is supplied, the machine starts
-+executing this, just as real hardware would. The bootrom can be dumped
-+following `this <https://gist.github.com/asrinivasanTT/4498e3b37015cd5c6e8ca6641c2a3340>`_
-+guide.
-+
-+In case the bootrom is not supplied, a fallback loading method is implemented.
-+Look for more details at the end of the next section.
-+
-+Boot Modes
-+----------
-+
-+The spacemit-k3 machine accepts a boot-mode machine property ``-M spacemit-k3,boot-mode=nor``
-+that determines which boot media the bootrom loads the next boot stage from.
-+This argument can be set to one of the following options:
-+
-+1. ``boot-mode=emmc`` - SD -> EMMC -> XMODEM
-+2. ``boot-mode=nor`` - SD -> NOR -> XMODEM
-+3. ``boot-mode=nand`` - SD -> NAND -> XMODEM
-+4. ``boot-mode=ufs`` - SD -> UFS -> XMODEM
-+5. ``boot-mode=usb`` - USB FASTBOOT
-+6. ``boot-mode=uart`` - UART XMODEM
-+
-+All boot modes try SD first. ``boot-mode=nor`` is the default option. At the
-+moment, the spacemit-k3 machine doesn't support NAND flash and USB, so those
-+boot methods aren't supported.
-+
-+If a bootrom isn't supplied via ``-bios``, qemu loads the next stage from boot
-+media in the same manner as the bootrom would, trying to load from one boot
-+medium and falling back to the next if it fails to. Only the ``emmc``, ``nor``
-+and ``ufs`` boot methods are supported in this case. The xmodem fallback for
-+these methods isn't implemented either.
-+
-+
-+Building Firmware Binaries from Vendor BSP
-+------------------------------------------
-+
-+1. OpenSBI: A bug in vendor OpenSBI causes writes to an out of bound address
-+and results in store faults. We need to patch 3 lines to use it
-+
-+.. code-block:: bash
-+
-+	$ git clone -b k3-br-v1.0.y https://github.com/spacemit-com/opensbi/
-+	$ cd opensbi
-+	$ # Patch out of bound writes
-+	$ sed -i 's|^\([[:space:]]*\)\(cci_enable_snoop_dvm_reqs([456]);\)|\1// \2|' platform/generic/spacemit/spacemit_k3.c
-+	$ CROSS_COMPILE=riscv64-unknown-linux-gnu- PLATFORM_RISCV_XLEN=64 make O=build PLATFORM=generic PLATFORM_DEFCONFIG=k3_defconfig BUILD_INFO=y -j$(nproc)
-+	$ # Enable logging and rebuild
-+	$ KCONFIG_CONFIG=build/platform/generic/kconfig/.config OPENSBI_PLATFORM_SRC_DIR=./platform/generic OPENSBI_SRC_DIR=./ OPENSBI_PLATFORM=generic ./scripts/Kconfiglib/setconfig.py ENABLE_LOGGING=y
-+	$ CROSS_COMPILE=riscv64-unknown-linux-gnu- PLATFORM_RISCV_XLEN=64 make O=build PLATFORM=generic BUILD_INFO=y -j$(nproc)
-+
-+2. U-Boot
-+
-+.. code-block:: bash
-+
-+   $ git clone -b k3-br-v1.0.y https://github.com/spacemit-com/uboot-2022.10/
-+   $ cd uboot-2022.10
-+   $ make k3_defconfig
-+   $ CROSS_COMPILE=riscv64-unknown-linux-gnu- make -j$(nproc)
-+
-+This produces 4 files ``bootinfo_block.bin``, ``bootinfo_spinor.bin``,
-+``FSBL.bin`` and ``u-boot.itb``.
-+
-+3. EDK2: EDK2 can be used instead of U-Boot. You'll still have to use the FSBL
-+and bootinfo from U-Boot.
-+
-+.. code-block:: bash
-+
-+	$ git clone -b k3 https://github.com/spacemit-com/edk2.git
-+	$ git clone -b k3 https://github.com/spacemit-com/edk2-platforms.git
-+	$ git -C edk2 submodule update --init
-+	$ git -C edk2-platforms submodule update --init
-+	$ export WORKSPACE=$PWD
-+	$ export PACKAGES_PATH=$WORKSPACE/edk2:$WORKSPACE/edk2-platforms
-+	$ export GCC5_RISCV64_PREFIX=riscv64-unknown-linux-gnu-
-+	$ source edk2/edksetup.sh
-+	$ make -C edk2/BaseTools
-+	$ build -a RISCV64 -t GCC5 -b RELEASE -n $(nproc) -p Platform/Spacemit/K3/MUSE-Pico/MUSE-Pico.dsc
-+
-+This will produce a ``fitimage/MUSE-Pico/MUSE-Pico.itb``. Use this instead of
-+``u-boot.itb``.
-+
-+Building Firmware Binaries from Upstream Sources
-+------------------------------------------------
-+
-+While upstream OpenSBI is a drop-in replacement for vendor OpenSBI, support in
-+upstream U-Boot is limited at the moment. The U-Boot build can only be loaded
-+via YMODEM via U-Boot SPL. Build instructions for U-Boot will be added once
-+support is more stable.
-+
-+1. OpenSBI
-+
-+.. code-block:: bash
-+
-+	$ git clone https://github.com/riscv-software-src/opensbi/
-+	$ cd opensbi
-+	$ CROSS_COMPILE=riscv64-unknown-linux-gnu- PLATFORM_RISCV_XLEN=64 make O=build PLATFORM=generic PLATFORM_RISCV_ISA=rv64gc FW_TEXT_START=0x100000000 BUILD_INFO=y -j$(nproc)
-+	$ pushd build/platform/generic/firmware
-+	$ wget https://github.com/spacemit-com/opensbi/raw/refs/heads/k3-br-v1.0.y/platform/generic/spacemit/fw_dynamic.its
-+	$ mkimage -f fw_dynamic.its fw_dynamic.itb
-+
-+This should produce a ``build/platform/generic/firmware/fw_dynamic.itb``. This
-+can replace the ``fw_dynamic.itb`` from vendor OpenSBI.
-+
-+Booting with firmware on NOR Flash
-+----------------------------------
-+
-+Creating an image
-+
-+.. code-block:: bash
-+
-+	$ truncate -s 8M nor.img
-+	$ dd if=bootinfo_spinor.bin of=nor.img bs=1 seek=0 conv=notrunc status=none
-+	$ dd if=FSBL.bin of=nor.img bs=1 seek=$((0x20000)) conv=notrunc status=none
-+	$ # esos at 0xb0000 is skipped as it is not needed
-+	$ dd if=fw_dynamic.itb of=nor.img bs=1 seek=$((0x1b0000)) conv=notrunc status=none
-+	$ dd if=u-boot.itb of=nor.img bs=1 seek=$((0x210000)) conv=notrunc status=none
-+
-+
-+To boot the image
-+
-+.. code-block:: bash
-+
-+	$ ./build/qemu-system-riscv64 -M spacemit-k3 \
-+		-nographic -drive if=mtd,format=raw,file=nor.img
-+
-+Booting with firmware on SD/EMMC/UFS
-+------------------------------------
-+
-+Creating an image
-+
-+.. code-block:: bash
-+
-+	$ truncate -s 32M sd.img
-+	$ echo 'label: gpt' | sfdisk sd.img
-+	$ dd if=bootinfo_block.bin of=sd.img bs=1 seek=$((0x100000)) conv=notrunc status=none
-+	$ dd if=FSBL.bin of=sd.img bs=1 seek=$((0x180000)) conv=notrunc status=none
-+	$ # esos at 0x400000 is skipped as it is not needed
-+	$ dd if=fw_dynamic.itb of=sd.img bs=1 seek=$((0x700000)) conv=notrunc status=none
-+	$ dd if=u-boot.itb of=sd.img bs=1 seek=$((0x800000)) conv=notrunc status=none
-+
-+
-+To boot the image with SD,
-+
-+.. code-block:: bash
-+
-+	$ ./build/qemu-system-riscv64 -M spacemit-k3 \
-+		-nographic -drive if=sd,format=raw,file=sd.img,index=0
-+
-+To boot with EMMC, use ``-M spacemit-k3,boot-mode=emmc`` to set the boot mode
-+and attach the image to the EMMC controller via ``if=sd,file=sd.img,index=2``.
-+
-+To boot with UFS, use ``-M spacemit-k3,boot-mode=ufs`` to set the boot mode and
-+attach the image to the UFS controller via ``if=scsi,file=sd.img``.
-+
-+Rootfs on UFS
-+-------------
-+
-+Most Spacemit K3 boards boot with the boot firmware on NOR flash and rootfs on
-+UFS.
-+
-+The UFS image for this must be built with a block size of 4096. Most pre-built
-+distro images off the internet are built with a block size of 512 and aren't
-+compatible.
-+
-+To build an UFS image with a rootfs,
-+
-+.. code-block:: bash
-+
-+	$ truncate -s 8G ufs.img
-+	$ # Attach this image to a loop device
-+	$ sudo losetup --sector-size 4096 -fP --show ufs.img
-+	$ # Loop device /dev/loopN
-+	$ sudo sfdisk /dev/loopN <<EOF
-+	label: gpt
-+	start=2048, size=131072, type=uefi,  name=ESP
-+	size=, type=linux, name=rootfs
-+	EOF
-+	$ # Create filesystems
-+	$ sudo mkfs.vfat -F 32 -S 4096 /dev/loopNp1
-+	$ sudo mkfs.ext4 -b 4096 /dev/loopNp2
-+	$ # Mount partitions
-+	$ sudo mkdir -p /mnt/k3/ /mnt/k3/boot/efi
-+	$ sudo mount /dev/loopNp2 /mnt/k3/ && sudo mount /dev/loopNp1 /mnt/k3/boot/efi/
-+	$ # Copy over rootfs/ESP to /mnt/k3/
-+
-+To boot with this UFS image,
-+
-+.. code-block:: bash
-+
-+	$ ./build/qemu-system-riscv64 -M spacemit-k3 \
-+		-nographic -drive if=mtd,format=raw,file=nor.img \
-+		-drive if=scsi,format=raw,file=ufs.img
-+
-+
-+If you want to use the UFS image to store both the boot firmware and the
-+rootfs, write the boot firmware binaries to the SD/EMMC/UFS offsets, then
-+follow the steps in this section, substituting the start LBA of the ESP to a
-+higher value like 4096 so that the first 16MB is free for the firmware
-+partitions.
-+
-+Booting from XMODEM
-+-------------------
-+
-+The Spacemit K3 bootrom implements UART boot via XMODEM as a fallback in case
-+none of the boot media has a valid U-Boot SPL on it. This can be used in QEMU
-+if you supply the bootrom via ``-bios``. You can boot the ``FSBL.bin`` from
-+vendor U-Boot, or any M-mode payload wrapped in the header that vendor U-Boot
-+wraps U-Boot SPL in using this method.
-+
-+To boot the ``FSBL.bin`` from the vendor U-Boot via XMODEM,
-+
-+.. code-block:: bash
-+
-+	$ ./build/qemu-system-riscv64 -M spacemit-k3,boot-mode=uart \
-+		-bios k3.bin -nographic -serial pty
-+	# QEMU prints a /dev/pts/N
-+
-+In a separate terminal,
-+
-+.. code-block:: bash
-+
-+	$ picocom -b 115200 --send-cmd sx /dev/pts/N
-+	# Ctrl-A + Ctrl-S
-+	# Select FSBL.bin to send
-+
-+Booting Linux
-+-------------
-+
-+Linux boot using a busybox initramfs is possible as of Linux v7.3. UFS does
-+not work properly in Linux yet. After fetching an ``Image``, ``k3-pico-itx.dtb``
-+and a busybox ``rootfs.cpio``, Linux can be booted like this
-+
-+.. code-block:: bash
-+
-+	$ ./build/qemu-system-riscv64 -M spacemit-k3 \
-+		-nographic -drive if=mtd,format=raw,file=nor.img \
-+		-device loader,file=Image,addr=0x180000000 \
-+		-device loader,file=k3-pico-itx.dtb,addr=0x160000000 \
-+		-device loader,file=rootfs.cpio,addr=0x170000000
-+	.
-+	.
-+	# Wait for U-Boot shell
-+	=> setenv bootargs "earlycon=sbi console=ttyS0,115200n8"
-+	=> booti 0x180000000 0x170000000:$initrd_size 0x160000000
-+	.
-+	.
-+	[    0.000000] Booting Linux on hartid 0
-diff --git a/docs/system/target-riscv.rst b/docs/system/target-riscv.rst
-index cc0ef4b64f..d38ad98642 100644
---- a/docs/system/target-riscv.rst
-+++ b/docs/system/target-riscv.rst
-@@ -74,6 +74,7 @@ undocumented; you can get a complete list by running
-    riscv/riscv-server-ref
-    riscv/shakti-c
-    riscv/sifive_u
-+   riscv/spacemit_k3
-    riscv/tt_atlantis
-    riscv/virt
-    riscv/xiangshan-kunminghu
++++ b/tests/functional/riscv64/test_spacemit_k3.py
+@@ -0,0 +1,140 @@
++#!/usr/bin/env python3
++#
++# Functional tests for the Spacemit K3 machine that test
++# boot media, linux boot and the UFS controller
++#
++# Copyright 2026 Tenstorrent
++#
++# Authors:
++#   Anirudh Srinivasan
++# SPDX-License-Identifier: GPL-2.0-or-later
++
++from qemu_test import Asset, QemuSystemTest
++from qemu_test import wait_for_console_pattern
++from qemu_test import exec_command_and_wait_for_pattern
++import os
++
++
++class SpacemitK3Machine(QemuSystemTest):
++    timeout = 180
++
++    ASSET_NOR = Asset(
++        "https://github.com/asrinivasanTT/k3-firmware-images/releases/download/v0.0.1/nor.img",
++        "fec3889477304369047853a2d8a86c2104b4ee9314c810bbff738276756101b9",
++    )
++    ASSET_SD = Asset(
++        "https://github.com/asrinivasanTT/k3-firmware-images/releases/download/v0.0.1/sd.img",
++        "2bc4f2623a22fa63241ec7a9486e381484028c7d18e1ca7a58a1df1ff7e03050",
++    )
++    ASSET_UFS = Asset(
++        "https://github.com/asrinivasanTT/k3-firmware-images/releases/download/v0.0.1/ufs.img",
++        "5d31fb66468c77a8301b826b1a09c111cc6e59738b2345bbc2dbf450ad8eca01",
++    )
++    # Update Kernel and DTB to use tuxboot kernels once a newer version is
++    # available there
++    ASSET_KERNEL = Asset(
++        "https://github.com/asrinivasanTT/k3-firmware-images/releases/download/v0.0.1/Image",
++        "15afb7dec149320352a5bb5e4c6cc038f413a68f658634f501f8d17490f1f615",
++    )
++    ASSET_DTB = Asset(
++        "https://github.com/asrinivasanTT/k3-firmware-images/releases/download/v0.0.1/k3-pico-itx.dtb",
++        "44dfd45e10c42e87326654a5b3b1704da82b32bc9d93514da8b719f8859249a6",
++    )
++    ASSET_ROOTFS = Asset(
++        "https://storage.kernelci.org/images/rootfs/buildroot/buildroot-baseline/20260915.0/riscv/rootfs.cpio.gz",
++        "6c5716ac36b3bc60bcb9d933c1743c3382dde0d3b45a362776172095a4d4ffc9",
++    )
++
++    NOR_DRIVE = "if=mtd,format=raw,snapshot=on"
++    SD_DRIVE = "if=sd,format=raw,index=0,snapshot=on"
++
++    def boot_linux(self, firmware_drive):
++        """
++        Boot the firmware stack (U-Boot SPL, OpenSBI, U-Boot) from specified
++        boot media and then boot into Linux that has been sideloaded into
++        memory.
++        """
++        self.set_machine("spacemit-k3")
++        self.vm.set_console()
++        kernel_path = self.ASSET_KERNEL.fetch()
++        dtb_path = self.ASSET_DTB.fetch()
++        initrd_path = self.ASSET_ROOTFS.fetch()
++        initrd_size = os.path.getsize(initrd_path)
++
++        self.vm.add_args(
++            "-drive",
++            firmware_drive,
++            "-device",
++            f"loader,file={kernel_path},addr=0x180000000",
++            "-device",
++            f"loader,file={dtb_path},addr=0x160000000",
++            "-device",
++            f"loader,file={initrd_path},addr=0x170000000",
++        )
++        self.vm.launch()
++
++        wait_for_console_pattern(self, "U-Boot SPL")
++        wait_for_console_pattern(self, "OpenSBI")
++        wait_for_console_pattern(self, "U-Boot 2022")
++        wait_for_console_pattern(self, "=>")
++
++        exec_command_and_wait_for_pattern(
++            self, 'setenv bootargs "earlycon=sbi console=ttyS0,115200"', "=>"
++        )
++        exec_command_and_wait_for_pattern(
++            self,
++            f"booti 0x180000000 0x170000000:{initrd_size:#x} 0x160000000",
++            "Starting kernel",
++        )
++        wait_for_console_pattern(self, "Linux version")
++        wait_for_console_pattern(self, "smp: Brought up 1 node, 8 CPUs")
++        wait_for_console_pattern(self, "Run /init")
++        wait_for_console_pattern(self, "~ #")
++
++    def scan_ufs(self, firmware_drive):
++        """
++        Boot the firmware stack from the specified boot media up till U-Boot,
++        attach a UFS image, and verify that U-Boot can scan the UFS controller
++        and list the ext4 partition contents.
++        """
++        self.set_machine("spacemit-k3")
++        self.vm.set_console()
++        ufs_path = self.ASSET_UFS.fetch()
++
++        self.vm.add_args(
++            "-drive",
++            firmware_drive,
++            "-drive",
++            f"file={ufs_path},if=scsi,format=raw,snapshot=on",
++        )
++        self.vm.launch()
++
++        wait_for_console_pattern(self, "U-Boot SPL")
++        wait_for_console_pattern(self, "OpenSBI")
++        wait_for_console_pattern(self, "U-Boot 2022")
++        wait_for_console_pattern(self, "=>")
++
++        exec_command_and_wait_for_pattern(self, "scsi scan", "=>")
++
++        exec_command_and_wait_for_pattern(self, "ext4ls scsi 0:1 /",
++                                          "hello.txt")
++
++    def test_spacemit_k3_nor_linux(self):
++        nor_path = self.ASSET_NOR.fetch()
++        self.boot_linux(f"file={nor_path},{self.NOR_DRIVE}")
++
++    def test_spacemit_k3_sd_linux(self):
++        sd_path = self.ASSET_SD.fetch()
++        self.boot_linux(f"file={sd_path},{self.SD_DRIVE}")
++
++    def test_spacemit_k3_nor_ufs(self):
++        nor_path = self.ASSET_NOR.fetch()
++        self.scan_ufs(f"file={nor_path},{self.NOR_DRIVE}")
++
++    def test_spacemit_k3_sd_ufs(self):
++        sd_path = self.ASSET_SD.fetch()
++        self.scan_ufs(f"file={sd_path},{self.SD_DRIVE}")
++
++
++if __name__ == "__main__":
++    QemuSystemTest.main()
 
 -- 
 2.43.0
