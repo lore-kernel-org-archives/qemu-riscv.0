@@ -1,87 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A48606A33F
-	for <qemu-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 11:11:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B03606A31A
+	for <qemu-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 11:11:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WVmbI/HN
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xeIfOpq+
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xfxj0-0007CM-C9; Tue, 22 Dec 2026 06:08:10 -0500
+	id 1xfxfX-0007Ht-9z; Tue, 22 Dec 2026 06:04:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxia-0005dD-Gf
- for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:07:47 -0500
-Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
+ id 1xfxf6-0005Vr-9E
+ for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:04:14 -0500
+Received: from mail-dl1-x122c.google.com ([2607:f8b0:4864:20::122c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxiY-00018M-7N
- for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:07:44 -0500
-Received: by mail-dy1-x132f.google.com with SMTP id
- 5a478bee46e88-33bf40b0c8bso1599172eec.0
- for <qemu-riscv@nongnu.org>; Tue, 22 Dec 2026 03:07:41 -0800 (PST)
+ id 1xfxf3-00020U-JK
+ for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:04:08 -0500
+Received: by mail-dl1-x122c.google.com with SMTP id
+ a92af1059eb24-1b5d60183f9so612830c88.1
+ for <qemu-riscv@nongnu.org>; Tue, 22 Dec 2026 03:04:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797937661; x=1798542461; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797937444; x=1798542244; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Vp6N7kbI6/SCLtIaieo9FIWyw07e5GGtiAoKxRLlzC0=;
- b=WVmbI/HNNDJCdyyVFJrxc4jLGoQHlZnMp27vlMPzLbm8jNXUwZbJpelxRlhbhYJ+UA
- Si1WBd91SOUJXxh8qbJf7LMHVtAiZYNwV+20iMKjQmwaTypxzyqZ/rmwbTtSgaXbWbcD
- Z8TwyGXWE9MXz4SZsXj45MbQzsMRRSlZBZnH1WugEtxg+ioHXVabZ4Tqb6tf/RtGqcez
- A/FlNQaei93SNFK94U6rs/DIzgbv4xsda1RwhqGWlI22FWumneNSKzu4muNkboDptvBN
- ningEKM5lHWNAbtOU3VCysqEuIYZWX9UlWU6kv5ke6Dd4tkoaeUN2JoZrNOFqP3SqyHC
- oQlg==
+ bh=nV4/mgKQ45M2pbZL1bYKl8N7+WBOTFFnKfJOjOyk2Rk=;
+ b=xeIfOpq+pp2bI0DUf6yzKUlUa4TZ685UWk1N9PaeMFZ++XSWjFBAW//B9MkYi431V8
+ UcOqBSQGvKTfuJ6cBmzTSfjpZXoKuypS8DTEwGEGVNescAd2aZN4A8tjVVRZUOaPu9r/
+ OgFc4tINgkiHcAwBeAIgIwj07Qq8uaoqHiFVPjriay2RDyzTkaxO8tskcRGHccnqf83e
+ PrwGLx9UX/oQX4nDAVj830SKKCbqI3bfDcvnuSDlDFvTD/GKwziHjE4+Bf1JkCUbr/SL
+ WCtfZDYb0YJIaKuVWaz4vJmdB91cJNUa7h5NvbkmSUoBCYJIwJQLNXowVZOUzmXdz5Bi
+ SYZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797937661; x=1798542461;
+ d=1e100.net; s=20260707; t=1797937444; x=1798542244;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Vp6N7kbI6/SCLtIaieo9FIWyw07e5GGtiAoKxRLlzC0=;
- b=WTF1qXLMzGY33BzXOC7H+d4MHy/dqziDO3q8EroWT0ZKsAmlmv0mcuJplK+hyyDwR3
- /4QKAfCDO1ixPtLXhkzFz676K7BzzlFen7+W7bbptR8hCqBaKpkMNKpjycijV66IwZPH
- qvHCsMBl/L60YGOCmnSdFrV8TxAMSJOPo+y3YYVRcHzJ/rvEZsn0RmX/HiPUgGB/rT2O
- YmyczFwGx1OcNivVNDy3ahyyz6tY5X3lFd23irp80Y67/T/PbBHcT7UGK4VJS2w6zwsp
- 653nDEosVRvPu2fxavtCOxZA5P/2DdGcT65Jc4gOelikX7MbEch8M4RwP+z6nztKnxan
- jhSg==
+ bh=nV4/mgKQ45M2pbZL1bYKl8N7+WBOTFFnKfJOjOyk2Rk=;
+ b=bBkiCQ+8qsZHgKVrlrfohJktt3RG7zGKleB5QQZzQ2FVrwX4lSH8RQdL4MZg40KAZe
+ kcDqo3f+H+lIzZ8juLMj4Vtw13Yb7FOWkNnyWDPfPN8bhu02ubXJmi+EIbYGfcy7/+ii
+ T1PTx6ANdYHVoL1o0jDhL3NGi/pTi6rwJpctXOqH2zBpTrmtTA093uEjRiC8jExKeV8w
+ 73PiCCqyV9PPFW+2kXYWtsRRfHU29vvJgGPS7fyxVLJA/oKYi0ngMM8sgmReYMYbpwcE
+ sVUGIqnjnagvpIjjgY+aJxDQLmOESRGd6WFrPdumCAhzJhgdqMrQPeSn95sBs76oZF83
+ p19w==
 X-Forwarded-Encrypted: i=1;
- AL+hErF2/0JiOdrpw/ziJ9UBiIoAoIAnMuA02XLzYEZqZkEnYe5nLGVxDdla+FbeGyooXGjBV7qgj6ySJ9Tm@nongnu.org
-X-Gm-Message-State: AB4q+uECvYmsQj1q0EguT1/DI/Sf2TOIdeharHQ4eNGJiWb+slRSAmRi
- Cb39+7FJI1elhx3xXek+/VL6+YBh48HryWCXrxblTCMizTPNpB/ztqr5lYGnYG27SxA=
-X-Gm-Gg: AZFdTZd7z/Q2wj3ar2l3Ak1A3xtthN5FIxGKv/JQ+jwIqo7R+ym77rKrod8reLwIwZg
- /IjMU6L2KMKIEXftcFRaCWyhKWCuIbuKeiGi/MBSmKHlmIAWczCpHB3yJNf4R9hlyU6x10E/6lB
- /rh8MarJojtU28GKgVLWW2rzofBU2yxcR3kw2N7F2MCSMgsZ9ekchHCkLbLWFwKUTlU3m8ngZ8V
- wmv99OoBwSAGdHHQY2XJh+qObx/wqJMyx7/f87CYyVXjgGKKwF6E0ZeHREQ++9H2IwuOm0F3iSB
- iPUBw9308UjJBNtknybSh6Qfh+H9srYF67H7MjE4FVfp4SmJPjsdrR03fZO7bpBsLtlTVvYE8/n
- NUrjZpEqXE/hWyuUCNvCPBevBkwniETrbQBGLNsI3g6EskgazEXhcYC+5hImx25y7BWMckC2jDA
- DMO0f6rGSgrDadVKMcjfg3DO2afcdxuXzOXSjDmro1Y7SoZ/FUPhVtutvBXSEnJGTwmiIYgxM+E
- +zw3BZiwUXIaAHB17KRtEUo82u9XUcO5drfc5DWQXonZzmZE1lKR8Q4fSdoDipfWkv1qnkMeVI2
- KdEsRnul11o+X19LMvvP9CAa2sAHAZVp5MV+3/A86M7fhcaOam3kB91cmlt7dNFLTb+5CYWdHZT
- x
-X-Received: by 2002:a05:7301:1e48:b0:389:9cff:a14 with SMTP id
- 5a478bee46e88-38b145b4d1bmr2582451eec.0.1797937660575; 
- Tue, 22 Dec 2026 03:07:40 -0800 (PST)
+ AL+hErFVUVvXvIBs55WYU6xjjVPRqSGZHutWPX/jch4IrT5W9o3dwON93/Rx5z2Bt3UVV5LYQ76FcW4A7idk@nongnu.org
+X-Gm-Message-State: AB4q+uF6/ycQt85wQTFHCUJ707n3nvZqS2nCJ0gdqZHrdhx3rj0BtzCP
+ j9pBSodpQFv+w/u2aSbcKvxKZ6Bej2xJCkhojYKLUhMX2FuZ4rFrSOn9ZzlovoJEQRQpBquuUXm
+ 6KQv7v1k=
+X-Gm-Gg: AZFdTZfesqv91z54u+PuwHQt/5ShtqnfIeKPi+QSY0CnAEjgv2LTiYQDLfunQwxrcNn
+ 167OM4uN8DwGQlQdCv1orQcKvSKjnZJDwhFBWSlavV6ZYDcINCpP1w9UXjs/FBsoO6At3d715CQ
+ mFaJbxYbx0GNF9jThEhXb6Ta6CQ1uioMXZ43rcMkEwaWUz3bnjezP3pAF22pUz4ri++tgWLJENH
+ NcpnootEpe4a4gGFTJceg/u1BymCJ13dsZ3+um0D8tWn8/ADvBd9zuvX/Kk+ewaXeSzHVTPPhnJ
+ TqvkuWAymq2JJofzCcSMrxcLyiRUcGe/z92vOOVkhyBrVG6aONYuHRPGxM72L5UviJMB8Z9Yv9w
+ H66HL7w2kEA9zD3zrPH2QdXGZJr+/y2MkzwTF7RM2xKIHIuL46THfUucFqu8bZ3ttoMbz8bf4wz
+ gFviv3cGJ//iGNIr2QrRFh46mggiQK8t4FTZDk8E1/cuUvIo4GMMO7ZWwRs6i073pKJVOUSOa9Q
+ 3qD+XMf5SkXTyxupVNUoGjjyM6hjqQkDNsP8fuwx8gcIlXxP6nsjjNg4+hmyaGSNB35i1SeKlvk
+ kMZj0ffwd9/nfsbLYFb+jAwnuNRMwMULBHzMuT3pZi8gdZ9m8gWDJGRDOXwv+THY/gq239f47dF
+ 9
+X-Received: by 2002:a05:7300:dc10:b0:389:aca0:ed41 with SMTP id
+ 5a478bee46e88-38b27948cd4mr2212213eec.27.1797937443692; 
+ Tue, 22 Dec 2026 03:04:03 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a36687fsm32552070eec.20.2026.12.22.03.07.37
+ 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.04.00
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 03:07:40 -0800 (PST)
+ Tue, 22 Dec 2026 03:04:03 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org,
  qemu-s390x@nongnu.org, jcmvbkbc@gmail.com
-Subject: [PATCH v4 45/52] target/arm: Simplify v6 watchpoints
-Date: Tue, 22 Dec 2026 22:01:28 +1100
-Message-ID: <20261222110135.3769238-46-richard.henderson@linaro.org>
+Subject: [PATCH v4 36/52] target/riscv: Move debug_mode check to
+ trigger_common_match
+Date: Tue, 22 Dec 2026 22:01:19 +1100
+Message-ID: <20261222110135.3769238-37-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222110135.3769238-1-richard.henderson@linaro.org>
 References: <20261222110135.3769238-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132f;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x132f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::122c;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dl1-x122c.google.com
 X-Spam_score_int: 4
 X-Spam_score: 0.4
 X-Spam_bar: /
@@ -108,288 +110,50 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Rather than use arm_adjust_watchpoint_address, delay the
-interpretation of BAS until the check_watchpoint hook so
-that we use the current value of SCTLR.B.
+Testing in riscv_cpu_debug_excp_handler is incorrect.
+At that point, we've already verified that a hit has
+occurred.
+
+According to the comment we need to stop the hit entirely, so
+place the check in the common subroutine of
+riscv_cpu_debug_check_{watch,break)point.
+
+This will in addition prevent itrigger_match from firing,
+which sounds correct, as if we'd missed a check previously.
 
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- target/arm/internals.h    |   5 --
- target/arm/cpu.c          |   1 -
- target/arm/debug_helper.c |  12 +++
- target/arm/tcg/cpu-v7m.c  |   1 -
- target/arm/tcg/debug.c    | 159 ++++++++++++++++++++++++--------------
- 5 files changed, 114 insertions(+), 64 deletions(-)
+ target/riscv/tcg/debug.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/target/arm/internals.h b/target/arm/internals.h
-index c364947aea..ac12b0c472 100644
---- a/target/arm/internals.h
-+++ b/target/arm/internals.h
-@@ -697,11 +697,6 @@ bool arm_debug_check_breakpoint(CPUState *cs, CPUBreakpoint *bp);
- /* Callback function for checking if a watchpoint should trigger. */
- bool arm_debug_check_watchpoint(CPUState *cs, CPUBreakpoint *wp);
- 
--/* Adjust addresses (in BE32 mode) before testing against watchpoint
-- * addresses.
-- */
--vaddr arm_adjust_watchpoint_address(CPUState *cs, vaddr addr, int len);
--
- /* Callback function for when a watchpoint or breakpoint triggers. */
- void arm_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit);
- 
-diff --git a/target/arm/cpu.c b/target/arm/cpu.c
-index dde03ffdd6..8326262dfc 100644
---- a/target/arm/cpu.c
-+++ b/target/arm/cpu.c
-@@ -2636,7 +2636,6 @@ static const TCGCPUOps arm_tcg_ops = {
-     .do_interrupt = arm_cpu_do_interrupt,
-     .do_transaction_failed = arm_cpu_do_transaction_failed,
-     .do_unaligned_access = arm_cpu_do_unaligned_access,
--    .adjust_watchpoint_address = arm_adjust_watchpoint_address,
-     .debug_check_watchpoint = arm_debug_check_watchpoint,
-     .debug_check_breakpoint = arm_debug_check_breakpoint,
- #endif /* !CONFIG_USER_ONLY */
-diff --git a/target/arm/debug_helper.c b/target/arm/debug_helper.c
-index 2c3a56c7d5..086043cf5e 100644
---- a/target/arm/debug_helper.c
-+++ b/target/arm/debug_helper.c
-@@ -362,6 +362,18 @@ static void dbgwcr_write(CPUARMState *env, const ARMCPRegInfo *ri,
-     ARMCPU *cpu = env_archcpu(env);
-     int i = ri->crm;
- 
-+    /*
-+     * Bits [7:4] of BAS are RAZ/WI if an 8-bit field is not supported.
-+     * This is always true of v6 debug.
-+     * As an IMPLEMENTATION DEFINED choice, we always implement the 8-bit
-+     * field with ARMv7 cpus.
-+     * This is never true of v8 debug.
-+     * The Linux kernel will probe for 4 or 8-bit by writing all 1's.
-+     */
-+    if (!arm_feature(env, ARM_FEATURE_V7)) {
-+        value &= ~FIELD_DP64(0, DBGWCR, BAS, 0xf0);
-+    }
-+
-     raw_write(env, ri, value);
-     if (tcg_enabled()) {
-         hw_watchpoint_update(cpu, i);
-diff --git a/target/arm/tcg/cpu-v7m.c b/target/arm/tcg/cpu-v7m.c
-index 3da2a2a5f7..580cc384ba 100644
---- a/target/arm/tcg/cpu-v7m.c
-+++ b/target/arm/tcg/cpu-v7m.c
-@@ -306,7 +306,6 @@ static const TCGCPUOps arm_v7m_tcg_ops = {
-     .do_interrupt = arm_v7m_cpu_do_interrupt,
-     .do_transaction_failed = arm_cpu_do_transaction_failed,
-     .do_unaligned_access = arm_cpu_do_unaligned_access,
--    .adjust_watchpoint_address = arm_adjust_watchpoint_address,
-     .debug_check_watchpoint = arm_debug_check_watchpoint,
-     .debug_check_breakpoint = arm_debug_check_breakpoint,
- #endif /* !CONFIG_USER_ONLY */
-diff --git a/target/arm/tcg/debug.c b/target/arm/tcg/debug.c
-index d705f7aef2..1dec39c0bf 100644
---- a/target/arm/tcg/debug.c
-+++ b/target/arm/tcg/debug.c
-@@ -365,6 +365,31 @@ bool arm_debug_check_breakpoint(CPUState *cs, CPUBreakpoint *bp)
-     return bp_wp_matches(cpu, env->cp15.dbgbcr[bp->id], arm_current_el(env));
- }
- 
-+static bool arm_debug_check_watchpoint_v6(CPUARMState *env, CPUBreakpoint *wp)
-+{
-+    uint32_t wcr = env->cp15.dbgwcr[wp->id];
-+    uint32_t bas = FIELD_EX64(wcr, DBGWCR, BAS) & 0xf;
-+
-+    /* Create a mask of the bytes touched by the access. */
-+    uint32_t hitlen = wp->hitlast - wp->hitaddr + 1;
-+    uint32_t hitmask = MAKE_64BIT_MASK(wp->hitaddr & 3, hitlen);
-+
-+    /* With BE-32, the interpretation of BAS is inverted.  */
-+    if (arm_sctlr_b(env)) {
-+        bas = revbit8(bas) >> 4;
-+    }
-+
-+    hitmask &= bas;
-+    if (!hitmask) {
+diff --git a/target/riscv/tcg/debug.c b/target/riscv/tcg/debug.c
+index 8a6eb29002..d5d2ad90de 100644
+--- a/target/riscv/tcg/debug.c
++++ b/target/riscv/tcg/debug.c
+@@ -437,6 +437,11 @@ static bool trigger_textra_match(CPURISCVState *env, trigger_type_t type,
+ static bool trigger_common_match(CPURISCVState *env, trigger_type_t type,
+                                  int trigger_index)
+ {
++    /* Triggers must not match or fire while in Debug Mode. */
++    if (env->debug_mode) {
 +        return false;
 +    }
 +
-+    /* Update hit to the first byte matched. */
-+    wp->hitaddr = wp->itree.start + ctz32(hitmask);
-+    wp->hitlast = wp->hitaddr;
-+    return true;
-+}
-+
- bool arm_debug_check_watchpoint(CPUState *cs, CPUBreakpoint *wp)
- {
-     /*
-@@ -380,7 +405,13 @@ bool arm_debug_check_watchpoint(CPUState *cs, CPUBreakpoint *wp)
-      */
-     int access_el = wp->hitattrs.user ? 0 : arm_current_el(env);
- 
--    return bp_wp_matches(cpu, env->cp15.dbgwcr[wp->id], access_el);
-+    /*
-+     * For ARM v6, we need to validate the address match.
-+     * After that, everyone needs to validate linked watchpoints.
-+     */
-+    return ((arm_feature(env, ARM_FEATURE_V7) ||
-+             arm_debug_check_watchpoint_v6(env, wp)) &&
-+            bp_wp_matches(cpu, env->cp15.dbgwcr[wp->id], access_el));
+     return trigger_priv_match(env, type, trigger_index) &&
+            trigger_textra_match(env, type, trigger_index);
  }
+@@ -1013,11 +1018,6 @@ void riscv_cpu_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit)
+     RISCVCPU *cpu = RISCV_CPU(cs);
+     CPURISCVState *env = &cpu->env;
  
- /*
-@@ -481,46 +512,44 @@ void HELPER(exception_swstep)(CPUARMState *env, uint32_t syndrome)
-     raise_exception_debug(env, EXCP_UDEF, syndrome);
- }
- 
--void hw_watchpoint_update(ARMCPU *cpu, int n)
-+static void hw_watchpoint_update_v6(ARMCPU *cpu, int n, BreakpointFlags flags)
-+{
-+    /*
-+     * With v6:
-+     * - MASK does not exist,
-+     * - BAS is 4 bits,
-+     * - non-consecutive BAS bits are not yet deprecated,
-+     * - BE-32 is supported, affecting interpretation of BAS.
-+     * Install a 4 byte aligned watchpoint now and defer checking
-+     * of the BAS bits until breakpoint hit.
-+     */
-+    CPUARMState *env = &cpu->env;
-+    uint32_t wvr = env->cp15.dbgwvr[n] & ~3;
-+    uint32_t wcr = env->cp15.dbgwcr[n];
-+    uint32_t bas = FIELD_EX64(wcr, DBGWCR, BAS) & 0xf;
-+
-+    if (bas == 0) {
-+        /* This must act as if the watchpoint is disabled */
-+        return;
-+    }
-+
-+    env->cpu_watchpoint[n] = cpu_watchpoint_insert(CPU(cpu), wvr, 4,
-+                                                   flags, n);
-+}
-+
-+static void hw_watchpoint_update_v7(ARMCPU *cpu, int n, BreakpointFlags flags)
- {
-     CPUARMState *env = &cpu->env;
-     vaddr len = 0;
-     vaddr wvr = env->cp15.dbgwvr[n];
-     uint64_t wcr = env->cp15.dbgwcr[n];
--    int mask;
--    BreakpointFlags flags = BP_CPU | BP_STOP_BEFORE_ACCESS;
--
--    if (env->cpu_watchpoint[n]) {
--        cpu_watchpoint_remove_by_ref(CPU(cpu), env->cpu_watchpoint[n]);
--        env->cpu_watchpoint[n] = NULL;
--    }
--
--    if (!FIELD_EX64(wcr, DBGWCR, E)) {
--        /* E bit clear : watchpoint disabled */
+-    /* Triggers must not match or fire while in Debug Mode. */
+-    if (env->debug_mode) {
 -        return;
 -    }
 -
--    switch (FIELD_EX64(wcr, DBGWCR, LSC)) {
--    case 0:
--        /* LSC 00 is reserved and must behave as if the wp is disabled */
--        return;
--    case 1:
--        flags |= BP_MEM_READ;
--        break;
--    case 2:
--        flags |= BP_MEM_WRITE;
--        break;
--    case 3:
--        flags |= BP_MEM_ACCESS;
--        break;
--    }
-+    int mask = FIELD_EX64(wcr, DBGWCR, MASK);
- 
-     /*
-      * Attempts to use both MASK and BAS fields simultaneously are
-      * CONSTRAINED UNPREDICTABLE; we opt to ignore BAS in this case,
-      * thus generating a watchpoint for every byte in the masked region.
-      */
--    mask = FIELD_EX64(wcr, DBGWCR, MASK);
-     if (mask == 1 || mask == 2) {
-         /*
-          * Reserved values of MASK; we must act as if the mask value was
-@@ -570,6 +599,49 @@ void hw_watchpoint_update(ARMCPU *cpu, int n)
-                                                    flags, n);
- }
- 
-+void hw_watchpoint_update(ARMCPU *cpu, int n)
-+{
-+    CPUARMState *env = &cpu->env;
-+    uint64_t wcr = env->cp15.dbgwcr[n];
-+    int flags = BP_CPU | BP_STOP_BEFORE_ACCESS;
-+
-+    if (env->cpu_watchpoint[n]) {
-+        cpu_watchpoint_remove_by_ref(CPU(cpu), env->cpu_watchpoint[n]);
-+        env->cpu_watchpoint[n] = NULL;
-+    }
-+
-+    if (!FIELD_EX64(wcr, DBGWCR, E)) {
-+        /* E bit clear : watchpoint disabled */
-+        return;
-+    }
-+
-+    switch (FIELD_EX64(wcr, DBGWCR, LSC)) {
-+    case 0:
-+        /* LSC 00 is reserved and must behave as if the wp is disabled */
-+        return;
-+    case 1:
-+        flags |= BP_MEM_READ;
-+        break;
-+    case 2:
-+        flags |= BP_MEM_WRITE;
-+        break;
-+    case 3:
-+        flags |= BP_MEM_ACCESS;
-+        break;
-+    }
-+
-+    /*
-+     * ARM v6 debug.  The AArch32 DBGDIDR register is deprecated
-+     * under certain v8 conditions, and ID_DFR0 doesn't exist pre-v7.
-+     * Cut the proverbial knot by checking cpu features.
-+     */
-+    if (arm_feature(env, ARM_FEATURE_V7)) {
-+        hw_watchpoint_update_v7(cpu, n, flags);
-+    } else {
-+        hw_watchpoint_update_v6(cpu, n, flags);
-+    }
-+}
-+
- void hw_watchpoint_update_all(ARMCPU *cpu)
- {
-     int i;
-@@ -689,30 +761,3 @@ void hw_breakpoint_update_all(ARMCPU *cpu)
-         hw_breakpoint_update(cpu, i);
-     }
- }
--
--#if !defined(CONFIG_USER_ONLY)
--
--vaddr arm_adjust_watchpoint_address(CPUState *cs, vaddr addr, int len)
--{
--    ARMCPU *cpu = ARM_CPU(cs);
--    CPUARMState *env = &cpu->env;
--
--    /*
--     * In BE32 system mode, target memory is stored byteswapped (on a
--     * little-endian host system), and by the time we reach here (via an
--     * opcode helper) the addresses of subword accesses have been adjusted
--     * to account for that, which means that watchpoints will not match.
--     * Undo the adjustment here.
--     */
--    if (arm_sctlr_b(env)) {
--        if (len == 1) {
--            addr ^= 3;
--        } else if (len == 2) {
--            addr ^= 2;
--        }
--    }
--
--    return addr;
--}
--
--#endif /* !CONFIG_USER_ONLY */
+     if (cs->watchpoint_hit) {
+         if (cs->watchpoint_hit->flags & BP_CPU) {
+             do_trigger_action(env, DBG_ACTION_BP);
 -- 
 2.53.0
 
