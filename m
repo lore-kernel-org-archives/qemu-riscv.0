@@ -1,95 +1,94 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E01E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC08606A31A
 	for <qemu-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 11:09:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jML8PDUv
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hQoMGyFm
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xfxfV-00071E-At; Tue, 22 Dec 2026 06:04:33 -0500
+	id 1xfxis-0006Sn-L4; Tue, 22 Dec 2026 06:08:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxed-0004f8-It
- for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:03:44 -0500
-Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
+ id 1xfxiN-00050Z-5j
+ for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:07:32 -0500
+Received: from mail-dy1-x132a.google.com ([2607:f8b0:4864:20::132a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxea-0001sN-MU
- for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:03:39 -0500
-Received: by mail-dy1-x1329.google.com with SMTP id
- 5a478bee46e88-38431138772so834586eec.1
- for <qemu-riscv@nongnu.org>; Tue, 22 Dec 2026 03:03:36 -0800 (PST)
+ id 1xfxiK-0006vC-DA
+ for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:07:30 -0500
+Received: by mail-dy1-x132a.google.com with SMTP id
+ 5a478bee46e88-38431138772so837676eec.1
+ for <qemu-riscv@nongnu.org>; Tue, 22 Dec 2026 03:07:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797937415; x=1798542215; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797937647; x=1798542447; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=OdjD9xlCkbo7QWxBRrdKddhyA+N2r7u8Wqq+euktGsk=;
- b=jML8PDUviYimZM2CpMPdkyTvrDogUENAC3q/JwSNWm7gguY12Qvn/YphF5a9WNgE8N
- MY1bzMfhgv5JR7mz6rR3FWrQwjVHZcbBCSOSwkGGC6OUPQBJRPGOrl4uwKjVBEqjWHyq
- qW6RfDZ+oUaTHb4Cozjsryd8o4Ts3g1wxMa9GnnxoxmjXmlOQxsYFRpXUUnFjfzHJveh
- jsATI7A7c/jNE5VUDMaFTDHqEMpjgWFzclVZCdi8CJkiu7v48TPbxWVNv5sTQmGw5xue
- Q8rJqsIu0lHcA9WgAKXKp7x1sELv66FJCzY/tGz3JwZ2/ETnPR7Pq5aTLneB6h221DKb
- 4z1Q==
+ bh=rPr+mA0p3ru+/SvSV8QMq1YHQb8Ak3yJ1NewKxcHKUs=;
+ b=hQoMGyFmHT/AKZlQLdDgv9ZW4IufWzAU8JrUNuKLLe38CWbmh2qEmTjtADn35NvBVp
+ /EG0OnE0e9Wp6EMVLyCMb/nSxeKMrL8gtVqPjpArpwG++F4qewpoEnkG7F+qD8sEecD+
+ pg9ip2sU2/vsGIHJG6Vf2564Q2p/2Edbxp8KxVtV5Lt9hAQhMzOaWasBv5/jI14GBAyh
+ h9BH1IcMBOgroy6KT+qT7atyrepcJGki8eUB3eArIswzzHntAbLg51ulsisBImE5M+d7
+ zj7SftEuRwOfBH04nqLOvmHpvVxeT8ACLm7LHZB6Ay6pR2DZe0E29+68li9A72C/pw+1
+ 00sQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797937415; x=1798542215;
+ d=1e100.net; s=20260707; t=1797937647; x=1798542447;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=OdjD9xlCkbo7QWxBRrdKddhyA+N2r7u8Wqq+euktGsk=;
- b=ZHZnkOuHp86o3Onlwp7MWF3ERQzRFGy7bEQKynTD8TlezwmBbP+6mSgC6urYcEQBWO
- RE1T2Ja6xEH4wxfuZU1Q8XHt8vM/QhdN7NmBD9KqlZsQJPbXtiCnAExa+NgLtzsuklVK
- TS0AJ+WCQcx+Fgh2ipqokugYSuIGdKkQvBWK7n2/PjGjENwOvp04g3j+6V3RpJ+Pnkhx
- mZnw/AnphQt+n0Sfq+XQYHaxVKQycw/1UN4EVD38T+CanQfqgiuP+BOVFQzWYcZ+wYLp
- ge5DIKpPbLiayNP8iIrpQDm1HCQiFlt9qyPn1SqUXE3MV+4iE/5hoOQLDKirU0jt22WF
- 1FpA==
+ bh=rPr+mA0p3ru+/SvSV8QMq1YHQb8Ak3yJ1NewKxcHKUs=;
+ b=KmQgBo8pEP5347fA1nHVVqfraFdFqFfzqfmbVDPYV6YLGfebAjj31JVqesnBl6/L1U
+ Vjefx0IXb7ecRAwKYcJjY32mUuEzyChW3EZfAPHWJqsSM0NRLCGipmcEAZR/GwFssdds
+ 78r7XxPRWCJYJWIsv45VgeunL8hJLLkzT+8gLMXvqf4o4FIJAyc71sdLIqenj43QBMx5
+ aDV+OSf79n0zem0SxL/ZTIeTgadmOhpMH+mGFmPnS4OJ/sSuUozT3/Z2LHZMeJo1GI7H
+ phgeax+JcMQIstmcLeQX6Gzam0EjfHXHng7CQcmOwac8mjY9b6Z9kOrNhs1ML6GAcUV/
+ kB4A==
 X-Forwarded-Encrypted: i=1;
- AL+hErGMPLQr0JfIEe2xAxUssQbaASsRSaiAbKqwW+kzIuAa/doKVsVSCX+E7KHGwtAVywYzFUT7ZQpgJeLQ@nongnu.org
-X-Gm-Message-State: AB4q+uHSMvZ5aiglC+29Z090yi/k+i1v8Bhy9tOi+4LK7pOWqMyVSsJG
- THc//ePVWux9geuPwOi1thy1WU4ehUcvQJsKvNJ8QTdZcUSus9Cn4a95+165iOmWBew=
-X-Gm-Gg: AZFdTZfgbGmZ7dbH3e7kybjkQxyE6e1r/Q2JfXpuVx/6ktD836nxGotUjA2yJyJtppQ
- RE80q17MdJ2BqgKLKtnDLMNrMtA469ZvJRa1552nICgsFtVGiUnK1q8XjNn/AmhfW+CYrFWVTeI
- +mqIrlpb5CS5oy1a5KQurm9DhNTjZb2XZ7njNCXkdNd4feNnRx10Cr0rh/0AYP/N3Ddte00OE6l
- QhoD1tsFw1FKPBS0cl4MCjfi+SCXAXgATzNG+e3gNTHE+JTSw9baawu2Jg3sK5wpLYQQY8vQS4L
- Ny/82w1Fvgk6RRw9iA2Pc+VV6QfyFqpA42GxeaLh6hJU6K8xcRrhXnZdG41+c4gL5piVT1qGvBF
- +hzcIHbXHpLlB9VPhZeHzl0b+ZfzRDfKJN25S8jyDSwh7M9B11SNHb3D3LYHKLxaaUu+ja6hbf3
- nXl428mECevlcpfxo6kXQxhmX4QDgpU2Ury0F1ZoGGkVwXUcmM+sY0ik4aJEtYdWp9Rc8Sl0h/F
- Ap4p8OUrId8yavk7/KHdqdx5gJEp6Z8VjNA5+ngS2HE2Uz6/MeKdw4RRyd/24zHXRlytoEXWAS8
- kjzfhPLK7/3EkBPHCcULlL9x5MeoIlGZbx27D2U7pW26Dtl45AlP/43v1bv7TFqdxDEZ46zXrBB
- Z
-X-Received: by 2002:a05:7300:6115:b0:38a:cbdb:36a3 with SMTP id
- 5a478bee46e88-38b278d06eamr2245757eec.15.1797937414909; 
- Tue, 22 Dec 2026 03:03:34 -0800 (PST)
+ AL+hErEOpJfrgphtPHhDNNL3i+ieBIfZlSQJVCmFOds0uK20BBJ0bjnDhuLxINFU/wt37SaNBpHm1yWPjAoV@nongnu.org
+X-Gm-Message-State: AB4q+uGDnY7d+Sj05MWFrIlvm33whE4Sp4V0iMZxK0W5dRB3rDmeLzV+
+ oeJmeNdIfL8DBlQdjDe0ByZ9N0sJvZZB0SUdTgJpeYwC9KXST2shlB1yd6DSIQFfxCE=
+X-Gm-Gg: AZFdTZc9OC5zrjFNzo8iujcDecMQ8B0z8ujp0i/NmOOygfBxJmx26NAqTj4Sh5LFIMW
+ m9RbNQjocfaDTokaacDBFDzj/Nt5FD9Tj3SeXR2CqJ78pACwpHbfrsIo4jggTgyduYmg3SinFYD
+ aqZIkIFCoTLYyENakuDhu7CLToW6ne0zwmfBDt+Hv2MuKw5uimVaSYesocYIb25lHy9yycmfSUe
+ +yF82++oWMebNTNXyzZ0xcaU6QDB+26aKIIH3KP2LRK7FlTZ9/O6q4d/gbO8Xq965RtjERDv7zL
+ xNGOg7jBHS/X4IbrFOlDX4IwOevgy+daCXnyiZKURrmT3kohIlsDKdv3WBXUO4yQWosDrKJzRfB
+ ODHBiFX3Zgett8vl0YiAGrRBhgqKjR99O61alkDNWPGWK82y9n7UFVyW0wtMc7kdWluy7xWjwhE
+ U+KvWs8MkLfo8KXkGEck3YfGGBd5OhihUGfLLmaDPenzsf69XCVeKlXuW78KRl/TeG1IQhuTqGV
+ p0bBez6S8nfCOW/tFD3EfN8jgI8+5rUOgflxueOksq8wn/JJ2x9Tlp0zbTqjLT/Lya/ivSaC738
+ VxMVbARfYlc4BI265OCZYvjXQzwSwy3FfWInPMEXtRCMOIw5JYyEMP/SBeRNpZiAKu47hYVj8dt
+ t
+X-Received: by 2002:a05:7301:5f07:b0:36f:202c:48 with SMTP id
+ 5a478bee46e88-38b278d05d0mr2173791eec.14.1797937646721; 
+ Tue, 22 Dec 2026 03:07:26 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.03.31
+ 5a478bee46e88-38a9a36687fsm32552070eec.20.2026.12.22.03.07.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 03:03:34 -0800 (PST)
+ Tue, 22 Dec 2026 03:07:26 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org,
- qemu-s390x@nongnu.org, jcmvbkbc@gmail.com,
- Ilya Leoshkevich <iii@linux.ibm.com>
-Subject: [PATCH v4 28/52] accel/tcg: Pass breakpoint hit to debug_excp_handler
-Date: Tue, 22 Dec 2026 22:01:11 +1100
-Message-ID: <20261222110135.3769238-29-richard.henderson@linaro.org>
+ qemu-s390x@nongnu.org, jcmvbkbc@gmail.com
+Subject: [PATCH v4 41/52] target/xtensa: Rename xtensa_breakpoint_handler
+Date: Tue, 22 Dec 2026 22:01:24 +1100
+Message-ID: <20261222110135.3769238-42-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222110135.3769238-1-richard.henderson@linaro.org>
 References: <20261222110135.3769238-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1329;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1329.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132a;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x132a.google.com
+X-Spam_score_int: 4
+X-Spam_score: 0.4
+X-Spam_bar: /
+X-Spam_report: (0.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ SUSPICIOUS_RECIPS=2.51 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -109,86 +108,55 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Record the CPUBreakpoint in check_for_breakpoints_slow, into a new
-CPUState field, so that the as-yet unconverted target debug_excp_handler
-functions won't see it.  Clear it as it is used.
+Rename to xtensa_cpu_debug_excp_handler, since it also handles
+watchpoints, and that's the name of the tcg_ops cpu hook.
 
-Only call debug_excp_handler for BP_CPU.
-
-Reviewed-by: Ilya Leoshkevich <iii@linux.ibm.com>
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- include/hw/core/cpu.h |  1 +
- accel/tcg/cpu-exec.c  | 33 ++++++++++++++++++++++++---------
- 2 files changed, 25 insertions(+), 9 deletions(-)
+ target/xtensa/cpu.h    | 2 +-
+ target/xtensa/cpu.c    | 2 +-
+ target/xtensa/helper.c | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/include/hw/core/cpu.h b/include/hw/core/cpu.h
-index de557e4796..01af20843f 100644
---- a/include/hw/core/cpu.h
-+++ b/include/hw/core/cpu.h
-@@ -539,6 +539,7 @@ struct CPUState {
-     /* gdbstub and target (both system only) watchpoints */
-     IntervalTreeRoot watchpoints;
-     CPUBreakpoint *watchpoint_hit;
-+    CPUBreakpoint *breakpoint_hit; /* system only */
- 
-     void *opaque;
- 
-diff --git a/accel/tcg/cpu-exec.c b/accel/tcg/cpu-exec.c
-index 14ebd9c93d..f12a352562 100644
---- a/accel/tcg/cpu-exec.c
-+++ b/accel/tcg/cpu-exec.c
-@@ -363,6 +363,12 @@ static bool check_for_breakpoints_slow(CPUState *cpu, vaddr pc,
-     return false;
- 
-  found:
-+    bp->hitaddr = pc;
-+    bp->hitlast = pc;
-+    bp->hitattrs = MEMTXATTRS_UNSPECIFIED;
-+#ifndef CONFIG_USER_ONLY
-+    cpu->breakpoint_hit = bp;
-+#endif
-     cpu->exception_index = EXCP_DEBUG;
-     return true;
- }
-@@ -687,19 +693,28 @@ static bool cpu_poll_while_halted(CPUState *cpu)
- 
- static void cpu_handle_debug_exception(CPUState *cpu)
- {
--    const TCGCPUOps *tcg_ops = cpu->cc->tcg_ops;
--    IntervalTreeNode *n;
-+    CPUBreakpoint *hit = cpu->watchpoint_hit;
- 
--    for (n = interval_tree_iter_first(&cpu->watchpoints, 0, -1); n;
--         n = interval_tree_iter_next(n, 0, -1)) {
--        CPUBreakpoint *wp = container_of(n, CPUBreakpoint, itree);
--        if (wp != cpu->watchpoint_hit) {
--            wp->flags &= ~BP_WATCHPOINT_HIT;
-+    if (hit) {
-+        IntervalTreeNode *n;
-+
-+        for (n = interval_tree_iter_first(&cpu->watchpoints, 0, -1); n;
-+             n = interval_tree_iter_next(n, 0, -1)) {
-+            CPUBreakpoint *wp = container_of(n, CPUBreakpoint, itree);
-+            if (wp != hit) {
-+                wp->flags &= ~BP_WATCHPOINT_HIT;
-+            }
-         }
-+    } else {
-+        hit = cpu->breakpoint_hit;
-+        if (!hit) {
-+            return;
-+        }
-+        cpu->breakpoint_hit = NULL;
-     }
- 
--    if (tcg_ops->debug_excp_handler) {
--        tcg_ops->debug_excp_handler(cpu, cpu->watchpoint_hit);
-+    if (hit->flags & BP_CPU) {
-+        cpu->cc->tcg_ops->debug_excp_handler(cpu, hit);
-     }
- }
+diff --git a/target/xtensa/cpu.h b/target/xtensa/cpu.h
+index 5ed070657b..e8a623dac2 100644
+--- a/target/xtensa/cpu.h
++++ b/target/xtensa/cpu.h
+@@ -594,7 +594,7 @@ void xtensa_cpu_do_transaction_failed(CPUState *cs, hwaddr physaddr, vaddr addr,
+                                       MemTxResult response, uintptr_t retaddr);
+ hwaddr xtensa_cpu_get_phys_addr_debug(CPUState *cpu, vaddr addr);
+ bool xtensa_debug_check_breakpoint(CPUState *cs, CPUBreakpoint *bp);
+-void xtensa_breakpoint_handler(CPUState *cs, CPUBreakpoint *hit);
++void xtensa_cpu_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit);
+ #endif
+ void xtensa_cpu_dump_state(CPUState *cpu, FILE *f, int flags);
+ void xtensa_count_regs(const XtensaConfig *config,
+diff --git a/target/xtensa/cpu.c b/target/xtensa/cpu.c
+index ba8ed91e6d..82fe9b28c0 100644
+--- a/target/xtensa/cpu.c
++++ b/target/xtensa/cpu.c
+@@ -352,7 +352,7 @@ static const TCGCPUOps xtensa_tcg_ops = {
+     .do_transaction_failed = xtensa_cpu_do_transaction_failed,
+     .do_unaligned_access = xtensa_cpu_do_unaligned_access,
+     .debug_check_breakpoint = xtensa_debug_check_breakpoint,
+-    .debug_excp_handler = xtensa_breakpoint_handler,
++    .debug_excp_handler = xtensa_cpu_debug_excp_handler,
  #endif /* !CONFIG_USER_ONLY */
+ };
+ 
+diff --git a/target/xtensa/helper.c b/target/xtensa/helper.c
+index aa012068de..7643e97b2c 100644
+--- a/target/xtensa/helper.c
++++ b/target/xtensa/helper.c
+@@ -220,7 +220,7 @@ static uint32_t check_hw_breakpoints(CPUXtensaState *env)
+     return 0;
+ }
+ 
+-void xtensa_breakpoint_handler(CPUState *cs, CPUBreakpoint *hit)
++void xtensa_cpu_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit)
+ {
+     CPUXtensaState *env = cpu_env(cs);
+ 
 -- 
 2.53.0
 
