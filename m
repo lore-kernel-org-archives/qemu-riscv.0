@@ -1,100 +1,103 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D2F606A31A
-	for <qemu-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 03:56:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E943606A31A
+	for <qemu-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 05:23:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ua5nIukY
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m2xNFdS8
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xfqyQ-00051c-CV; Mon, 21 Dec 2026 22:55:38 -0500
+	id 1xfsKk-00041h-Ag; Tue, 22 Dec 2026 00:22:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <fritchleybohrer@gmail.com>)
- id 1xfqyP-00051J-Da
- for qemu-riscv@nongnu.org; Mon, 21 Dec 2026 22:55:37 -0500
-Received: from mail-pj2-x02.google.com ([2607:f8b0:4864:39::2])
+ (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
+ id 1xfsKi-00040r-TE
+ for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 00:22:44 -0500
+Received: from mail-pj1-x1034.google.com ([2607:f8b0:4864:20::1034])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <fritchleybohrer@gmail.com>)
- id 1xfqyN-0006Vq-NG
- for qemu-riscv@nongnu.org; Mon, 21 Dec 2026 22:55:37 -0500
-Received: by mail-pj2-x02.google.com with SMTP id
- 98e67ed59e1d1-3bb8e6d04f8so121131a91.1
- for <qemu-riscv@nongnu.org>; Mon, 21 Dec 2026 19:55:35 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
+ id 1xfsKh-0004LH-Ct
+ for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 00:22:44 -0500
+Received: by mail-pj1-x1034.google.com with SMTP id
+ 98e67ed59e1d1-3b59bcb3301so444421a91.0
+ for <qemu-riscv@nongnu.org>; Mon, 21 Dec 2026 21:22:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797911734; x=1798516534; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=KEYEgRP1FxjzIwXmMkk4A4Sn3NK+gFwwvresvvHCiuQ=;
- b=ua5nIukYT8wAW31xMk7P8LhVCWw1zyW9gt5etyS3NLcPCuOrMNjAwVsXaL/OE5dvw3
- ITaCvu4RNEiQ/io++oWHuXJIHqiu8psKbajMdQvBU9jPq2W3ClShf4OZFPvpZ7Hp4/Ci
- +r1nLRO7O9/B8tajyXst+tbZyaA5KSlAvQWimoLX3bmIPli5qoUKW2DsETpOcaMWdAcn
- kfSROoIo42ihierIiDBXG8imTRRxhs7d2I9HQmVBXy5vOuY45GyDr5/CmnNFjO7RYA/F
- 8k6LHzafkDpsDj5DQGuuOhqRJIti9ctcJlOIc+cuCDkWbLyHxsQ4bYWdbP6GUK1VOr+3
- 48sg==
+ d=gmail.com; s=20260707; t=1797916961; x=1798521761; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=SdulX2ipm75slP4lpv9gUrPMIk1m2ua8SlmOM5sSYJQ=;
+ b=m2xNFdS8ZkZyw9arZ3ZbU4a+rRrqk/MzsWuTs3iuD0yWJ1i96NHnVusJJCPfXDLME9
+ OvNZmk3wVEp3zE97fExIhw6EX6S1jATVbsfVDoHDf6LHUmr6Bkyoui0xcQyXWJar1Ccx
+ MPgDt+/+MYpW666x5dKEv3E2NW3HpC5S428URMgjOhWYImf2lMSSrf1atKdpSGHEbjEk
+ Y1WLNid/L40LwWLp/yFAtM7HqVzLLlUyWkp0yehBEEUy9Aa184yYrMRO1+q7wxtz+MMl
+ 7T7TIfu/PQz5pkl4v0venoWkBpbc2DEgnMxCxm7TQmeIzbIu3/Vs+KxfpW44MNK35XpH
+ rIVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797911734; x=1798516534;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=KEYEgRP1FxjzIwXmMkk4A4Sn3NK+gFwwvresvvHCiuQ=;
- b=vt7OWwOvmOJW7tueZwRv/DFpkFSJQ0/kwSbMUQhgIxNfHQknV5W901lJlwHvrm9wgW
- FE+gb3REyEFZ8kTnRuQnT5yTdD+Q7Nn6JmWDVFHEhX3zLwYURg6coV6522H7UcF1ar8y
- /Z6b/IHuXYaf6bOuBXAZ1yNUPn1U3Pf4atSfByZsc2lkg2ppqtqkdalugh17mrgKZSzy
- gbXa0pXb3Mza3Y4B32JCtmwF5sHWF6j9HGFqfNJCDb7VNGQwtXTnG4DQvx3aXyzfHdKD
- ToDJV9r/dqn+mS9VzlyXwgOZCzD6oanWCJr0TOnDQP7GBjsqIvh/KClp6U3zEDSpwZeP
- kJrQ==
+ d=1e100.net; s=20260707; t=1797916961; x=1798521761;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=SdulX2ipm75slP4lpv9gUrPMIk1m2ua8SlmOM5sSYJQ=;
+ b=CXAhq5i3W5hhQcpudYNbnOESUoCe0OgHoVjpy8TC2WXlSDuPp7vKTWta19yJoPlwkR
+ prG8t3ilLtZQhibpfIXuvk6UTpSFWv6oY4BYZEcon2nwVsOh5C0IjsdwB3po31K6nC9D
+ eg3RFvxk4AHluWPJLaU5/isWDdfILURSZWjTNfEU5KJ1fjFQMZGLw3SDRGKpt6hXT/Gn
+ v87eNuji3HwLxta4b1HQipbo8RwANAq6VUk2TDFiu7KvP7vJnfb3JhjkF830ZoIF9/eZ
+ AVzRN90n0chzf47mrD8dH7NkzoZXQchMa36BUFoKnYSM3qLIkDCTgdYA+qKRdenzcmap
+ 6pxg==
 X-Forwarded-Encrypted: i=1;
- AL+hErG+MeQDAfKb9FseFZU2pn4LoPLpbf/FRw80E74VBkRctWUaqS0arh9AZnq/kgPwCkmKWsPWfW0NI1EU@nongnu.org
-X-Gm-Message-State: AB4q+uFDXF5SANZNa8HSbJNuVvDDyTW9N3KtmdTsBTgTkwcNv84cw11I
- vZcsOXnDUzGkh8ljFvwe2VcBPpqh1hH+ZAonS/z46urq5qco6jkeZcH5
-X-Gm-Gg: AZFdTZcmqqPzeAeB0ZUdDW9j2vr1/yxkPGKldoxwoDhKbS0/97Xd1r2sPF5mL1IjUHK
- 0mCIBx9WXZtsL6N0STs5L2Iq8EmsA+lTXW3UPF1I/b5Xaks8orQL/Y5XrQSA02k2DhQVl+SIdWy
- /rfxj9FhOcdfAhzZf16n9sHhgonYLeTZ6ViLDlleUvL7G8DcHfhYCqF/SE0j8aJkh91D8jI744F
- 1iT/HR/YcRg3SKN3JSG/GAc5LeIPptsXeU3q7yfWeWg09FxovJ9YWsexRXeBv5oNRTKZq+fFc2o
- 0kGrrVargzot/IDK+PinDolbtWVcxaA4e9sQfsO/2oIL95Gmi9mLhQJjKM3gOveMgd1PxmQa/Mf
- k/jIlgczcmpjoIHHixma9iDjM7AE/96H60jZSypG0CQhPFmsi7FA+Ko8rH5IjX6y3zC8PL7Ba0V
- Az2G81PlBgISaUqJFNYjFjpTFoQbci/xJVTVLuFmdyCg4GdAZKxTpi3UwEdOEyz6VJ/J1RyzzOx
- EiiGsiPny+krZF0hEhCIfnCx2Tpkh0Y0OFyfc5KcPZC55E4r7t/AI/98V0R6V2Il6WZKqosQHXA
- td7bB3w5FOTc9DXz5FNAAsU/T3OT8Iwcg/UqHeUAjhkYbEiomBHGo5Rrutz053/010uhC8fweAj
- IoIY=
-X-Received: by 2002:a17:90b:2745:b0:3b0:a970:caad with SMTP id
- 98e67ed59e1d1-3bbbb6bc28fmr718150a91.28.1797911734164; 
- Mon, 21 Dec 2026 19:55:34 -0800 (PST)
-Received: from Dell-WorkStation.localdomain ([149.118.62.92])
+ AL+hErGDeyUtpphlj/Sy28ih93xdrbcVcrHD/dMZPkQhIL6ADiMXQzwvXbI0beo/c0FZO7s48AVc6ZXi6erC@nongnu.org
+X-Gm-Message-State: AB4q+uEWWw2fNt1GdAL684fyaVYMQv54s+9QJVjwfc6Sp/Ds54tMwPPi
+ GOgDLCcdzQYN9IRy5jWnW+ASx9EgYavGJF4solQP0basYNTEXlAgdGdW
+X-Gm-Gg: AZFdTZcpiSmEAEONdPJETZIvMcDlY1QLLbdSkcjtYGMgyVjFfgzVyMRfTqAPDMYZqdn
+ addbxS71L6Uv/629CudLCUxNhzO+HeEIsBnympW9I+TQa/4mIek2pRM1pPwJXuYmu9HsL3ZPgtU
+ 8NEhjKS/YEj9KtR/Ol43aCP3OnvCB2bQl9VPChl4m6RQIpK6v4IWbzwkjn6D+vrKaLpTf+SH+gb
+ KCoVu9hg7wjuKiYjchlmvgbOaExxXHVX6bpe43QwbjUOFLmXfJCXZRm1zKfmLmWJM/b5oZ5RMRz
+ 48jWpH+hzTK2hMXQJ9A/LjuZ5Na6SNWrunON96x87LWiy/PdJ1p6pv1f8usV2Z7Lm1CYdpLaqHM
+ fIjbJ6k1JfnT6+UKJ1WTPhkiIhdoeOjj3V29v2h/MtrDspE7IQ4OqjxQGYz+tnXAwHJ0n8L0fGb
+ CIs2dc+fHY07aDMTTZr4iSYe8N+3sULH58bmAM8FJoXZ4wjRNNQF7tgqLhrXR+zTb8oji4mXOM6
+ iV+q7Elv9/oQokssZukfWP0sifR7A+v9WX1At9d3MXfOvTYqtLi2ltmuLLbfzGNIBFJFcnQ24+C
+ I5nynFT0lBZknOYEUQgXVtYK+0uLC6wAjWoht12ag37pPVTrRY6O
+X-Received: by 2002:a17:90b:4a89:b0:3bb:89c0:9ebc with SMTP id
+ 98e67ed59e1d1-3bbbb7cc8f8mr677734a91.34.1797916961370; 
+ Mon, 21 Dec 2026 21:22:41 -0800 (PST)
+Received: from [127.0.0.1] ([2406:da18:1a83:a300:e55a:8996:260b:de30])
  by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce41d153c34sm7052236a12.20.2026.12.21.19.55.28
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 19:55:33 -0800 (PST)
-From: Zephyr Li <fritchleybohrer@gmail.com>
-To: Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>
-Cc: Weiwei Li <liwei1518@gmail.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Nutty Liu <nutty.liu@hotmail.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>, Fabiano Rosas <farosas@suse.de>,
- Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
- qemu-riscv@nongnu.org, qemu-devel@nongnu.org,
- Zephyr Li <fritchleybohrer@gmail.com>
-Subject: [PATCH v3 1/2] hw/riscv/iommu: Extract MSI PTE fetching
-Date: Tue, 22 Dec 2026 11:55:00 +0800
-Message-ID: <20261222035501.394486-2-fritchleybohrer@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222035501.394486-1-fritchleybohrer@gmail.com>
-References: <20261222035501.394486-1-fritchleybohrer@gmail.com>
+ 98e67ed59e1d1-3b9c41db686sm12682334a91.10.2026.12.21.21.22.35
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 21 Dec 2026 21:22:40 -0800 (PST)
+Message-ID: <b3fb0c3c-7d45-4dac-891d-89cc9b5b8ed8@gmail.com>
+Date: Tue, 22 Dec 2026 13:22:33 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:39::2;
- envelope-from=fritchleybohrer@gmail.com; helo=mail-pj2-x02.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/5] target/riscv: fix release ordering in Zalasr
+ gen_load_acquire
+To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ qemu-devel@nongnu.org
+Cc: Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
+ <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>, Tao Tang
+ <tangtao1634@phytium.com.cn>, qemu-riscv@nongnu.org
+References: <20261219-fix-riscv-memory-ordering-20261211-v1-0-f14e5172d1bb@gmail.com>
+ <20261219-fix-riscv-memory-ordering-20261211-v1-3-f14e5172d1bb@gmail.com>
+ <a758800a-9f95-4f58-9ebc-5d12f8f0b228@oss.qualcomm.com>
+Content-Language: en-US
+From: WX Chen <wxchen0913@gmail.com>
+In-Reply-To: <a758800a-9f95-4f58-9ebc-5d12f8f0b228@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1034;
+ envelope-from=wxchen0913@gmail.com; helo=mail-pj1-x1034.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -108,158 +111,37 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-4.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Extract MSI PTE fetching and validation from riscv_iommu_msi_write()
-into a separate helper. This allows the MSI PTE parsing logic to be
-reused by register-based debug translation requests without delivering
-an interrupt.
 
-No functional change intended.
+On 12/22/26 00:52, Daniel Henrique Barboza wrote:
+>
+>
+> On 12/18/2026 11:27 PM, WX Chen wrote:
+>> The RCsc ordering required by RVWMO Rule 7 was fixed in 
+>> gen_store_release.
+>
+> I think it's worth mentioning you're talking about commit 1f19e0dea1 
+> (IIUC).
 
-Signed-off-by: Zephyr Li <fritchleybohrer@gmail.com>
-Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
----
- hw/riscv/riscv-iommu.c | 75 +++++++++++++++++++++++++-----------------
- 1 file changed, 45 insertions(+), 30 deletions(-)
 
-diff --git a/hw/riscv/riscv-iommu.c b/hw/riscv/riscv-iommu.c
-index 5209ed2..7577041 100644
---- a/hw/riscv/riscv-iommu.c
-+++ b/hw/riscv/riscv-iommu.c
-@@ -641,43 +641,37 @@ static void riscv_iommu_report_fault(RISCVIOMMUState *s,
-     riscv_iommu_fault(s, &ev);
- }
- 
--/* Redirect MSI write for given GPA. */
--static MemTxResult riscv_iommu_msi_write(RISCVIOMMUState *s,
--    RISCVIOMMUContext *ctx, uint64_t gpa, uint64_t data,
--    unsigned size, MemTxAttrs attrs)
-+/* Fetch and validate an MSI PTE, leaving fault reporting to the caller. */
-+static MemTxResult riscv_iommu_msi_pte_fetch(RISCVIOMMUState *s,
-+    RISCVIOMMUContext *ctx, uint64_t gpa, uint64_t pte[2], int *cause)
- {
-     MemTxResult res;
-     dma_addr_t addr;
-     uint64_t intn;
-     size_t offset;
--    uint32_t n190;
--    uint64_t pte[2];
--    int fault_type = RISCV_IOMMU_FQ_TTYPE_UADDR_WR;
--    int cause;
- 
-     /* Interrupt File Number */
-     intn = riscv_iommu_pext_u64(PPN_DOWN(gpa), ctx->msi_addr_mask);
--    offset = intn * sizeof(pte);
-+    offset = intn * 2 * sizeof(*pte);
- 
-     /* fetch MSI PTE */
-     addr = PPN_PHYS(get_field(ctx->msiptp, RISCV_IOMMU_DC_MSIPTP_PPN));
-     if (addr & offset) {
-         /* Interrupt file number out of range */
--        res = MEMTX_ACCESS_ERROR;
--        cause = RISCV_IOMMU_FQ_CAUSE_MSI_LOAD_FAULT;
--        goto err;
-+        *cause = RISCV_IOMMU_FQ_CAUSE_MSI_LOAD_FAULT;
-+        return MEMTX_ACCESS_ERROR;
-     }
- 
-     addr |= offset;
--    res = dma_memory_read(s->target_as, addr, &pte, sizeof(pte),
--            MEMTXATTRS_UNSPECIFIED);
-+    res = dma_memory_read(s->target_as, addr, pte, 2 * sizeof(*pte),
-+                          MEMTXATTRS_UNSPECIFIED);
-     if (res != MEMTX_OK) {
-         if (res == MEMTX_DECODE_ERROR) {
--            cause = RISCV_IOMMU_FQ_CAUSE_MSI_PT_CORRUPTED;
-+            *cause = RISCV_IOMMU_FQ_CAUSE_MSI_PT_CORRUPTED;
-         } else {
--            cause = RISCV_IOMMU_FQ_CAUSE_MSI_LOAD_FAULT;
-+            *cause = RISCV_IOMMU_FQ_CAUSE_MSI_LOAD_FAULT;
-         }
--        goto err;
-+        return res;
-     }
- 
-     le64_to_cpus(&pte[0]);
-@@ -690,9 +684,8 @@ static MemTxResult riscv_iommu_msi_write(RISCVIOMMUState *s,
-          * defined.". We'll abort with cause = 262 for this
-          * case too.
-          */
--        res = MEMTX_ACCESS_ERROR;
--        cause = RISCV_IOMMU_FQ_CAUSE_MSI_INVALID;
--        goto err;
-+        *cause = RISCV_IOMMU_FQ_CAUSE_MSI_INVALID;
-+        return MEMTX_ACCESS_ERROR;
-     }
- 
-     switch (get_field(pte[0], RISCV_IOMMU_MSI_PTE_M)) {
-@@ -713,11 +706,40 @@ static MemTxResult riscv_iommu_msi_write(RISCVIOMMUState *s,
-          * In other words, bits 62:54 and 9:3 of pte[0] are reserved.
-          */
-         if (pte[0] & (GENMASK_ULL(62, 54) | GENMASK_ULL(9, 3))) {
--            res = MEMTX_DECODE_ERROR;
--            cause = RISCV_IOMMU_FQ_CAUSE_MSI_MISCONFIGURED;
--            goto err;
-+            *cause = RISCV_IOMMU_FQ_CAUSE_MSI_MISCONFIGURED;
-+            return MEMTX_DECODE_ERROR;
-         }
-+        break;
-+    case RISCV_IOMMU_MSI_PTE_M_MRIF:
-+        break;
-+    default:
-+        *cause = RISCV_IOMMU_FQ_CAUSE_MSI_MISCONFIGURED;
-+        return MEMTX_ACCESS_ERROR;
-+    }
- 
-+    return MEMTX_OK;
-+}
-+
-+/* Redirect MSI write for given GPA. */
-+static MemTxResult riscv_iommu_msi_write(RISCVIOMMUState *s,
-+    RISCVIOMMUContext *ctx, uint64_t gpa, uint64_t data,
-+    unsigned size, MemTxAttrs attrs)
-+{
-+    MemTxResult res;
-+    dma_addr_t addr;
-+    uint64_t intn;
-+    uint32_t n190;
-+    uint64_t pte[2];
-+    int fault_type = RISCV_IOMMU_FQ_TTYPE_UADDR_WR;
-+    int cause;
-+
-+    res = riscv_iommu_msi_pte_fetch(s, ctx, gpa, pte, &cause);
-+    if (res != MEMTX_OK) {
-+        goto err;
-+    }
-+
-+    if (get_field(pte[0], RISCV_IOMMU_MSI_PTE_M) ==
-+        RISCV_IOMMU_MSI_PTE_M_BASIC) {
-         /* MSI Pass-through mode */
-         addr = PPN_PHYS(get_field(pte[0], RISCV_IOMMU_MSI_PTE_PPN));
- 
-@@ -732,13 +754,6 @@ static MemTxResult riscv_iommu_msi_write(RISCVIOMMUState *s,
-         }
- 
-         return MEMTX_OK;
--    case RISCV_IOMMU_MSI_PTE_M_MRIF:
--        /* MRIF mode, continue. */
--        break;
--    default:
--        res = MEMTX_ACCESS_ERROR;
--        cause = RISCV_IOMMU_FQ_CAUSE_MSI_MISCONFIGURED;
--        goto err;
-     }
- 
-     /*
--- 
-2.43.0
+OK, will do it on v2!
+
+>
+>
+> Please also add a
+>
+> Fixes: 26154585c6 ("Add RISCV ZALASR extension")
+>
+Ok, will do it on v2!
+
+Thanks,
+Chen
 
 
