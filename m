@@ -1,93 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE30C606A31A
-	for <qemu-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 11:08:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 478EA606A31A
+	for <qemu-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 11:08:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cXfNJm+g
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WRPFx7xa
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xfxfe-00087l-3l; Tue, 22 Dec 2026 06:04:42 -0500
+	id 1xfxeC-0003tN-Vk; Tue, 22 Dec 2026 06:03:13 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxey-0005Li-BM
- for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:04:02 -0500
-Received: from mail-dy1-x132e.google.com ([2607:f8b0:4864:20::132e])
+ id 1xfxeA-0003h1-6s
+ for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:03:10 -0500
+Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxev-0001yQ-NW
- for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:04:00 -0500
-Received: by mail-dy1-x132e.google.com with SMTP id
- 5a478bee46e88-33bf40b0c8bso1592531eec.0
- for <qemu-riscv@nongnu.org>; Tue, 22 Dec 2026 03:03:57 -0800 (PST)
+ id 1xfxe8-0001jT-GW
+ for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:03:09 -0500
+Received: by mail-dy1-x132f.google.com with SMTP id
+ 5a478bee46e88-38a3a7cb097so1325322eec.0
+ for <qemu-riscv@nongnu.org>; Tue, 22 Dec 2026 03:03:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797937436; x=1798542236; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=qrLGqKtfpEBxagMa8VozVy/Ssy8jg00jWxqY6VTYogU=;
- b=cXfNJm+g0d/f9Kz5+HAPUKWl0VUsigoVpQeIuQCM3xPClyeY/wX+W0+YBJCtVDKhYK
- FUGT/1baouUZYxKtw2KHAX4x//5q4zyj4XFY8lAdCOagMd/W5YZYHfGYOhjoJPwJNYRu
- F+Uiy2t7cAgxjH8DJSlGVawrffCzCYmbIlJg/d8psvzZcx/7G1TQSJDjS2mrQHRCgCp9
- T0Vy9Ts8G05fKxWEqa26Pqpn9yY9RdzGlw06jxw18qNQoIImNbdfyVtQ2OUT5pbrkZmq
- psZZgIaUl8yhM5DAyLJVJqIVk2FCphVwXnYeyDcR0cznKhvovAFkZFhQ/UdKAe66/Le3
- tyUA==
+ d=linaro.org; s=google; t=1797937387; x=1798542187; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=AQBY/Q/v1YZZ/dPjDYYQkTdEAh/PtQYoffno6zIne/Y=;
+ b=WRPFx7xaKFFCf+CJVx8e2eyCI2PwwsLw+zr0dDO26Qea9G7rsI3Ocp6f2yjyIZ+RIO
+ agrLsbSioD9bRoOT6P/518OIt7RAWOWaOZdT+FTAJFBddLz1x9mi6mlsB3jAvXMy72Fs
+ LyMND75oUm7I0ywK0g2bf4DnnyMU1CyHNX0KCLzJUcvFKUfJOhrvTFkLxu/KW6kXTJZY
+ 3wcQwpjKOAFsRQWEUu0ytzSQH9AvoxxFgcHv9Igy5l6QDy1LB3ZvrtRwb5lO95F9zKqW
+ 5yGH1pv1xlaWUAszhSQajjWC8Jrc+o/Bj2j+nVcXcYrsh+hogxwrX+6ejgWw+3XPod5E
+ +bDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797937436; x=1798542236;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=qrLGqKtfpEBxagMa8VozVy/Ssy8jg00jWxqY6VTYogU=;
- b=dZVf4IOWwFWnFUqh7abKVQyO/sESGan1BA4BoScX/DgEFRyXiIeyMtWrRpOwGvYF9u
- TkLReyAn+jct9xLqhOGwbw896+AHsAMSML3bx4DCleBV1QhGBQzg5EtccTwmQ+vXDBj8
- OgycwWHJCU4uk0WjIBJg0No/N60MhVGqbZfdyFrHO5QlvcPOBR6E88nz24PR7DNAaM5z
- L/e83ULjQ0ee/h21EzSHwbGsSPI/d9xHv+8z+N49aqG1ceFIC0c5YjiDPXJaLdW/MSLw
- A7oMyFX5cO+TQ/Bh0hGvVDnzE7gqdLIE5w7uETGAXWajdLDZxMDYwa+cLgOcHRAean6W
- UOhg==
+ d=1e100.net; s=20260707; t=1797937387; x=1798542187;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=AQBY/Q/v1YZZ/dPjDYYQkTdEAh/PtQYoffno6zIne/Y=;
+ b=dcE39bTHE1G+ot99tXjvq+WrNygT4vEiDmmt6Rq5Q5P6cz2f+DMu6rcLCBUTweuLOh
+ JbCsnMFhRVVMmMCtA9/7F2trcbY95e4KpSpUNauS/+xiglWcm3ugmaYg+TZoVsNeyWDs
+ mmIb1xxi4tMX3gopj8hKzfw18XtrRcowHXYvsIQBu3oPcWFVDC8zZWsemFIyKEWouZxk
+ KkQTA3ZbR2HTrWhuRbtuRHG8JvZaewfukNk1BvPy6DyAH6JQwFJEXPijWr17+Y9Gun06
+ SYiYDLx9kx9LIut0UhFyMRia0AGcF8TO0PQXWviJsWxJ/6zGJ2SFlq8YY4apAaE5gzw3
+ b3Nw==
 X-Forwarded-Encrypted: i=1;
- AL+hErGrZr+Epw+YUL47D1ythQT0YxPQ1TpJho9VkxRtQMKwsAoyprhd5WpK2/+J+Ulb9hZCuugPFsw2hQmE@nongnu.org
-X-Gm-Message-State: AB4q+uFsrqSqtmAT6aOVrdRkRaZ96SQ7fMmAQnG3VmC/B2Jq9wrdySJn
- FUflb3Pf5FviZsBbcmsrKzSCCMOyCiHokcGVK80nIhWrNpLZWj5kcXHqus0bf4/HgPc=
-X-Gm-Gg: AZFdTZd9zonqkHRdec+aAObjOcAGO1ZpZ/t6iuw1jj2tPO/jBYKkqTJgU+H744UHeiX
- 9IoaUgr2lff7NgXocYcfK/N09sWnrbptBkrDmy/TUE9N7sAY8kRGGG87kjabEhGEMG3mgGVYLFm
- onbEoBJ4eBT6itKGcCG+nBnrPDhM04ovLeBf85YRwDtLEWglbZs2hiFnhuDqS2lAVEP0wQaRuhA
- 9c+lJbc0af1Yn+88hM2EmTuh5J+oufcRM5pPrvnAPbE0UU2Xivh6JfLqATCDlfmx7WJ+W0e7oSh
- 6xmYIITQ27MUMntzm25HXeTxHzbg3x2wOV/14FXIrhpxoF2FNojftG+cF7Iei1SRdeyxdAKtm9F
- 8gEqKrbhcOLzBk/CZnhmk9ewnJsY43g14i3CyMhKczr6sP/6K1wz+qwGtqlBTw++ygvwPhN3Lq9
- 15HfGYzwBrsGbj+onqjNvlhwLn2uSe+NvUYTdzgMAicphOaLnLY/vhIQ/RU52aiuS8iMZG0+KER
- JPjahDZqSl4qDb5hYGp4x7Y54S5YBdmWn6aXaS2Zdv4qirAnbA6VYwcYMcmyjXWScA+SnuyJhrM
- ZA0GN0BBMPVDvDVZN47LCSrC9MRLZk54g4sM3Q8ywABT6myzmT0FTXc=
-X-Received: by 2002:a05:7300:3084:b0:386:b3e6:e741 with SMTP id
- 5a478bee46e88-38b27906c26mr2187673eec.26.1797937436122; 
- Tue, 22 Dec 2026 03:03:56 -0800 (PST)
+ AL+hErEKQ7wdzkBhTJLu7LBl43zHIy5uv9maZvzimR9tc62FT3K3uritH2ez4e+eN2LcUZbDaItDmhEVGRCM@nongnu.org
+X-Gm-Message-State: AB4q+uFKfoeh3sTQLDqGHM9Uq8fJNQjnK4cMdaUxk1s/+dNufGbzzNYS
+ +Dm9WCQmzf/7FcUw0r8PfMopcEvhvR1H2tVNa9YR9Z7ffamUC+SpvRFuE/+E2+Y7YvI=
+X-Gm-Gg: AZFdTZc9fc/Ua4u23O+SB1pO/T5tz6l86+KlQdJLWduVyjE11YDcVybcCXWN4DY8DmT
+ VPjaIG2J238BFQ1g6IX0rDJoyqEpWMb42kT/66lNpPoqN5gyYddyTNdQDNWMnefW7V4lr7yRp68
+ hcHZT8MxsXupzzKdnqb2copNxPfsi3dodNexAGdVrXNwE0hPaB/cfvb+JZWXdt2yFfdVpOPFxnc
+ PEiVEwbWPWjao6D8JvYBq56me1Bs3GpeSHf7Dgn4/OOUXzs7gQ/y3RW+mU0tI6NraG+cDvBpu79
+ O1hO+ENpZcOAQ41VkOXK2gv0rCv+2gt8j1PDq9Ugzmv634ceZAuyoDxQBrMi73jjfwjqrH9H4MC
+ ZKLXmeQ8/RngbmbXGV49BgsiXm6QOWiaI+5vJE8ydVdIvvBQ5OksYOyJWSSJp24qR7aPsQs8Qrs
+ b74Mvxs+QH09A9uAoE3g4SA/u2AHXrVuKmJNXhbsWytPE0rC3rwSwGZ2sJYazLfyhboUcDzmjQ4
+ rxIOPVND6KD4R+QTt1o/b9KFehFeguoCB0BHrO6NtiOOjgZiuxzr8cZzLD+kW+p2XhxgMEz0vf3
+ XZCYTnA8Zo3wJ32TSNhXgrFv9RE+e5zVO0yY78h8k4n1MbQpxgCUml0=
+X-Received: by 2002:a05:7300:7256:b0:387:4e5c:397d with SMTP id
+ 5a478bee46e88-38b2787b77dmr2047658eec.11.1797937386885; 
+ Tue, 22 Dec 2026 03:03:06 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.03.53
+ 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.03.02
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 03:03:55 -0800 (PST)
+ Tue, 22 Dec 2026 03:03:06 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org,
- qemu-s390x@nongnu.org, jcmvbkbc@gmail.com
-Subject: [PATCH v4 34/52] target/ppc: Simplify ppc_cpu_debug_check_watchpoint
-Date: Tue, 22 Dec 2026 22:01:17 +1100
-Message-ID: <20261222110135.3769238-35-richard.henderson@linaro.org>
+ qemu-s390x@nongnu.org, jcmvbkbc@gmail.com,
+ Ilya Leoskevich <iii@linux.ibm.com>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+Subject: [PATCH v4 21/52] system: Remove cpu_watchpoint_insert error return
+ path
+Date: Tue, 22 Dec 2026 22:01:04 +1100
+Message-ID: <20261222110135.3769238-22-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222110135.3769238-1-richard.henderson@linaro.org>
 References: <20261222110135.3769238-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132e;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x132e.google.com
-X-Spam_score_int: 4
-X-Spam_score: 0.4
-X-Spam_bar: /
-X-Spam_report: (0.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- SUSPICIOUS_RECIPS=2.51 autolearn=no autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132f;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x132f.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -107,64 +112,59 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-We don't need to check either ISA bit, because that's already
-done starting with SPR registration.  Replace target_ulong with
-uint64_t, as we're under TARGET_PPC64.
+Move the validation of the address range to tcg_insert_breakpoint,
+which has to deal with gdbstub inputs.  Leave assertions behind
+in cpu_watchpoint_insert, but no error return path.
 
+Reviewed-by: Ilya Leoskevich <iii@linux.ibm.com>
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- target/ppc/tcg-excp_helper.c | 30 +++++++++---------------------
- 1 file changed, 9 insertions(+), 21 deletions(-)
+ accel/tcg/tcg-accel-ops.c | 3 +++
+ system/watchpoint.c       | 9 ++-------
+ 2 files changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/target/ppc/tcg-excp_helper.c b/target/ppc/tcg-excp_helper.c
-index b7cb813348..a2288bb625 100644
---- a/target/ppc/tcg-excp_helper.c
-+++ b/target/ppc/tcg-excp_helper.c
-@@ -354,35 +354,23 @@ bool ppc_cpu_debug_check_watchpoint(CPUState *cs, CPUBreakpoint *wp)
- {
- #if defined(TARGET_PPC64)
-     CPUPPCState *env = cpu_env(cs);
--    bool wt, wti, hv, sv, pr;
--    uint32_t dawrx;
-+    uint32_t dawrx = env->spr[wp->id ? SPR_DAWRX1 : SPR_DAWRX0];
-+    bool wt = extract32(dawrx, PPC_BIT_NR(59), 1);
-+    bool wti = extract32(dawrx, PPC_BIT_NR(60), 1);
-+    bool hv = extract32(dawrx, PPC_BIT_NR(61), 1);
-+    bool sv = extract32(dawrx, PPC_BIT_NR(62), 1);
-+    bool pr = extract32(dawrx, PPC_BIT_NR(62), 1);
+diff --git a/accel/tcg/tcg-accel-ops.c b/accel/tcg/tcg-accel-ops.c
+index 6f81bab68f..2501138ced 100644
+--- a/accel/tcg/tcg-accel-ops.c
++++ b/accel/tcg/tcg-accel-ops.c
+@@ -144,6 +144,9 @@ static int tcg_insert_gdbstub_breakpoint(CPUState *cs, GdbBreakpointType type,
+     case GDB_WATCHPOINT_WRITE:
+     case GDB_WATCHPOINT_READ:
+     case GDB_WATCHPOINT_ACCESS:
++        if (len == 0 || addr + (len - 1) < addr) {
++            return -EINVAL;
++        }
+         CPU_FOREACH(cpu) {
+             err = cpu_watchpoint_insert(cpu, addr, len,
+                                         xlat_gdb_type(cpu, type), 0, NULL);
+diff --git a/system/watchpoint.c b/system/watchpoint.c
+index f8e433de09..303acba372 100644
+--- a/system/watchpoint.c
++++ b/system/watchpoint.c
+@@ -18,7 +18,6 @@
+  */
  
--    if ((env->insns_flags2 & PPC2_ISA207) &&
--        (wp == env->dawr_watchpoint[0])) {
--        dawrx = env->spr[SPR_DAWRX0];
--    } else if ((env->insns_flags2 & PPC2_ISA310) &&
--               (wp == env->dawr_watchpoint[1])) {
--        dawrx = env->spr[SPR_DAWRX1];
--    } else {
-+    if ((env->msr & (1ull << MSR_PR)) && !pr) {
-         return false;
+ #include "qemu/osdep.h"
+-#include "qemu/error-report.h"
+ #include "exec/cputlb.h"
+ #include "exec/target_page.h"
+ #include "exec/breakpoint.h"
+@@ -33,12 +32,8 @@ int cpu_watchpoint_insert(CPUState *cpu, vaddr addr, vaddr len,
+     vaddr last = addr + len - 1;
+     vaddr in_page;
+ 
+-    /* forbid ranges which are empty or run off the end of the address space */
+-    if (len == 0 || last < addr) {
+-        error_report("tried to set invalid watchpoint at %"
+-                     VADDR_PRIx ", len=%" VADDR_PRIu, addr, len);
+-        return -EINVAL;
 -    }
--
--    wt = extract32(dawrx, PPC_BIT_NR(59), 1);
--    wti = extract32(dawrx, PPC_BIT_NR(60), 1);
--    hv = extract32(dawrx, PPC_BIT_NR(61), 1);
--    sv = extract32(dawrx, PPC_BIT_NR(62), 1);
--    pr = extract32(dawrx, PPC_BIT_NR(62), 1);
--
--    if ((env->msr & ((target_ulong)1 << MSR_PR)) && !pr) {
--        return false;
--    } else if ((env->msr & ((target_ulong)1 << MSR_HV)) && !hv) {
-+    } else if ((env->msr & (1ull << MSR_HV)) && !hv) {
-         return false;
-     } else if (!sv) {
-         return false;
-     }
++    assert(len != 0);
++    assert(last >= addr);
  
-     if (!wti) {
--        if (env->msr & ((target_ulong)1 << MSR_DR)) {
-+        if (env->msr & (1ull << MSR_DR)) {
-             return wt;
-         } else {
-             return !wt;
+     wp = g_new0(CPUWatchpoint, 1);
+ 
 -- 
 2.53.0
 
