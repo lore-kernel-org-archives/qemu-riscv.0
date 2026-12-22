@@ -1,95 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 246A6606A31A
-	for <qemu-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 11:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E641C606A31A
+	for <qemu-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 11:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mtUDkUms
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=nX+jbvR1
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xfxe2-00039f-0V; Tue, 22 Dec 2026 06:03:02 -0500
+	id 1xfxdx-0002u5-4e; Tue, 22 Dec 2026 06:02:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxdr-0002eA-0k
- for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:02:51 -0500
-Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
+ id 1xfxdN-000296-Lu
+ for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:02:27 -0500
+Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxdm-0008Ea-An
- for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:02:50 -0500
-Received: by mail-dy1-x1329.google.com with SMTP id
- 5a478bee46e88-33fb4680717so1656575eec.1
- for <qemu-riscv@nongnu.org>; Tue, 22 Dec 2026 03:02:39 -0800 (PST)
+ id 1xfxdB-0005LU-22
+ for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:02:14 -0500
+Received: by mail-dy1-x132f.google.com with SMTP id
+ 5a478bee46e88-33bf40b0c8bso1589220eec.0
+ for <qemu-riscv@nongnu.org>; Tue, 22 Dec 2026 03:01:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797937358; x=1798542158; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=QY85tGkDacnOcGhqkOKWHdDk/HWraw6Cq698VMIa4I4=;
- b=mtUDkUmsU1TaHQp75l+a5uaKNRu/RMZ+QDu0yF3QPQ3uu0mtWWZd0LFXVtWO1pJP9/
- H29udXFj6GTZhgF6240srrif6GZ1WIdKQT84+asmXBv3/DFQh7XGa+M7Ok7sDCSU708H
- IJfyBGaW/AOezLlA///Wgs8/2zV+1jW0xuJDhd9yF8aBiEi49U8FzXm9sxmVc7Sh4b2D
- ZqURuN3KagAct3LgT/lK6PdXTIJhxTCI2jNqDPUV7sqQcMXS65J7AChT+XK1hvtMTkWL
- 9nQvWTNlAQYGMO3zE3LSX4FqQ19eGf730ZwIGP+WkhhzUoRDLNrXQfJy2AEO8Zw+KD6v
- aIPg==
+ d=linaro.org; s=google; t=1797937319; x=1798542119; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=7/IALFz4PSnn93eFoYbFT7gFhRW1v2orn3QGzIz8xq4=;
+ b=nX+jbvR17wT/bCmUh+eDdft8Y0Jp1sDtIHMnRGIHkwJbmVBS6RffRB99xZdcsLixYs
+ QPMIfkyHrBICtKBEG7ucH2/+HtURhztj16B7gR91901KqUtcet13461339L+zm/Cd3cV
+ A/XCcCXnLYbqVsVfuWyY12Vlu63cwI1ewlIyJQpH59jVdlJOzNfv2omxJtTSbEMHDI7U
+ 6GhA/Nda/X2KTKBAnGp8AYGYFxKRCkk9VhywwZsTbItJLQkRaoPo9Taakv2cWOc0xG6b
+ zMrRzZdVQ1NtNtZI2Q77ERRRDMTw+hLkEod6SX/7WoI9REAlysxpP6gOnydpMPEGoNsX
+ V4cg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797937358; x=1798542158;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=QY85tGkDacnOcGhqkOKWHdDk/HWraw6Cq698VMIa4I4=;
- b=k2wkhtbhLOGZnw2mxS/c96r5Esi2d29fiOJcgAnsHatVK+cpQjTYGE7zDZAseWiYF5
- uZvSqh/D1bHfTXmmC8DhSe1C650bVtXuyAW53BLDX4FqkT/ZibmTqYaSt13Pyb5c6YlR
- UVOEU8FDoMPGBEtImQ5EX+p/XQ59dkCWG4Y+n0uSfhjqnFfJzLmtyV9jZobRmchqx41t
- 0oGZEqeGS0pu+WIvSPLb5ZrFPARXj24g6Jaulf6cIQKcc9GoZ7ODH+njottqaPcKW60k
- KxU7pkwVaqoyiwJPX9gl+efmPOO3EQmQkKgrWvAWAlxQ+rlB5ZtpJuGu8SybTXMjljzr
- KWrg==
+ d=1e100.net; s=20260707; t=1797937319; x=1798542119;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=7/IALFz4PSnn93eFoYbFT7gFhRW1v2orn3QGzIz8xq4=;
+ b=ZdMsN5a9n53lSQgAJkWGTdEgMaCU3withtVyQW3r1MpGtlpBaceAweLbhsS7ns3pUL
+ vsVfQ93Yr1rdN2q3DqIazWZ+6+A8+SZEL12euP3c6voRMI1sT7Egl0shkMRvOExg+Tsa
+ LHg+sukJ6YIrW4tH/zmEtJnXtkqkvuTJ96NVvG2++1/w+frMVsujJqVQonQqZyyAMI7U
+ YERK8HObrBUKCli1sLOA41MgBoF/8SO9CrxPpVlODHo+z4BBmsfZm6ugsALRh87MOp36
+ /RgnL3w45lHR2qTtsujH2ee+F/+nP7iGKSqUctMIK99KPqYBvGAOn9Ws6FKANNtfYuGY
+ Mw3w==
 X-Forwarded-Encrypted: i=1;
- AL+hErHU+xOyQd2UTB/7HesCPZmJySWGcwd3EySiMWYpR+W3/zalsubmwlM3dZSFrj7IOl5ixyzlhNMeofLe@nongnu.org
-X-Gm-Message-State: AB4q+uEP3vxqmwOlo+hR4JHB/ivnfXhhhBOD/bczZ6lUssTXUpHKCsXK
- B4GPXMynM0uaYEb65fLY6WMOR2GLblBGZQfvBgXCAxrH0XNdv22KAAYqIvOXkzufRDEtmU7EH/7
- EpvzgNfA=
-X-Gm-Gg: AZFdTZe3ef6aKPszt7Jbr0TMF/0N0NTaIaZEeLMSIQPnoZuLnSWSU7o2ma9j9ZSaSE9
- j+fxP5sez+vEZIIh8koXj08Co0+YkxskKZgWtuAzu/eBaN7rNYqw5YoBUSW2Yj8nB9bKp0MhQA5
- OE6fiMDgk72rZmeAyqwiTHn6LYqVD7spid/uNyVlg7XJMCm8yMvbEUaDRgzmw1Ip/sdeiqdTrCc
- bpV+h3LGAOJfbqSb0dmJ5KTsvJcZhZY+kxs756DLojVxD6TdwCIqzG6Js3u1hVIpKCHGH4vFXy6
- HJC04wAJKcTDV9KOvXDzmqI5q2sJ+9hxxAWspekudFDsfIjS9pgEb2jkb9cxWJGJN7shA3PR+7O
- 3gLWWewalA5IOb3j3MBlqUGTv27/lcp/PfA1CX79WnX1CnF9wGx5/q53iutTDy9Cifvtc3acEnb
- QOeC4tNSskDTJ6qo27M08Lszr0uqjcyiT/+Ozb2HU0K9QuQNOXS8vcn42lKpE3L7YJHbU+2hrwh
- LYZF3FZmJTnk6qJVZkhyZcLaRWbFEoS8ng+aKcJIbK9OYnJBZsfJi8lPGnhYBajXpUwrShh+RNH
- 7AP03uah9X+rrc0+aQ7lrFxBWFwVJ3NCCLQ8yMR2vsbs462wdN4qClM=
-X-Received: by 2002:a05:7300:2149:b0:38a:d71f:103f with SMTP id
- 5a478bee46e88-38b181ea93dmr2524387eec.4.1797937357974; 
- Tue, 22 Dec 2026 03:02:37 -0800 (PST)
+ AL+hErFrb5/2ybKyQpe3mg998nQFlQiDO/4/xpcB383bbKY9aBQo5sprdeb+CLKlQqmEmpPZDDxMlvQrVscD@nongnu.org
+X-Gm-Message-State: AB4q+uGiXNuIqkFcCrR5IqTGboLq5S0xeAWRX1q7suG0XfkqrX082XnF
+ OQLdma1g4RP2GsO0XjpUQP5NWC5c1vqaX3IHITym1QrhYDU0HhK0oU8YW//fqXXxsAE=
+X-Gm-Gg: AZFdTZci8ozcUccCWOqWBY60Y7jQZbOs1YGb7RGJI58Eg1kaXExzULFPJ594YeToX7w
+ VxE7ps2gDLBQ/jgF1z/4CCvfP2OgMy+85o2GOdlKuDtB0SWpEYWPfghpI71vxIAaEPmQebTqj16
+ hpGZ8FkKed2uKrQ35Z2egIic8gQW0SCLi551jTJ5EriUyDpBYIYpr4lenQoMUMNL3bWYD+eSuZd
+ lf+Ehe7dZefkoKml6trlh6/zN4XQw0AAklNBc+mRoQf9mnfsKk9vHZYugG54AAwEh56HzMuW6CN
+ Ho87XgFtdXpCwgeNDPYx1oFKig0I5sUsSw7orw4uDq1nKknYcJFq6mcpLkijyn/UCg0n1cL9SMd
+ enHGVys3KJCXOTYpCV/NqfsZRV78n8TFHsWlrBgZAHvgVNjActMd6JFXWUnhPgifF7MgZVFRC9I
+ lznG8zyeRW9LNwHpbkrjd4bld/B/6meMbT/KkOSdjiuPbnbzVUgQk1WjXf3TnEQvDPORg6h6eB3
+ 4CHkNWtvDZjNuadLV+LoHc+EyIBmFZ4ulV21N04WV86TFgNOFH7mlnuhaFfvh5Pxjj0XD2qqsFB
+ oKpL4VGvZ4XJrEoi/a/sePUiqHsdmaMHk3JQ7DoTGfLz5XjYLYweiPg=
+X-Received: by 2002:a05:7300:8196:b0:38a:5525:9f9b with SMTP id
+ 5a478bee46e88-38b278cf02cmr2281396eec.20.1797937318568; 
+ Tue, 22 Dec 2026 03:01:58 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.02.34
+ 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.01.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 03:02:37 -0800 (PST)
+ Tue, 22 Dec 2026 03:01:58 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org,
- qemu-s390x@nongnu.org, jcmvbkbc@gmail.com
-Subject: [PATCH v4 14/52] target/riscv: Use bp argument in
- riscv_cpu_debug_check_watchpoint
-Date: Tue, 22 Dec 2026 22:00:57 +1100
-Message-ID: <20261222110135.3769238-15-richard.henderson@linaro.org>
+ qemu-s390x@nongnu.org, jcmvbkbc@gmail.com,
+ Ilya Leoskevich <iii@linux.ibm.com>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+Subject: [PATCH v4 04/52] qemu/typedefs: Declare CPUBreakpoint and
+ CPUWatchpoint globally
+Date: Tue, 22 Dec 2026 22:00:47 +1100
+Message-ID: <20261222110135.3769238-5-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222110135.3769238-1-richard.henderson@linaro.org>
 References: <20261222110135.3769238-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1329;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1329.google.com
-X-Spam_score_int: 4
-X-Spam_score: 0.4
-X-Spam_bar: /
-X-Spam_report: (0.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- SUSPICIOUS_RECIPS=2.51 autolearn=no autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132f;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x132f.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -109,84 +112,172 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use the ID of the watchpoint instead of a loop over all.
+Adjust all uses of 'struct' in the uses of this type.
 
-This fixes a bug in which addr was compared against wp->vaddr,
-so that we never recognized watchpoints that didn't trigger at
-the start of the region.
-
+Reviewed-by: Ilya Leoskevich <iii@linux.ibm.com>
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- target/riscv/tcg/debug.c | 55 +++-------------------------------------
- 1 file changed, 3 insertions(+), 52 deletions(-)
+ include/exec/breakpoint.h | 8 ++++----
+ include/hw/core/cpu.h     | 2 --
+ include/qemu/typedefs.h   | 2 ++
+ target/arm/cpu.h          | 4 ++--
+ target/i386/cpu.h         | 4 ++--
+ target/ppc/cpu.h          | 4 ++--
+ target/riscv/cpu.h        | 4 ++--
+ target/xtensa/cpu.h       | 4 ++--
+ target/riscv/tcg/debug.c  | 4 ++--
+ 9 files changed, 18 insertions(+), 18 deletions(-)
 
+diff --git a/include/exec/breakpoint.h b/include/exec/breakpoint.h
+index c886f3afb7..f1186b909f 100644
+--- a/include/exec/breakpoint.h
++++ b/include/exec/breakpoint.h
+@@ -28,20 +28,20 @@ typedef uint32_t BreakpointFlags;
+ #define BP_WATCHPOINT_HIT_WRITE (BP_MEM_WRITE << BP_HIT_SHIFT)
+ #define BP_WATCHPOINT_HIT       (BP_MEM_ACCESS << BP_HIT_SHIFT)
+ 
+-typedef struct CPUBreakpoint {
++struct CPUBreakpoint {
+     vaddr pc;
+     BreakpointFlags flags;
+     QTAILQ_ENTRY(CPUBreakpoint) entry;
+-} CPUBreakpoint;
++};
+ 
+-typedef struct CPUWatchpoint {
++struct CPUWatchpoint {
+     vaddr vaddr;
+     vaddr len;
+     vaddr hitaddr;
+     MemTxAttrs hitattrs;
+     int flags; /* BP_* */
+     QTAILQ_ENTRY(CPUWatchpoint) entry;
+-} CPUWatchpoint;
++};
+ 
+ int cpu_breakpoint_insert(CPUState *cpu, vaddr pc, BreakpointFlags flags,
+                           CPUBreakpoint **breakpoint);
+diff --git a/include/hw/core/cpu.h b/include/hw/core/cpu.h
+index 0380a20b5c..dd0648d67b 100644
+--- a/include/hw/core/cpu.h
++++ b/include/hw/core/cpu.h
+@@ -84,8 +84,6 @@ DECLARE_CLASS_CHECKERS(CPUClass, CPU,
+     typedef struct ArchCPU CpuInstanceType; \
+     OBJECT_DECLARE_TYPE(ArchCPU, CpuClassType, CPU_MODULE_OBJ_NAME);
+ 
+-typedef struct CPUWatchpoint CPUWatchpoint;
+-
+ /* see physmem.c */
+ struct CPUAddressSpace;
+ 
+diff --git a/include/qemu/typedefs.h b/include/qemu/typedefs.h
+index 4843e276ab..8396f1ca37 100644
+--- a/include/qemu/typedefs.h
++++ b/include/qemu/typedefs.h
+@@ -40,9 +40,11 @@ typedef struct Chardev Chardev;
+ typedef struct Clock Clock;
+ typedef struct ConfidentialGuestSupport ConfidentialGuestSupport;
+ typedef struct CPUArchState CPUArchState;
++typedef struct CPUBreakpoint CPUBreakpoint;
+ typedef struct CPUPluginState CPUPluginState;
+ typedef struct CPUState CPUState;
+ typedef struct CPUTLBEntryFull CPUTLBEntryFull;
++typedef struct CPUWatchpoint CPUWatchpoint;
+ typedef struct DeviceState DeviceState;
+ typedef struct DirtyBitmapSnapshot DirtyBitmapSnapshot;
+ typedef struct DisasContextBase DisasContextBase;
+diff --git a/target/arm/cpu.h b/target/arm/cpu.h
+index b2f393f501..bbeb9ec58a 100644
+--- a/target/arm/cpu.h
++++ b/target/arm/cpu.h
+@@ -756,8 +756,8 @@ typedef struct CPUArchState {
+         ARMVectorReg za[ARM_MAX_VQ * 16];
+     } za_state;
+ 
+-    struct CPUBreakpoint *cpu_breakpoint[16];
+-    struct CPUWatchpoint *cpu_watchpoint[16];
++    CPUBreakpoint *cpu_breakpoint[16];
++    CPUWatchpoint *cpu_watchpoint[16];
+ 
+     /* Optional fault info across tlb lookup. */
+     ARMMMUFaultInfo *tlb_fi;
+diff --git a/target/i386/cpu.h b/target/i386/cpu.h
+index 3945e90371..6e2aaa64e0 100644
+--- a/target/i386/cpu.h
++++ b/target/i386/cpu.h
+@@ -2211,8 +2211,8 @@ typedef struct CPUArchState {
+     target_ulong exception_next_eip;
+     target_ulong dr[8]; /* debug registers; note dr4 and dr5 are unused */
+     union {
+-        struct CPUBreakpoint *cpu_breakpoint[4];
+-        struct CPUWatchpoint *cpu_watchpoint[4];
++        CPUBreakpoint *cpu_breakpoint[4];
++        CPUWatchpoint *cpu_watchpoint[4];
+     }; /* break/watchpoints for dr[0..3] */
+     int old_exception;  /* exception in flight */
+ 
+diff --git a/target/ppc/cpu.h b/target/ppc/cpu.h
+index 0f44096bad..39247d1a15 100644
+--- a/target/ppc/cpu.h
++++ b/target/ppc/cpu.h
+@@ -1322,8 +1322,8 @@ struct CPUArchState {
+     /* MMU context, only relevant for full system emulation */
+ #if defined(TARGET_PPC64)
+     ppc_slb_t slb[MAX_SLB_ENTRIES]; /* PowerPC 64 SLB area */
+-    struct CPUBreakpoint *ciabr_breakpoint;
+-    struct CPUWatchpoint *dawr_watchpoint[2];
++    CPUBreakpoint *ciabr_breakpoint;
++    CPUWatchpoint *dawr_watchpoint[2];
+ #endif
+     target_ulong sr[32];   /* segment registers */
+     uint32_t nb_BATs;      /* number of BATs */
+diff --git a/target/riscv/cpu.h b/target/riscv/cpu.h
+index 49a1186bdb..c2295fabed 100644
+--- a/target/riscv/cpu.h
++++ b/target/riscv/cpu.h
+@@ -491,8 +491,8 @@ struct CPUArchState {
+     uint64_t *tdata1;
+     uint64_t *tdata2;
+     uint64_t *tdata3;
+-    struct CPUBreakpoint **cpu_breakpoint;
+-    struct CPUWatchpoint **cpu_watchpoint;
++    CPUBreakpoint **cpu_breakpoint;
++    CPUWatchpoint **cpu_watchpoint;
+     QEMUTimer **itrigger_timer;
+     int64_t last_icount;
+     bool itrigger_enabled;
+diff --git a/target/xtensa/cpu.h b/target/xtensa/cpu.h
+index 3440c27862..8e7f338529 100644
+--- a/target/xtensa/cpu.h
++++ b/target/xtensa/cpu.h
+@@ -547,9 +547,9 @@ struct CPUArchState {
+     unsigned static_vectors;
+ 
+     /* Watchpoints for DBREAK registers */
+-    struct CPUWatchpoint *cpu_watchpoint[MAX_NDBREAK];
++    CPUWatchpoint *cpu_watchpoint[MAX_NDBREAK];
+     /* Breakpoints for IBREAK registers */
+-    struct CPUBreakpoint *cpu_breakpoint[MAX_NIBREAK];
++    CPUBreakpoint *cpu_breakpoint[MAX_NIBREAK];
+ };
+ 
+ /**
 diff --git a/target/riscv/tcg/debug.c b/target/riscv/tcg/debug.c
-index 501aad0f15..01fdfb230e 100644
+index d2ba73252b..6a7ddbe440 100644
 --- a/target/riscv/tcg/debug.c
 +++ b/target/riscv/tcg/debug.c
-@@ -1059,59 +1059,10 @@ bool riscv_cpu_debug_check_watchpoint(CPUState *cs, CPUWatchpoint *wp)
- {
-     RISCVCPU *cpu = RISCV_CPU(cs);
-     CPURISCVState *env = &cpu->env;
--    target_ulong ctrl;
--    target_ulong addr;
--    int trigger_type;
--    BreakpointFlags flags;
--    int i;
-+    int i = wp->id;
-+    trigger_type_t trigger_type = get_trigger_type(env, i);
+@@ -1159,8 +1159,8 @@ void riscv_trigger_realize(CPURISCVState *env)
+     env->tdata1 = g_new0(uint64_t, env->num_triggers);
+     env->tdata2 = g_new0(uint64_t, env->num_triggers);
+     env->tdata3 = g_new0(uint64_t, env->num_triggers);
+-    env->cpu_breakpoint = g_new0(struct CPUBreakpoint *, env->num_triggers);
+-    env->cpu_watchpoint = g_new0(struct CPUWatchpoint *, env->num_triggers);
++    env->cpu_breakpoint = g_new0(CPUBreakpoint *, env->num_triggers);
++    env->cpu_watchpoint = g_new0(CPUWatchpoint *, env->num_triggers);
+     env->itrigger_timer = g_new0(QEMUTimer *, env->num_triggers);
  
--    for (i = 0; i < env->num_triggers; i++) {
--        trigger_type = get_trigger_type(env, i);
--
--        if (!trigger_common_match(env, trigger_type, i)) {
--            continue;
--        }
--
--        switch (trigger_type) {
--        case TRIGGER_TYPE_AD_MATCH:
--            ctrl = env->tdata1[i];
--            addr = env->tdata2[i];
--            flags = 0;
--
--            if (ctrl & TYPE2_LOAD) {
--                flags |= BP_MEM_READ;
--            }
--            if (ctrl & TYPE2_STORE) {
--                flags |= BP_MEM_WRITE;
--            }
--
--            if ((wp->flags & flags) && (wp->vaddr == addr)) {
--                return true;
--            }
--            break;
--        case TRIGGER_TYPE_AD_MATCH6:
--            ctrl = env->tdata1[i];
--            addr = env->tdata2[i];
--            flags = 0;
--
--            if (ctrl & TYPE6_LOAD) {
--                flags |= BP_MEM_READ;
--            }
--            if (ctrl & TYPE6_STORE) {
--                flags |= BP_MEM_WRITE;
--            }
--
--            if ((wp->flags & flags) && (wp->vaddr == addr)) {
--                return true;
--            }
--            break;
--        default:
--            /* other trigger types are not supported */
--            break;
--        }
--    }
--
--    return false;
-+    return trigger_common_match(env, trigger_type, i);
- }
- 
- void riscv_trigger_realize(CPURISCVState *env)
+     for (i = 0; i < env->num_triggers; i++) {
 -- 
 2.53.0
 
