@@ -1,97 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 040C2606A31A
-	for <qemu-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 11:05:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D42606A31A
+	for <qemu-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 11:05:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ycfJfv44
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bYZ/d1H+
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xfxet-00051V-DO; Tue, 22 Dec 2026 06:03:55 -0500
+	id 1xfxe7-0003UT-Cy; Tue, 22 Dec 2026 06:03:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxeI-0004Dt-O2
- for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:03:19 -0500
-Received: from mail-dy1-x132c.google.com ([2607:f8b0:4864:20::132c])
+ id 1xfxdw-0002rh-11
+ for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:02:56 -0500
+Received: from mail-dy1-x1333.google.com ([2607:f8b0:4864:20::1333])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxeH-0001ll-3T
- for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:03:18 -0500
-Received: by mail-dy1-x132c.google.com with SMTP id
- 5a478bee46e88-386bd881d39so1329216eec.1
- for <qemu-riscv@nongnu.org>; Tue, 22 Dec 2026 03:03:16 -0800 (PST)
+ id 1xfxdn-0000Rq-Mj
+ for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:02:55 -0500
+Received: by mail-dy1-x1333.google.com with SMTP id
+ 5a478bee46e88-38ab327ff1bso415007eec.0
+ for <qemu-riscv@nongnu.org>; Tue, 22 Dec 2026 03:02:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797937396; x=1798542196; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=ly//GgsZBF0Z909+aurgZJG6htWMxeLNbMajBHfYGxE=;
- b=ycfJfv44OWYxd1P8z2elJWi+6Z4kY1+qcbSnnqdvh9mUOrSLrtQo32bBv+e8UooBrw
- qrW1rAb3jdePmvNXyOUL7ruz00u3GboN/vopXPEbmcVVRVY2J55vRHPsvbC7ynx80hSe
- YGU0jIogJiArY8awzwR5qbBdv6TbGNhkH75f27jQ3KQQlO8EPeMj9GruF3y3Pqq803Ws
- H/+zK0xTkxNr2DHMHHWAGWaSjrDgKaabzn/MDMfRvOcOo3HslzlgHwfHy5ajlX+TNKes
- dAwN+U0KzS9RNEuzUuNRAjzcHb1sUv9aMYhof+U6XgMv7eyHy4WYzqSXvLk3kz2bB+df
- cXfQ==
+ d=linaro.org; s=google; t=1797937366; x=1798542166; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=DDKUYfXIQSzFF5MO8Ou5sNrjuGdU+lbgOVEFCSZLnzo=;
+ b=bYZ/d1H+5eyE/y72rhx2VuAP4DAj3/C6CXPmScCd/g0HOA1tAx7eXW1hH+RKtXT8Ko
+ zFHmMc1lHbCi+uTKxSs1LX85136QUp6rn05TtVgZBh1GwdTvwFpzMByoW9WOAkNR4YYW
+ pgpr/s4yo5pN3JuFiLz0zXqqXQhL/e1OBkkmKrsq+tnQ6d4LAxljKvkLl1aaB97XztIU
+ KHMkgIuY80pXiOkmb1iMNx4FwZIaK2Pm9TPvW9Vv5ju5WxxvSzoSTaIX5WHULxbM8H9o
+ g0JaSn9i0VeX6WJbWv9YnZKBiaFQBLBTeHaFSTewT06M1joEdsmAjgZTSNyfZzsfY847
+ IESw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797937396; x=1798542196;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=ly//GgsZBF0Z909+aurgZJG6htWMxeLNbMajBHfYGxE=;
- b=IACw13f0wM07Q38txCcie0PIHOsSfVYNblITqWr2mcpRQ8ddY2z0tkjZXmmZQK3h5Q
- DFTl19TdeOC83ki0FX9BUYZrc6csmjoHmcpiYRQ8Z9uh+H27cRMGWpr0U/F9yjTGjeJz
- f7PltK8xAW4OAHDTUky83XndKmBKL3KXTWhee/ZDyUkN/ILGnjyy5jqHZWhaRPGKowlD
- P9x5D37Xiwwg0Jha1q8RO2ZvCPn1BvvyA1+oA+fZQJ4v0qmuJh5mFrnKBXPZ6Q6xfcS3
- SFDGfBqEjMgWKxcVRd06laJF378uR+7MKV3lxMvTyf3UGAojFVr52l2o7+0kfZ2A1SID
- J3Tw==
+ d=1e100.net; s=20260707; t=1797937366; x=1798542166;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=DDKUYfXIQSzFF5MO8Ou5sNrjuGdU+lbgOVEFCSZLnzo=;
+ b=Sz7uAZ4hTZfEQlgJtlvJbLm9rtpOR398zNI9YastinojS6dtkk/ZrAt/rlJS51fHyq
+ yDd6JtJ8mN0ZyQyzROLxhv5OupBCZ5Ss1JCEVN9MnNVghP9EHefuXUW2wdxLFXkXpg8r
+ q7w+Txsl/AIMD09IlvPctz1pCh5Ofl18BRRrKqENq6Rm6bzrsB8gEhVeIWZ0D++m01VW
+ r14sQYnGnA/O3LVvQVDHw8rMOpm2wtoZBZh7oPZMG5iTxI1f4upd/eleCRdhIijBaaxD
+ 7XctqBnYSZwVY/B1fky09/A+E9XoqO59bDrXkZEe8Dc9vv8ozBs4Ae4EaUIAnTAq6+DU
+ xrew==
 X-Forwarded-Encrypted: i=1;
- AL+hErH4xX+fH1wetBN1qQrbmfFZ+rVLXC0r3DbOEDshS5+cl+k2QdM06gEby0e2n2hdkwTx62cLXzm/e8Pb@nongnu.org
-X-Gm-Message-State: AB4q+uF6aMCL3EPjU253z/VXQS0JnDSBFpj3vscoA95DHx17/11tB83Z
- PpVf+DxwLUH5JpLpIQwr/e+D5oaEZdtWlMtN+ltvG//t6MGXfWuTv45iv8YZtsuFrNY=
-X-Gm-Gg: AZFdTZffZznegl2lAccp0qCHuTVCp27hQNG70WS/qJX+p4AIs60juqBQcTPAnQSmetX
- h3P9MRsEfw4U8p7HeLAtGLavkDvh0s/cpS1BYscs9qVWD9W+qtPCL/R5hQcCHCHli/IO+XmF6Ar
- LCLUr0lKjcBjMv8zl5oPG96nP5rQPvKA48gAEGPfLhDIyHCUm5zXjnDs0fZuK6GJM+GQVYgErZO
- 7C8mx5nFznmUpiLWTWzQt4fmnON9rtOv8K7rAKHpcLW2fP60FS1mT1nDqFMXuxyDsjRrWXCybgM
- 3T2PZxBgDQSb3HOsy/jqhcUn1qNs0Wk5vCndVwinsG+b0Yu1jVnW4+ydtHe+IteTo19B/kREvCb
- EFkKqwXgrj2rcFcHQxt84o8vDpL1duPZO2J7/uBIpNww6Pyl0tSIaEHxsmv9yVC7hn5KSkH8Diy
- apqrukzuN0nfgNEGhQ8UWXFtDr2sqqJddcj1fu/atz9Tk0FV3n5NgriJ+au0WwvfdJL66YyOB6F
- nfCn+LbzENfNSxfigbUfkpFIlo7SdElqmGFNvO0f6ZdQFFTuTyYa313vCKf/lQNfHdyaF8iW9k4
- B3rYcd8YlB0sI8y3AG/DdlmyqyG1yeo+dMe6E6iVYqdlXTYy12d+uNU=
-X-Received: by 2002:a05:7300:50a:b0:38a:65f0:2bc with SMTP id
- 5a478bee46e88-38b27918350mr2268139eec.30.1797937395454; 
- Tue, 22 Dec 2026 03:03:15 -0800 (PST)
+ AL+hErEB7vEI3f7kb6Xfb2qOvNhVEcHPFB8z5GOWmhnVCxc9SA5wDCYVdj/1w4Ca/aJzQanam9zHjAVauBn9@nongnu.org
+X-Gm-Message-State: AB4q+uEEtPWl7vIIU50NTovw89wsMDxH9YSL7apZDCaBzBRHqTHoe9Nc
+ 6OoBQKLXSmb16rskNpQdqcvlxxTHdV8M4BEJVRkNeq9BnB96dS66yy3Gcx+DZRmBGZU=
+X-Gm-Gg: AZFdTZeMARMP0qDC8yeLOgxROLwkgACStJS19vFMiclpRKq5ETN0BqzGndXBgQu1rAD
+ B14+N9ByYm5emT5vP0Q3GMEdBriqFqU/Y4bO2hR6GO++HRQAiwL1dFmZOUMew0oRJiGg4zUzPOB
+ 7gb9nxKIKKjLHdOJ12Fo/ckKWhIQsx0RM6rcgyvI8F1Jb3dgi0vpiuKI9GEGgnIW9osZKL4TfqE
+ KigQGOrqDl5SMt0XTx4pJFD3ScZ+4H1RYuYn8JwTFXKtv6A/QJtn1NrmOss///ZR/ycNgAmJA7Z
+ UO6GYHzhCCiQjqhoBRfdJKmrDCIl/ilM+je5mZPGRUoz2w5X73genDydauCIHY629tqtF6ReA4f
+ YIF3yX/1UykS0We0KmegjFeRgGxFConnqhYfbIfF5B3x/Wo7/qkDNa2EFn61OrTHlhNcP493WP+
+ 2WFNV8ar8orsrO23ZMkzlLvJim39I2xGmZO7g7iudrku5ZuPQVa1b9nMRZWAoDcyNeUXreZgRac
+ KnLUijGNEieF9YAK30NegsuuVr8VgaGChdXyYEG8r7RgyImd/w7OEPrFIMds/za+YQIo/k48p10
+ V1sAyNZYQEfGIGrqY3g0GLq1Efm/4ocXiPLSxydKKVwkUlD6aoTv/FsyC6ATJYuaNSoE8uM+GLc
+ C
+X-Received: by 2002:a05:693c:2397:10b0:38a:bc08:b9fd with SMTP id
+ 5a478bee46e88-38ad4ac6d65mr2824297eec.10.1797937365838; 
+ Tue, 22 Dec 2026 03:02:45 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.03.11
+ 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.02.42
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 03:03:15 -0800 (PST)
+ Tue, 22 Dec 2026 03:02:45 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org,
  qemu-s390x@nongnu.org, jcmvbkbc@gmail.com,
- Ilya Leoskevich <iii@linux.ibm.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PATCH v4 23/52] system: Validate flags in cpu_watchpoint_insert
-Date: Tue, 22 Dec 2026 22:01:06 +1100
-Message-ID: <20261222110135.3769238-24-richard.henderson@linaro.org>
+ Ilya Leoskevich <iii@linux.ibm.com>
+Subject: [PATCH v4 16/52] cpu: Use interval-tree for CPUBreakpoint
+Date: Tue, 22 Dec 2026 22:00:59 +1100
+Message-ID: <20261222110135.3769238-17-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222110135.3769238-1-richard.henderson@linaro.org>
 References: <20261222110135.3769238-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132c;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x132c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1333;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1333.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -106,35 +104,391 @@ Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Flags must watch reads, writes, or both.
-Flags must specify GDB or CPU but not both.
-Flags must not contain extraneous bits.
+Use a balanced binary tree rather than a simple list for breakpoints.
+Using an interval tree makes it easy to probe for all breakpoints on
+a virtual page.
 
 Reviewed-by: Ilya Leoskevich <iii@linux.ibm.com>
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- system/watchpoint.c | 3 +++
- 1 file changed, 3 insertions(+)
+ include/exec/breakpoint.h   |  4 +--
+ include/hw/core/cpu.h       |  3 +-
+ accel/tcg/cpu-exec.c        | 58 +++++++++++++++++++++----------------
+ accel/whpx/whpx-common.c    |  9 +++---
+ cpu-common.c                | 46 +++++++++++++++--------------
+ hw/core/cpu-common.c        |  1 -
+ linux-user/main.c           | 14 ++++++---
+ target/i386/whpx/whpx-all.c | 15 +++++-----
+ 8 files changed, 84 insertions(+), 66 deletions(-)
 
-diff --git a/system/watchpoint.c b/system/watchpoint.c
-index 74d634f25a..d865ce078f 100644
---- a/system/watchpoint.c
-+++ b/system/watchpoint.c
-@@ -33,6 +33,9 @@ CPUWatchpoint *cpu_watchpoint_insert(CPUState *cpu, vaddr addr, vaddr len,
+diff --git a/include/exec/breakpoint.h b/include/exec/breakpoint.h
+index 6da8a007df..bb7cbc626d 100644
+--- a/include/exec/breakpoint.h
++++ b/include/exec/breakpoint.h
+@@ -8,6 +8,7 @@
+ #ifndef EXEC_BREAKPOINT_H
+ #define EXEC_BREAKPOINT_H
  
-     assert(len != 0);
-     assert(last >= addr);
-+    assert(flags & BP_MEM_ACCESS);
-+    assert(ctpop32(flags & BP_ANY) == 1);
-+    assert(!(flags & ~(BP_ANY | BP_MEM_ACCESS | BP_STOP_BEFORE_ACCESS)));
++#include "qemu/interval-tree.h"
+ #include "qemu/queue.h"
+ #include "exec/vaddr.h"
+ #include "exec/memattrs.h"
+@@ -29,10 +30,9 @@ typedef uint32_t BreakpointFlags;
+ #define BP_WATCHPOINT_HIT       (BP_MEM_ACCESS << BP_HIT_SHIFT)
  
-     wp = g_new0(CPUWatchpoint, 1);
+ struct CPUBreakpoint {
+-    vaddr pc;
++    IntervalTreeNode itree;     /* start == last == pc */
+     BreakpointFlags flags;
+     unsigned id;
+-    QTAILQ_ENTRY(CPUBreakpoint) entry;
+ };
  
+ struct CPUWatchpoint {
+diff --git a/include/hw/core/cpu.h b/include/hw/core/cpu.h
+index a3c00de9f4..085d5536cc 100644
+--- a/include/hw/core/cpu.h
++++ b/include/hw/core/cpu.h
+@@ -30,6 +30,7 @@
+ #include "qapi/qapi-types-machine.h"
+ #include "qapi/qapi-types-run-state.h"
+ #include "qemu/bitmap.h"
++#include "qemu/interval-tree.h"
+ #include "qemu/rcu_queue.h"
+ #include "qemu/queue.h"
+ #include "qemu/lockcnt.h"
+@@ -533,7 +534,7 @@ struct CPUState {
+     QTAILQ_ENTRY(CPUState) node;
+ 
+     /* gdbstub (user & system) and target (system) breakpoints */
+-    QTAILQ_HEAD(, CPUBreakpoint) breakpoints;
++    IntervalTreeRoot breakpoints;
+ 
+     /* gdbstub and target (both system only) watchpoints */
+     QTAILQ_HEAD(, CPUWatchpoint) watchpoints;
+diff --git a/accel/tcg/cpu-exec.c b/accel/tcg/cpu-exec.c
+index 7c947628e3..07fe08e37d 100644
+--- a/accel/tcg/cpu-exec.c
++++ b/accel/tcg/cpu-exec.c
+@@ -296,8 +296,8 @@ static void log_cpu_exec(vaddr pc, CPUState *cpu,
+ static bool check_for_breakpoints_slow(CPUState *cpu, vaddr pc,
+                                        uint32_t *cflags)
+ {
++    IntervalTreeNode *n;
+     CPUBreakpoint *bp;
+-    bool match_page = false;
+ 
+     /*
+      * Singlestep overrides breakpoints.
+@@ -312,33 +312,34 @@ static bool check_for_breakpoints_slow(CPUState *cpu, vaddr pc,
+         return false;
+     }
+ 
+-    QTAILQ_FOREACH(bp, &cpu->breakpoints, entry) {
+-        /*
+-         * If we have an exact pc match, trigger the breakpoint.
+-         * Otherwise, note matches within the page.
+-         */
+-        if (pc == bp->pc) {
+-            bool match_bp = false;
+-
+-            if (bp->flags & BP_GDB) {
+-                match_bp = true;
+-            } else if (bp->flags & BP_CPU) {
++    n = interval_tree_iter_first(&cpu->breakpoints, pc, pc);
++    if (n) {
+ #ifdef CONFIG_USER_ONLY
+-                g_assert_not_reached();
++        bp = container_of(n, CPUBreakpoint, itree);
++        assert(bp->flags & BP_GDB);
++        goto found;
+ #else
+-                const TCGCPUOps *tcg_ops = cpu->cc->tcg_ops;
+-                assert(tcg_ops->debug_check_breakpoint);
+-                match_bp = tcg_ops->debug_check_breakpoint(cpu, bp);
+-#endif
++        /* Prefer GDB breakpoint over architectural breakpoint. */
++        do {
++            bp = container_of(n, CPUBreakpoint, itree);
++            if (bp->flags & BP_GDB) {
++                goto found;
+             }
++            n = interval_tree_iter_next(n, pc, pc);
++        } while (n);
+ 
+-            if (match_bp) {
+-                cpu->exception_index = EXCP_DEBUG;
+-                return true;
++        const TCGCPUOps *tcg_ops = cpu->cc->tcg_ops;
++        assert(tcg_ops->debug_check_breakpoint);
++
++        for (n = interval_tree_iter_first(&cpu->breakpoints, pc, pc); n;
++             n = interval_tree_iter_next(n, pc, pc)) {
++            bp = container_of(n, CPUBreakpoint, itree);
++            if ((bp->flags & BP_CPU) &&
++                tcg_ops->debug_check_breakpoint(cpu, bp)) {
++                goto found;
+             }
+-        } else if (((pc ^ bp->pc) & TARGET_PAGE_MASK) == 0) {
+-            match_page = true;
+         }
++#endif
+     }
+ 
+     /*
+@@ -353,17 +354,24 @@ static bool check_for_breakpoints_slow(CPUState *cpu, vaddr pc,
+      * invalidated, nor would any TB need to be invalidated as
+      * breakpoints are removed.
+      */
+-    if (match_page) {
++    n = interval_tree_iter_first(&cpu->breakpoints,
++                                 pc & TARGET_PAGE_MASK,
++                                 pc | ~TARGET_PAGE_MASK);
++    if (n) {
+         *cflags = (*cflags & ~CF_COUNT_MASK) | CF_NO_GOTO_TB | CF_BP_PAGE | 1;
+     }
+     return false;
++
++ found:
++    cpu->exception_index = EXCP_DEBUG;
++    return true;
+ }
+ 
+ static inline bool check_for_breakpoints(CPUState *cpu, vaddr pc,
+                                          uint32_t *cflags)
+ {
+-    return unlikely(!QTAILQ_EMPTY(&cpu->breakpoints)) &&
+-        check_for_breakpoints_slow(cpu, pc, cflags);
++    return unlikely(!interval_tree_is_empty(&cpu->breakpoints)) &&
++           check_for_breakpoints_slow(cpu, pc, cflags);
+ }
+ 
+ /**
+diff --git a/accel/whpx/whpx-common.c b/accel/whpx/whpx-common.c
+index 20c684638b..a3bbb5421e 100644
+--- a/accel/whpx/whpx-common.c
++++ b/accel/whpx/whpx-common.c
+@@ -114,16 +114,17 @@ int whpx_first_vcpu_starting(CPUState *cpu)
+ 
+     g_assert(bql_locked());
+ 
+-    if (!QTAILQ_EMPTY(&cpu->breakpoints) ||
++    if (!interval_tree_is_empty(&cpu->breakpoints) ||
+             (whpx->breakpoints.breakpoints &&
+              whpx->breakpoints.breakpoints->used)) {
+-        CPUBreakpoint *bp;
++        IntervalTreeNode *n;
+         int i = 0;
+         bool update_pending = false;
+ 
+-        QTAILQ_FOREACH(bp, &cpu->breakpoints, entry) {
++        for (n = interval_tree_iter_first(&cpu->breakpoints, 0, -1); n;
++             n = interval_tree_iter_next(n, 0, -1)) {
+             if (i >= whpx->breakpoints.original_address_count ||
+-                bp->pc != whpx->breakpoints.original_addresses[i]) {
++                n->start != whpx->breakpoints.original_addresses[i]) {
+                 update_pending = true;
+             }
+ 
+diff --git a/cpu-common.c b/cpu-common.c
+index 9476bb612a..0287022de4 100644
+--- a/cpu-common.c
++++ b/cpu-common.c
+@@ -392,13 +392,13 @@ void process_queued_cpu_work(CPUState *cpu)
+ /* Return true if PC matches an installed breakpoint.  */
+ bool cpu_breakpoint_test(CPUState *cpu, vaddr pc, BreakpointFlags mask)
+ {
+-    CPUBreakpoint *bp;
++    IntervalTreeNode *n;
+ 
+-    if (unlikely(!QTAILQ_EMPTY(&cpu->breakpoints))) {
+-        QTAILQ_FOREACH(bp, &cpu->breakpoints, entry) {
+-            if (bp->pc == pc && (bp->flags & mask)) {
+-                return true;
+-            }
++    for (n = interval_tree_iter_first(&cpu->breakpoints, pc, pc); n;
++         n = interval_tree_iter_next(n, pc, pc)) {
++        CPUBreakpoint *bp = container_of(n, CPUBreakpoint, itree);
++        if (bp->flags & mask) {
++            return true;
+         }
+     }
+     return false;
+@@ -414,18 +414,14 @@ int cpu_breakpoint_insert(CPUState *cpu, vaddr pc, BreakpointFlags flags,
+         pc = cpu->cc->gdb_adjust_breakpoint(cpu, pc);
+     }
+ 
+-    bp = g_malloc(sizeof(*bp));
++    bp = g_new0(CPUBreakpoint, 1);
+ 
+-    bp->pc = pc;
++    bp->itree.start = pc;
++    bp->itree.last = pc;
+     bp->flags = flags;
+     bp->id = id;
+ 
+-    /* keep all GDB-injected breakpoints in front */
+-    if (flags & BP_GDB) {
+-        QTAILQ_INSERT_HEAD(&cpu->breakpoints, bp, entry);
+-    } else {
+-        QTAILQ_INSERT_TAIL(&cpu->breakpoints, bp, entry);
+-    }
++    interval_tree_insert(&bp->itree, &cpu->breakpoints);
+ 
+     if (breakpoint) {
+         *breakpoint = bp;
+@@ -438,36 +434,42 @@ int cpu_breakpoint_insert(CPUState *cpu, vaddr pc, BreakpointFlags flags,
+ /* Remove a specific breakpoint.  */
+ int cpu_breakpoint_remove(CPUState *cpu, vaddr pc, BreakpointFlags flags)
+ {
+-    CPUBreakpoint *bp;
++    IntervalTreeNode *n;
+ 
+     if (cpu->cc->gdb_adjust_breakpoint) {
+         pc = cpu->cc->gdb_adjust_breakpoint(cpu, pc);
+     }
+ 
+-    QTAILQ_FOREACH(bp, &cpu->breakpoints, entry) {
+-        if (bp->pc == pc && bp->flags == flags) {
++    for (n = interval_tree_iter_first(&cpu->breakpoints, pc, pc); n;
++         n = interval_tree_iter_next(n, pc, pc)) {
++        CPUBreakpoint *bp = container_of(n, CPUBreakpoint, itree);
++        if (bp->flags == flags) {
+             cpu_breakpoint_remove_by_ref(cpu, bp);
+             return 0;
+         }
+     }
++
+     return -ENOENT;
+ }
+ 
+ /* Remove a specific breakpoint by reference.  */
+ void cpu_breakpoint_remove_by_ref(CPUState *cpu, CPUBreakpoint *bp)
+ {
+-    QTAILQ_REMOVE(&cpu->breakpoints, bp, entry);
+-
+-    trace_breakpoint_remove(cpu->cpu_index, bp->pc, bp->flags);
++    interval_tree_remove(&bp->itree, &cpu->breakpoints);
++    trace_breakpoint_remove(cpu->cpu_index, bp->itree.start, bp->flags);
+     g_free(bp);
+ }
+ 
+ /* Remove all matching breakpoints. */
+ void cpu_breakpoint_remove_all(CPUState *cpu, BreakpointFlags mask)
+ {
+-    CPUBreakpoint *bp, *next;
++    IntervalTreeNode *n;
+ 
+-    QTAILQ_FOREACH_SAFE(bp, &cpu->breakpoints, entry, next) {
++    n = interval_tree_iter_first(&cpu->breakpoints, 0, -1);
++    while (n) {
++        CPUBreakpoint *bp = container_of(n, CPUBreakpoint, itree);
++
++        n = interval_tree_iter_next(n, 0, -1);
+         if (bp->flags & mask) {
+             cpu_breakpoint_remove_by_ref(cpu, bp);
+         }
+diff --git a/hw/core/cpu-common.c b/hw/core/cpu-common.c
+index 4f4c87f33a..e129a8476c 100644
+--- a/hw/core/cpu-common.c
++++ b/hw/core/cpu-common.c
+@@ -304,7 +304,6 @@ static void cpu_common_initfn(Object *obj)
+     qemu_mutex_init(&cpu->work_mutex);
+     qemu_lockcnt_init(&cpu->in_ioctl_lock);
+     QSIMPLEQ_INIT(&cpu->work_list);
+-    QTAILQ_INIT(&cpu->breakpoints);
+     QTAILQ_INIT(&cpu->watchpoints);
+ 
+     cpu_exec_init(cpu);
+diff --git a/linux-user/main.c b/linux-user/main.c
+index 33884e925b..07c4930c29 100644
+--- a/linux-user/main.c
++++ b/linux-user/main.c
+@@ -237,7 +237,6 @@ CPUArchState *cpu_copy(CPUArchState *env)
+     CPUState *cpu = env_cpu(env);
+     CPUState *new_cpu = cpu_create(cpu_type);
+     CPUArchState *new_env = cpu_env(new_cpu);
+-    CPUBreakpoint *bp;
+ 
+     /* Reset non arch specific state */
+     cpu_reset(new_cpu);
+@@ -256,9 +255,16 @@ CPUArchState *cpu_copy(CPUArchState *env)
+     /* Clone all break/watchpoints.
+        Note: Once we support ptrace with hw-debug register access, make sure
+        BP_CPU break/watchpoints are handled correctly on clone. */
+-    QTAILQ_INIT(&new_cpu->breakpoints);
+-    QTAILQ_FOREACH(bp, &cpu->breakpoints, entry) {
+-        cpu_breakpoint_insert(new_cpu, bp->pc, bp->flags, 0, NULL);
++    if (!interval_tree_is_empty(&cpu->breakpoints)) {
++        IntervalTreeNode *n;
++
++        memset(&new_cpu->breakpoints, 0, sizeof(new_cpu->breakpoints));
++        for (n = interval_tree_iter_first(&cpu->breakpoints, 0, -1); n;
++             n = interval_tree_iter_next(n, 0, -1)) {
++            CPUBreakpoint *bp = container_of(n, CPUBreakpoint, itree);
++            cpu_breakpoint_insert(new_cpu, bp->itree.start,
++                                  bp->flags, bp->id, NULL);
++        }
+     }
+ 
+     return new_env;
+diff --git a/target/i386/whpx/whpx-all.c b/target/i386/whpx/whpx-all.c
+index 1c868a010e..28a7d603ac 100644
+--- a/target/i386/whpx/whpx-all.c
++++ b/target/i386/whpx/whpx-all.c
+@@ -1799,8 +1799,8 @@ void whpx_translate_cpu_breakpoints(
+     CPUState *cpu,
+     int cpu_breakpoint_count)
+ {
+-    CPUBreakpoint *bp;
+     int cpu_bp_index = 0;
++    IntervalTreeNode *n;
+ 
+     breakpoints->original_addresses =
+         g_renew(vaddr, breakpoints->original_addresses, cpu_breakpoint_count);
+@@ -1832,14 +1832,15 @@ void whpx_translate_cpu_breakpoints(
+     }
+ 
+     /* 2. Map all CPU breakpoints to WHPX breakpoints */
+-    QTAILQ_FOREACH(bp, &cpu->breakpoints, entry) {
+-        int i;
++    for (n = interval_tree_iter_first(&cpu->breakpoints, 0, -1); n;
++         n = interval_tree_iter_next(n, 0, -1)) {
++        vaddr pc = n->start;
+         bool found = false;
+ 
+         /* This will be used to detect changed CPU breakpoints later. */
+-        breakpoints->original_addresses[cpu_bp_index++] = bp->pc;
++        breakpoints->original_addresses[cpu_bp_index++] = pc;
+ 
+-        for (i = 0; i < new_breakpoints->used; i++) {
++        for (int i = 0; i < new_breakpoints->used; i++) {
+             /*
+              * WARNING: This loop has O(N^2) complexity, where N is the
+              * number of breakpoints. It should not be a bottleneck in
+@@ -1849,7 +1850,7 @@ void whpx_translate_cpu_breakpoints(
+              * high-level breakpoint objects in a tree or hash map.
+              */
+ 
+-            if (new_breakpoints->data[i].address == bp->pc) {
++            if (new_breakpoints->data[i].address == pc) {
+                 /* There was already a breakpoint at this address. */
+                 if (new_breakpoints->data[i].state == WHPX_BP_CLEAR_PENDING) {
+                     new_breakpoints->data[i].state = WHPX_BP_SET;
+@@ -1864,7 +1865,7 @@ void whpx_translate_cpu_breakpoints(
+ 
+         if (!found && new_breakpoints->used < new_breakpoints->allocated) {
+             /* No WHPX breakpoint at this address. Create one. */
+-            new_breakpoints->data[new_breakpoints->used].address = bp->pc;
++            new_breakpoints->data[new_breakpoints->used].address = pc;
+             new_breakpoints->data[new_breakpoints->used].state =
+                 WHPX_BP_SET_PENDING;
+             new_breakpoints->used++;
 -- 
 2.53.0
 
