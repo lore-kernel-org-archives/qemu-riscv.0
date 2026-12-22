@@ -1,99 +1,94 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92199606A31A
-	for <qemu-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 11:04:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59561606A333
+	for <qemu-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 11:04:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Fqi0NS59
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZrcqZOlA
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xfxeO-0004Fa-W9; Tue, 22 Dec 2026 06:03:25 -0500
+	id 1xfxdr-0002e2-4H; Tue, 22 Dec 2026 06:02:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxeH-0004C3-K7
- for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:03:17 -0500
-Received: from mail-dl1-x1232.google.com ([2607:f8b0:4864:20::1232])
+ id 1xfxdN-000291-Lv
+ for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:02:27 -0500
+Received: from mail-dy1-x1333.google.com ([2607:f8b0:4864:20::1333])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxeD-0001kh-6o
- for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:03:17 -0500
-Received: by mail-dl1-x1232.google.com with SMTP id
- a92af1059eb24-1b5ade5e0c1so925530c88.1
- for <qemu-riscv@nongnu.org>; Tue, 22 Dec 2026 03:03:12 -0800 (PST)
+ id 1xfxdB-00060V-4W
+ for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 06:02:15 -0500
+Received: by mail-dy1-x1333.google.com with SMTP id
+ 5a478bee46e88-38ab8092b33so1065826eec.1
+ for <qemu-riscv@nongnu.org>; Tue, 22 Dec 2026 03:02:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797937391; x=1798542191; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=V10TW/jsYIYLVjQooe48Zbt8CGIuVjwKFmENI+CdyU4=;
- b=Fqi0NS599vV36/KdisGTcrkCC9N/GOi5/eC/qdytvUUA1OEFEfUmWEHYzaGJ5MKEXe
- wTGhwZx8MpoG4aCYGDhSTyUOsaseLCZtKxvndghwx32uUhW1kmir5cQTu5eMUmvOAKil
- 6bpa31iitVqhqTjie4QXxE/9H9rcrcFmZumXvgK4zNgqUjtleOSzgUZPIl6oiOZGjZ7/
- 1te7HQaUbRg9tMv4IK1Mg/AqUIZmgbOLACeAVZINgwdlJWbRYWE7/dwGEJg82+k8ffdX
- 90KDAZMddIdCGXF54taMZucmmMQrdz0YfJo+8AdNsCCtEeoPgL6+jJsraHGSpTWT8n0M
- yiow==
+ d=linaro.org; s=google; t=1797937327; x=1798542127; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=15XO8vX7PvNqVSy0KExcH4fIY2N12u7StcBDx6RFre0=;
+ b=ZrcqZOlAJpb8tYYjnEl5/qBrBBRtjGGaZtr8dWeP64D5MJJBauWTi+f30Q8v7u0tcD
+ 7ROQAGRJAOvmN9MSpo7C4e8HFsgzJhwQLeiGNW7xU5aQjrRNS+PFXfSaj9vKdmKszNAM
+ 82nCC/Ls/lHrMGRt6UV4uV+b7+7VejdR5Aim9kmL1AByuB2Juq5NLgMGzaG5DlWgImeB
+ 9HiW6q31XVKtDX2rsp7gpq9E4g0ulfk5VLveWHpMo3FZkCMK2XmE4rOeGM3e/fe0Xsxa
+ y774xmsQuUz8b410hGskyRMh00B2eLAZGYpRbaXSWxVz9Jx/cH+PKQ0QtrmrgoXY6Deh
+ Fm0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797937391; x=1798542191;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=V10TW/jsYIYLVjQooe48Zbt8CGIuVjwKFmENI+CdyU4=;
- b=pceIQteaTOJHuBTJOPY29ZhoWH49ZnDpJi8hYLh6UaPwV4VLF3sH93EyuaomZKs6Ta
- xzl6v93ov8qrQ/nAZHUn9Nqnkv4tth3eUUGBI8DOBnMkCV4qJIT63/68NRZaCmg78snz
- tDQM7w7I1HhVHwCplEBUd6x/7jDEMa+truuogL926lLWUxQVEvmuUCmoEz68FQNfQn2r
- eMMYZbnOhzfuMjDozJa3mMmCwjhcVdyRCbeP/Rt9PQz9eBgM7s15ViDT2JU29tenYPmO
- gU31VKmZOK6GhI1y8tcY1MEajjOKBpLPR3LqRUasSCG/+Mnq0aYxtP3FJloDZtwQSXAn
- N+IQ==
+ d=1e100.net; s=20260707; t=1797937327; x=1798542127;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=15XO8vX7PvNqVSy0KExcH4fIY2N12u7StcBDx6RFre0=;
+ b=KQTPxGGybK1zLSlTs9ogyPjF6lvVhKou2DSBo84mLLL/SM8yYWB6rnFxRqDGeD7lv5
+ 74e7eAlbizMSphWwwB+QMjdkxEOt1X2DsjaylDhQfHHVT1m8RWwGnaRaauLZc4KoMYgh
+ 0vUVEiQETKoirraHnsBS8cPU/RHvaW8g+lQ6hGPYQdlUEQ8TuI2907YcEKhoa037SW9i
+ yAPEFDNg7tQA0VrafBaJO68EzH2eWpK0DgaalU51ownxcoRabnAo08ZpSKHZCT0VNdnB
+ CIZfPWVM4M+z5KXci8ecRB1XM65M0SLWPloNAwAcv9tT1+GOQc5zRr3dtvFe4dvecFOw
+ NTMQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErF94m7HLC1Md/mboQ4ff+JAEmRnD7lW50dcfdF59YWxhbfEY6tdE6Y3poP8dK4xuez83cXzRqm3jsau@nongnu.org
-X-Gm-Message-State: AB4q+uF+4ThQBO1q5O4QeL3lV/+ExQHuKUwuWC/t+vggrMBNa7QbMnhT
- xDW/YOajF7vhYKjefwK95881TsNA7N+Dyt/C0dSsup0WaGQYJauU8bF8Od5x2ygru/APDcfO04e
- fEYy9s/A=
-X-Gm-Gg: AZFdTZe9trTLwN2hh2HW41VghlyOlrxZH+ewwRA7oTBHII4h+1g7GNNAdHyBE+6waSP
- M531XSHuHYPLy8lR5rMbVPThFwZ7oLgJZ+1d276BObrNWZ2lBKrf0A9zsd4umwzcYGQTdlsxjDG
- VDysZblHr7MULukBNT5/wQXAbBd85hgyNOyNClVjngt+vekoHIu79LZ9X0ceGx4bV6PsU0FX6ga
- WEAljHghUJI7MCe8GDZ/pCIpBNZK8dloUgltlpBGmkHHiCbflgQb7WjyfffXV104Ri2VWZPV6wA
- eBPsOoSl0gW8EIJPkN9BpVgAiW0QPp2jX1tmUerBt+8ou9wp5ptRrfvh83jx5Dmktd/r7J68A5/
- A6+TEJnWM8Pc9vd0TzSM9DEg2OWW1ZM8PDve+/4r3QXlHJF8uXOrEKE0ks/iE/lHmuJ2KYRpe8N
- HwoLli1EoyeqmIkgTN2+bggY1vOeHOrkPBVUdf7ob6TjVi/IFdd326i3n6OnTR2EV4nYRGtrbo2
- XmLkTXKGST7oJqWOEg63FIF5xqfhkDUhDmqvE5Z2D8FsmmuZ6tyexWwohTHowy+H3d0npSoUqTI
- xsGYGR2+DyaOBU/0QAJuG1bk1629Ee6QsUoHnapvl560RMFw6xZ66sg=
-X-Received: by 2002:a05:7300:578b:b0:38a:8823:f54b with SMTP id
- 5a478bee46e88-38b277d112fmr2328724eec.30.1797937391289; 
- Tue, 22 Dec 2026 03:03:11 -0800 (PST)
+ AL+hErGOEymotfhGrh9bQPSbvq/x1iYmq4f60FHZicNkriohvk+UvRQNkW4KxtV//2iRu0GiOy4n1Noa0Hqr@nongnu.org
+X-Gm-Message-State: AB4q+uFa0Ro5qtkyb8YH5ra0pIivXJhr62lm72jvaLLjKoMu73lLBasu
+ fg+YfFR3jiBd1H9P2FWVPWr9z+1FbQ0Xx0T565sSaPrLLdaUSjEq0bcljFDXC47WLhA=
+X-Gm-Gg: AZFdTZeTc3deAMhAaaZ3Ky9hVYfmrdZ+w2OUPeXfI3wHbYPclFcAB0VeilEzyohhYoU
+ tZW62uAah8Nvgo+xFQZdOR016JaN5O0mH8F7TOa4+hY168SLZS0qnJfpFOXOY2I0M/H4ruVQ/U0
+ XVsau6PMgDACUUyybBicqr/LpLNlR8zoNP3A1ii8Bqp3Y/OBoH+yU0JLCOWKqPkgsSA+1jOCS1N
+ Xio7UBsxk7VhEP5fIsPnBAzwhh+1+FUc1YediRyEX0+IBLyfpGYqsH0gAjfsS/+34nYe7HtwkxU
+ ggvTGuDFBQwuD3v/bTpU5BeZHdE1IbU5bOwY4Xr/ChhQ0XNDY4M0h3SmDoPsTvpu4WYV/MOYdfz
+ ZYYrb1NKmsqxiHmArEpEC+G8g9m2xVbakQ3y48/MXHWP4/IXQ0VXCWq/Abn0FKj8oUg1ch9cEP8
+ UKg9mn4mwgs/7D51rxSIJgFBgeUjqObPFq4ri7PGZXPT1Bsda6f5kwnKnPYNkw1VFtdwwvgYM0e
+ xrgfPxkqRyGeGJ5XCniZamR7BncYAAgMQx5QKx63ox69zDkniJg6IGW8fFP/x/kEmpE2WEUSNPn
+ xK1h2VyASEQr9yRFQ7Z9VdZVPO53jxJaAaZy4Z4TZMSpS3BSuyGN8g0=
+X-Received: by 2002:a05:7301:1691:b0:38a:a854:b6fb with SMTP id
+ 5a478bee46e88-38b2787ec1bmr2180139eec.10.1797937326458; 
+ Tue, 22 Dec 2026 03:02:06 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.03.07
+ 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.02.02
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 03:03:10 -0800 (PST)
+ Tue, 22 Dec 2026 03:02:06 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org,
- qemu-s390x@nongnu.org, jcmvbkbc@gmail.com,
- Ilya Leoskevich <iii@linux.ibm.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PATCH v4 22/52] exec/breakpoint: Return the new wp from
- cpu_watchpoint_insert
-Date: Tue, 22 Dec 2026 22:01:05 +1100
-Message-ID: <20261222110135.3769238-23-richard.henderson@linaro.org>
+ qemu-s390x@nongnu.org, jcmvbkbc@gmail.com
+Subject: [PATCH v4 06/52] accel/tcg: Restrict cpu_handle_debug_exception to
+ system mode
+Date: Tue, 22 Dec 2026 22:00:49 +1100
+Message-ID: <20261222110135.3769238-7-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222110135.3769238-1-richard.henderson@linaro.org>
 References: <20261222110135.3769238-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1232;
- envelope-from=richard.henderson@linaro.org; helo=mail-dl1-x1232.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1333;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1333.google.com
+X-Spam_score_int: 4
+X-Spam_score: 0.4
+X-Spam_bar: /
+X-Spam_report: (0.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ SUSPICIOUS_RECIPS=2.51 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -113,304 +108,66 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The cpu_watchpoint_insert function cannot fail, so the error
-return value isn't actually used.  Instead of returning the
-new watchpoint by reference, return it directly.
+Also document usage in hw/core/cpu.h of the members
+within CPUState.
 
-Reviewed-by: Ilya Leoskevich <iii@linux.ibm.com>
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- include/exec/breakpoint.h           |  5 ++---
- accel/tcg/tcg-accel-ops.c           |  9 ++-------
- accel/tcg/user-exec-stub.c          |  7 +++----
- system/watchpoint.c                 | 11 +++--------
- target/arm/tcg/debug.c              |  4 ++--
- target/i386/tcg/system/bpt_helper.c | 20 ++++++++------------
- target/ppc/cpu.c                    |  4 ++--
- target/riscv/tcg/debug.c            | 28 +++++++++-------------------
- target/s390x/tcg/debug.c            | 10 +++++-----
- target/xtensa/dbg_helper.c          | 10 +++-------
- 10 files changed, 39 insertions(+), 69 deletions(-)
+ include/hw/core/cpu.h | 3 ++-
+ accel/tcg/cpu-exec.c  | 6 ++++--
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/include/exec/breakpoint.h b/include/exec/breakpoint.h
-index 95aa4f5933..60fda8dbb7 100644
---- a/include/exec/breakpoint.h
-+++ b/include/exec/breakpoint.h
-@@ -49,9 +49,8 @@ void cpu_breakpoint_remove_by_ref(CPUState *cpu, CPUBreakpoint *breakpoint);
- void cpu_breakpoint_remove_all(CPUState *cpu, BreakpointFlags mask);
- bool cpu_breakpoint_test(CPUState *cpu, vaddr pc, BreakpointFlags mask);
+diff --git a/include/hw/core/cpu.h b/include/hw/core/cpu.h
+index cb869595ca..a3c00de9f4 100644
+--- a/include/hw/core/cpu.h
++++ b/include/hw/core/cpu.h
+@@ -532,9 +532,10 @@ struct CPUState {
+     int gdb_num_g_regs;
+     QTAILQ_ENTRY(CPUState) node;
  
--int cpu_watchpoint_insert(CPUState *cpu, vaddr addr, vaddr len,
--                          BreakpointFlags flags, unsigned id,
--                          CPUWatchpoint **watchpoint);
-+CPUWatchpoint *cpu_watchpoint_insert(CPUState *cpu, vaddr addr, vaddr len,
-+                                     BreakpointFlags flags, unsigned id);
- int cpu_watchpoint_remove(CPUState *cpu, vaddr addr,
-                           vaddr len, BreakpointFlags flags);
- void cpu_watchpoint_remove_by_ref(CPUState *cpu, CPUWatchpoint *watchpoint);
-diff --git a/accel/tcg/tcg-accel-ops.c b/accel/tcg/tcg-accel-ops.c
-index 2501138ced..0eff2948a6 100644
---- a/accel/tcg/tcg-accel-ops.c
-+++ b/accel/tcg/tcg-accel-ops.c
-@@ -132,7 +132,6 @@ static int tcg_insert_gdbstub_breakpoint(CPUState *cs, GdbBreakpointType type,
-                                          vaddr addr, vaddr len)
- {
-     CPUState *cpu;
--    int err = 0;
+-    /* ice debug support */
++    /* gdbstub (user & system) and target (system) breakpoints */
+     QTAILQ_HEAD(, CPUBreakpoint) breakpoints;
  
-     switch (type) {
-     case GDB_BREAKPOINT_SW:
-@@ -148,13 +147,9 @@ static int tcg_insert_gdbstub_breakpoint(CPUState *cs, GdbBreakpointType type,
-             return -EINVAL;
-         }
-         CPU_FOREACH(cpu) {
--            err = cpu_watchpoint_insert(cpu, addr, len,
--                                        xlat_gdb_type(cpu, type), 0, NULL);
--            if (err) {
--                break;
--            }
-+            cpu_watchpoint_insert(cpu, addr, len, xlat_gdb_type(cpu, type), 0);
-         }
--        return err;
-+        return 0;
-     default:
-         return -ENOSYS;
-     }
-diff --git a/accel/tcg/user-exec-stub.c b/accel/tcg/user-exec-stub.c
-index 42e4861868..bf8b7113b8 100644
---- a/accel/tcg/user-exec-stub.c
-+++ b/accel/tcg/user-exec-stub.c
-@@ -21,11 +21,10 @@ void cpu_exec_reset_hold(CPUState *cpu)
- {
++    /* gdbstub and target (both system only) watchpoints */
+     QTAILQ_HEAD(, CPUWatchpoint) watchpoints;
+     CPUWatchpoint *watchpoint_hit;
+ 
+diff --git a/accel/tcg/cpu-exec.c b/accel/tcg/cpu-exec.c
+index 4497701486..74f724ec5d 100644
+--- a/accel/tcg/cpu-exec.c
++++ b/accel/tcg/cpu-exec.c
+@@ -676,9 +676,8 @@ static bool cpu_poll_while_halted(CPUState *cpu)
+ 
+     return true;
  }
+-#endif /* !CONFIG_USER_ONLY */
  
--int cpu_watchpoint_insert(CPUState *cpu, vaddr addr, vaddr len,
--                          BreakpointFlags flags, unsigned id,
--                          CPUWatchpoint **watchpoint)
-+CPUWatchpoint *cpu_watchpoint_insert(CPUState *cpu, vaddr addr, vaddr len,
-+                                     BreakpointFlags flags, unsigned id)
+-static inline void cpu_handle_debug_exception(CPUState *cpu)
++static void cpu_handle_debug_exception(CPUState *cpu)
  {
--    return -ENOSYS;
-+    g_assert_not_reached();
- }
- 
- int cpu_watchpoint_remove(CPUState *cpu, vaddr addr,
-diff --git a/system/watchpoint.c b/system/watchpoint.c
-index 303acba372..74d634f25a 100644
---- a/system/watchpoint.c
-+++ b/system/watchpoint.c
-@@ -24,9 +24,8 @@
- #include "hw/core/cpu.h"
- 
- /* Add a watchpoint.  */
--int cpu_watchpoint_insert(CPUState *cpu, vaddr addr, vaddr len,
--                          BreakpointFlags flags, unsigned id,
--                          CPUWatchpoint **watchpoint)
-+CPUWatchpoint *cpu_watchpoint_insert(CPUState *cpu, vaddr addr, vaddr len,
-+                                     BreakpointFlags flags, unsigned id)
- {
+     const TCGCPUOps *tcg_ops = cpu->cc->tcg_ops;
      CPUWatchpoint *wp;
-     vaddr last = addr + len - 1;
-@@ -50,11 +49,7 @@ int cpu_watchpoint_insert(CPUState *cpu, vaddr addr, vaddr len,
-     } else {
-         tlb_flush(cpu);
+@@ -693,6 +692,7 @@ static inline void cpu_handle_debug_exception(CPUState *cpu)
+         tcg_ops->debug_excp_handler(cpu);
      }
--
--    if (watchpoint) {
--        *watchpoint = wp;
--    }
--    return 0;
-+    return wp;
  }
++#endif /* !CONFIG_USER_ONLY */
  
- /* Remove a specific watchpoint.  */
-diff --git a/target/arm/tcg/debug.c b/target/arm/tcg/debug.c
-index 2c73ca1080..e75fd39fb6 100644
---- a/target/arm/tcg/debug.c
-+++ b/target/arm/tcg/debug.c
-@@ -581,8 +581,8 @@ void hw_watchpoint_update(ARMCPU *cpu, int n)
-         wvr += basstart;
-     }
- 
--    cpu_watchpoint_insert(CPU(cpu), wvr, len, flags, n,
--                          &env->cpu_watchpoint[n]);
-+    env->cpu_watchpoint[n] = cpu_watchpoint_insert(CPU(cpu), wvr, len,
-+                                                   flags, n);
- }
- 
- void hw_watchpoint_update_all(ARMCPU *cpu)
-diff --git a/target/i386/tcg/system/bpt_helper.c b/target/i386/tcg/system/bpt_helper.c
-index eec4bacb60..12cc5e5baa 100644
---- a/target/i386/tcg/system/bpt_helper.c
-+++ b/target/i386/tcg/system/bpt_helper.c
-@@ -57,7 +57,6 @@ static int hw_breakpoint_insert(CPUX86State *env, int index)
-     CPUState *cs = env_cpu(env);
-     target_ulong dr7 = env->dr[7];
-     target_ulong drN = env->dr[index];
--    int err = 0;
- 
-     switch (hw_breakpoint_type(dr7, index)) {
-     case DR7_TYPE_BP_INST:
-@@ -73,25 +72,22 @@ static int hw_breakpoint_insert(CPUX86State *env, int index)
- 
-     case DR7_TYPE_DATA_WR:
-         if (hw_breakpoint_enabled(dr7, index)) {
--            err = cpu_watchpoint_insert(cs, drN,
--                                        hw_breakpoint_len(dr7, index),
--                                        BP_CPU | BP_MEM_WRITE, index,
--                                        &env->cpu_watchpoint[index]);
-+            env->cpu_watchpoint[index] =
-+                cpu_watchpoint_insert(cs, drN,
-+                                      hw_breakpoint_len(dr7, index),
-+                                      BP_CPU | BP_MEM_WRITE, index);
+ static inline bool cpu_handle_exception(CPUState *cpu, int *excp)
+ {
+@@ -711,9 +711,11 @@ static inline bool cpu_handle_exception(CPUState *cpu, int *excp)
+     if (cpu->exception_index >= EXCP_INTERRUPT) {
+         /* exit request from the cpu execution loop */
+         *excp = cpu->exception_index;
++#ifndef CONFIG_USER_ONLY
+         if (*excp == EXCP_DEBUG) {
+             cpu_handle_debug_exception(cpu);
          }
-         break;
- 
-     case DR7_TYPE_DATA_RW:
-         if (hw_breakpoint_enabled(dr7, index)) {
--            err = cpu_watchpoint_insert(cs, drN,
--                                        hw_breakpoint_len(dr7, index),
--                                        BP_CPU | BP_MEM_ACCESS, index,
--                                        &env->cpu_watchpoint[index]);
-+            env->cpu_watchpoint[index] =
-+                cpu_watchpoint_insert(cs, drN,
-+                                      hw_breakpoint_len(dr7, index),
-+                                      BP_CPU | BP_MEM_ACCESS, index);
-         }
-         break;
++#endif
+         cpu->exception_index = -1;
+         return true;
      }
--    if (err) {
--        env->cpu_breakpoint[index] = NULL;
--    }
-     return 0;
- }
- 
-diff --git a/target/ppc/cpu.c b/target/ppc/cpu.c
-index a25c8ae2f1..fbd199c08d 100644
---- a/target/ppc/cpu.c
-+++ b/target/ppc/cpu.c
-@@ -171,8 +171,8 @@ void ppc_update_daw(CPUPPCState *env, int rid)
-         flags |= BP_MEM_WRITE;
-     }
- 
--    cpu_watchpoint_insert(cs, deaw, len, flags, rid,
--                          &env->dawr_watchpoint[rid]);
-+    env->dawr_watchpoint[rid] =
-+        cpu_watchpoint_insert(cs, deaw, len, flags, rid);
- }
- 
- void ppc_store_dawr0(CPUPPCState *env, target_ulong val)
-diff --git a/target/riscv/tcg/debug.c b/target/riscv/tcg/debug.c
-index 98a991c962..bda38be470 100644
---- a/target/riscv/tcg/debug.c
-+++ b/target/riscv/tcg/debug.c
-@@ -520,7 +520,6 @@ static void type2_breakpoint_insert(CPURISCVState *env, target_ulong index)
-     bool enabled = type2_breakpoint_enabled(ctrl);
-     CPUState *cs = env_cpu(env);
-     BreakpointFlags flags = BP_CPU | BP_STOP_BEFORE_ACCESS;
--    uint32_t size, def_size;
- 
-     if (!enabled) {
-         return;
-@@ -538,16 +537,12 @@ static void type2_breakpoint_insert(CPURISCVState *env, target_ulong index)
-     }
- 
-     if (flags & BP_MEM_ACCESS) {
--        size = type2_breakpoint_size(env, ctrl);
--        if (size != 0) {
--            cpu_watchpoint_insert(cs, addr, size, flags, index,
--                                  &env->cpu_watchpoint[index]);
--        } else {
--            def_size = riscv_cpu_mxl(env) == MXL_RV64 ? 8 : 4;
--
--            cpu_watchpoint_insert(cs, addr, def_size, flags, index,
--                                  &env->cpu_watchpoint[index]);
-+        uint32_t size = type2_breakpoint_size(env, ctrl);
-+        if (size == 0) {
-+            size = riscv_cpu_mxl(env) == MXL_RV64 ? 8 : 4;
-         }
-+        env->cpu_watchpoint[index] =
-+            cpu_watchpoint_insert(cs, addr, size, flags, index);
-     }
- }
- 
-@@ -665,7 +660,6 @@ static void type6_breakpoint_insert(CPURISCVState *env, target_ulong index)
-     bool enabled = type6_breakpoint_enabled(ctrl);
-     CPUState *cs = env_cpu(env);
-     BreakpointFlags flags = BP_CPU | BP_STOP_BEFORE_ACCESS;
--    uint32_t size;
- 
-     if (!enabled) {
-         return;
-@@ -684,14 +678,10 @@ static void type6_breakpoint_insert(CPURISCVState *env, target_ulong index)
-     }
- 
-     if (flags & BP_MEM_ACCESS) {
--        size = extract32(ctrl, 16, 4);
--        if (size != 0) {
--            cpu_watchpoint_insert(cs, addr, size, flags, index,
--                                  &env->cpu_watchpoint[index]);
--        } else {
--            cpu_watchpoint_insert(cs, addr, 8, flags, index,
--                                  &env->cpu_watchpoint[index]);
--        }
-+        uint32_t size = extract32(ctrl, 16, 4) ? : 8;
-+
-+        env->cpu_watchpoint[index] =
-+            cpu_watchpoint_insert(cs, addr, size, flags, index);
-     }
- }
- 
-diff --git a/target/s390x/tcg/debug.c b/target/s390x/tcg/debug.c
-index 25968d9a3c..bd30b85ada 100644
---- a/target/s390x/tcg/debug.c
-+++ b/target/s390x/tcg/debug.c
-@@ -34,18 +34,18 @@ void s390_cpu_recompute_watchpoints(CPUState *cs)
-     if (env->cregs[10] == 0 && env->cregs[11] == -1LL) {
-         /* We can't create a watchoint spanning the whole memory range, so
-            split it in two parts.   */
--        cpu_watchpoint_insert(cs, 0, 1ULL << 63, wp_flags, 0, NULL);
--        cpu_watchpoint_insert(cs, 1ULL << 63, 1ULL << 63, wp_flags, 0, NULL);
-+        cpu_watchpoint_insert(cs, 0, 1ULL << 63, wp_flags, 0);
-+        cpu_watchpoint_insert(cs, 1ULL << 63, 1ULL << 63, wp_flags, 0);
-     } else if (env->cregs[10] > env->cregs[11]) {
-         /* The address range loops, create two watchpoints.  */
-         cpu_watchpoint_insert(cs, env->cregs[10], -env->cregs[10],
--                              wp_flags, 0, NULL);
--        cpu_watchpoint_insert(cs, 0, env->cregs[11] + 1, wp_flags, 0, NULL);
-+                              wp_flags, 0);
-+        cpu_watchpoint_insert(cs, 0, env->cregs[11] + 1, wp_flags, 0);
-     } else {
-         /* Default case, create a single watchpoint.  */
-         cpu_watchpoint_insert(cs, env->cregs[10],
-                               env->cregs[11] - env->cregs[10] + 1,
--                              wp_flags, 0, NULL);
-+                              wp_flags, 0);
-     }
- }
- 
-diff --git a/target/xtensa/dbg_helper.c b/target/xtensa/dbg_helper.c
-index 9df0c519b3..ae3791ac23 100644
---- a/target/xtensa/dbg_helper.c
-+++ b/target/xtensa/dbg_helper.c
-@@ -97,13 +97,9 @@ static void set_dbreak(CPUXtensaState *env, unsigned i, uint32_t dbreaka,
-         /* cut mask after the first zero bit */
-         mask = 0xffffffff << (32 - clo32(mask));
-     }
--    if (cpu_watchpoint_insert(cs, dbreaka & mask, ~mask + 1,
--                              flags, i, &env->cpu_watchpoint[i])) {
--        env->cpu_watchpoint[i] = NULL;
--        qemu_log_mask(LOG_GUEST_ERROR,
--                      "Failed to set data breakpoint at 0x%08x/%d\n",
--                      dbreaka & mask, ~mask + 1);
--    }
-+
-+    env->cpu_watchpoint[i] =
-+        cpu_watchpoint_insert(cs, dbreaka & mask, ~mask + 1, flags, i);
- }
- 
- void HELPER(wsr_dbreaka)(CPUXtensaState *env, uint32_t i, uint32_t v)
 -- 
 2.53.0
 
