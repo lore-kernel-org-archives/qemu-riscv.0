@@ -1,84 +1,112 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 776F0606A31A
-	for <qemu-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 13:44:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 165D4606A31A
+	for <qemu-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 21:14:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=pond.sub.org header.i=@pond.sub.org header.a=rsa-sha256 header.s=mail header.b=Ly9ZKBk7
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=mwYjLjdM
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xg09b-0002r8-No; Tue, 22 Dec 2026 08:43:47 -0500
+	id 1xg7BG-0001aF-1D; Tue, 22 Dec 2026 16:13:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
- id 1xfvxo-0002RF-JC; Tue, 22 Dec 2026 04:15:20 -0500
-Received: from oxygen.pond.sub.org ([2a01:4f8:13b:3ad0:1::3])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <armbru@pond.sub.org>)
- id 1xfvxm-0007QA-8m; Tue, 22 Dec 2026 04:15:20 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pond.sub.org; s=mail;
- t=1797930893; bh=AbyPRSF1DZPedlwSR481xOXt/q6GTBmVshmFhOHWl04=;
- h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
- b=Ly9ZKBk7o0AoPEz1T33EOBeDS6vlsZMj4q1Su09/ikSpCJ4qvmCXesEFRoC6FJTej
- iLlM+QDW6TxRN965cZi9+f+yYS24iFV+dKU+4zYzr1HXitO+RRcOjvm9ITO4Z05X02
- no4RY+4gFAkNZMY7t8bgmSLJq6zXu3knc53Zn8/o=
-Received: from blackfin.pond.sub.org (p4fd04b0d.dip0.t-ipconnect.de
- [79.208.75.13])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest
- SHA256) (Client did not present a certificate)
- by oxygen.pond.sub.org (Postfix) with ESMTPSA id 631512172B;
- Tue, 22 Dec 2026 10:14:49 +0100 (CET)
-Received: by blackfin.pond.sub.org (Postfix, from userid 1000)
- id 1DCCA21E6756; Tue, 22 Dec 2026 10:15:08 +0100 (CET)
-From: Markus Armbruster <armbru@pond.sub.org>
-To: qemu-devel@nongnu.org
-Cc: Patrick Leis <venture@google.com>,  emmanuel.blot@free.fr, Oscar
- Alejandro =?utf-8?Q?S=C3=A1nchez?= Lucero <aleszlucero@gmail.com>,
- "Michael S. Tsirkin" <mst@redhat.com>,
- Peter Maydell <peter.maydell@linaro.org>, Tyrone Ting <kfting@nuvoton.com>,
- Hao Wu <wuhaotsh@google.com>, Song Gao <17746591750@163.com>,
- Bibo Mao <maobibo@loongson.cn>, Xianglai Li <lixianglai@loongson.cn>,
- Jiaxun Yang <jiaxun.yang@flygoat.com>,
- Richard Henderson <richard.henderson@linaro.org>,
- Helge Deller <deller@gmx.de>, Bernhard Beschow <shentey@gmail.com>,
- Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Weiwei Li <liwei1518@gmail.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>,
- Yoshinori Sato <yoshinori.sato@nifty.com>,
- Nicholas Piggin <npiggin@gmail.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Amit Machhiwal <amachhiw@linux.ibm.com>,
- Matthew Rosato <mjrosato@linux.ibm.com>, Farhan Ali <alifm@linux.ibm.com>,
- Eric Farman <farman@linux.ibm.com>, Ilya Leoshkevich <iii@linux.ibm.com>,
- David Hildenbrand <david@kernel.org>, Cornelia Huck <cohuck@redhat.com>,
- Halil Pasic <pasic@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>, qemu-arm@nongnu.org,
- qemu-ppc@nongnu.org, qemu-riscv@nongnu.org, qemu-s390x@nongnu.org
-Subject: Assignments to DeviceState @id considered suspicious (was: [PATCH]
- hw/i2c: pca954x: do not overwrite DeviceState::id in realize)
-In-Reply-To: <20261222-pca954x-id-leak-v1-1-23a982a0e96b@gmail.com>
-References: <20261222-pca954x-id-leak-v1-1-23a982a0e96b@gmail.com>
-Date: Tue, 22 Dec 2026 10:15:08 +0100
-Message-ID: <87zetxwuar.fsf@pond.sub.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+ (Exim 4.90_1) (envelope-from <tgamblin@baylibre.com>)
+ id 1xg7BE-0001ZB-R6
+ for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 16:13:56 -0500
+Received: from mail-qt1-x834.google.com ([2607:f8b0:4864:20::834])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <tgamblin@baylibre.com>)
+ id 1xg7BA-00056u-NA
+ for qemu-riscv@nongnu.org; Tue, 22 Dec 2026 16:13:56 -0500
+Received: by mail-qt1-x834.google.com with SMTP id
+ d75a77b69052e-5607935b21cso18108861cf.1
+ for <qemu-riscv@nongnu.org>; Tue, 22 Dec 2026 13:13:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=baylibre.com; s=google; t=1797974031; x=1798578831; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=FdyTJG+guKb7+HBeMb7+XAeWTjUoPk+mNXbaNTwiPgc=;
+ b=mwYjLjdMhWULJTyOJ/zLpm9bbqhgPG+X1Nf0pWm9xvbqyPGrP6JhDGGuqQmm7WZoso
+ GD0IW4zDgz45l8OTwX4GosNt/P1C5pnRBL5DbhekexdEotm0sNOzNH2du0laYt8QTQe/
+ xeX2wfsEIU2OJt6TGGSCLsqT7oYhr9wgosHPtNWab/huwiievbrPYTn12OTkL3Wpu2wr
+ 08zPIHmle3NqBEmckFmvwc/ackumJPe6pl5AeWc2x+AbFAx8xDXuvqj4QeRyoE1th2H7
+ IowKiKRNxBBukJ2QD+UW/sxoxlvLAU900Jm6Z/HK9T0fJAdhjpLZG78kC5PvG82Q5uJJ
+ iqXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797974031; x=1798578831;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=FdyTJG+guKb7+HBeMb7+XAeWTjUoPk+mNXbaNTwiPgc=;
+ b=Tj8DlZRqEdEfPULT6cQp0K4ZzIOkYQldlnDnXUpQeLbKlKzLV4gyxnzM9hPSCAEJ1P
+ tk31GE39/2df09nhNx4UA3ZEOAuj4zG0Z99OlBbhBr5lzIXboghr5LOLnSghGHAoKF14
+ QCLN8E8XWtMoJCLNfvwnNA1+RnmLMbztIbamRVO0k87rDJWfcjELJ5P4uYv3pmaXNQLN
+ DZ1Xq5XIIUkLC0thHjw8lAbsjaF2tZI6rmFOuYCaJL+VVBxxh0NZb8Ivlv72B/fWQMa3
+ fjOmQF3eRlA5/2z02rsdde0un3FI4z3U/QRMs3QbxudejDHJC5Odt2qvW6gJA1RZxvSg
+ zfhQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG38lYiVAHnFb5234QRPuDsh9VFTyddIVS0tYbRlI76xCR7219uEreRVPJoV3sG6FaLvhhEPKaHygGg@nongnu.org
+X-Gm-Message-State: AB4q+uFjKJyGCH3BzMLNSDV7992NoV5xwzn2MJesb/thZWahauWYt9jk
+ MB57iDuKD/C/VGrLLR/RVX3XtreTZho7hNMS7mNY/8tpNnLsBVcf0Z0jY46b9a0itlo=
+X-Gm-Gg: AZFdTZftOPLNpxSotF7EA2ajG0K/rQPT6P4k+P61kqq01QtH4iZ3dWiPTYWMSxr6VmK
+ jAH8QyxcHH7mBmriJX4+vyxE4MbVTZ9MC9jePZdd2eH/AYlVhoXL2Nxk3jeTpraPLhf8AnHpQjh
+ SwRMM2MyyXZZhM1jMPQDiPGSeF4J8u6ZeNm0ipkRt4w+UeAgVvEX62bfo1liATnlVSQVg6bFDnf
+ AfMxLTaOS0Y2skCpMej+jBgRV3PP5NkHCMwcKlJwMiEJZvgX4Qr4bWZo9jN1C63MDzN9Skf3bAi
+ eHmacudz12+IIfvhZ3Y5XNnI/A/py6cwOZjS/ZZlC/JBSuBD1E3RTkeLL4ysCZJOJ6rbNer5TCT
+ tAUxUAxzRqJA0TlP8Skzh3cqgeipnuSk3OGKhrZFkj0t8l/5ZpwTWzqsFzijUSa2A1/1D4YB1zi
+ J0M9IQoNNpw1E4dAinencdi3d44Wo35VmLaodUi96kCpJ1iuxpr0lB0Lt0Bfn62gtaV0G6UVpOM
+ e0incuJNjKhlZAVHj1EMEQ9d288z3vGEyKeHdnKOnj+b3KG7FeZlYFpr3Z8IquBi1Z74Af8DZwd
+ Lpu54M1YICmDCsRC1GjK97zUWah3Yw8PVOu+TNgt3ZGdvF7IZmJYiMXogFnHKtUkkc/+7bPuaLY
+ E+N5eANNgkxLuyJSkv8k=
+X-Received: by 2002:ac8:598b:0:b0:560:7e79:4c62 with SMTP id
+ d75a77b69052e-5608f3bc9bfmr62189791cf.3.1797974031422; 
+ Tue, 22 Dec 2026 13:13:51 -0800 (PST)
+Received: from [192.168.40.230] ([2001:1970:3847:e000:1977:be2f:4a71:2892])
+ by smtp.gmail.com with ESMTPSA id
+ d75a77b69052e-560813f7c3csm58157631cf.28.2026.12.22.13.13.50
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 22 Dec 2026 13:13:50 -0800 (PST)
+From: Trevor Gamblin <tgamblin@baylibre.com>
+Date: Tue, 22 Dec 2026 16:13:36 -0500
+Subject: [PATCH 2/2] target/riscv: add ziccamoc, gate on zacas
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-Received-SPF: pass client-ip=2a01:4f8:13b:3ad0:1::3;
- envelope-from=armbru@pond.sub.org; helo=oxygen.pond.sub.org
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261222-ziccamoc-v1-2-bbdd8cb24e8e@baylibre.com>
+References: <20261222-ziccamoc-v1-0-bbdd8cb24e8e@baylibre.com>
+In-Reply-To: <20261222-ziccamoc-v1-0-bbdd8cb24e8e@baylibre.com>
+To: qemu-devel@nongnu.org
+Cc: Palmer Dabbelt <palmer@dabbelt.com>, 
+ Alistair Francis <alistair.francis@wdc.com>, 
+ Weiwei Li <liwei1518@gmail.com>, 
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>, 
+ Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org, 
+ Trevor Gamblin <tgamblin@baylibre.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openssh-sha256; t=1797974022; l=2831;
+ i=tgamblin@baylibre.com; h=from:subject:message-id;
+ bh=VsIJeBQ7aKfFxS+ZktL6R2j3YTz21Knq/qYKwOsZtsE=;
+ b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgUcqXz03EQCLmeMcFWHJ02d0VYeV6z
+ Ttk+yGZStDiR14AAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
+ QKUXiB6GCsxtSyBDY8HTWPpPWTBSX9ooDClysnwsaPgHTHnU7MN/D7cYLu8uf4NGtMrTAJ6coSq
+ Rngz1EMEiUAU=
+X-Developer-Key: i=tgamblin@baylibre.com; a=openssh;
+ fpr=SHA256:s+VaJcD7eTAm/Hi9cl2BGATus4b9m4IlclRWXnHE1xI
+Received-SPF: pass client-ip=2607:f8b0:4864:20::834;
+ envelope-from=tgamblin@baylibre.com; helo=mail-qt1-x834.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Tue, 22 Dec 2026 08:43:42 -0500
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -89,197 +117,78 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Oscar's patch removes an assignment to DeviceState member @id because it
-overwrites the user's ID, if any, and leaks it for good measure.
+According to the AMO PMA part of the RISC-V spec[1], "Ziccamoc extension
+requires AMOCASQ-level support in main memory regions with both the
+coherence and cacheability PMAs." However, Ziccamoc is not currently
+advertised for CPUs, even if the Zacas extension (which defines AMOCASQ
+support) is included. Add it with enablement gated on the presence of
+Zacas, since Ziccamoc requires it[2]. TCG doesn't have a cache model, so
+it can guarantee Ziccamoc whenever Zacas is present.
 
-Silently overwriting the user's configuration is always wrong.  But even
-when there is no overwrite, there is still a name space issue: an ID set
-by the code can clash with one set by the user.  This makes any
-assignment to DeviceState ID highly suspicious.
+With the change, CPUs with Zacas will advertise Ziccamoc.
 
-We have quite a few of these.
+[1]: https://riscv.github.io/riscv-isa-manual/snapshot/spec/#sec:amo-pma
+[2]: https://github.com/riscv/riscv-unified-db/blob/main/spec/std/isa/ext/Ziccamoc.yaml
 
-Here's the one in hw/pci-bridge/pci_expander_bridge.c:
+Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
+---
+ target/riscv/cpu.c                | 1 +
+ target/riscv/cpu_cfg_fields.h.inc | 1 +
+ target/riscv/tcg/tcg-cpu.c        | 7 +++++++
+ 3 files changed, 9 insertions(+)
 
-    const char *dev_name = NULL;
-    [...]
-    if (dev->qdev.id && *dev->qdev.id) {
-        dev_name = dev->qdev.id;
-    }
+diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
+index 57526ae118..968890b863 100644
+--- a/target/riscv/cpu.c
++++ b/target/riscv/cpu.c
+@@ -168,6 +168,7 @@ const RISCVIsaExtData isa_edata_arr[] = {
+     ISA_EXT_DATA_ENTRY(zicbop, PRIV_VERSION_1_12_0, ext_zicbop),
+     ISA_EXT_DATA_ENTRY(zicboz, PRIV_VERSION_1_12_0, ext_zicboz),
+     ISA_INTERNAL_EXT_DATA_ENTRY(ziccamoa, PRIV_VERSION_1_11_0, ext_ziccamoa),
++    ISA_INTERNAL_EXT_DATA_ENTRY(ziccamoc, PRIV_VERSION_1_12_0, ext_ziccamoc),
+     ISA_INTERNAL_EXT_DATA_ENTRY(ziccif, PRIV_VERSION_1_11_0, has_priv_1_11),
+     ISA_EXT_DATA_ENTRY(zicclsm, PRIV_VERSION_1_11_0, ext_zicclsm),
+     ISA_EXT_DATA_ENTRY(ziccrse, PRIV_VERSION_1_11_0, ext_ziccrse),
+diff --git a/target/riscv/cpu_cfg_fields.h.inc b/target/riscv/cpu_cfg_fields.h.inc
+index ebd7694ecf..b4e0429e27 100644
+--- a/target/riscv/cpu_cfg_fields.h.inc
++++ b/target/riscv/cpu_cfg_fields.h.inc
+@@ -128,6 +128,7 @@ BOOL_FIELD(rvv_vsetvl_x0_vill)
+ BOOL_FIELD(ext_svade)
+ BOOL_FIELD(ext_zic64b)
+ BOOL_FIELD(ext_ziccamoa)
++BOOL_FIELD(ext_ziccamoc)
+ BOOL_FIELD(ext_ssstateen)
+ BOOL_FIELD(ext_sha)
+ 
+diff --git a/target/riscv/tcg/tcg-cpu.c b/target/riscv/tcg/tcg-cpu.c
+index 561371294d..046dfbeb1a 100644
+--- a/target/riscv/tcg/tcg-cpu.c
++++ b/target/riscv/tcg/tcg-cpu.c
+@@ -521,6 +521,13 @@ static void riscv_cpu_update_cfg(RISCVCPU *cpu)
+      * implemented those operations before being split into zaamo and zalrsc.
+      */
+     cpu->cfg.ext_ziccamoa = riscv_has_ext(&cpu->env, RVA) || cpu->cfg.ext_zaamo;
++
++    /*
++     * ziccamoc guarantees that main memory with cacheability and coherence PMAs
++     * actually support the amocas.q instruction, which is implemented by zacas,
++     * so gate ziccamoc on it.
++     */
++    cpu->cfg.ext_ziccamoc = cpu->cfg.ext_zacas;
+ }
+ 
+ static void riscv_cpu_validate_g(RISCVCPU *cpu)
 
-    ds = qdev_new(type == CXL ? TYPE_PXB_CXL_HOST : TYPE_PXB_HOST);
-    if (type == PCIE) {
-        [...]
-    } else if (type == CXL) {
-        [...]
-    } else {
-        bus = pci_root_bus_new(ds, "pxb-internal", NULL, NULL, 0, TYPE_PXB_BUS);
-        bds = qdev_new("pci-bridge");
-        bds->id = g_strdup(dev_name);
-        qdev_prop_set_uint8(bds, PCI_BRIDGE_DEV_PROP_CHASSIS_NR, pxb->bus_nr);
-        qdev_prop_set_bit(bds, PCI_BRIDGE_DEV_PROP_SHPC, false);
+-- 
+2.56.1
 
-No leak, because bds->id is still null: @bds is freshly initialzied, and
-@id is not settable with -global.
-
-However, this results in two devices with the same ID!  info qtree shows
-them:
-
-    $ qemu-system-x86_64 -nodefaults -display none -S -monitor stdio -device pxb,id=DUPLICATE_ID,bus_nr=1
-    QEMU 11.2.50 monitor - type 'help' for more information
-    (qemu) info qtree
-    bus: main-system-bus
-      type System
-      dev: pxb-host, id ""
-        x-config-reg-migration-enabled = true
-        bypass-iommu = false
-        bus: pxb-internal
-          type pxb-bus
---->      dev: pci-bridge, id "DUPLICATE_ID"
-            chassis_nr = 1 (0x1)
-            [...]
-            busnr = 1 (0x1)
-            class PCI bridge, addr 01:00.0, pci id 1b36:0001 (sub 0000:0000)
-            bus: DUPLICATE_ID
-              type PCI
-      [...]
-      dev: i440FX-pcihost, id ""
-        pci-hole64-size = 2147483648 (2 GiB)
-        below-4g-mem-size = 134217728 (128 MiB)
-        above-4g-mem-size = 0 (0 B)
-        x-pci-hole64-fix = true
-        pci-type = "i440FX"
-        x-config-reg-migration-enabled = true
-        bypass-iommu = false
-        bus: pci.0
-          type PCI
---->      dev: pxb, id "DUPLICATE_ID"
-            bus_nr = 1 (0x1)
-            [...]
-            busnr = 0 (0x0)
-            class Host bridge, addr 00:02.0, pci id 1b36:0009 (sub 1af4:1100)
-          [...]
-      [...]
-
-There's also a qbus with this same ID, which I don't like, but that
-isn't wrong.
-
-Here's the one in hw/arm/virt.c:
-
-    dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
-    dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
-
-Again no leak, because dev->id is still null.
-
-However, if the user picks the same ID somehow, we again get two devices
-with the same ID:
-
-    $ qemu-system-aarch64 -nodefaults -display none -S -M virt -monitor stdio -device edu,id=platform-bus-device
-    QEMU 11.2.50 monitor - type 'help' for more information
-    (qemu) info qtree
-    bus: main-system-bus
-      type System
---->  dev: platform-bus-device, id "platform-bus-device"
-        gpio-out "sysbus-irq" 64
-        num_irqs = 64 (0x40)
-        mmio_size = 33554432 (0x2000000)
-        mmio ffffffffffffffff/0000000002000000
-      [...]
-      dev: gpex-pcihost, id ""
-        [...]
-        bus: pcie.0
-          type PCIE
---->      dev: edu, id "platform-bus-device"
-            addr = 01.0
-            [...]
-          [...]
-      [...]
-
-Another one in hw/arm/npcm8xx.c:
-
-    for (i = 0; i < ARRAY_SIZE(s->smbus); i++) {
-        object_initialize_child(obj, "smbus[*]", &s->smbus[i],
-                                TYPE_NPCM7XX_SMBUS);
-        DEVICE(&s->smbus[i])->id = g_strdup_printf("smbus[%d]", i);
-    }
-
-Likewise.
-
-And another one in hw/loongarch/virt.c:
-
-    dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
-    dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
-
-Likewise.
-
-And another one in hw/pci-host/astro.c:
-
-    dev = qdev_new(TYPE_ELROY_PCI_HOST_BRIDGE);
-    dev->id = g_strdup_printf("elroy%d", num);
-
-Likewise.
-
-And another one in hw/ppc/e500.c:
-
-    dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
-    dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
-
-Likewise.
-
-And another one in hw/riscv/device-common.c:
-
-    dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
-    dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
-
-Likewise.
-
-And another two in hw/sh4/sh7750.c:
-
-    dev = qdev_new(TYPE_SH_SERIAL);
-    dev->id = g_strdup("sci");
-    [...]
-    dev = qdev_new(TYPE_SH_SERIAL);
-    dev->id = g_strdup("scif");
-
-Likewise.
-
-And another one in hw/ppc/spapr_vio.c:
-
-    if (!dev->qdev.id) {
-        id = spapr_vio_get_dev_name(DEVICE(dev));
-        dev->qdev.id = id;
-    }
-
-No leak, because of the guard.
-
-And another one in hw/s390x/s390-pci-bus.c:
-
-        if (!dev->id) {
-            /* In the case the PCI device does not define an id */
-            /* we generate one based on the PCI address         */
-            dev->id = g_strdup_printf("auto_%02x:%02x.%01x",
-                                      pci_dev_bus_num(pdev),
-                                      PCI_SLOT(pdev->devfn),
-                                      PCI_FUNC(pdev->devfn));
-        }
-
-Likewise.
-
-And another one in hw/riscv/riscv-iommu-pci.c:
-
-    /* Set device id for trace / debug */
-    DEVICE(iommu)->id = g_strdup_printf("%02x:%02x.%01x",
-        pci_dev_bus_num(dev), PCI_SLOT(dev->devfn), PCI_FUNC(dev->devfn));
-
-I think s->iommu.parent_obj.id is still null here, so no leak, only name
-space intrusion.
-
-Thoughts?
 
