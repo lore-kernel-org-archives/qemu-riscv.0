@@ -1,59 +1,59 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E275606A31A
-	for <qemu-riscv@archiver.kernel.org>; Wed, 23 Dec 2026 10:33:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12E8606A31A
+	for <qemu-riscv@archiver.kernel.org>; Wed, 23 Dec 2026 10:34:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=L1Bm7BMX
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Q9C3DIlb
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xgJdn-0000wl-51; Wed, 23 Dec 2026 05:32:15 -0500
+	id 1xgJdj-0000uE-LE; Wed, 23 Dec 2026 05:32:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <2799485837@qq.com>)
- id 1xgJdk-0000ur-Bn; Wed, 23 Dec 2026 05:32:12 -0500
+ id 1xgJdg-0000r8-U5; Wed, 23 Dec 2026 05:32:08 -0500
 Received: from out203-205-221-190.mail.qq.com ([203.205.221.190])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <2799485837@qq.com>)
- id 1xgJdh-0001no-5m; Wed, 23 Dec 2026 05:32:12 -0500
+ id 1xgJdd-0001GA-S8; Wed, 23 Dec 2026 05:32:08 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1798021924; bh=63WcZDZRptUok14Vu3iypWfsZdLmOZ0UvzN37nJ9SZg=;
+ t=1798021921; bh=4kJSr8TO2RpTQAxck2UEeTsVLPZfL2Qjez2waQaakaE=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=L1Bm7BMXWmphFFN9puoG99oGyM7X7mlz3FVunq3wC0p9oR4LU3u0XKIrKUy+rOjB0
- 91extQI6Yy0Pu1keCIE3bANTLrYTxEkln93VB6IXKDnCRG2rm4qTeKDo4C57G+/Iey
- bte8HrZcV/IYImkS2o7qkrSMz6PZdqlIu6HuNamg=
+ b=Q9C3DIlbU+K4gRGS44yyydF+0QZkFeZPDNjY5Nf0S3smpDxhH0XYIRrLgEP0glMib
+ QeZp5m1kfyzquome5GPrtkbQ6vWK9eKzDLNW2wsBAS6N+KU9fTv0O+4Y29PD9XFjnr
+ 1MJT3UXNSWc9WLeJFVoVyDzU7M69GMsFlynQm5VM=
 Received: from localhost.localdomain ([240e:325:6ab:c700:d366:3965:ebb0:83c1])
  by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
  id 7EF3F40F; Wed, 23 Dec 2026 18:31:47 +0800
-X-QQ-mid: xmsmtpt1798021922t53ozwhnk
-Message-ID: <tencent_CD4C6E5FD613E8C93AEA8EC0AF2E2F120B07@qq.com>
-X-QQ-XMAILINFO: NIGZfHg1lnGANbYULnwMdblBRm/TNmutOz9wqAaTpyRLFR2DRW4uaM/K0U2p+K
- 1e0lXvhs35NpjqqtH1nSuipR2SnzQXGxXFE3P7EgA4mbPsJhIdI1WkiO/WZYlwVFRkg8d4VbeAz6
- UE+wj9SXisRIna7TQJdAds5BhAKusZBgi+gGi4blWAxfUUieAkSDnKI5J4f9BUiU2A1R0HPnQyWl
- kiCZhnNybJ4TzHo18/RyVESkqgo5YNdPKtzqHceVpur88ohNCtzw/j/XvmdsXX2ino5mx4pZKOk6
- EbhZhd10ogGmY27H2L3ZkxA4OfRXiRvCABqpCTus7NY6tQynG5sVoSUzcprI4Zkm5ikT2MWNSHp3
- +hU79nLjGNv/Cl5SavQ1eP532dyiKUB3pL7X6Zc17pqwiIjvL1fYYzLC6rtouIg0suAHi0O67rGS
- 6cmHQMzg/8ZnPUsxKAXY+4xI/au5556Dk3rXZXtJeJrTTQqsJfDeGv5EbyvXjdll/jPrCZmqDfdg
- QOcH5DE9Vr2XrMqnQy9hbjuzYd6mCCKQBQ5StSOLVFzU5c9LiagIQdoeLlsE9Bk4DQ3WV+p2xniT
- 5n9Yhcm2zbSz7wtaD/3tCpLOKxTDxHnmnMyS8CEmS/mr72NbrnqIubqZTlD2G/Qrn/G36xa6gHMP
- siAY+UKQdHrVMMfxkLW/7PBTs2olno+09EBynnFy57i/vhNjrvHyf4E/brzLCHGmgr0j0PYZvdTd
- UP2IS51LAwaRGuxL8qYmc8irAvOvGYkTkd2U7Pb++dhHvpQL103QSI6JSVk0C0Ik3nUGFaxr0DQC
- Dk/q93mfO7jU4++SV4RV+1VVe6Iq2iK7Au+B+f1zdzSVYev1B1OidVVuNrJ/V4tAOjE8l5/cTSB2
- j7M2lBkhgU0LG3P3bvEAigVRktfgzM/BpaSblnWdM0g6jqw/k6SLdoN2Y26G73eIYphrXt10gLDg
- H72MAI6hGiubxWjEAyCG/+J8ao+V97pvffB0KOZxi59a23P/SK4PAKYdc+l0b0rypYuwUHbEADAu
- LbnVvNEWGn77KDMUno3UvQAG5hxHuIAsAoWiqWjPXLGR17J8c4zdkLUAPyxPxKkTDsceXRn+6KNj
- jge3Vq3SMTUvV1o5oxNaeCNjCD4fwDufwwz58AnCIhr+sXzdY=
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-mid: xmsmtpt1798021907tp0y0hjqq
+Message-ID: <tencent_E459EAAE4082AE53922D4C135FA713E6C907@qq.com>
+X-QQ-XMAILINFO: M0Kf5GqryI/O35jyUUAkz/rS8JWTlzLCDu4VzCZKOrv6Hf363HxHnL0s1sMPYn
+ w6WikObXj6RLovacyKpB94KCf0Fku2Lfov6KLLJpGrCxoUJiesfI+7biBE2eLjnq1OHrYY7QqswI
+ 4plxELoM2WDbyxDKRJGmRDefFn8pRMMfk29PmqSMzUGEfNbWAjdlqsuq1MbG2Wax3GhViGXqnPXk
+ iPg9nNCag3gKd94gqNK8vmAM7Lx2bRRKr4CEwgZDOZ0VohgY4jiMdAj7Dnk9EMumtabPiBwjhlYy
+ 30DJt4d6KuGnlsNDEVX/eUwO0Ewo96Butk4JeediO4CKjR0UiKMU0R5JQEKGZlST+owoF3kJQSaw
+ oi72nwbKGd/MJtUOzK02wx8FtPkNiAKDJtS4s7lQjXvY7xAJ5aOYkrRojjYICZ55IGyKa6JSItJE
+ 4pKGwbtIkvxCYgNZhooaFT17NZ1x02Lax2r9B57iD8LklpvJx41eeG7uP4HIu0PoUKGZuh3jX61D
+ kTt7GLDBIOu3zOldPiK5nzpxuZg/gCA6yv+VASvTJvU+oTvll1Q8u75pPbGYqJZ9pd/BjnjvyCTr
+ X3zS4QvQHLvdlkyT1pIcJOEa3MMAZ6sdQ1knBJ2Ul05VNgt4zVELf0hwzqS8haqUaCM6o5vJvZs6
+ E4Q4SNZpbsaPFq31O79kikkVm6tGJLlDFR5cIT4HSCa+ZtApk0sV56qO9OXcJesZvMLw90z8GG2A
+ j4Cdjs5qOapbbwgd1v1jqhSr5WemsxR4GXnvM90eulx4wuhg8iUiu//tCxYAYYIrLvf/BQKjtjzs
+ LLLYYtkQPi2VgXiVUVAuTeUENnWOJD6HvN84419D9qmW8KUBXZIANVJPdo2d/tzKxgQm0vv6c4uM
+ EvqJzu0EzCVJ3c9qo/a2SpemMVZeYuLucuZnrRPctt4yq5jNoo6nIfB3MJ1nJMTsMRT/R8My4ceI
+ F3R7W6TXjmSyd/NqPHvH5MwScsq34KmfNwzwqQ+I1lTN+YQVWH46a3Arzas4fhkoUpohbfDccGmd
+ bXwzp3fncKiH8PAfDcxCIjhUCcpt/i4PpvcYy4etm1kya4Sj3tqPpuQ8WPk4pUVJ2d/AdUWEkN5c
+ Xy4g6h
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
 From: Chunyao Li <2799485837@qq.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
  daniel.barboza@oss.qualcomm.com, chao.liu@processmission.com,
- asrinivasan@oss.tenstorrent.com, Fabiano Rosas <farosas@suse.de>,
- Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>
-Subject: [PATCH v2 3/5] tests/qtest: Add tests for the SpacemiT K1 machine
-Date: Wed, 23 Dec 2026 18:31:39 +0800
-X-OQ-MSGID: <20261223103141.3534259-3-2799485837@qq.com>
+ asrinivasan@oss.tenstorrent.com, Paolo Bonzini <pbonzini@redhat.com>,
+ Weiwei Li <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
+Subject: [PATCH v2 1/5] hw/riscv: Add the SpacemiT K1 SoC
+Date: Wed, 23 Dec 2026 18:31:37 +0800
+X-OQ-MSGID: <20261223103141.3534259-1-2799485837@qq.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <tencent_0DA6A1EFC009E4A403B5752056573F492C06@qq.com>
 References: <tencent_0DA6A1EFC009E4A403B5752056573F492C06@qq.com>
@@ -84,389 +84,263 @@ Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add six qtests covering CPU topology, memory layout, UART
-register access and interrupt outputs from the ACLINT and PLIC.
+Model eight generic RV64 harts arranged in two clusters of four,
+along with SRAM, PLIC, ACLINT and UART0.
 
-Verify the device tree generated by QEMU, the PLIC interrupt
-context mapping and the handling of invalid configurations.
+Keep the SoC implementation separate so that it can be reused
+by other K1-based boards.
 
 Co-developed-by: Yapeng Wang <snowmantin@foxmail.com>
 Signed-off-by: Yapeng Wang <snowmantin@foxmail.com>
 Signed-off-by: Chunyao Li <2799485837@qq.com>
 ---
- MAINTAINERS                    |   1 +
- tests/qtest/meson.build        |   3 +
- tests/qtest/spacemit-k1-test.c | 325 +++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 329 insertions(+)
+ MAINTAINERS                    |   7 +++
+ hw/riscv/Kconfig               |  10 ++++
+ hw/riscv/meson.build           |   1 +
+ hw/riscv/spacemit-k1.c         | 121 +++++++++++++++++++++++++++++++++++++++++
+ include/hw/riscv/spacemit-k1.h |  52 ++++++++++++++++++
+ 5 files changed, 191 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 5949ac5553e2e793f5a5ff10a89672afb66576cc..e89ed293a40b75c296425757f719998c3f5a7379 100644
+index ad9dfc438988bdfb68304e39696949fcd63c05f4..2033e5ad4400762da9965001fe27c928e5f9b7cd 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -1922,6 +1922,7 @@ F: hw/riscv/spacemit-k1-machine.c
- F: hw/riscv/spacemit-k1.c
- F: include/hw/riscv/spacemit-k1-machine.h
- F: include/hw/riscv/spacemit-k1.h
-+F: tests/qtest/spacemit-k1-test.c
+@@ -1913,6 +1913,13 @@ F: include/hw/riscv/cv1800b.h
+ F: tests/functional/riscv64/test_milkv_duo.py
+ F: tests/qtest/milkv-duo-test.c
  
++SpacemiT K1 machines
++M: Chunyao Li <2799485837@qq.com>
++L: qemu-riscv@nongnu.org
++S: Maintained
++F: hw/riscv/spacemit-k1.c
++F: include/hw/riscv/spacemit-k1.h
++
  RX Machines
  -----------
-diff --git a/tests/qtest/meson.build b/tests/qtest/meson.build
-index 6e2938d913ef405e3636a1a043a9a2e65230aa32..481f8b55950872a8ef243d5be6dcd0f25c615e2b 100644
---- a/tests/qtest/meson.build
-+++ b/tests/qtest/meson.build
-@@ -320,6 +320,8 @@ qtests_riscv32 = \
-   (config_all_devices.has_key('CONFIG_SIFIVE_E_AON') ? ['sifive-e-aon-watchdog-test'] : [])
+ rx-gdbsim
+diff --git a/hw/riscv/Kconfig b/hw/riscv/Kconfig
+index 807fcaaf280eefac66870cf092a37733829b728e..dd77d25d64489a466a9590910ac1979a42a9a20c 100644
+--- a/hw/riscv/Kconfig
++++ b/hw/riscv/Kconfig
+@@ -133,6 +133,16 @@ config SIFIVE_U
+     select SSI_SD
+     select UNIMP
  
- qtests_riscv64 = ['riscv-csr-test'] + \
-+  (config_all_devices.has_key('CONFIG_SPACEMIT_K1') ?
-+   ['spacemit-k1-test'] : []) + \
-   (unpack_edk2_blobs ? ['bios-tables-test'] : []) + \
-   (config_all_devices.has_key('CONFIG_IOMMU_TESTDEV') and
-    config_all_devices.has_key('CONFIG_RISCV_IOMMU') ?
-@@ -446,6 +448,7 @@ qtests = {
-   'pnv-xive2-test': files('pnv-xive2-common.c', 'pnv-xive2-flush-sync.c',
-                           'pnv-xive2-nvpg_bar.c'),
-   'qos-test': [chardev, io, qos_test_ss.apply({}).sources()],
-+  'spacemit-k1-test': [fdt],
-   'tpm-crb-swtpm-test': [io, tpmemu_files],
-   'tpm-crb-test': [io, tpmemu_files],
-   'tpm-tis-swtpm-test': [io, tpmemu_files, 'tpm-tis-util.c'],
-diff --git a/tests/qtest/spacemit-k1-test.c b/tests/qtest/spacemit-k1-test.c
++config SPACEMIT_K1
++    bool
++    default y
++    depends on RISCV64
++    select CPU_CLUSTER
++    select DEVICE_TREE
++    select RISCV_ACLINT
++    select SERIAL_MM
++    select SIFIVE_PLIC
++
+ config SPIKE
+     bool
+     default y
+diff --git a/hw/riscv/meson.build b/hw/riscv/meson.build
+index b60108787dd5797b07abf7cbb0179eb79587c912..a8cb822fc09a9cf0740fc85276ce6dc61cf1fa13 100644
+--- a/hw/riscv/meson.build
++++ b/hw/riscv/meson.build
+@@ -9,6 +9,7 @@ riscv_ss.add(files('riscv_hart.c'))
+ riscv_ss.add(when: 'CONFIG_OPENTITAN', if_true: files('opentitan.c'))
+ riscv_ss.add(when: 'CONFIG_RISCV_VIRT', if_true: files('virt.c'))
+ riscv_ss.add(when: 'CONFIG_RISCV_SERVER_PLATFORM_REF', if_true: files('server_platform_ref.c'))
++riscv_ss.add(when: 'CONFIG_SPACEMIT_K1', if_true: files('spacemit-k1.c'))
+ riscv_ss.add(when: 'CONFIG_SHAKTI_C', if_true: files('shakti_c.c'))
+ riscv_ss.add(when: 'CONFIG_SIFIVE_E', if_true: files('sifive_e.c'))
+ riscv_ss.add(when: 'CONFIG_SIFIVE_U', if_true: files('sifive_u.c'))
+diff --git a/hw/riscv/spacemit-k1.c b/hw/riscv/spacemit-k1.c
 new file mode 100644
-index 0000000000000000000000000000000000000000..4fe135a69c49b42e7f3e3949c7966efe721d4504
+index 0000000000000000000000000000000000000000..c0297196ae0964f9df289502e9c8e53b1258cfbf
 --- /dev/null
-+++ b/tests/qtest/spacemit-k1-test.c
-@@ -0,0 +1,325 @@
-+/*
-+ * QTest for the SpacemiT MusePi Pro machine
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
++++ b/hw/riscv/spacemit-k1.c
+@@ -0,0 +1,121 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/* SpacemiT K1 SoC */
 +
 +#include "qemu/osdep.h"
-+#include <libfdt.h>
-+#include "libqtest.h"
-+#include "qobject/qdict.h"
-+#include "qobject/qlist.h"
++#include "qapi/error.h"
++#include "hw/intc/riscv_aclint.h"
++#include "hw/intc/sifive_plic.h"
++#include "hw/riscv/boot.h"
++#include "hw/riscv/spacemit-k1.h"
++#include "system/address-spaces.h"
++#include "system/system.h"
 +
-+#define K1_NUM_HARTS              8
-+#define K1_HARTS_PER_CLUSTER      4
-+#define K1_TIMEBASE_FREQ          24000000
-+#define K1_FDT_MAX_SIZE           (64 * 1024)
++const MemMapEntry spacemit_k1_memmap[K1_DEV_NUM] = {
++    [K1_DEV_SRAM] = { .base = 0xc0800000, .size = 0x40000 },
++    [K1_DEV_UART0] = { .base = 0xd4017000, .size = 0x100 },
++    [K1_DEV_PLIC] = { .base = 0xe0000000, .size = 0x4000000 },
++    [K1_DEV_CLINT] = { .base = 0xe4000000, .size = 0x10000 },
++};
 +
-+#define K1_LOW_RAM_SIZE           UINT64_C(0x80000000)
-+#define K1_HIGH_RAM_BASE          UINT64_C(0x100000000)
-+#define K1_HIGH_RAM_SIZE          UINT64_C(0x180000000)
-+#define K1_FDT_ADDR               UINT64_C(0x7fe00000)
-+#define K1_SRAM_BASE              UINT64_C(0xc0800000)
-+#define K1_SRAM_SIZE              UINT64_C(0x40000)
-+#define K1_UART0_BASE             UINT64_C(0xd4017000)
-+#define K1_PLIC_BASE              UINT64_C(0xe0000000)
-+#define K1_CLINT_BASE             UINT64_C(0xe4000000)
-+#define K1_UART0_IRQ              42
-+
-+#define UART_RBR                  0x00
-+#define UART_IER                  0x04
-+#define UART_LSR                  0x14
-+#define UART_LSR_DR               0x01
-+#define UART_LSR_EMPTY            0x60
-+
-+#define PLIC_PRIORITY(irq)        (4 * (irq))
-+#define PLIC_ENABLE_M0            0x2000
-+#define PLIC_CONTEXT_M0           0x200000
-+#define PLIC_CLAIM                0x04
-+#define ACLINT_MTIME              0xbff8
-+
-+static QTestState *k1_qtest_init(void)
++static void spacemit_k1_soc_realize(DeviceState *dev, Error **errp)
 +{
-+    return qtest_init("-machine musepi-pro -bios none -display none "
-+                      "-nodefaults");
-+}
++    SpacemitK1SoCState *s = SPACEMIT_K1_SOC(dev);
++    MachineState *machine = MACHINE(qdev_get_machine());
++    const MemMapEntry *sram = &spacemit_k1_memmap[K1_DEV_SRAM];
++    const MemMapEntry *uart0 = &spacemit_k1_memmap[K1_DEV_UART0];
++    const MemMapEntry *plic = &spacemit_k1_memmap[K1_DEV_PLIC];
++    const MemMapEntry *clint = &spacemit_k1_memmap[K1_DEV_CLINT];
++    unsigned int cluster;
++    g_autofree char *plic_hart_config = NULL;
 +
-+static char *k1_unattached_device_path(QTestState *qts, const char *type)
-+{
-+    g_autoptr(QDict) response = qtest_qmp(qts,
-+        "{ 'execute': 'qom-list',"
-+        "  'arguments': { 'path': '/machine/unattached' } }");
-+    g_autofree char *child_type = g_strdup_printf("child<%s>", type);
-+    QList *properties = qdict_get_qlist(response, "return");
-+    QListEntry *entry;
-+    char *path = NULL;
++    if (!memory_region_init_ram(&s->sram, OBJECT(dev), "spacemit-k1.sram",
++                                sram->size, errp)) {
++        return;
++    }
++    memory_region_add_subregion(get_system_memory(), sram->base, &s->sram);
 +
-+    QLIST_FOREACH_ENTRY(properties, entry) {
-+        QDict *property = qobject_to(QDict, entry->value);
-+
-+        if (g_str_equal(qdict_get_str(property, "type"), child_type)) {
-+            g_assert_null(path);
-+            path = g_strdup_printf("/machine/unattached/%s",
-+                                   qdict_get_str(property, "name"));
++    for (cluster = 0; cluster < SPACEMIT_K1_NUM_CLUSTERS; cluster++) {
++        qdev_prop_set_string(DEVICE(&s->cpus[cluster]), "cpu-type",
++                             machine->cpu_type);
++        if (!sysbus_realize(SYS_BUS_DEVICE(&s->cpus[cluster]), errp)) {
++            return;
 +        }
 +    }
-+    g_assert_nonnull(path);
-+    return path;
-+}
 +
-+static void test_topology(void)
-+{
-+    QTestState *qts = k1_qtest_init();
-+    QDict *response = qtest_qmp(qts, "{ 'execute': 'query-cpus-fast' }");
-+    QList *cpus = qdict_get_qlist(response, "return");
-+    QListEntry *entry;
-+    bool seen[K1_NUM_HARTS] = { false };
-+
-+    g_assert_nonnull(cpus);
-+    g_assert_cmpuint(qlist_size(cpus), ==, K1_NUM_HARTS);
-+    QLIST_FOREACH_ENTRY(cpus, entry) {
-+        QDict *cpu = qobject_to(QDict, entry->value);
-+        unsigned int index = qdict_get_int(cpu, "cpu-index");
-+        g_autofree char *path = NULL;
-+
-+        g_assert_cmpuint(index, <, K1_NUM_HARTS);
-+        g_assert_false(seen[index]);
-+        seen[index] = true;
-+        path = g_strdup_printf("/machine/soc/cluster%u/cpus/harts[%u]",
-+                               index / K1_HARTS_PER_CLUSTER,
-+                               index % K1_HARTS_PER_CLUSTER);
-+        g_assert_cmpstr(qdict_get_str(cpu, "qom-path"), ==, path);
-+    }
-+    for (unsigned int i = 0; i < K1_NUM_HARTS; i++) {
-+        g_assert_true(seen[i]);
-+    }
-+    qobject_unref(response);
-+    qtest_quit(qts);
-+}
-+
-+static void test_memory_and_uart(void)
-+{
-+    QTestState *qts = k1_qtest_init();
-+
-+    qtest_writeq(qts, K1_LOW_RAM_SIZE - 8, UINT64_C(0x123456789abcdef0));
-+    qtest_writeq(qts, K1_HIGH_RAM_BASE + K1_HIGH_RAM_SIZE - 8,
-+                 UINT64_C(0xfedcba9876543210));
-+    g_assert_cmphex(qtest_readq(qts, K1_LOW_RAM_SIZE - 8), ==,
-+                    UINT64_C(0x123456789abcdef0));
-+    g_assert_cmphex(qtest_readq(qts, K1_HIGH_RAM_BASE + K1_HIGH_RAM_SIZE - 8),
-+                    ==, UINT64_C(0xfedcba9876543210));
-+    g_assert_cmphex(qtest_readl(qts, K1_SRAM_BASE), ==, 0x00000297);
-+    qtest_writel(qts, K1_SRAM_BASE + K1_SRAM_SIZE - 4, 0x5a5a5a5a);
-+    g_assert_cmphex(qtest_readl(qts, K1_SRAM_BASE + K1_SRAM_SIZE - 4), ==,
-+                    0x5a5a5a5a);
-+    g_assert_cmphex(qtest_readl(qts, K1_UART0_BASE + UART_LSR), ==,
-+                    UART_LSR_EMPTY);
-+    qtest_writel(qts, K1_UART0_BASE + UART_IER, 1);
-+    g_assert_cmphex(qtest_readl(qts, K1_UART0_BASE + UART_IER), ==, 1);
-+    qtest_quit(qts);
-+}
-+
-+static void test_aclint(void)
-+{
-+    QTestState *qts = k1_qtest_init();
-+    g_autofree char *swi_path = k1_unattached_device_path(qts,
-+                                                          "riscv.aclint.swi");
-+    uint64_t before = qtest_readq(qts, K1_CLINT_BASE + ACLINT_MTIME);
-+
-+    qtest_irq_intercept_out(qts, swi_path);
-+    qtest_clock_step(qts, 1000000);
-+    g_assert_cmpuint(qtest_readq(qts, K1_CLINT_BASE + ACLINT_MTIME) - before,
-+                     ==, K1_TIMEBASE_FREQ / 1000);
-+    qtest_writel(qts, K1_CLINT_BASE + 4 * 7, 1);
-+    g_assert_true(qtest_get_irq(qts, 7));
-+    g_assert_false(qtest_get_irq(qts, 0));
-+    qtest_writel(qts, K1_CLINT_BASE + 4 * 7, 0);
-+    g_assert_false(qtest_get_irq(qts, 7));
-+    qtest_quit(qts);
-+}
-+
-+static void test_uart_plic(void)
-+{
-+    const uint32_t irq_mask = 1U << (K1_UART0_IRQ % 32);
-+    int serial_fd;
-+    QTestState *qts = qtest_init_with_serial(
-+        "-machine musepi-pro -bios none -display none -nodefaults",
-+        &serial_fd);
-+    g_autofree char *plic_path = k1_unattached_device_path(qts,
-+                                                          "riscv.sifive.plic");
-+    bool received = false;
-+
-+    qtest_irq_intercept_out(qts, plic_path);
-+    qtest_writel(qts, K1_PLIC_BASE + PLIC_PRIORITY(K1_UART0_IRQ), 3);
-+    g_assert_cmphex(qtest_readl(qts, K1_PLIC_BASE +
-+                                PLIC_PRIORITY(K1_UART0_IRQ)), ==, 3);
-+    /* qtest does not realize the ISA, so the PLIC has M contexts only. */
-+    qtest_writel(qts, K1_PLIC_BASE + PLIC_ENABLE_M0 +
-+                       4 * (K1_UART0_IRQ / 32), irq_mask);
-+    g_assert_cmphex(qtest_readl(qts, K1_PLIC_BASE + PLIC_ENABLE_M0 +
-+                                4 * (K1_UART0_IRQ / 32)), ==, irq_mask);
-+    qtest_writel(qts, K1_PLIC_BASE + PLIC_CONTEXT_M0, 0);
-+    qtest_writel(qts, K1_UART0_BASE + UART_IER, 1);
-+    g_assert_cmpint(send(serial_fd, "K", 1, 0), ==, 1);
-+    for (unsigned int i = 0; i < 10000; i++) {
-+        if (qtest_readl(qts, K1_UART0_BASE + UART_LSR) & UART_LSR_DR) {
-+            received = true;
-+            break;
++    for (cluster = 0; cluster < SPACEMIT_K1_NUM_CLUSTERS; cluster++) {
++        if (!qdev_realize(DEVICE(&s->clusters[cluster]), NULL, errp)) {
++            return;
 +        }
-+        g_usleep(100);
-+    }
-+    g_assert_true(received);
-+    /* PLIC exports supervisor lines first, then machine lines. */
-+    g_assert_true(qtest_get_irq(qts, K1_NUM_HARTS));
-+    g_assert_cmphex(qtest_readl(qts, K1_UART0_BASE + UART_RBR), ==, 'K');
-+    g_assert_cmphex(qtest_readl(qts, K1_PLIC_BASE + PLIC_CONTEXT_M0 +
-+                                PLIC_CLAIM), ==, K1_UART0_IRQ);
-+    qtest_writel(qts, K1_PLIC_BASE + PLIC_CONTEXT_M0 + PLIC_CLAIM,
-+                 K1_UART0_IRQ);
-+    g_assert_false(qtest_get_irq(qts, K1_NUM_HARTS));
-+
-+    close(serial_fd);
-+    qtest_quit(qts);
-+}
-+
-+static void test_generated_fdt(void)
-+{
-+    QTestState *qts = k1_qtest_init();
-+    struct fdt_header header;
-+    g_autofree void *fdt = NULL;
-+    const fdt32_t *reg, *interrupts;
-+    const char *value;
-+    int node, len;
-+    uint32_t size;
-+
-+    qtest_memread(qts, K1_FDT_ADDR, &header, sizeof(header));
-+    size = fdt_totalsize(&header);
-+    g_assert_cmpuint(size, <=, K1_FDT_MAX_SIZE);
-+    fdt = g_malloc(size);
-+    qtest_memread(qts, K1_FDT_ADDR, fdt, size);
-+    g_assert_cmpint(fdt_check_header(fdt), ==, 0);
-+    g_assert_cmpint(fdt_node_check_compatible(fdt, 0,
-+                                              "spacemit,musepi-pro"), ==, 0);
-+
-+    /* The hardware K1 platform driver needs unmodelled X60 CSRs. */
-+    g_assert_cmpint(fdt_node_check_compatible(fdt, 0, "spacemit,k1"), >, 0);
-+    node = fdt_path_offset(fdt, "/cpus");
-+    reg = fdt_getprop(fdt, node, "timebase-frequency", &len);
-+    g_assert_cmpint(len, ==, sizeof(*reg));
-+    g_assert_cmpuint(fdt32_to_cpu(*reg), ==, K1_TIMEBASE_FREQ);
-+
-+    /* Under qtest each hart has only its M-mode PLIC context. */
-+    node = fdt_path_offset(fdt, "/soc/interrupt-controller@e0000000");
-+    interrupts = fdt_getprop(fdt, node, "interrupts-extended", &len);
-+    g_assert_nonnull(interrupts);
-+    g_assert_cmpint(len, ==, 2 * K1_NUM_HARTS * sizeof(*interrupts));
-+
-+    for (unsigned int hartid = 0; hartid < K1_NUM_HARTS; hartid++) {
-+        g_autofree char *name = g_strdup_printf("/cpus/cpu@%x", hartid);
-+
-+        node = fdt_path_offset(fdt, name);
-+        g_assert_cmpint(node, >=, 0);
-+        g_assert_cmpint(fdt_node_check_compatible(fdt, node, "riscv"), ==,
-+                        0);
-+        g_assert_cmpint(fdt_node_check_compatible(fdt, node,
-+                                                  "spacemit,x60"), !=, 0);
-+        value = fdt_getprop(fdt, node, "riscv,isa", &len);
-+        g_assert_nonnull(value);
-+        g_assert_true(g_str_has_prefix(value, "rv64"));
-+        g_assert_null(fdt_getprop(fdt, node, "clocks", NULL));
-+        g_assert_null(fdt_getprop(fdt, node, "cpu-supply", NULL));
-+        g_assert_null(fdt_getprop(fdt, node, "operating-points-v2", NULL));
-+
-+        node = fdt_subnode_offset(fdt, node, "interrupt-controller");
-+        g_assert_cmpint(node, >=, 0);
-+        g_assert_cmpuint(fdt_get_phandle(fdt, node), !=, 0);
-+        g_assert_cmpuint(fdt32_to_cpu(interrupts[2 * hartid]), ==,
-+                         fdt_get_phandle(fdt, node));
-+        g_assert_cmpuint(fdt32_to_cpu(interrupts[2 * hartid + 1]), ==, 11);
 +    }
 +
-+    node = fdt_path_offset(fdt, "/memory@0");
-+    g_assert_cmpint(node, >=, 0);
-+    reg = fdt_getprop(fdt, node, "reg", &len);
-+    g_assert_nonnull(reg);
-+    g_assert_cmpint(len, ==, 4 * sizeof(*reg));
-+    g_assert_cmphex(fdt64_ld((const fdt64_t *)reg), ==, 0);
-+    g_assert_cmphex(fdt64_ld((const fdt64_t *)(reg + 2)), ==, K1_LOW_RAM_SIZE);
++    plic_hart_config = riscv_plic_hart_config_string(SPACEMIT_K1_NUM_HARTS);
++    s->plic = sifive_plic_create(get_system_memory(),
++        plic->base, plic_hart_config, SPACEMIT_K1_NUM_HARTS, 0,
++        SPACEMIT_K1_PLIC_NUM_SOURCES,
++        SPACEMIT_K1_PLIC_NUM_PRIORITIES,
++        0x0, 0x1000, 0x2000, 0x80, 0x200000, 0x1000,
++        plic->size);
 +
-+    node = fdt_path_offset(fdt, "/memory@100000000");
-+    reg = fdt_getprop(fdt, node, "reg", &len);
-+    g_assert_cmpint(len, ==, 4 * sizeof(*reg));
-+    g_assert_cmphex(fdt64_ld((const fdt64_t *)reg), ==, K1_HIGH_RAM_BASE);
-+    g_assert_cmphex(fdt64_ld((const fdt64_t *)(reg + 2)), ==, K1_HIGH_RAM_SIZE);
++    s->swi = riscv_aclint_swi_create(get_system_memory(), clint->base, 0,
++                                     SPACEMIT_K1_NUM_HARTS, false);
++    s->mtimer = riscv_aclint_mtimer_create(get_system_memory(),
++        clint->base + RISCV_ACLINT_SWI_SIZE,
++        RISCV_ACLINT_DEFAULT_MTIMER_SIZE, 0, SPACEMIT_K1_NUM_HARTS,
++        RISCV_ACLINT_DEFAULT_MTIMECMP, RISCV_ACLINT_DEFAULT_MTIME,
++        SPACEMIT_K1_TIMEBASE_FREQ, true);
 +
-+    node = fdt_path_offset(fdt, "/soc/serial@d4017000");
-+    g_assert_cmpint(node, >=, 0);
-+    g_assert_cmpint(fdt_node_check_compatible(fdt, node, "ns16550a"), ==,
-+                    0);
-+    g_assert_cmpint(fdt_node_check_compatible(fdt, node,
-+                                              "intel,xscale-uart"), !=, 0);
-+    reg = fdt_getprop(fdt, node, "reg-shift", &len);
-+    g_assert_cmpint(len, ==, sizeof(*reg));
-+    g_assert_cmpuint(fdt32_to_cpu(*reg), ==, 2);
-+    reg = fdt_getprop(fdt, node, "reg-io-width", &len);
-+    g_assert_cmpint(len, ==, sizeof(*reg));
-+    g_assert_cmpuint(fdt32_to_cpu(*reg), ==, 4);
-+    reg = fdt_getprop(fdt, node, "clock-frequency", &len);
-+    g_assert_nonnull(reg);
-+    g_assert_cmpint(len, ==, sizeof(*reg));
-+    g_assert_cmpuint(fdt32_to_cpu(*reg), ==, 1843200);
-+    g_assert_null(fdt_getprop(fdt, node, "clocks", NULL));
-+    g_assert_null(fdt_getprop(fdt, node, "resets", NULL));
-+    g_assert_null(fdt_getprop(fdt, node, "pinctrl-0", NULL));
-+    g_assert_null(fdt_getprop(fdt, node, "pinctrl-names", NULL));
-+
-+    qtest_quit(qts);
++    memory_region_init(&s->uart0_mem, OBJECT(dev), "spacemit-k1.uart0",
++                       uart0->size);
++    memory_region_add_subregion(get_system_memory(), uart0->base,
++                                &s->uart0_mem);
++    s->uart0 = serial_mm_init(
++        &s->uart0_mem, 0, 2,
++        qdev_get_gpio_in(s->plic, SPACEMIT_K1_UART0_IRQ),
++        115200, serial_hd(0), DEVICE_LITTLE_ENDIAN);
 +}
 +
-+static void k1_assert_invalid(const char *const *argv, const char *message)
++static void spacemit_k1_soc_instance_init(Object *obj)
 +{
-+    g_autofree char *stderr_buf = NULL;
-+    g_autoptr(GError) error = NULL;
-+    int status;
++    SpacemitK1SoCState *s = SPACEMIT_K1_SOC(obj);
++    unsigned int cluster;
 +
-+    g_assert_true(g_spawn_sync(NULL, (char **)argv, NULL,
-+                               G_SPAWN_STDOUT_TO_DEV_NULL, NULL, NULL,
-+                               NULL, &stderr_buf, &status, &error));
-+    g_assert_no_error(error);
-+    g_assert_false(g_spawn_check_exit_status(status, NULL));
-+    g_assert_nonnull(strstr(stderr_buf, message));
-+}
++    for (cluster = 0; cluster < SPACEMIT_K1_NUM_CLUSTERS; cluster++) {
++        g_autofree char *cluster_name = g_strdup_printf("cluster%u", cluster);
 +
-+static void test_invalid_config(void)
-+{
-+    const char *const invalid_ram[] = {
-+        qtest_qemu_binary(NULL), "-machine", "musepi-pro", "-m", "4G",
-+        "-bios", "none", "-display", "none", "-nodefaults",
-+        "-device", "spacemit-k1-test-invalid", NULL,
-+    };
-+    const char *const invalid_topology[] = {
-+        qtest_qemu_binary(NULL), "-machine", "musepi-pro",
-+        "-smp", "8,clusters=1,cores=8", "-bios", "none",
-+        "-display", "none", "-nodefaults",
-+        "-device", "spacemit-k1-test-invalid", NULL,
-+    };
-+
-+    k1_assert_invalid(invalid_ram, "supports 8 GiB or 16 GiB");
-+    k1_assert_invalid(invalid_topology, "requires cpus=8");
-+}
-+
-+int main(int argc, char **argv)
-+{
-+    g_test_init(&argc, &argv, NULL);
-+
-+    if (qtest_has_machine("musepi-pro")) {
-+        qtest_add_func("/spacemit-k1/topology", test_topology);
-+        qtest_add_func("/spacemit-k1/memory-uart", test_memory_and_uart);
-+        qtest_add_func("/spacemit-k1/aclint", test_aclint);
-+        qtest_add_func("/spacemit-k1/uart-plic", test_uart_plic);
-+        qtest_add_func("/spacemit-k1/generated-fdt", test_generated_fdt);
-+        qtest_add_func("/spacemit-k1/invalid-config", test_invalid_config);
++        object_initialize_child(obj, cluster_name, &s->clusters[cluster],
++                                TYPE_CPU_CLUSTER);
++        object_initialize_child(OBJECT(&s->clusters[cluster]), "cpus",
++                                &s->cpus[cluster], TYPE_RISCV_HART_ARRAY);
++        qdev_prop_set_uint32(DEVICE(&s->clusters[cluster]), "cluster-id",
++                             cluster);
++        qdev_prop_set_uint32(DEVICE(&s->cpus[cluster]), "num-harts",
++                             SPACEMIT_K1_HARTS_PER_CLUSTER);
++        qdev_prop_set_uint32(DEVICE(&s->cpus[cluster]), "hartid-base",
++                             cluster * SPACEMIT_K1_HARTS_PER_CLUSTER);
++        qdev_prop_set_uint64(DEVICE(&s->cpus[cluster]), "resetvec",
++                             spacemit_k1_memmap[K1_DEV_SRAM].base);
 +    }
-+
-+    return g_test_run();
 +}
++
++static void spacemit_k1_soc_class_init(ObjectClass *oc, const void *data)
++{
++    DeviceClass *dc = DEVICE_CLASS(oc);
++
++    dc->realize = spacemit_k1_soc_realize;
++    dc->user_creatable = false;
++}
++
++static const TypeInfo spacemit_k1_soc_type = {
++    .name = TYPE_SPACEMIT_K1_SOC,
++    .parent = TYPE_DEVICE,
++    .instance_size = sizeof(SpacemitK1SoCState),
++    .instance_init = spacemit_k1_soc_instance_init,
++    .class_init = spacemit_k1_soc_class_init,
++};
++
++static void spacemit_k1_soc_register_types(void)
++{
++    type_register_static(&spacemit_k1_soc_type);
++}
++
++type_init(spacemit_k1_soc_register_types)
+diff --git a/include/hw/riscv/spacemit-k1.h b/include/hw/riscv/spacemit-k1.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..4d1b82bdcf811aaf3bf4a80b0aa0033287947214
+--- /dev/null
++++ b/include/hw/riscv/spacemit-k1.h
+@@ -0,0 +1,52 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/*
++ * SpacemiT K1 SoC
++ */
++
++#ifndef HW_SPACEMIT_K1_H
++#define HW_SPACEMIT_K1_H
++
++#include "exec/hwaddr.h"
++#include "hw/char/serial-mm.h"
++#include "hw/core/boards.h"
++#include "hw/cpu/cluster.h"
++#include "hw/riscv/riscv_hart.h"
++#include "system/memory.h"
++
++#define SPACEMIT_K1_NUM_CLUSTERS       2
++#define SPACEMIT_K1_HARTS_PER_CLUSTER  4
++#define SPACEMIT_K1_NUM_HARTS          8
++
++#define SPACEMIT_K1_TIMEBASE_FREQ       24000000
++#define SPACEMIT_K1_PLIC_NUM_SOURCES    160
++#define SPACEMIT_K1_PLIC_NUM_PRIORITIES 7
++#define SPACEMIT_K1_UART0_IRQ           42
++#define SPACEMIT_K1_UART0_CLOCK_FREQ    1843200
++
++enum {
++    K1_DEV_SRAM,
++    K1_DEV_UART0,
++    K1_DEV_PLIC,
++    K1_DEV_CLINT,
++    K1_DEV_NUM,
++};
++
++extern const MemMapEntry spacemit_k1_memmap[K1_DEV_NUM];
++
++#define TYPE_SPACEMIT_K1_SOC "spacemit.k1.soc"
++OBJECT_DECLARE_SIMPLE_TYPE(SpacemitK1SoCState, SPACEMIT_K1_SOC)
++
++struct SpacemitK1SoCState {
++    DeviceState parent_obj;
++
++    CPUClusterState clusters[SPACEMIT_K1_NUM_CLUSTERS];
++    RISCVHartArrayState cpus[SPACEMIT_K1_NUM_CLUSTERS];
++    MemoryRegion sram;
++    MemoryRegion uart0_mem;
++    DeviceState *plic;
++    DeviceState *swi;
++    DeviceState *mtimer;
++    SerialMM *uart0;
++};
++
++#endif
 
 
