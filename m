@@ -1,68 +1,152 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A71EC606A31A
-	for <qemu-riscv@archiver.kernel.org>; Wed, 23 Dec 2026 12:45:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A0CC606A31A
+	for <qemu-riscv@archiver.kernel.org>; Wed, 23 Dec 2026 19:25:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bosc.ac.cn header.i=@bosc.ac.cn header.a=rsa-sha256 header.s=default header.b=AHrP2ExN
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LnXkJEvb;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hoHiidhB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xgLhw-00026x-4x; Wed, 23 Dec 2026 07:44:40 -0500
+	id 1xgRx0-0001F3-ME; Wed, 23 Dec 2026 14:24:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <sunyuhang@bosc.ac.cn>)
- id 1xgHeS-0001Xd-CL; Wed, 23 Dec 2026 03:24:48 -0500
-Received: from [115.124.28.93] (helo=out28-93.mail.aliyun.com)
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xgRwu-0001CK-Bt
+ for qemu-riscv@nongnu.org; Wed, 23 Dec 2026 14:24:33 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <sunyuhang@bosc.ac.cn>)
- id 1xgHeN-0001IZ-Jr; Wed, 23 Dec 2026 03:24:48 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bosc.ac.cn; s=default;
- t=1798014033; h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type;
- bh=wUlEtBnsFPKkz3k08Ro6MV3Dmlcbaq+z53lZ6+1lxEM=;
- b=AHrP2ExNuP3SD74wjGgYD7mf+GQoP/OQt0Cc7+tFkefOGH4oriNR2JMZV5M7QRa58RkzngbvutLYSconHVu+wNxo0xbYXy6Hgu2K0lX90DfnDASVaVwmUYS+Z62Uj+p6TjDlNoJM/l44xzTPtx+RJoz2hwnBadIoFPAZpw+AQ8D1y7b3QjJAzfkKBh+PEaCOwFEsR+pzXSQt6kiGs7wi7CPIiHladWy5nSgbdkwdjLbseWXmsXBvkof8lVRIZL7T36D8CdlZYKl7Y5M0n8BHcQ2l3+xQAygYa7DX2zSGConv1g9LD0EmFrN48oVH+lUCxY9dQuiT/xCOXRllPMaesw==
-X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07391986|-1;
- BR=01201311R881S60rulernew998_84748_2000303; CH=blue; DM=|CONTINUE|false|;
- DS=CONTINUE|ham_system_inform|0.0115731-0.000196889-0.98823;
- FP=1725440705979576051|0|0|0|2372624275203048950|0|0|0;
- HT=maildocker-contentspam033037006180; MF=sunyuhang@bosc.ac.cn; NM=1; PH=DW;
- RN=8; RT=8; SR=0; TI=W4_0.2.3_21251BE2_1798014028161_o7001c467; 
-Received: from WS-web
- (sunyuhang@bosc.ac.cn[W4_0.2.3_21251BE2_1798014028161_o7001c467]
- cluster:ay29) at Wed, 23 Dec 2026 16:20:28 +0800
-Date: Wed, 23 Dec 2026 16:20:28 +0800
-From: "=?UTF-8?B?5a2Z5a6H6Iiq?=" <sunyuhang@bosc.ac.cn>
-To: "qemu-devel" <qemu-devel@nongnu.org>, "qemu-riscv" <qemu-riscv@nongnu.org>
-Cc: "Palmer Dabbelt" <palmer@dabbelt.com>,
- "Alistair Francis" <alistair.francis@wdc.com>,
- "Weiwei Li" <liwei1518@gmail.com>,
- "Daniel Henrique Barboza" <daniel.barboza@oss.qualcomm.com>,
- "Liu Zhiwei" <zhiwei_liu@linux.alibaba.com>,
- "Chao Liu" <chao.liu@processmission.com>
-Message-ID: <81d5c43d-41cc-4c4c-821b-549b714dae17.sunyuhang@bosc.ac.cn>
-Subject: =?UTF-8?B?W0JVR10gaHcvcmlzY3YvcmlzY3YtaW9tbXU6IE1SSUYgd3JpdGVzIHdpdGggQVsxMTozXSAh?=
- =?UTF-8?B?PSAwIGFyZSBub3QgZGlzY2FyZGVk?=
-X-Mailer: [Alimail-Mailagent revision 32][W4_0.2.3][null][Chrome]
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xgRwq-0001zF-Uq
+ for qemu-riscv@nongnu.org; Wed, 23 Dec 2026 14:24:32 -0500
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BNJLTke3405193
+ for <qemu-riscv@nongnu.org>; Wed, 23 Dec 2026 19:24:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ xx5ocmHxTXqqJZAG0ITsvxvnFieGhKUdZb4veUF3gyw=; b=LnXkJEvbu+dNgXKw
+ oTcN/Y3qicjrTX/bPe9t1B1U18uso9JsYVZDPtxqOXdcCxOH+s0wt/rkL1UelZQF
+ vGu0e5HlftlEwwHp1oHfJXojMv+aZ699RauB6k+Y+Cli3sxy4jBggg2Ud3YSazGb
+ ks9dsoP+pNIntzRNPy0uXhKZ5hHRmJeLCSJ5wE7NNkk+ixv09xqgtOcs61Cx8e6a
+ NsSopdbFIfhQCgTeNewBgculL5QDdf1AoKuk2eiLnUrO2/UyCMZ0S2+seKcGTmWI
+ c9XmuCXn0sw2POjASYmZGsyFATw/miXVaZm/z2tgW2OcYLNBmc+CAZIsLpC76HfO
+ 5DfUUg==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
+ [209.85.222.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrmamr0nf-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-riscv@nongnu.org>; Wed, 23 Dec 2026 19:24:27 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id
+ af79cd13be357-9523d235933so293363285a.2
+ for <qemu-riscv@nongnu.org>; Wed, 23 Dec 2026 11:24:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1798053867; x=1798658667; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=xx5ocmHxTXqqJZAG0ITsvxvnFieGhKUdZb4veUF3gyw=;
+ b=hoHiidhBjlJRDRdvuUZCd+fwF0mS8DWzD7fkdYRP5w2wJi5wXuYZ16nej2L8x2kZwg
+ rmAkTLguxhI+C83KQASYHp6GFOk59IQ9CugNEXibr4X0dhjWV3zX/FOO0EtQD2T8Eo9Y
+ n+7AQ0eJ2/SLFnzh/JSwVtBU/bnGQ+dyH8Crze09hSB6ovV+71p+ncfz43H6q+iyt4ff
+ V03twZGJJXWjtsEzUCib30Pq6DEOs1rNHThl+RCudjQCK6/TlrFLxFz/6spQAZjisSB9
+ 2gU+5Gd2EgxqqvRzspqbbeD40wRnG6gSltIhRb3Jy3chbUzpc9oRQ/ChbjsM6nMTlSsB
+ 5wsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798053867; x=1798658667;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=xx5ocmHxTXqqJZAG0ITsvxvnFieGhKUdZb4veUF3gyw=;
+ b=ZaMDLdCN0o0qenfDxO+DOQlNGjxNI9Vr3a1A1+9Nk5iHjutnmB5uxGME3vs7FWZtSA
+ 4+ltjLnuEgKvSgUf/G95rYGhiMKimgGuHk+rJun5GggNFOkGdADwVktDa+Ij0PK6j3Wc
+ +XWR7/sXUyrTiRJXIJ8AOZyyv3pkD6Ur9CEjNXTvIlNZMSScdPHMFJB7r30vsEzGHgr8
+ MJkTqh7ZJx2nHEOvbVcmVyxggAzNmyCLI1QkYamDPQPVR5UBg+55k5YuVAHvWfGYgiWG
+ dYKvXGVd9qsszMJ4LxF+PwOI4APhXjLWTTIO424vQzAUGHlXYJVe6hU5ZcEIWP00jegk
+ F3yQ==
+X-Gm-Message-State: AB4q+uGIXUFROiSvMcTgcxYmrr7G1moosj4qZ+BfVXk/lQIxB+0RaSE4
+ 7p/UTmji4p2d2pnyjHu4WBCcE+tGfIAWIo1trihw2wIzahd4kgNWvKWApM3vsNNUF0LjDSrsrMm
+ ZPJeo0CGT3dMqCf2ywHPqtQeU7IER76t09OO6z69qek8WtK9eNgIzNBIswA==
+X-Gm-Gg: AZFdTZd3g7h6VfzSiQyS3yosrzZhSyUh6a4Qb7WeNauntP1WoxE4XXT3lgc+rQnHq/2
+ ANErcIUa9UzHbki+5jGU48+dCk/kGN0H1FYYM+o1rz9owiWv5WtpBMASX+8bPeykv2Px9yvhLJ7
+ B4J7naLkkNPSHMtV5+jMflMI55oD18BMtWgvcPAA0sv/i2p35lw3Zi6vjVLf64LCvhXmrs/aw35
+ /88DQ6H/blIqOGuSTEw9rcGzgP51EYsAaT1uIQKSYRJ9pzpd8QCfOK/g1mSU0BwAxOSRTUMQpWy
+ 7hcfoHk1/3e7TEQznuDDINt3yE/L4wj9dsTHXEo4Z/IKZkktaqHOw5vCAvNf2twnispIDyZm9Np
+ fm9jmwNrOw7MoawMJ84TkM4BK/Ow77xqv/vEq7/Hp3lqGO3u02CE1+lQAGNJOCZRCx1tT4WD66v
+ 03teAXp6TY4ArKjSspjAMc
+X-Received: by 2002:a05:620a:410f:b0:93e:c12c:fbd0 with SMTP id
+ af79cd13be357-9562ec8dc08mr1144212485a.76.1798053866703; 
+ Wed, 23 Dec 2026 11:24:26 -0800 (PST)
+X-Received: by 2002:a05:620a:410f:b0:93e:c12c:fbd0 with SMTP id
+ af79cd13be357-9562ec8dc08mr1144204585a.76.1798053865842; 
+ Wed, 23 Dec 2026 11:24:25 -0800 (PST)
+Received: from [192.168.68.102] ([187.101.184.254])
+ by smtp.gmail.com with ESMTPSA id
+ af79cd13be357-95387921531sm907339285a.39.2026.12.23.11.24.23
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 23 Dec 2026 11:24:25 -0800 (PST)
+Message-ID: <deda56e0-679e-4fa8-819c-b61b3906ab68@oss.qualcomm.com>
+Date: Wed, 23 Dec 2026 16:24:22 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-x-aliyun-im-through: {"version":"v1.0"}
-x-aliyun-mail-creator: W4_0.2.3_null_EuMTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEzMy4wLjY5NDMuMTQyIFNhZmFyaS81MzcuMzYgZGluZ3RhbGstd2luLzEuMC4wIG53KDAuMTQuNykgRGluZ1RhbGsoOS4wLjE4LVJlbGVhc2UuMjYxMjIxMDAxKSBNb2pvLzEuMC4wIE5hdGl2ZSBBcHBUeXBlKHJlbGVhc2UpIENoYW5uZWwvMjAxMjAwIEFyY2hpdGVjdHVyZS94ODZfNjQgd2ViRHQvUEM=uL
-x-aliyun-mailtrack: {"foreign-track":"0"}
-Content-Type: multipart/mixed;
- boundary="----=ALIBOUNDARY_2342_7f2f4aa7b700_6b2b844c_2a7baa"
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 115.124.28.93 (deferred)
-Received-SPF: pass client-ip=115.124.28.93; envelope-from=sunyuhang@bosc.ac.cn;
- helo=out28-93.mail.aliyun.com
-X-Spam_score_int: -12
-X-Spam_score: -1.3
-X-Spam_bar: -
-X-Spam_report: (-1.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RDNS_NONE=0.793, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- UNPARSEABLE_RELAY=0.001 autolearn=no autolearn_force=no
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v16 02/10] hw/misc: add RISC-V RPMI transport and Base
+ support
+To: Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>,
+ qemu-devel@nongnu.org
+Cc: qemu-riscv@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
+ <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>
+References: <20261113075906.715870-1-subrahmanya.lingappa@oss.qualcomm.com>
+ <20261113075906.715870-3-subrahmanya.lingappa@oss.qualcomm.com>
+From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <20261113075906.715870-3-subrahmanya.lingappa@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA3NSBTYWx0ZWRfX5sYmxJW+fm2j
+ gQJjYRUrhrQzwUv///Z4iKLV+e8rQEobWhrt4qV+IrDBW7EZ7k7I8msQulegcyWtKMsLHs6AanL
+ yR05FBrm/2NLEsHVkZWuYnSbEy7PaC8=
+X-Authority-Analysis: v=2.4 cv=ULBIjyfy c=1 sm=1 tr=0 ts=6b2c1feb cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=V1jnuoLLAAAA:20 a=NEAV23lmAAAA:8 a=hwM_GrIuAAAA:20 a=EUspDBNiAAAA:8
+ a=Dft70qH_Ist_2AbwKJcA:9 a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22
+ a=bA3UWDv6hWIuX7UZL3qL:22
+X-Proofpoint-GUID: 62Kw4UQHIVHvQwKFZej1DFkmP_TEvSO3
+X-Proofpoint-ORIG-GUID: 62Kw4UQHIVHvQwKFZej1DFkmP_TEvSO3
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA3NSBTYWx0ZWRfXy0y8h7aoud8d
+ P8xN90JyM2BYtQv63es06NlP124GWTKI98QJja3vAOiJvM8bJtli60ZKlxrUHKw5659SRvYnhqO
+ kkx0nMh4IFhSq+fZh4Tm3IE7pwRKZTuRtfD4z16Jme3QDJMdAJsL8LnSNyCu6aVaNrPUpaDYVCd
+ h/ndM4LFe4jA2Y146xqKCOQkU+hYZwfLoWK8nEBfuAfkZqj+NBRtDTc6a0W9cTXhtONsjdZpUAd
+ Xewh6FhE+TOtjGoFcp2UZXSg1RoTpnyyKPTciWJJBe/AokELVaNPUL2TqrMOA+YIHMGjW+hR7kZ
+ h7EYcX9gXViOJZf4BywR6wMmEn/5/pznX2sF56LUIq25xXQSBIQHsV4E4ZS8JqIZsP6A33yAOfN
+ 2K4LOv5p8HGtHcTeaI4vml6UklXjWP3CH4allSqo47a7R+NBWpuDWy0vF1kejRyHWVTJEddbr34
+ gG2+cyg02dEpYaO7zuA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_06,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 phishscore=0 clxscore=1015 adultscore=0 lowpriorityscore=0
+ bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230075
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Wed, 23 Dec 2026 07:43:17 -0500
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -72,460 +156,771 @@ List-Post: <mailto:qemu-riscv@nongnu.org>
 List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
-Reply-To: =?UTF-8?B?5a2Z5a6H6Iiq?= <sunyuhang@bosc.ac.cn>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is a multi-part message in MIME format.
 
-------=ALIBOUNDARY_2342_7f2f4aa7b700_6b2b844c_2a7baa
-Content-Type: multipart/alternative;
-  boundary="----=ALIBOUNDARY_2342_7f2f4aa7b700_6b2b844c_2a7bab"
 
-------=ALIBOUNDARY_2342_7f2f4aa7b700_6b2b844c_2a7bab
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: base64
+On 11/13/2026 4:58 AM, Subrahmanya Lingappa wrote:
+> RPMI (RISC-V Platform Management Interface) is the RISC-V non-ISA
+> platform management specification. It defines a shared-memory transport,
+> message protocol, and service groups for platform management.
+> 
+> Add the QEMU transport backend and Base service plumbing for virt using
+> librpmi. Keep context lifecycle, service-group changes, and request
+> dispatch under the existing device paths' BQL ownership. Document that
+> the librpmi environment lock hooks are no-ops because QEMU provides
+> synchronization at the call sites that need it.
+> 
+> This implementation targets the RISC-V Platform Management Interface
+> (RPMI) Specification v1.0 Ratified:
+> 
+> https://github.com/riscv-non-isa/riscv-rpmi/releases/download/v1.0/riscv-rpmi.pdf
+> 
+> The librpmi backend is maintained at:
+> 
+> https://github.com/riscv-software-src/librpmi
+> 
+> Signed-off-by: Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>
+> ---
 
-SGVsbG8gUUVNVSBSSVNDLVYgbWFpbnRhaW5lcnMsCldlIHdvdWxkIGxpa2UgdG8gcmVwb3J0IGEg
-UklTQy1WIEFJQSBjb25mb3JtYW5jZSBpc3N1ZSByZXByb2R1Y2VkIHdpdGggdGhlCmF0dGFjaGVk
-IHNlbGYtY2hlY2tpbmcgYmFyZS1tZXRhbCB0ZXN0IHByb2dyYW0uCkhvc3QgZW52aXJvbm1lbnQ6
-CiAtIE9wZXJhdGluZyBzeXN0ZW06IExpbnV4IG9wZW4wNyA2LjE3LjAtMjMtZ2VuZXJpYyAoeDg2
-XzY0KQogLSBRRU1VIGZsYXZvcjogcWVtdS1zeXN0ZW0tcmlzY3Y2NAogLSBRRU1VIHZlcnNpb246
-IDExLjIuMCAocmVsZWFzZSB0YWcgdjExLjIuMCwgY29tbWl0IDg4NTA0NTY5Y2EwYjg2NjQ1MzI2
-MGZiYzAxZjc5OTBiYmJmNDBiNDcpCiAtIHNoYTI1NiBvZiBxZW11LXN5c3RlbS1yaXNjdjY0OiA1
-ZDRkNjg4MjBhYjgyOWQzNjkxMGQ1YjViNDY1M2IzYjI3NjE5NzNlM2JmNjQyNDIzNDdmZWMyYTU4
-MTVmNGE5CiAtIFFFTVUgY29tbWFuZCBsaW5lOgogL25mcy9ob21lL3N1bnl1aGFuZy9haWEvLnFl
-bXUvMTEuMi4wL2Jpbi9xZW11LXN5c3RlbS1yaXNjdjY0IC1tYWNoaW5lIHZpcnQsYWlhPWFwbGlj
-LWltc2ljLGFpYS1ndWVzdHM9MSAtY3B1IHJ2NjQsaD10cnVlLHNtc3RhdGVlbj10cnVlIC1zbXAg
-MiAtZGV2aWNlIHJpc2N2LWlvbW11LXBjaSxhZGRyPTEgLWRldmljZSBlZHUsYWRkcj0yLGRtYV9t
-YXNrPTB4ZmZmZmZmZmZmZmZmZmZmZiAtbSAxMjhNIC1kaXNwbGF5IG5vbmUgLW1vbml0b3Igbm9u
-ZSAtc2VyaWFsIHN0ZGlvIC1iaW9zIG5vbmUgLWtlcm5lbCBBSUEtSU9NTVUtMDIuZWxmCkVtdWxh
-dGVkL1ZpcnR1YWxpemVkIGVudmlyb25tZW50OgogLSBPcGVyYXRpbmcgc3lzdGVtOiBub25lIChi
-YXJlLW1ldGFsIHNlbGYtY2hlY2tpbmcgaW1hZ2UsIG5vIGd1ZXN0IE9TKQogLSBBcmNoaXRlY3R1
-cmU6IFJJU0MtViBSVjY0LCB2aXJ0IG1hY2hpbmUsIFRDRwpEZXNjcmlwdGlvbiBvZiBwcm9ibGVt
-OgpBSUEgdjEuMCDCpzguNS4yIChwLiA4OCwgTVNJIFBURSwgTVJJRiBtb2RlKTogIklmIGVpdGhl
-ciBBWzExOjNdIG9yIERbMzE6MTFdIGlzIG5vdCB6ZXJvLCBvciBpZiBiaXQgMiBvZiBBIGlzIG9u
-ZSBhbmQgYmlnLWVuZGlhbiBNU0lzIGFyZSBub3Qgc3VwcG9ydGVkLCB0aGVuIHRoZSBpbmNvbWlu
-ZyB3cml0ZSBpcyBhY2NlcHRlZCBidXQgZGlzY2FyZGVkLiIKVGhlIHByb2dyYW0gd3JpdGVzIGEg
-MzItYml0IE1TSSB0byBhbiBNUklGIHBhZ2UgYXQgR1BBKzggd2l0aCBpZGVudGl0eSA3IHBlbmRp
-bmctZW5hYmxlIHNldC4gVGhlIEFJQSBzYXlzIGEgd3JpdGUgd2l0aCBBWzExOjNdICE9IDAgaXMg
-YWNjZXB0ZWQgYnV0IGRpc2NhcmRlZCAobm8gc3RhdGUgY2hhbmdlLCBubyBub3RpY2UpLiBRRU1V
-IHVwZGF0ZXMgdGhlIHBlbmRpbmcgd29yZCAoYml0IDcpIGFuZCBzZW5kcyBhIG5vdGljZS4gKFJl
-bGF0ZWQgb2JzZXJ2YXRpb246IFFFTVUgYWxzbyByZXBvcnRzIE1TSV9NSVNDT05GSUdVUkVEIGZv
-ciBEWzMxOjExXSE9MCBhdCBody9yaXNjdi9yaXNjdi1pb21tdS5jOjc0OS03NTIsIHdoZXJlYXMg
-dGhlIHNhbWUgc2VudGVuY2UgcmVxdWlyZXMgc3VjaCB3cml0ZXMgdG8gYmUgYWNjZXB0ZWQgYnV0
-IGRpc2NhcmRlZC4pCkV4cGVjdGVkOiB0aGUgcHJvZ3JhbSBwcmludHMgIkFJQS1JT01NVS0wMjog
-UEFTUyIgYW5kIGV4aXRzIHdpdGggc3RhdHVzIDAuCk9ic2VydmVkIG9uIFFFTVUgMTEuMi4wOgpm
-YWlsOiBNUklGIHJlc2VydmVkIG9mZnNldCB3cml0ZSBtdXN0IG5vdCB1cGRhdGUgcGVuZGluZyBl
-eHBlY3RlZCAweDAgZ290IDB4ODAKZmFpbDogTVJJRiByZXNlcnZlZCBvZmZzZXQgd3JpdGUgbXVz
-dCBub3QgZW1pdCBub3RpY2UgZXhwZWN0ZWQgMHgwIGdvdCAweDIwMDAKQUlBLUlPTU1VLTAyOiBG
-QUlMICg0OyAyIGZyb20gdGhpcyByb290IGNhdXNlKQpSZWxldmFudCBRRU1VIDExLjIuMCBjb2Rl
-OgpUaGUgTVJJRiBwYXRoIGNoZWNrcyBvbmx5IGRhdGEgPiAyMDQ3IG9yIChncGEgJiAzKSBhdCBo
-dy9yaXNjdi9yaXNjdi1pb21tdS5jOjc0OS03NTMsIHRoZW4gZGVyaXZlcyB0aGUgYnVja2V0IGZy
-b20gdGhlIHdyaXRlIGRhdGEgYXQgOjc1OC03NzggYW5kIHVwZGF0ZXMgcGVuZGluZyBhdCA6Nzg0
-LTc5Nzsgbm8gY29kZSByZWplY3RzIGdwYVsxMTozXSAhPSAwLgpTdGVwcyB0byByZXByb2R1Y2U6
-CjEuIEF0dGFjaC9leHRyYWN0IDEwLWlvbW11LXJlc2VydmVkLW9mZnNldC56aXAgKGNvbnRlbnRz
-IHVuZGVyIGFpYS1yZXByby8pLgoyLiBSdW4gdGhlIFFFTVUgY29tbWFuZCBsaW5lIGFib3ZlIGZy
-b20gdGhlIGV4dHJhY3RlZCBhaWEtcmVwcm8gZGlyZWN0b3J5CiAoZm9yIGEgc2luZ2xlLWNhc2Ug
-dGVzdCwgcmVwbGFjZSBwcm9nLmVsZiBpbiB0aGUgY29tbWFuZCB3aXRoIEFJQS1JT01NVS0wMi5l
-bGYpLgozLiBPYnNlcnZlIHRoZSBzZXJpYWwgdHJhbnNjcmlwdDogdGhlIGZhaWxpbmcgYXNzZXJ0
-aW9ucyBwcmludCBleHBlY3RlZC9nb3QgYW5kCiB0aGUgY2FzZSBlbmRzIHdpdGggIkFJQS1JT01N
-VS0wMjogRkFJTCAobikiLiBBIGNvbmZvcm1pbmcgaW1wbGVtZW50YXRpb24KIHByaW50cyAiQUlB
-LUlPTU1VLTAyOiBQQVNTIiBhbmQgZXhpdHMgMC4KQWRkaXRpb25hbCBpbmZvcm1hdGlvbjoKIC0g
-QXR0YWNobWVudDogMTAtaW9tbXUtcmVzZXJ2ZWQtb2Zmc2V0LnppcCAoc2hhMjU2IGYxYjIwMDU0
-MDg0OWNhNjU0MmExYWI1MTdmMmE2MzQxMTdkMjgxYTIyNmJjYjFmMTczMWQ5OTdhMWQ1ZGQ3ZGIp
-CiAtIENvbnRlbnRzOiBzdGFydC5zLCBsaW5rLmxkLCBBSUEtSU9NTVUtMDIucywgQUlBLUlPTU1V
-LTAyLmVsZiwgQUlBLUlPTU1VLTAyLmxvZywgQUlBLUlPTU1VLTAyLm1kCiAtIEZ1bGwgc2VyaWFs
-IHRyYW5zY3JpcHQ6IEFJQS1JT01NVS0wMi5sb2cgaW5zaWRlIHRoZSBhdHRhY2htZW50LgogLSBU
-aGlzIHJlcG9ydCB3YXMgcHJlcGFyZWQgd2l0aCBhbiBhdXRvbWF0ZWQgUklTQy1WIEFJQSBjb25m
-b3JtYW5jZSBzdWl0ZQogKExMTS1hc3Npc3RlZCk7IHRoZSByZXBvcnRlciB2YWxpZGF0ZWQgdGhl
-IHJlcHJvZHVjdGlvbiBhbmQgZXZlcnkgY2xhaW0KIGFib3ZlIGJ5IHJ1bm5pbmcgdGhlIGF0dGFj
-aGVkIHRlc3QgcHJvZ3JhbSBvbiB0aGUgc3RhdGVkIFFFTVUgYnVpbGQuCg==
-------=ALIBOUNDARY_2342_7f2f4aa7b700_6b2b844c_2a7bab
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: base64
 
-PGRpdiBjbGFzcz0iX19hbGl5dW5fZW1haWxfYm9keV9ibG9jayI+PGRpdiAgc3R5bGU9ImZvbnQt
-ZmFtaWx5OiBUYWhvbWEsIEFyaWFsLCBTVEhlaXRpU0MtTGlnaHQsIFNpbVN1biI+PGRpdiAgc3R5
-bGU9ImZvbnQtZmFtaWx5OiBUYWhvbWEsIEFyaWFsLCBTVEhlaXRpU0MtTGlnaHQsIFNpbVN1bjsg
-Y29sb3I6IHJnYigwLCAwLCAwKTsiPkhlbGxvIFFFTVUgUklTQy1WIG1haW50YWluZXJzLDwvZGl2
-PjxkaXYgIHN0eWxlPSJmb250LWZhbWlseTogVGFob21hLCBBcmlhbCwgU1RIZWl0aVNDLUxpZ2h0
-LCBTaW1TdW47IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij48YnIgPjwvZGl2PjxkaXYgIHN0eWxlPSJm
-b250LWZhbWlseTogVGFob21hLCBBcmlhbCwgU1RIZWl0aVNDLUxpZ2h0LCBTaW1TdW47IGNvbG9y
-OiByZ2IoMCwgMCwgMCk7Ij5XZSB3b3VsZCBsaWtlIHRvIHJlcG9ydCBhIFJJU0MtViBBSUEgY29u
-Zm9ybWFuY2UgaXNzdWUgcmVwcm9kdWNlZCB3aXRoIHRoZTwvZGl2PjxkaXYgIHN0eWxlPSJmb250
-LWZhbWlseTogVGFob21hLCBBcmlhbCwgU1RIZWl0aVNDLUxpZ2h0LCBTaW1TdW47IGNvbG9yOiBy
-Z2IoMCwgMCwgMCk7Ij5hdHRhY2hlZCBzZWxmLWNoZWNraW5nIGJhcmUtbWV0YWwgdGVzdCBwcm9n
-cmFtLjwvZGl2PjxkaXYgIHN0eWxlPSJmb250LWZhbWlseTogVGFob21hLCBBcmlhbCwgU1RIZWl0
-aVNDLUxpZ2h0LCBTaW1TdW47IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij48YnIgPjwvZGl2PjxkaXYg
-IHN0eWxlPSJmb250LWZhbWlseTogVGFob21hLCBBcmlhbCwgU1RIZWl0aVNDLUxpZ2h0LCBTaW1T
-dW47IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij5Ib3N0IGVudmlyb25tZW50OjwvZGl2PjxkaXYgIHN0
-eWxlPSJmb250LWZhbWlseTogVGFob21hLCBBcmlhbCwgU1RIZWl0aVNDLUxpZ2h0LCBTaW1TdW47
-IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij4mbmJzcDstIE9wZXJhdGluZyBzeXN0ZW06IExpbnV4IG9w
-ZW4wNyA2LjE3LjAtMjMtZ2VuZXJpYyAoeDg2XzY0KTwvZGl2PjxkaXYgIHN0eWxlPSJmb250LWZh
-bWlseTogVGFob21hLCBBcmlhbCwgU1RIZWl0aVNDLUxpZ2h0LCBTaW1TdW47IGNvbG9yOiByZ2Io
-MCwgMCwgMCk7Ij4mbmJzcDstIFFFTVUgZmxhdm9yOiBxZW11LXN5c3RlbS1yaXNjdjY0PC9kaXY+
-PGRpdiAgc3R5bGU9ImZvbnQtZmFtaWx5OiBUYWhvbWEsIEFyaWFsLCBTVEhlaXRpU0MtTGlnaHQs
-IFNpbVN1bjsgY29sb3I6IHJnYigwLCAwLCAwKTsiPiZuYnNwOy0gUUVNVSB2ZXJzaW9uOiAxMS4y
-LjAgKHJlbGVhc2UgdGFnIHYxMS4yLjAsIGNvbW1pdCA4ODUwNDU2OWNhMGI4NjY0NTMyNjBmYmMw
-MWY3OTkwYmJiZjQwYjQ3KTwvZGl2PjxkaXYgIHN0eWxlPSJmb250LWZhbWlseTogVGFob21hLCBB
-cmlhbCwgU1RIZWl0aVNDLUxpZ2h0LCBTaW1TdW47IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij4mbmJz
-cDstIHNoYTI1NiBvZiBxZW11LXN5c3RlbS1yaXNjdjY0OiA1ZDRkNjg4MjBhYjgyOWQzNjkxMGQ1
-YjViNDY1M2IzYjI3NjE5NzNlM2JmNjQyNDIzNDdmZWMyYTU4MTVmNGE5PC9kaXY+PGRpdiAgc3R5
-bGU9ImZvbnQtZmFtaWx5OiBUYWhvbWEsIEFyaWFsLCBTVEhlaXRpU0MtTGlnaHQsIFNpbVN1bjsg
-Y29sb3I6IHJnYigwLCAwLCAwKTsiPiZuYnNwOy0gUUVNVSBjb21tYW5kIGxpbmU6PC9kaXY+PGRp
-diAgc3R5bGU9ImZvbnQtZmFtaWx5OiBUYWhvbWEsIEFyaWFsLCBTVEhlaXRpU0MtTGlnaHQsIFNp
-bVN1bjsgY29sb3I6IHJnYigwLCAwLCAwKTsiPiZuYnNwOyAmbmJzcDsvbmZzL2hvbWUvc3VueXVo
-YW5nL2FpYS8ucWVtdS8xMS4yLjAvYmluL3FlbXUtc3lzdGVtLXJpc2N2NjQgLW1hY2hpbmUgdmly
-dCxhaWE9YXBsaWMtaW1zaWMsYWlhLWd1ZXN0cz0xIC1jcHUgcnY2NCxoPXRydWUsc21zdGF0ZWVu
-PXRydWUgLXNtcCAyIC1kZXZpY2UgcmlzY3YtaW9tbXUtcGNpLGFkZHI9MSAtZGV2aWNlIGVkdSxh
-ZGRyPTIsZG1hX21hc2s9MHhmZmZmZmZmZmZmZmZmZmZmIC1tIDEyOE0gLWRpc3BsYXkgbm9uZSAt
-bW9uaXRvciBub25lIC1zZXJpYWwgc3RkaW8gLWJpb3Mgbm9uZSAta2VybmVsIEFJQS1JT01NVS0w
-Mi5lbGY8L2Rpdj48ZGl2ICBzdHlsZT0iZm9udC1mYW1pbHk6IFRhaG9tYSwgQXJpYWwsIFNUSGVp
-dGlTQy1MaWdodCwgU2ltU3VuOyBjb2xvcjogcmdiKDAsIDAsIDApOyI+PGJyID48L2Rpdj48ZGl2
-ICBzdHlsZT0iZm9udC1mYW1pbHk6IFRhaG9tYSwgQXJpYWwsIFNUSGVpdGlTQy1MaWdodCwgU2lt
-U3VuOyBjb2xvcjogcmdiKDAsIDAsIDApOyI+RW11bGF0ZWQvVmlydHVhbGl6ZWQgZW52aXJvbm1l
-bnQ6PC9kaXY+PGRpdiAgc3R5bGU9ImZvbnQtZmFtaWx5OiBUYWhvbWEsIEFyaWFsLCBTVEhlaXRp
-U0MtTGlnaHQsIFNpbVN1bjsgY29sb3I6IHJnYigwLCAwLCAwKTsiPiZuYnNwOy0gT3BlcmF0aW5n
-IHN5c3RlbTogbm9uZSAoYmFyZS1tZXRhbCBzZWxmLWNoZWNraW5nIGltYWdlLCBubyBndWVzdCBP
-Uyk8L2Rpdj48ZGl2ICBzdHlsZT0iZm9udC1mYW1pbHk6IFRhaG9tYSwgQXJpYWwsIFNUSGVpdGlT
-Qy1MaWdodCwgU2ltU3VuOyBjb2xvcjogcmdiKDAsIDAsIDApOyI+Jm5ic3A7LSBBcmNoaXRlY3R1
-cmU6IFJJU0MtViBSVjY0LCB2aXJ0IG1hY2hpbmUsIFRDRzwvZGl2PjxkaXYgIHN0eWxlPSJmb250
-LWZhbWlseTogVGFob21hLCBBcmlhbCwgU1RIZWl0aVNDLUxpZ2h0LCBTaW1TdW47IGNvbG9yOiBy
-Z2IoMCwgMCwgMCk7Ij48YnIgPjwvZGl2PjxkaXYgIHN0eWxlPSJmb250LWZhbWlseTogVGFob21h
-LCBBcmlhbCwgU1RIZWl0aVNDLUxpZ2h0LCBTaW1TdW47IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij5E
-ZXNjcmlwdGlvbiBvZiBwcm9ibGVtOjwvZGl2PjxkaXYgIHN0eWxlPSJmb250LWZhbWlseTogVGFo
-b21hLCBBcmlhbCwgU1RIZWl0aVNDLUxpZ2h0LCBTaW1TdW47IGNvbG9yOiByZ2IoMCwgMCwgMCk7
-Ij48YnIgPjwvZGl2PjxkaXYgIHN0eWxlPSJmb250LWZhbWlseTogVGFob21hLCBBcmlhbCwgU1RI
-ZWl0aVNDLUxpZ2h0LCBTaW1TdW47IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij5BSUEgdjEuMCDCpzgu
-NS4yIChwLiA4OCwgTVNJIFBURSwgTVJJRiBtb2RlKTogIklmIGVpdGhlciBBWzExOjNdIG9yIERb
-MzE6MTFdIGlzIG5vdCB6ZXJvLCBvciBpZiBiaXQgMiBvZiBBIGlzIG9uZSBhbmQgYmlnLWVuZGlh
-biBNU0lzIGFyZSBub3Qgc3VwcG9ydGVkLCB0aGVuIHRoZSBpbmNvbWluZyB3cml0ZSBpcyBhY2Nl
-cHRlZCBidXQgZGlzY2FyZGVkLiI8L2Rpdj48ZGl2ICBzdHlsZT0iZm9udC1mYW1pbHk6IFRhaG9t
-YSwgQXJpYWwsIFNUSGVpdGlTQy1MaWdodCwgU2ltU3VuOyBjb2xvcjogcmdiKDAsIDAsIDApOyI+
-PGJyID48L2Rpdj48ZGl2ICBzdHlsZT0iZm9udC1mYW1pbHk6IFRhaG9tYSwgQXJpYWwsIFNUSGVp
-dGlTQy1MaWdodCwgU2ltU3VuOyBjb2xvcjogcmdiKDAsIDAsIDApOyI+VGhlIHByb2dyYW0gd3Jp
-dGVzIGEgMzItYml0IE1TSSB0byBhbiBNUklGIHBhZ2UgYXQgR1BBKzggd2l0aCBpZGVudGl0eSA3
-IHBlbmRpbmctZW5hYmxlIHNldC4gVGhlIEFJQSBzYXlzIGEgd3JpdGUgd2l0aCBBWzExOjNdICE9
-IDAgaXMgYWNjZXB0ZWQgYnV0IGRpc2NhcmRlZCAobm8gc3RhdGUgY2hhbmdlLCBubyBub3RpY2Up
-LiBRRU1VIHVwZGF0ZXMgdGhlIHBlbmRpbmcgd29yZCAoYml0IDcpIGFuZCBzZW5kcyBhIG5vdGlj
-ZS4gKFJlbGF0ZWQgb2JzZXJ2YXRpb246IFFFTVUgYWxzbyByZXBvcnRzIE1TSV9NSVNDT05GSUdV
-UkVEIGZvciBEWzMxOjExXSE9MCBhdCBody9yaXNjdi9yaXNjdi1pb21tdS5jOjc0OS03NTIsIHdo
-ZXJlYXMgdGhlIHNhbWUgc2VudGVuY2UgcmVxdWlyZXMgc3VjaCB3cml0ZXMgdG8gYmUgYWNjZXB0
-ZWQgYnV0IGRpc2NhcmRlZC4pPC9kaXY+PGRpdiAgc3R5bGU9ImZvbnQtZmFtaWx5OiBUYWhvbWEs
-IEFyaWFsLCBTVEhlaXRpU0MtTGlnaHQsIFNpbVN1bjsgY29sb3I6IHJnYigwLCAwLCAwKTsiPjxi
-ciA+PC9kaXY+PGRpdiAgc3R5bGU9ImZvbnQtZmFtaWx5OiBUYWhvbWEsIEFyaWFsLCBTVEhlaXRp
-U0MtTGlnaHQsIFNpbVN1bjsgY29sb3I6IHJnYigwLCAwLCAwKTsiPkV4cGVjdGVkOiB0aGUgcHJv
-Z3JhbSBwcmludHMgIkFJQS1JT01NVS0wMjogUEFTUyIgYW5kIGV4aXRzIHdpdGggc3RhdHVzIDAu
-PC9kaXY+PGRpdiAgc3R5bGU9ImZvbnQtZmFtaWx5OiBUYWhvbWEsIEFyaWFsLCBTVEhlaXRpU0Mt
-TGlnaHQsIFNpbVN1bjsgY29sb3I6IHJnYigwLCAwLCAwKTsiPjxiciA+PC9kaXY+PGRpdiAgc3R5
-bGU9ImZvbnQtZmFtaWx5OiBUYWhvbWEsIEFyaWFsLCBTVEhlaXRpU0MtTGlnaHQsIFNpbVN1bjsg
-Y29sb3I6IHJnYigwLCAwLCAwKTsiPk9ic2VydmVkIG9uIFFFTVUgMTEuMi4wOjwvZGl2PjxkaXYg
-IHN0eWxlPSJmb250LWZhbWlseTogVGFob21hLCBBcmlhbCwgU1RIZWl0aVNDLUxpZ2h0LCBTaW1T
-dW47IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij48YnIgPjwvZGl2PjxkaXYgIHN0eWxlPSJmb250LWZh
-bWlseTogVGFob21hLCBBcmlhbCwgU1RIZWl0aVNDLUxpZ2h0LCBTaW1TdW47IGNvbG9yOiByZ2Io
-MCwgMCwgMCk7Ij5mYWlsOiBNUklGIHJlc2VydmVkIG9mZnNldCB3cml0ZSBtdXN0IG5vdCB1cGRh
-dGUgcGVuZGluZyAmbmJzcDtleHBlY3RlZCAweDAgJm5ic3A7Z290IDB4ODA8L2Rpdj48ZGl2ICBz
-dHlsZT0iZm9udC1mYW1pbHk6IFRhaG9tYSwgQXJpYWwsIFNUSGVpdGlTQy1MaWdodCwgU2ltU3Vu
-OyBjb2xvcjogcmdiKDAsIDAsIDApOyI+ZmFpbDogTVJJRiByZXNlcnZlZCBvZmZzZXQgd3JpdGUg
-bXVzdCBub3QgZW1pdCBub3RpY2UgJm5ic3A7ZXhwZWN0ZWQgMHgwICZuYnNwO2dvdCAweDIwMDA8
-L2Rpdj48ZGl2ICBzdHlsZT0iZm9udC1mYW1pbHk6IFRhaG9tYSwgQXJpYWwsIFNUSGVpdGlTQy1M
-aWdodCwgU2ltU3VuOyBjb2xvcjogcmdiKDAsIDAsIDApOyI+QUlBLUlPTU1VLTAyOiBGQUlMICg0
-OyAyIGZyb20gdGhpcyByb290IGNhdXNlKTwvZGl2PjxkaXYgIHN0eWxlPSJmb250LWZhbWlseTog
-VGFob21hLCBBcmlhbCwgU1RIZWl0aVNDLUxpZ2h0LCBTaW1TdW47IGNvbG9yOiByZ2IoMCwgMCwg
-MCk7Ij48YnIgPjwvZGl2PjxkaXYgIHN0eWxlPSJmb250LWZhbWlseTogVGFob21hLCBBcmlhbCwg
-U1RIZWl0aVNDLUxpZ2h0LCBTaW1TdW47IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij5SZWxldmFudCBR
-RU1VIDExLjIuMCBjb2RlOjwvZGl2PjxkaXYgIHN0eWxlPSJmb250LWZhbWlseTogVGFob21hLCBB
-cmlhbCwgU1RIZWl0aVNDLUxpZ2h0LCBTaW1TdW47IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij5UaGUg
-TVJJRiBwYXRoIGNoZWNrcyBvbmx5IGRhdGEgJmd0OyAyMDQ3IG9yIChncGEgJmFtcDsgMykgYXQg
-aHcvcmlzY3YvcmlzY3YtaW9tbXUuYzo3NDktNzUzLCB0aGVuIGRlcml2ZXMgdGhlIGJ1Y2tldCBm
-cm9tIHRoZSB3cml0ZSBkYXRhIGF0IDo3NTgtNzc4IGFuZCB1cGRhdGVzIHBlbmRpbmcgYXQgOjc4
-NC03OTc7IG5vIGNvZGUgcmVqZWN0cyBncGFbMTE6M10gIT0gMC48L2Rpdj48ZGl2ICBzdHlsZT0i
-Zm9udC1mYW1pbHk6IFRhaG9tYSwgQXJpYWwsIFNUSGVpdGlTQy1MaWdodCwgU2ltU3VuOyBjb2xv
-cjogcmdiKDAsIDAsIDApOyI+PGJyID48L2Rpdj48ZGl2ICBzdHlsZT0iZm9udC1mYW1pbHk6IFRh
-aG9tYSwgQXJpYWwsIFNUSGVpdGlTQy1MaWdodCwgU2ltU3VuOyBjb2xvcjogcmdiKDAsIDAsIDAp
-OyI+U3RlcHMgdG8gcmVwcm9kdWNlOjwvZGl2PjxkaXYgIHN0eWxlPSJmb250LWZhbWlseTogVGFo
-b21hLCBBcmlhbCwgU1RIZWl0aVNDLUxpZ2h0LCBTaW1TdW47IGNvbG9yOiByZ2IoMCwgMCwgMCk7
-Ij4xLiBBdHRhY2gvZXh0cmFjdCAxMC1pb21tdS1yZXNlcnZlZC1vZmZzZXQuemlwIChjb250ZW50
-cyB1bmRlciBhaWEtcmVwcm8vKS48L2Rpdj48ZGl2ICBzdHlsZT0iZm9udC1mYW1pbHk6IFRhaG9t
-YSwgQXJpYWwsIFNUSGVpdGlTQy1MaWdodCwgU2ltU3VuOyBjb2xvcjogcmdiKDAsIDAsIDApOyI+
-Mi4gUnVuIHRoZSBRRU1VIGNvbW1hbmQgbGluZSBhYm92ZSBmcm9tIHRoZSBleHRyYWN0ZWQgYWlh
-LXJlcHJvIGRpcmVjdG9yeTwvZGl2PjxkaXYgIHN0eWxlPSJmb250LWZhbWlseTogVGFob21hLCBB
-cmlhbCwgU1RIZWl0aVNDLUxpZ2h0LCBTaW1TdW47IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij4mbmJz
-cDsgJm5ic3A7KGZvciBhIHNpbmdsZS1jYXNlIHRlc3QsIHJlcGxhY2UgcHJvZy5lbGYgaW4gdGhl
-IGNvbW1hbmQgd2l0aCBBSUEtSU9NTVUtMDIuZWxmKS48L2Rpdj48ZGl2ICBzdHlsZT0iZm9udC1m
-YW1pbHk6IFRhaG9tYSwgQXJpYWwsIFNUSGVpdGlTQy1MaWdodCwgU2ltU3VuOyBjb2xvcjogcmdi
-KDAsIDAsIDApOyI+My4gT2JzZXJ2ZSB0aGUgc2VyaWFsIHRyYW5zY3JpcHQ6IHRoZSBmYWlsaW5n
-IGFzc2VydGlvbnMgcHJpbnQgZXhwZWN0ZWQvZ290IGFuZDwvZGl2PjxkaXYgIHN0eWxlPSJmb250
-LWZhbWlseTogVGFob21hLCBBcmlhbCwgU1RIZWl0aVNDLUxpZ2h0LCBTaW1TdW47IGNvbG9yOiBy
-Z2IoMCwgMCwgMCk7Ij4mbmJzcDsgJm5ic3A7dGhlIGNhc2UgZW5kcyB3aXRoICJBSUEtSU9NTVUt
-MDI6IEZBSUwgKG4pIi4gQSBjb25mb3JtaW5nIGltcGxlbWVudGF0aW9uPC9kaXY+PGRpdiAgc3R5
-bGU9ImZvbnQtZmFtaWx5OiBUYWhvbWEsIEFyaWFsLCBTVEhlaXRpU0MtTGlnaHQsIFNpbVN1bjsg
-Y29sb3I6IHJnYigwLCAwLCAwKTsiPiZuYnNwOyAmbmJzcDtwcmludHMgIkFJQS1JT01NVS0wMjog
-UEFTUyIgYW5kIGV4aXRzIDAuPC9kaXY+PGRpdiAgc3R5bGU9ImZvbnQtZmFtaWx5OiBUYWhvbWEs
-IEFyaWFsLCBTVEhlaXRpU0MtTGlnaHQsIFNpbVN1bjsgY29sb3I6IHJnYigwLCAwLCAwKTsiPjxi
-ciA+PC9kaXY+PGRpdiAgc3R5bGU9ImZvbnQtZmFtaWx5OiBUYWhvbWEsIEFyaWFsLCBTVEhlaXRp
-U0MtTGlnaHQsIFNpbVN1bjsgY29sb3I6IHJnYigwLCAwLCAwKTsiPkFkZGl0aW9uYWwgaW5mb3Jt
-YXRpb246PC9kaXY+PGRpdiAgc3R5bGU9ImZvbnQtZmFtaWx5OiBUYWhvbWEsIEFyaWFsLCBTVEhl
-aXRpU0MtTGlnaHQsIFNpbVN1bjsgY29sb3I6IHJnYigwLCAwLCAwKTsiPiZuYnNwOy0gQXR0YWNo
-bWVudDogMTAtaW9tbXUtcmVzZXJ2ZWQtb2Zmc2V0LnppcCAoc2hhMjU2IGYxYjIwMDU0MDg0OWNh
-NjU0MmExYWI1MTdmMmE2MzQxMTdkMjgxYTIyNmJjYjFmMTczMWQ5OTdhMWQ1ZGQ3ZGIpPC9kaXY+
-PGRpdiAgc3R5bGU9ImZvbnQtZmFtaWx5OiBUYWhvbWEsIEFyaWFsLCBTVEhlaXRpU0MtTGlnaHQs
-IFNpbVN1bjsgY29sb3I6IHJnYigwLCAwLCAwKTsiPiZuYnNwOy0gQ29udGVudHM6IHN0YXJ0LnMs
-IGxpbmsubGQsIEFJQS1JT01NVS0wMi5zLCBBSUEtSU9NTVUtMDIuZWxmLCBBSUEtSU9NTVUtMDIu
-bG9nLCBBSUEtSU9NTVUtMDIubWQ8L2Rpdj48ZGl2ICBzdHlsZT0iZm9udC1mYW1pbHk6IFRhaG9t
-YSwgQXJpYWwsIFNUSGVpdGlTQy1MaWdodCwgU2ltU3VuOyBjb2xvcjogcmdiKDAsIDAsIDApOyI+
-Jm5ic3A7LSBGdWxsIHNlcmlhbCB0cmFuc2NyaXB0OiBBSUEtSU9NTVUtMDIubG9nIGluc2lkZSB0
-aGUgYXR0YWNobWVudC48L2Rpdj48ZGl2ICBzdHlsZT0iZm9udC1mYW1pbHk6IFRhaG9tYSwgQXJp
-YWwsIFNUSGVpdGlTQy1MaWdodCwgU2ltU3VuOyBjb2xvcjogcmdiKDAsIDAsIDApOyI+Jm5ic3A7
-LSBUaGlzIHJlcG9ydCB3YXMgcHJlcGFyZWQgd2l0aCBhbiBhdXRvbWF0ZWQgUklTQy1WIEFJQSBj
-b25mb3JtYW5jZSBzdWl0ZTwvZGl2PjxkaXYgIHN0eWxlPSJmb250LWZhbWlseTogVGFob21hLCBB
-cmlhbCwgU1RIZWl0aVNDLUxpZ2h0LCBTaW1TdW47IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij4mbmJz
-cDsgJm5ic3A7KExMTS1hc3Npc3RlZCk7IHRoZSByZXBvcnRlciB2YWxpZGF0ZWQgdGhlIHJlcHJv
-ZHVjdGlvbiBhbmQgZXZlcnkgY2xhaW08L2Rpdj48ZGl2ICBzdHlsZT0iZm9udC1mYW1pbHk6IFRh
-aG9tYSwgQXJpYWwsIFNUSGVpdGlTQy1MaWdodCwgU2ltU3VuOyBjb2xvcjogcmdiKDAsIDAsIDAp
-OyI+Jm5ic3A7ICZuYnNwO2Fib3ZlIGJ5IHJ1bm5pbmcgdGhlIGF0dGFjaGVkIHRlc3QgcHJvZ3Jh
-bSBvbiB0aGUgc3RhdGVkIFFFTVUgYnVpbGQuPC9kaXY+PC9kaXY+PC9kaXY+
-------=ALIBOUNDARY_2342_7f2f4aa7b700_6b2b844c_2a7bab--
+Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
-------=ALIBOUNDARY_2342_7f2f4aa7b700_6b2b844c_2a7baa
-Content-Type: application/octet-stream
-Content-Disposition: attachment; filename="=?UTF-8?B?MTAtaW9tbXUtcmVzZXJ2ZWQtb2Zmc2V0LnppcA==?="
-Content-Transfer-Encoding: base64
-
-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
-
-------=ALIBOUNDARY_2342_7f2f4aa7b700_6b2b844c_2a7baa--
+>   MAINTAINERS                   |   2 +
+>   hw/misc/Kconfig               |   4 +
+>   hw/misc/meson.build           |   4 +
+>   hw/misc/riscv_rpmi-stub.c     |  16 ++
+>   hw/misc/riscv_rpmi.c          | 522 ++++++++++++++++++++++++++++++++++++++++++
+>   hw/misc/riscv_rpmi_internal.h |  25 ++
+>   include/hw/misc/riscv_rpmi.h  |  92 ++++++++
+>   7 files changed, 665 insertions(+)
+>   create mode 100644 hw/misc/riscv_rpmi-stub.c
+>   create mode 100644 hw/misc/riscv_rpmi.c
+>   create mode 100644 hw/misc/riscv_rpmi_internal.h
+>   create mode 100644 include/hw/misc/riscv_rpmi.h
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 55463103ff..7f7764b03b 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -379,6 +379,8 @@ F: gdbstub/gdb-xml/riscv*.xml
+>   F: hw/char/riscv_htif.c
+>   F: hw/riscv/
+>   F: hw/intc/riscv*
+> +F: hw/misc/riscv_rpmi*
+> +F: include/hw/misc/riscv_rpmi.h
+>   F: include/hw/char/riscv_htif.h
+>   F: include/hw/riscv/
+>   F: common-user/host/riscv*
+> diff --git a/hw/misc/Kconfig b/hw/misc/Kconfig
+> index 685b7ff1e7..cabdf3473c 100644
+> --- a/hw/misc/Kconfig
+> +++ b/hw/misc/Kconfig
+> @@ -303,3 +303,7 @@ source macio/Kconfig
+>   
+>   config QCOM_QDSP6SS_CLK
+>       bool
+> +
+> +config RISCV_RPMI
+> +    bool
+> +    depends on LIBRPMI
+> diff --git a/hw/misc/meson.build b/hw/misc/meson.build
+> index fc3800baec..b755796170 100644
+> --- a/hw/misc/meson.build
+> +++ b/hw/misc/meson.build
+> @@ -182,3 +182,7 @@ system_ss.add(when: 'CONFIG_AXIADO_CLK', if_true: files('axiado_clk.c'))
+>   
+>   # Qualcomm Hexagon DSP subsystems
+>   system_ss.add(when: 'CONFIG_QCOM_QDSP6SS_CLK', if_true: files('qcom-qdsp6ss-clk.c'))
+> +
+> +system_ss.add(when: 'CONFIG_RISCV_RPMI', if_true: [files(
+> +  'riscv_rpmi.c',
+> +), librpmi], if_false: files('riscv_rpmi-stub.c'))
+> diff --git a/hw/misc/riscv_rpmi-stub.c b/hw/misc/riscv_rpmi-stub.c
+> new file mode 100644
+> index 0000000000..dc32b43227
+> --- /dev/null
+> +++ b/hw/misc/riscv_rpmi-stub.c
+> @@ -0,0 +1,16 @@
+> +/*
+> + * RISC-V RPMI stubs.
+> + *
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + */
+> +
+> +#include "qemu/osdep.h"
+> +#include "qapi/error.h"
+> +#include "hw/misc/riscv_rpmi.h"
+> +
+> +DeviceState *riscv_rpmi_create(const RiscvRpmiConfig *cfg G_GNUC_UNUSED,
+> +                               Error **errp)
+> +{
+> +    error_setg(errp, "RISC-V RPMI support is not compiled in");
+> +    return NULL;
+> +}
+> diff --git a/hw/misc/riscv_rpmi.c b/hw/misc/riscv_rpmi.c
+> new file mode 100644
+> index 0000000000..cbfea1f733
+> --- /dev/null
+> +++ b/hw/misc/riscv_rpmi.c
+> @@ -0,0 +1,522 @@
+> +/*
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + *
+> + * RISC-V RPMI transport device.
+> + *
+> + * Copyright (c) 2026 Qualcomm Technologies, Inc.
+> + * Author:
+> + *  Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>
+> + */
+> +
+> +#include "qemu/osdep.h"
+> +#include "qapi/error.h"
+> +#include "qemu/log.h"
+> +#include "qemu/module.h"
+> +#include "hw/core/qdev-properties.h"
+> +#include "hw/misc/riscv_rpmi.h"
+> +#include "hw/misc/riscv_rpmi_internal.h"
+> +#include "migration/vmstate.h"
+> +#include "system/address-spaces.h"
+> +#include "system/memory.h"
+> +#include "system/runstate.h"
+> +#include "librpmi.h"
+> +#include "librpmi_env.h"
+> +
+> +/*
+> + * These functions implement the platform hooks declared by librpmi_env.h.
+> + * Its inline lock hooks are no-ops; context lifecycle and request dispatch
+> + * are serialized by QEMU's BQL.
+> + * See https://github.com/riscv-software-src/librpmi/blob/main/include/
+> + * librpmi_env.h for the external hook declarations and their contract.
+> + */
+> +void *rpmi_env_zalloc(rpmi_size_t size)
+> +{
+> +    return g_malloc0(size);
+> +}
+> +
+> +void rpmi_env_free(void *ptr)
+> +{
+> +    g_free(ptr);
+> +}
+> +
+> +void rpmi_env_writel(rpmi_uint64_t addr, rpmi_uint32_t val)
+> +{
+> +    MemTxResult result;
+> +
+> +    address_space_stl_le(&address_space_memory, addr, val,
+> +                         MEMTXATTRS_UNSPECIFIED, &result);
+> +    if (result != MEMTX_OK) {
+> +        qemu_log_mask(LOG_GUEST_ERROR,
+> +                      "%s: failed write at 0x%" PRIx64
+> +                      " (result 0x%x)\n",
+> +                      __func__, (uint64_t)addr, result);
+> +    }
+> +}
+> +
+> +static enum rpmi_error riscv_rpmi_memtx_result_to_error(MemTxResult result)
+> +{
+> +    return result == MEMTX_OK ? RPMI_SUCCESS : RPMI_ERR_IO;
+> +}
+> +
+> +static bool riscv_rpmi_addr_in_range(uint64_t addr, uint32_t len,
+> +                                     uint64_t base, uint64_t size)
+> +{
+> +    return len && size >= len && addr >= base && addr - base <= size - len;
+> +}
+> +
+> +static enum rpmi_error shmem_qemu_read(void *priv, rpmi_uint64_t addr,
+> +                                       void *buf, rpmi_uint32_t len)
+> +{
+> +    RiscvRpmiState *s = RISCV_RPMI(priv);
+> +
+> +    if (!s || !buf ||
+> +        !riscv_rpmi_addr_in_range(addr, len, s->shmem_base,
+> +                                  s->shmem_size)) {
+> +        return RPMI_ERR_BAD_RANGE;
+> +    }
+> +
+> +    return riscv_rpmi_memtx_result_to_error(
+> +        address_space_read(&address_space_memory, addr,
+> +                           MEMTXATTRS_UNSPECIFIED, buf, len));
+> +}
+> +
+> +static enum rpmi_error shmem_qemu_write(void *priv, rpmi_uint64_t addr,
+> +                                       const void *buf, rpmi_uint32_t len)
+> +{
+> +    RiscvRpmiState *s = RISCV_RPMI(priv);
+> +
+> +    if (!s || !buf ||
+> +        !riscv_rpmi_addr_in_range(addr, len, s->shmem_base,
+> +                                  s->shmem_size)) {
+> +        return RPMI_ERR_BAD_RANGE;
+> +    }
+> +
+> +    return riscv_rpmi_memtx_result_to_error(
+> +        address_space_write(&address_space_memory, addr,
+> +                            MEMTXATTRS_UNSPECIFIED, buf, len));
+> +}
+> +
+> +static enum rpmi_error shmem_qemu_fill(void *priv, rpmi_uint64_t addr,
+> +                                       char ch, rpmi_uint32_t len)
+> +{
+> +    RiscvRpmiState *s = RISCV_RPMI(priv);
+> +
+> +    if (!s ||
+> +        !riscv_rpmi_addr_in_range(addr, len, s->shmem_base,
+> +                                  s->shmem_size)) {
+> +        return RPMI_ERR_BAD_RANGE;
+> +    }
+> +
+> +    return riscv_rpmi_memtx_result_to_error(
+> +        address_space_set(&address_space_memory, addr, (uint8_t)ch, len,
+> +                          MEMTXATTRS_UNSPECIFIED));
+> +}
+> +
+> +const struct rpmi_shmem_platform_ops rpmi_shmem_qemu_ops = {
+> +    .read = shmem_qemu_read,
+> +    .write = shmem_qemu_write,
+> +    .fill = shmem_qemu_fill,
+> +};
+> +
+> +static uint64_t riscv_rpmi_read(void *opaque, hwaddr offset, unsigned int size)
+> +{
+> +    RiscvRpmiState *s = opaque;
+> +
+> +    if (offset != 0 || size != 4) {
+> +        qemu_log_mask(LOG_GUEST_ERROR,
+> +                      "%s: invalid read at 0x%" HWADDR_PRIx " size %u\n",
+> +                      __func__, offset, size);
+> +        return 0;
+> +    }
+> +
+> +    return s->doorbell;
+> +}
+> +
+> +static bool riscv_rpmi_transport_indices_valid(RiscvRpmiState *s);
+> +
+> +static void riscv_rpmi_write(void *opaque, hwaddr offset, uint64_t value,
+> +                             unsigned int size)
+> +{
+> +    RiscvRpmiState *s = opaque;
+> +
+> +    if (offset != 0 || size != 4) {
+> +        qemu_log_mask(LOG_GUEST_ERROR,
+> +                      "%s: invalid write at 0x%" HWADDR_PRIx " size %u\n",
+> +                      __func__, offset, size);
+> +        return;
+> +    }
+> +
+> +    s->doorbell = value;
+> +
+> +    if (value == 1) {
+> +        if (s->context && riscv_rpmi_transport_indices_valid(s)) {
+> +            riscv_rpmi_context_process_a2p_request(s);
+> +        }
+> +    }
+> +    s->doorbell = 0;
+> +}
+> +
+> +static const MemoryRegionOps riscv_rpmi_ops = {
+> +    .read = riscv_rpmi_read,
+> +    .write = riscv_rpmi_write,
+> +    .endianness = DEVICE_LITTLE_ENDIAN,
+> +    .valid = {
+> +        .min_access_size = 4,
+> +        .max_access_size = 4,
+> +    },
+> +};
+> +
+> +static bool riscv_rpmi_queue_indices_valid(RiscvRpmiState *s,
+> +                                           uint64_t queue_base,
+> +                                           uint32_t queue_size)
+> +{
+> +    uint8_t *shmem = memory_region_get_ram_ptr(&s->shmem);
+> +    uint32_t data_slots = queue_size / RPMI_QUEUE_SLOT_SIZE - 2;
+> +    uint32_t head;
+> +    uint32_t tail;
+> +
+> +    head = ldl_le_p(shmem + queue_base);
+> +    tail = ldl_le_p(shmem + queue_base + RPMI_QUEUE_SLOT_SIZE);
+> +    if (head >= data_slots || tail >= data_slots) {
+> +        qemu_log_mask(LOG_GUEST_ERROR,
+> +                      "%s: invalid queue indices head %u tail %u slots %u\n",
+> +                      __func__, head, tail, data_slots);
+> +        return false;
+> +    }
+> +
+> +    return true;
+> +}
+> +
+> +static bool riscv_rpmi_transport_indices_valid(RiscvRpmiState *s)
+> +{
+> +    if (!s->has_shmem || !s->a2p_req_size) {
+> +        return false;
+> +    }
+> +
+> +    if (!riscv_rpmi_queue_indices_valid(s, 0, s->a2p_req_size)) {
+> +        return false;
+> +    }
+> +
+> +    return riscv_rpmi_queue_indices_valid(s, s->a2p_req_size,
+> +                                          s->a2p_req_size);
+> +}
+> +
+> +static void riscv_rpmi_configure_base(RiscvRpmiState *s,
+> +                                      const RiscvRpmiConfig *cfg)
+> +{
+> +    s->platform_info = g_strdup(cfg->platform_info);
+> +    s->services = cfg->services;
+> +    s->service_count = cfg->service_count;
+> +
+> +    s->hart_count = cfg->hart_count;
+> +    if (cfg->hart_ids) {
+> +        s->hart_ids = g_memdup2(cfg->hart_ids,
+> +                                cfg->hart_count * sizeof(*cfg->hart_ids));
+> +    }
+> +}
+> +
+> +static void riscv_rpmi_init(Object *obj)
+> +{
+> +    RiscvRpmiState *s = RISCV_RPMI(obj);
+> +
+> +    memory_region_init_io(&s->mmio, obj, &riscv_rpmi_ops, s,
+> +                          TYPE_RISCV_RPMI, RPMI_DBREG_SIZE);
+> +    sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->mmio);
+> +}
+> +
+> +static void riscv_rpmi_reset_hold(Object *obj, ResetType type)
+> +{
+> +    RiscvRpmiState *s = RISCV_RPMI(obj);
+> +
+> +    s->doorbell = 0;
+> +
+> +    if (s->has_shmem) {
+> +        memset(memory_region_get_ram_ptr(&s->shmem), 0, s->shmem_size);
+> +        memory_region_set_dirty(&s->shmem, 0, s->shmem_size);
+> +    }
+> +}
+> +
+> +static void riscv_rpmi_cleanup(RiscvRpmiState *s)
+> +{
+> +    if (s->context) {
+> +        rpmi_context_destroy(s->context);
+> +        s->context = NULL;
+> +    }
+> +
+> +    if (s->transport) {
+> +        rpmi_transport_shmem_destroy(s->transport);
+> +        s->transport = NULL;
+> +    }
+> +
+> +    if (s->rpmi_shmem) {
+> +        rpmi_shmem_destroy(s->rpmi_shmem);
+> +        s->rpmi_shmem = NULL;
+> +    }
+> +
+> +    if (s->has_shmem) {
+> +        memory_region_del_subregion(get_system_memory(), &s->shmem);
+> +        s->has_shmem = false;
+> +    }
+> +}
+> +
+> +bool riscv_rpmi_service_enabled(RiscvRpmiState *s,
+> +                                enum rpmi_servicegroup_id service_group)
+> +{
+> +    uint32_t i;
+> +
+> +    for (i = 0; i < s->service_count; i++) {
+> +        if (s->services[i].service_group == service_group) {
+> +            return true;
+> +        }
+> +    }
+> +
+> +    return false;
+> +}
+> +
+> +void riscv_rpmi_context_process_a2p_request(RiscvRpmiState *s)
+> +{
+> +    if (s->context) {
+> +        rpmi_context_process_a2p_request(s->context);
+> +    }
+> +}
+> +
+> +static bool riscv_rpmi_validate_config(RiscvRpmiState *s, Error **errp)
+> +{
+> +    uint64_t queue_bytes;
+> +
+> +    if (!s->shmem_size) {
+> +        error_setg(errp, "RPMI shared memory size must be non-zero");
+> +        return false;
+> +    }
+> +
+> +    if (s->shmem_size > UINT32_MAX) {
+> +        error_setg(errp,
+> +                   "RPMI shared memory size exceeds the 32-bit API limit");
+> +        return false;
+> +    }
+> +
+> +    if (s->shmem_base & (RPMI_QUEUE_SLOT_SIZE - 1)) {
+> +        error_setg(errp, "RPMI shared memory base must be %u-byte aligned",
+> +                   RPMI_QUEUE_SLOT_SIZE);
+> +        return false;
+> +    }
+> +
+> +    if (s->a2p_req_size < RPMI_DATA_SLOT_SIZE) {
+> +        error_setg(errp,
+> +                   "RPMI A2P request queue needs at least one data slot");
+> +        return false;
+> +    }
+> +
+> +    if (!s->hart_count || !s->hart_ids) {
+> +        error_setg(errp, "RPMI transport requires hart IDs");
+> +        return false;
+> +    }
+> +
+> +    for (uint32_t i = 0; i < s->hart_count; i++) {
+> +        for (uint32_t j = i + 1; j < s->hart_count; j++) {
+> +            if (s->hart_ids[i] == s->hart_ids[j]) {
+> +                error_setg(errp, "RPMI hart ID %u is duplicated",
+> +                           s->hart_ids[i]);
+> +                return false;
+> +            }
+> +        }
+> +    }
+> +
+> +    if (s->service_count && !s->services) {
+> +        error_setg(errp, "RPMI service count requires service descriptors");
+> +        return false;
+> +    }
+> +
+> +    if (s->a2p_req_size % RPMI_QUEUE_SLOT_SIZE) {
+> +        error_setg(errp,
+> +                   "RPMI A2P request queue size must be a multiple of %u",
+> +                   RPMI_QUEUE_SLOT_SIZE);
+> +        return false;
+> +    }
+> +
+> +    if (s->p2a_req_size &&
+> +        s->p2a_req_size < RPMI_DATA_SLOT_SIZE) {
+> +        error_setg(errp,
+> +                   "RPMI P2A request queue needs at least one data slot");
+> +        return false;
+> +    }
+> +
+> +    if (s->p2a_req_size % RPMI_QUEUE_SLOT_SIZE) {
+> +        error_setg(errp,
+> +                   "RPMI P2A request queue size must be a multiple of %u",
+> +                   RPMI_QUEUE_SLOT_SIZE);
+> +        return false;
+> +    }
+> +
+> +    queue_bytes = 2 * (uint64_t)s->a2p_req_size +
+> +                  2 * (uint64_t)s->p2a_req_size;
+> +    if (queue_bytes > s->shmem_size) {
+> +        error_setg(errp,
+> +                   "RPMI shared memory size 0x%" PRIx64
+> +                   " is too small for queues 0x%" PRIx64,
+> +                   s->shmem_size, queue_bytes);
+> +        return false;
+> +    }
+> +
+> +    return true;
+> +}
+> +
+> +static bool riscv_rpmi_add_service_group(RiscvRpmiState *s,
+> +                                         const RiscvRpmiServiceConfig *service,
+> +                                         Error **errp)
+> +{
+> +    error_setg(errp, "unsupported RPMI service group %u",
+> +               service->service_group);
+> +    return false;
+> +}
+> +
+> +static bool riscv_rpmi_init_services(RiscvRpmiState *s, Error **errp)
+> +{
+> +    uint32_t i;
+> +
+> +    for (i = 0; i < s->service_count; i++) {
+> +        if (!riscv_rpmi_add_service_group(s, &s->services[i], errp)) {
+> +            return false;
+> +        }
+> +    }
+> +
+> +    return true;
+> +}
+> +
+> +static bool riscv_rpmi_init_context(RiscvRpmiState *s, Error **errp)
+> +{
+> +    const char *platform_info = s->platform_info ?: RPMI_PLAT_INFO;
+> +
+> +    s->rpmi_shmem = rpmi_shmem_create("rpmi-shmem", s->shmem_base,
+> +                                      s->shmem_size,
+> +                                      &rpmi_shmem_qemu_ops, s);
+> +    if (!s->rpmi_shmem) {
+> +        error_setg(errp, "failed to create RPMI shared memory backend");
+> +        return false;
+> +    }
+> +
+> +    s->transport = rpmi_transport_shmem_create("rpmi-shmem-transport",
+> +                                               RPMI_QUEUE_SLOT_SIZE,
+> +                                               s->a2p_req_size,
+> +                                               s->p2a_req_size,
+> +                                               s->rpmi_shmem);
+> +    if (!s->transport) {
+> +        error_setg(errp, "failed to create RPMI shared memory transport");
+> +        return false;
+> +    }
+> +
+> +    s->context = rpmi_context_create("rpmi-virt", s->transport,
+> +                                     RPMI_SRVGRP_ID_MAX_COUNT,
+> +                                     RPMI_PRIVILEGE_M_MODE,
+> +                                     strlen(platform_info) + 1,
+> +                                     platform_info);
+> +    if (!s->context) {
+> +        error_setg(errp, "failed to create RPMI context");
+> +        return false;
+> +    }
+> +
+> +    return riscv_rpmi_init_services(s, errp);
+> +}
+> +
+> +static void riscv_rpmi_realize(DeviceState *dev, Error **errp)
+> +{
+> +    RiscvRpmiState *s = RISCV_RPMI(dev);
+> +    g_autofree char *name = NULL;
+> +
+> +    if (!riscv_rpmi_validate_config(s, errp)) {
+> +        return;
+> +    }
+> +
+> +    name = g_strdup_printf("rpmi-shmem@%" PRIx64, s->shmem_base);
+> +    if (!memory_region_init_ram(&s->shmem, OBJECT(dev), name, s->shmem_size,
+> +                                errp)) {
+> +        return;
+> +    }
+> +
+> +    memory_region_add_subregion(get_system_memory(), s->shmem_base, &s->shmem);
+> +    s->has_shmem = true;
+> +
+> +    if (!riscv_rpmi_init_context(s, errp)) {
+> +        riscv_rpmi_cleanup(s);
+> +    }
+> +}
+> +
+> +static void riscv_rpmi_unrealize(DeviceState *dev)
+> +{
+> +    riscv_rpmi_cleanup(RISCV_RPMI(dev));
+> +}
+> +
+> +static const VMStateDescription riscv_rpmi_vmstate = {
+> +    .name = TYPE_RISCV_RPMI,
+> +    .unmigratable = 1,
+> +};
+> +
+> +static const Property riscv_rpmi_properties[] = {
+> +    DEFINE_PROP_UINT64("shmem-base", RiscvRpmiState, shmem_base, 0),
+> +    DEFINE_PROP_UINT64("shmem-size", RiscvRpmiState, shmem_size, 0),
+> +    DEFINE_PROP_UINT32("a2p-req-size", RiscvRpmiState, a2p_req_size, 0),
+> +    DEFINE_PROP_UINT32("p2a-req-size", RiscvRpmiState, p2a_req_size, 0),
+> +};
+> +
+> +static void riscv_rpmi_finalize(Object *obj)
+> +{
+> +    RiscvRpmiState *s = RISCV_RPMI(obj);
+> +
+> +    g_free(s->platform_info);
+> +    g_free(s->hart_ids);
+> +}
+> +
+> +static void riscv_rpmi_class_init(ObjectClass *klass, const void *data)
+> +{
+> +    DeviceClass *dc = DEVICE_CLASS(klass);
+> +    ResettableClass *rc = RESETTABLE_CLASS(klass);
+> +
+> +    dc->realize = riscv_rpmi_realize;
+> +    dc->unrealize = riscv_rpmi_unrealize;
+> +    dc->vmsd = &riscv_rpmi_vmstate;
+> +    rc->phases.hold = riscv_rpmi_reset_hold;
+> +    device_class_set_props(dc, riscv_rpmi_properties);
+> +}
+> +
+> +static const TypeInfo riscv_rpmi_info = {
+> +    .name          = TYPE_RISCV_RPMI,
+> +    .parent        = TYPE_SYS_BUS_DEVICE,
+> +    .instance_size = sizeof(RiscvRpmiState),
+> +    .instance_init = riscv_rpmi_init,
+> +    .instance_finalize = riscv_rpmi_finalize,
+> +    .class_init    = riscv_rpmi_class_init,
+> +};
+> +
+> +static void riscv_rpmi_register_types(void)
+> +{
+> +    type_register_static(&riscv_rpmi_info);
+> +}
+> +
+> +type_init(riscv_rpmi_register_types)
+> +
+> +DeviceState *riscv_rpmi_create(const RiscvRpmiConfig *cfg, Error **errp)
+> +{
+> +    DeviceState *dev;
+> +    RiscvRpmiState *s;
+> +
+> +    if (!cfg) {
+> +        error_setg(errp, "missing RPMI configuration");
+> +        return NULL;
+> +    }
+> +
+> +    dev = qdev_new(TYPE_RISCV_RPMI);
+> +    qdev_prop_set_uint64(dev, "shmem-base", cfg->shmem_base);
+> +    qdev_prop_set_uint64(dev, "shmem-size", cfg->shmem_size);
+> +    qdev_prop_set_uint32(dev, "a2p-req-size", cfg->a2p_req_size);
+> +    qdev_prop_set_uint32(dev, "p2a-req-size", cfg->p2a_req_size);
+> +
+> +    s = RISCV_RPMI(dev);
+> +    riscv_rpmi_configure_base(s, cfg);
+> +
+> +    if (!sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), errp)) {
+> +        return NULL;
+> +    }
+> +
+> +    sysbus_mmio_map(SYS_BUS_DEVICE(dev), 0, cfg->doorbell_base);
+> +    return dev;
+> +}
+> diff --git a/hw/misc/riscv_rpmi_internal.h b/hw/misc/riscv_rpmi_internal.h
+> new file mode 100644
+> index 0000000000..95aa8dec14
+> --- /dev/null
+> +++ b/hw/misc/riscv_rpmi_internal.h
+> @@ -0,0 +1,25 @@
+> +/*
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + *
+> + * RISC-V RPMI internal service helpers.
+> + *
+> + * Copyright (c) 2026 Qualcomm Technologies, Inc.
+> + * Author:
+> + *  Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>
+> + */
+> +
+> +#ifndef HW_MISC_RISCV_RPMI_INTERNAL_H
+> +#define HW_MISC_RISCV_RPMI_INTERNAL_H
+> +
+> +#include "qapi/error.h"
+> +#include "hw/misc/riscv_rpmi.h"
+> +#include "librpmi.h"
+> +
+> +#define RPMI_PLAT_INFO "QEMU RISC-V RPMI"
+> +
+> +extern const struct rpmi_shmem_platform_ops rpmi_shmem_qemu_ops;
+> +bool riscv_rpmi_service_enabled(RiscvRpmiState *s,
+> +                                enum rpmi_servicegroup_id service_group);
+> +void riscv_rpmi_context_process_a2p_request(RiscvRpmiState *s);
+> +
+> +#endif
+> diff --git a/include/hw/misc/riscv_rpmi.h b/include/hw/misc/riscv_rpmi.h
+> new file mode 100644
+> index 0000000000..c207501405
+> --- /dev/null
+> +++ b/include/hw/misc/riscv_rpmi.h
+> @@ -0,0 +1,92 @@
+> +/*
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + *
+> + * RISC-V RPMI definitions shared by RPMI transport and FDT helpers.
+> + *
+> + * Copyright (c) 2026 Qualcomm Technologies, Inc.
+> + * Author:
+> + *  Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>
+> + */
+> +
+> +#ifndef HW_MISC_RISCV_RPMI_H
+> +#define HW_MISC_RISCV_RPMI_H
+> +
+> +#include "exec/hwaddr.h"
+> +#include "hw/core/sysbus.h"
+> +#include "qom/object.h"
+> +
+> +#ifdef CONFIG_LIBRPMI
+> +#include "librpmi.h"
+> +#else
+> +enum rpmi_servicegroup_id {
+> +    RPMI_SRVGRP_SYSTEM_RESET = 0x0003,
+> +    RPMI_SRVGRP_SYSTEM_SUSPEND = 0x0004,
+> +    RPMI_SRVGRP_HSM = 0x0005,
+> +};
+> +#endif
+> +
+> +#define RPMI_QUEUE_SLOT_SIZE 64
+> +/* Minimum queue size: head, tail, and one data slot. */
+> +#define RPMI_DATA_SLOT_SIZE  (3 * RPMI_QUEUE_SLOT_SIZE)
+> +#define RPMI_DBREG_SIZE      0x1000
+> +
+> +#define RPMI_ALL_NUM_QUEUES 4
+> +#define RPMI_A2P_NUM_QUEUES 2
+> +#define RPMI_ALL_NUM_REGS   (RPMI_ALL_NUM_QUEUES + 1)
+> +#define RPMI_A2P_NUM_REGS   (RPMI_A2P_NUM_QUEUES + 1)
+> +
+> +#define TYPE_RISCV_RPMI "riscv-rpmi"
+> +OBJECT_DECLARE_SIMPLE_TYPE(RiscvRpmiState, RISCV_RPMI)
+> +
+> +struct rpmi_context;
+> +struct rpmi_service_group;
+> +struct rpmi_shmem;
+> +struct rpmi_transport;
+> +
+> +typedef struct RiscvRpmiServiceConfig {
+> +    const char *node_name;
+> +    const char *compatible;
+> +    enum rpmi_servicegroup_id service_group;
+> +    bool has_mpxy_channel;
+> +    uint32_t mpxy_channel;
+> +} RiscvRpmiServiceConfig;
+> +
+> +typedef struct RiscvRpmiConfig {
+> +    hwaddr doorbell_base;
+> +    hwaddr shmem_base;
+> +    hwaddr shmem_size;
+> +    uint32_t a2p_req_size;
+> +    uint32_t p2a_req_size;
+> +    const char *platform_info;
+> +
+> +    const uint32_t *hart_ids;
+> +    uint32_t hart_count;
+> +    const RiscvRpmiServiceConfig *services;
+> +    uint32_t service_count;
+> +} RiscvRpmiConfig;
+> +
+> +struct RiscvRpmiState {
+> +    SysBusDevice parent_obj;
+> +
+> +    MemoryRegion mmio;
+> +    MemoryRegion shmem;
+> +    uint64_t shmem_base;
+> +    uint64_t shmem_size;
+> +    uint32_t a2p_req_size;
+> +    uint32_t p2a_req_size;
+> +    char *platform_info;
+> +
+> +    uint32_t *hart_ids;
+> +    uint32_t hart_count;
+> +    const RiscvRpmiServiceConfig *services;
+> +    uint32_t service_count;
+> +    uint32_t doorbell;
+> +    struct rpmi_shmem *rpmi_shmem;
+> +    struct rpmi_transport *transport;
+> +    struct rpmi_context *context;
+> +    bool has_shmem;
+> +};
+> +
+> +DeviceState *riscv_rpmi_create(const RiscvRpmiConfig *cfg, Error **errp);
+> +
+> +#endif
 
 
