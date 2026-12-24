@@ -1,83 +1,84 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31322606A31A
-	for <qemu-riscv@archiver.kernel.org>; Thu, 24 Dec 2026 09:50:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50510606A320
+	for <qemu-riscv@archiver.kernel.org>; Thu, 24 Dec 2026 09:50:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p0kA1GAn
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zqscbnzw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xgfSR-0008Op-0x; Thu, 24 Dec 2026 04:49:59 -0500
+	id 1xgfSH-0008Jt-Cu; Thu, 24 Dec 2026 04:49:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xgfSP-0008Ly-1V
- for qemu-riscv@nongnu.org; Thu, 24 Dec 2026 04:49:57 -0500
-Received: from mail-pl1-x636.google.com ([2607:f8b0:4864:20::636])
+ id 1xgfSF-0008JI-7i
+ for qemu-riscv@nongnu.org; Thu, 24 Dec 2026 04:49:47 -0500
+Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xgfSN-0001Zz-Cc
- for qemu-riscv@nongnu.org; Thu, 24 Dec 2026 04:49:56 -0500
-Received: by mail-pl1-x636.google.com with SMTP id
- d9443c01a7336-2f74b3a1c2bso19193795ad.1
- for <qemu-riscv@nongnu.org>; Thu, 24 Dec 2026 01:49:54 -0800 (PST)
+ id 1xgfSC-0008DY-Qv
+ for qemu-riscv@nongnu.org; Thu, 24 Dec 2026 04:49:46 -0500
+Received: by mail-pl1-x633.google.com with SMTP id
+ d9443c01a7336-2f47a869962so12140475ad.3
+ for <qemu-riscv@nongnu.org>; Thu, 24 Dec 2026 01:49:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798105794; x=1798710594; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Ca7oqpT8s2m2X8b60oCDLqBK0CTuhyuhk+WMcMMnhX0=;
- b=p0kA1GAnLcHxrrC9jyj74Yy62KOfhRNfnmOfnOfEFL9FVXJy18QpCBuHHzPZJ+eNjh
- H/2K7rFwGMczqKB8fwcSJLYIXdgyzO5XUSV/qdb+9iyxO5Jz+WqCtb309d0msFTGpBSq
- kjy+f+d073ZAl+oxNIcWziYyhTr5TAnWt5xZkPSbb3IiIC717lPj3uCr4jwh+X+68TvR
- EOVaj1OF4ke3t12iRoO76h8WerZIXt/5A4LUvXB61pcJibi7CwxKeX2wVt++hwywbuSV
- xZqAf0MhEh9x9ONTEe5JoyELGnzfECfR4+vJGymyNoa4Tm9N3adkluWrx/1XQjK6+ynU
- p7GA==
+ d=gmail.com; s=20260707; t=1798105783; x=1798710583; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=Jgn2hvtd/3s0y1taPUztO+jNQoHAVZ4yX2/u3MTEecw=;
+ b=zqscbnzwLGSKVJbs1uDSAQ/VIPrTG5IEr95WfmTipRN2V8grIgG3/5Htx3VGELhJpB
+ za9TDBLHDfUhdHKtTWGorZuMrPTsmR1X+7e0RPTLvc680lh//Ao6e2OPj+97PJtKzY5Y
+ 0pGOsX67/xLGQd+jVDjsw+6boU7IFFn+akcgmUkPy+MwhNN2mAoNDxzwjfCVbQEiojPN
+ jKSX8pJpgsKd5WRVyynxeI0jXjZhSRK+z8ua1dm5VPzHEKWNGTxo6u3r5T1MCO2fMpk1
+ u4chhYfMKUYf85iP+xWsfvpgdFIDNrdlbDLB8lG37m76mz/ezCy2Un3TQ1RNM24L6YuB
+ X/0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798105794; x=1798710594;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=Ca7oqpT8s2m2X8b60oCDLqBK0CTuhyuhk+WMcMMnhX0=;
- b=fNrJ9YviQ+naKy8lVeViffpM/ZU+0qbdVNLNRBVM3aFcoVYU4CBVk+R2QITHkGBFxB
- 2533opA1guRiAaihrjUJxDQWoSEiVowTgxuPHbyU5RnCndHwv12SYeIyilBRK9K2+Gvg
- HYiNBpnTHjeS+2kCd+KjNT04fWnE59+vZh2tdG/m5x4RczKRdjjCDGRiXD4bNUg80NWc
- JZG6WHUDnTBDwbfvJdG1ETeiqcCOK9MlovZL5eFF8TnkrnKhlgZh3yEalv/aHWlyuebK
- dbDNPRLp6K0QV5iqOcHpZNW7N07CbLJfAEZbysh1eAkrRtIIiBn+tRN/HJXdTmu+rZba
- aeLw==
+ d=1e100.net; s=20260707; t=1798105783; x=1798710583;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=Jgn2hvtd/3s0y1taPUztO+jNQoHAVZ4yX2/u3MTEecw=;
+ b=BYLP4rVmxxFw581MgcQQXYLzrb6dTuhcqRzmEv/cKUjxeEiNcpKEia6l5ZrSQcCCZe
+ bqwpU/MOvmlql/0uuj0NiRFfTJh/8ak/tOq/VGpuE4483dDsKMl0gMbsVXZENC0NZQIx
+ ga6WXkT0pYehjJ2/jWRf8vqzz5hAhSG3nks1Q3Esrfy8c+gREr2z/jEHa+9RmNSdval/
+ Dx+HuvekyCmSeSY19fGMF4r7Tkc58FbJXPAMyP3xsARbhzdGwuvlWkiLNEoMzaC03UNm
+ E2yt9EgQdQ6XJbzi16wgn/wiDdPH402KuuDVsVBwM7T3jAVByOU8wf0gXnWwd/Zz1jH4
+ OPPg==
 X-Forwarded-Encrypted: i=1;
- AL+hErGjl11ghjJR/2GIgtgxveupVZtEGrAUPyTABHE6gyoaQ5X3wxq5HhdPvUY9YBpyH9/juCmY9BAfsEV6@nongnu.org
-X-Gm-Message-State: AB4q+uHcCk+dGHB1SDuaHDAumr3iTtrr799xpL2a0Ayf0cf2Iyiqcyre
- dc4/2W/QLmObi9Lssx4chH/0SlU0+Xbu5SRM6RKIfnFjK8htoxl5Zln5
-X-Gm-Gg: AZFdTZd/D5KxcUb0uZexGpitpG2D9arjSevfeOpGhXAWAyzQEgCz/9NsvQjHSfALwZ7
- N4i+MvaDQnQK9W9rQpvbpANhQOmfUA717hpwi88f6wGbX+C1pIcDa3DfWIFFYaHTQ8ikDHWjf22
- 4mq5Dt5OR+ucBPLuoWqGAk1MFMVixpokREEcM9JVRv1f7GBidBIkQHe7iTCPLjvtEHTF1aigcR4
- ACQ3wnYVLnykTqr33+YUCu9JXROvFAbwM36PtxMUyl9dp+m6Y8o0g/W4FYpEj9V0cRzPyGEezFU
- JMSLj1e2TsICpsFdmxP029GP1ba2cFhqAo9+gXZKpPdyWZFmURvk1QeqxqOj/1fg1tSwC4fp4hr
- CLlpxeN+qu9JX3DlsHTZebeyb7Zb7h+wuGgF8C5LRetZinonbeQjI7OSUzZXCayHP/6kMDzbb2n
- n/D+Q0kFGfwwzyiw00otC+MzdUJ8hJ4kQW649oD/EOdwyDeU2JNrmq9JOW3iP7tuDIJuCiRLJsY
- INjd+TU0Ozw7ZjEs6+S5h9ItkI6pZEhpeto44jeq/5Fi4uXuEgbcsMQAbz6Cf+THE5DU5mbJFOu
- HuuC6XrVzBNbx7YeSH3rDCSBGeXbt88M+yVgRiJJPTUdwDYHpuiv6uVsMYF3ghenArw93Dg=
-X-Received: by 2002:a17:902:cf12:b0:2f7:2ec9:b3f4 with SMTP id
- d9443c01a7336-2f7722e8920mr73116245ad.20.1798105793865; 
- Thu, 24 Dec 2026 01:49:53 -0800 (PST)
+ AL+hErEeaU5GkMpNq6nuYgIeige2b2FsDZ1HRwM0pFnhGXFP8zis+mFAfz2bYxFYo3WXdUfpyrb4I2qw7CCB@nongnu.org
+X-Gm-Message-State: AB4q+uHh5DNAJWLcZuhVlWVfqrpA+5+7baExT7WqphBn1U6elOZJ7mTK
+ E0EkA+jwPwl8NP0mpQetR9hr5O9qIL/gjHgFKOgyPCGVRKnoTa3aRItw
+X-Gm-Gg: AZFdTZdCyU1Ysm50Ikz8Hzlodx3ABqXDkwgDwXBhpXjQ/0+ZtHE6bMTB2xvi4zLnc7C
+ +ZoHUhGu7oLDIbiWIZ/+G7w27vPEpjKpRSGdqwKYDh6PLR9Aqrtb+OLCoeTpMWRMjkn32bJPx5V
+ aH/UshtULfK6+7tvu1n25B1DVsLweFq10rsv4i0UShd0o+J6d0UEZtbmXvGSNhlBD5ac6ECLhEs
+ UDI/GTiPox84HXO6zvfUBLv8iKI5uSwvH/sSjcbNCcTyDI+2awM5nqPmvoB3YFs4r8iKrdvFxWo
+ tkAXSU52aSr1jvRM4IFlfgjdXeKx9HCJj1zAQcR71zYlU8dCgOlkUFZialBCsJkS5Q2TheaBP9J
+ UyznjwUeXyX+jMDY6QI1rlXlJ81GznD9ACc4ufw8HzWiPSjjc6OYy/pJJAmeWtUDJ5CKyO4Vb7o
+ MQjVoXeMcjTuXoIl2r2O0KgxLDOtO0Cj4sjAyMeydQodu5hFT5vvqI/W/kp4xtOdTnYKrcs5D38
+ 3YMF6iK5pSTROl3S7SAbDmRTt7cXPXYyf1mHLeFLz5Zk7YezfXTEFYyUY+FKQkpST4htnSpKEMF
+ XSyKtBuoSFRLUOiV7p1H6vZWVSUjzwfLQrcjCbG807U6bokxjg==
+X-Received: by 2002:a17:902:e84b:b0:2f7:6094:2dbb with SMTP id
+ d9443c01a7336-2f7722e6b46mr79847055ad.19.1798105782661; 
+ Thu, 24 Dec 2026 01:49:42 -0800 (PST)
 Received: from [127.0.1.1] ([183.6.125.102]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f58a1a0120sm113122085ad.2.2026.12.24.01.49.50
+ d9443c01a7336-2f58a1a0120sm113122085ad.2.2026.12.24.01.49.36
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 01:49:53 -0800 (PST)
+ Thu, 24 Dec 2026 01:49:42 -0800 (PST)
 From: WX Chen <wxchen0913@gmail.com>
-Date: Thu, 24 Dec 2026 17:49:27 +0800
-Subject: [PATCH v2 3/5] target/riscv: fix release ordering in Zalasr
- gen_load_acquire
+Subject: [PATCH v2 0/5] target/riscv: Fix memory ordering for Ztso and Zalasr
+Date: Thu, 24 Dec 2026 17:49:24 +0800
+Message-Id: <20261224-fix-riscv-memory-ordering-20261211-v2-0-f0d2318dd7fa@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-fix-riscv-memory-ordering-20261211-v2-3-f0d2318dd7fa@gmail.com>
-References: <20261224-fix-riscv-memory-ordering-20261211-v2-0-f0d2318dd7fa@gmail.com>
-In-Reply-To: <20261224-fix-riscv-memory-ordering-20261211-v2-0-f0d2318dd7fa@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAKTqLGsC/42OzQ6CMBAGX4X07Bq2goIn38Nw6M8CTSw1W9JoC
+ O9uIXr3OMnsfLuISOwoimuxCKbkogtTBnkohBnVNBA4m1nIUp5RYgO9ewG7aBJ48oHfENjmxDT
+ AV0Fo5Kluelu1lVYih55M+WofuXeZtYoEmtVkxi3tVZyJN3F0cc7J/ZmEm/7bbf/ZTQgl9FhRj
+ RdpUevb4JV7HE3wolvX9QM6ALeo7QAAAA==
+X-Change-ID: 20261218-fix-riscv-memory-ordering-20261211-82358fd494ba
 To: qemu-devel@nongnu.org
 Cc: Palmer Dabbelt <palmer@dabbelt.com>, 
  Alistair Francis <alistair.francis@wdc.com>, 
@@ -88,15 +89,15 @@ Cc: Palmer Dabbelt <palmer@dabbelt.com>,
  Tao Tang <tangtao1634@phytium.com.cn>, qemu-riscv@nongnu.org, 
  WX Chen <wxchen0913@gmail.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798105776; l=2284;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798105776; l=3558;
  i=wxchen0913@gmail.com; s=20260725; h=from:subject:message-id;
- bh=re2cZdySBZiXBGqjC9YERYNm6wTlShwDxMnp6sB+38s=;
- b=vRK2gywsQdFBJkbr7WX9gObDVbq2AZQzTIuOzRVUzqVKc74Zuke/1IO8I09fj5l2UC1wThCHp
- 7lIaVlOPBT9Cb20aYWdmmXc7m0oIGL+D5M3pos8wQGoQ/DyuGQJdJwX
+ bh=9+HT1pT3JDX9mBGdcz+G9QwJEQJC2mlXMT7TDi4eU+w=;
+ b=+usJmDFrWUKYGwF1y3mQf2vPTOcksairaBtJj2UmWUcnon/T2ffoHKNJNy8Qw20Q8g3S0GNKM
+ f7WLOhvxUK9AQTC0BDb9G21QTMGLfJ/veQjo2O+v2b2lw+jAmq6aKnN
 X-Developer-Key: i=wxchen0913@gmail.com; a=ed25519;
  pk=FX63IRxmtz1BCNzHxOOWDPTo8L/D0YUxlIKc1WKi7wo=
-Received-SPF: pass client-ip=2607:f8b0:4864:20::636;
- envelope-from=wxchen0913@gmail.com; helo=mail-pl1-x636.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::633;
+ envelope-from=wxchen0913@gmail.com; helo=mail-pl1-x633.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -124,61 +125,90 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RCsc ordering required by RVWMO Rule 7 was fixed in gen_store_release
-by commit 1f19e0dea11b.
-But in gen_load_acquire, a release ordering of RVWMO Rule 6
-is needed for .aqrl instructions provided by Zalasr: lb/lh/lw/ld.aqrl.
-Current implementation doesn't provide any memory barrier before the
-.aqrl load instruction.
+This patch series fixes several memory ordering issues in the
+implementation of the Ztso and Zalasr extensions.
 
-Add a memory barrier before the load instruction to satisfy the required
-release ordering.
+Some of these fixes were previously submitted and reviewed as
+standalone patches, which made it harder to review the changes
+as a whole.
 
-Also relax the memory barrier after both .aq and .aqrl loads to
-enforce only the ordering required by acquire semantics (R->R and
-R->W).
+This series brings these fixes together and adds corresponding
+TCG regression tests.
 
-Fixes: 26154585c69c ("Add RISCV ZALASR extension")
-Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-AI-used-for: code
+Previous standalone patches:
+Ztso (floating-point, v1):
+https://lore.kernel.org/qemu-devel/20261205-fix-rvtso-float-ldst-v1-1-732e67e99e9b@gmail.com/
+
+Ztso (vector, v2):
+https://lore.kernel.org/qemu-devel/20261125-fix-rvtso-vector-stride-v2-1-4aa58066e0b3@gmail.com/
+
+Zalasr (v1):
+https://lore.kernel.org/qemu-devel/20261205-fix-zalasr-mo-v1-1-3b005187e35d@gmail.com/
+
+The two Ztso patches remain unchanged. The standalone Zalasr patch
+used full memory barriers before and after .aqrl loads. In this
+series, these barriers are relaxed to enforce only the ordering
+required by Zalasr.
+
+For background on the fixes, please refer to the previous patches
+and discussions linked above.
+
+Here, I would like to focus on some of the issues I encountered
+while developing the tests.
+
+For Ztso, the MP (Message Passing) litmus test checks W->W and
+R->R ordering, while the LB (Load Buffering) litmus test checks
+R->W ordering.
+
+For Zalasr, the MP litmus test checks R->R ordering, while the
+SB (Store Buffering) litmus test checks W->R ordering.
+
+The forbidden outcomes were observed in both MP and SB on the
+unpatched QEMU. However, I could not observe the forbidden outcome
+in LB, even after increasing the number of iterations to 20000000.
+
+After some investigation, it appears that although weakly ordered
+architectures may allow such reordering, their microarchitectural
+implementations do not necessarily exhibit this behavior.Some experiments[1] 
+also showed that the LB outcome was not observed on most of the AArch64
+systems tested. This is consistent with my observations.
+
+I have kept the LB test to cover the R->W ordering required by
+Ztso. Please let me know if you think it should be removed.
+
+[1] https://diy.inria.fr/aarch64/tests.html
+
 Signed-off-by: WX Chen <wxchen0913@gmail.com>
 ---
- target/riscv/tcg/insn_trans/trans_rvzalasr.c.inc | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Changes in v2:
+- Mention commit 1f19e0dea11b in patch 3.
+- Add Fixes tags to patches 1-3.
+- No code changes.
+- Link to v1: https://lore.kernel.org/qemu-devel/20261219-fix-riscv-memory-ordering-20261211-v1-0-f14e5172d1bb@gmail.com
 
-diff --git a/target/riscv/tcg/insn_trans/trans_rvzalasr.c.inc b/target/riscv/tcg/insn_trans/trans_rvzalasr.c.inc
-index 28d9b13c55ecf48a6fbb3ba3c7f384b5e978659a..9dec4bcb879d79d5f44b706bbc93ef0cd60efdf1 100644
---- a/target/riscv/tcg/insn_trans/trans_rvzalasr.c.inc
-+++ b/target/riscv/tcg/insn_trans/trans_rvzalasr.c.inc
-@@ -22,7 +22,6 @@ static bool gen_load_acquire(DisasContext *ctx, arg_lb_aqrl *a, MemOp memop)
- 
-     TCGv addr = get_address(ctx, a->rs1, 0);
-     TCGv dest = get_gpr(ctx, a->rd, EXT_NONE);
--    TCGBar bar = (a->rl) ? TCG_BAR_STRL : 0;
- 
-     /* Check that AQ is set, as this is mandatory */
-     if (!a->aq) {
-@@ -32,11 +31,16 @@ static bool gen_load_acquire(DisasContext *ctx, arg_lb_aqrl *a, MemOp memop)
-     memop |= MO_ALIGN | ctx->mo_endianness;
-     memop |= (ctx->cfg_ptr->ext_zama16b) ? MO_ATOM_WITHIN16 : 0;
- 
-+    /* .aqrl requires release order. */
-+    if (a->rl) {
-+        tcg_gen_mb(TCG_MO_LD_LD | TCG_MO_ST_LD | TCG_BAR_STRL);
-+    }
-+
-     tcg_gen_qemu_ld_tl(dest, addr, ctx->mem_idx, memop);
-     gen_set_gpr(ctx, a->rd, dest);
- 
--    /* Add a memory barrier implied by AQ (mandatory) and RL (optional) */
--    tcg_gen_mb(TCG_MO_ALL | TCG_BAR_LDAQ | bar);
-+    /* Both .aq and .aqrl order this load before later loads and stores. */
-+    tcg_gen_mb(TCG_MO_LD_LD | TCG_MO_LD_ST | TCG_BAR_LDAQ);
- 
-     return true;
- }
+---
+WX Chen (5):
+      target/riscv: add RVTSO memory ordering for floating-point memory accesses
+      target/riscv: add RVTSO memory ordering for vector memory accesses
+      target/riscv: fix release ordering in Zalasr gen_load_acquire
+      tests/tcg/riscv64: test Ztso with FP and whole-register RVV accesses
+      tests/tcg/riscv64: test Zalasr load release ordering
 
+ target/riscv/tcg/insn_trans/trans_rvd.c.inc      |   9 +
+ target/riscv/tcg/insn_trans/trans_rvf.c.inc      |  10 ++
+ target/riscv/tcg/insn_trans/trans_rvv.c.inc      |  56 +++++-
+ target/riscv/tcg/insn_trans/trans_rvzalasr.c.inc |  10 +-
+ target/riscv/tcg/insn_trans/trans_rvzfh.c.inc    |   8 +
+ tests/tcg/riscv64/meson.build                    |  24 +++
+ tests/tcg/riscv64/test-zalasr.c                  | 150 ++++++++++++++++
+ tests/tcg/riscv64/test-ztso.c                    | 216 +++++++++++++++++++++++
+ 8 files changed, 474 insertions(+), 9 deletions(-)
+---
+base-commit: fed0d8d56bfb507efe66c757cd0b8e41dac3e61f
+change-id: 20261218-fix-riscv-memory-ordering-20261211-82358fd494ba
+
+Best regards,
 -- 
-2.48.1
+WX Chen <wxchen0913@gmail.com>
 
 
