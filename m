@@ -1,81 +1,81 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C94A9606A31A
-	for <qemu-riscv@archiver.kernel.org>; Thu, 24 Dec 2026 09:50:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31322606A31A
+	for <qemu-riscv@archiver.kernel.org>; Thu, 24 Dec 2026 09:50:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H1Uk4Jcg
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p0kA1GAn
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xgfSK-0008Kv-Oa; Thu, 24 Dec 2026 04:49:52 -0500
+	id 1xgfSR-0008Op-0x; Thu, 24 Dec 2026 04:49:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xgfSI-0008KF-P9
- for qemu-riscv@nongnu.org; Thu, 24 Dec 2026 04:49:50 -0500
-Received: from mail-pl1-x62e.google.com ([2607:f8b0:4864:20::62e])
+ id 1xgfSP-0008Ly-1V
+ for qemu-riscv@nongnu.org; Thu, 24 Dec 2026 04:49:57 -0500
+Received: from mail-pl1-x636.google.com ([2607:f8b0:4864:20::636])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xgfSG-0000WR-Vd
- for qemu-riscv@nongnu.org; Thu, 24 Dec 2026 04:49:50 -0500
-Received: by mail-pl1-x62e.google.com with SMTP id
- d9443c01a7336-2f596345d15so14601835ad.1
- for <qemu-riscv@nongnu.org>; Thu, 24 Dec 2026 01:49:48 -0800 (PST)
+ id 1xgfSN-0001Zz-Cc
+ for qemu-riscv@nongnu.org; Thu, 24 Dec 2026 04:49:56 -0500
+Received: by mail-pl1-x636.google.com with SMTP id
+ d9443c01a7336-2f74b3a1c2bso19193795ad.1
+ for <qemu-riscv@nongnu.org>; Thu, 24 Dec 2026 01:49:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798105786; x=1798710586; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798105794; x=1798710594; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=oVWVMvcRtHm4798yXf8p55hY02LHVx6AtVImsoaNt2I=;
- b=H1Uk4JcgNDuED1/Btp6OyKTZ6YNQH5ryxoxThLATtaB1sVq0PaQ5SaJzBqfZWl1eJl
- DmHh5SyDaSsKBRsQ9JDIX3Chuz3IU8xHIoJUP2pNz1ebvfwMktSnj5St6jipcQeSGdRK
- EeaAmE/E9SflnL7wZ2DCAMof+wb/AyvOe0XAUInZqQWS4H5pU0LIxA7n5JjsdooaHQIi
- V1Sq4QdVELdyv6ZRrvso8pa0mMXEQt9IO4M+v+p03zn2Vfk1HXeMutNt45Swfh9OpvCC
- 92s9hzR5Zuh5n5CllQvBIVQmEzLITMeUXoOM8ryzsQxlIW+86WrkcpPvlyGyUmGy8ya+
- 1lXw==
+ bh=Ca7oqpT8s2m2X8b60oCDLqBK0CTuhyuhk+WMcMMnhX0=;
+ b=p0kA1GAnLcHxrrC9jyj74Yy62KOfhRNfnmOfnOfEFL9FVXJy18QpCBuHHzPZJ+eNjh
+ H/2K7rFwGMczqKB8fwcSJLYIXdgyzO5XUSV/qdb+9iyxO5Jz+WqCtb309d0msFTGpBSq
+ kjy+f+d073ZAl+oxNIcWziYyhTr5TAnWt5xZkPSbb3IiIC717lPj3uCr4jwh+X+68TvR
+ EOVaj1OF4ke3t12iRoO76h8WerZIXt/5A4LUvXB61pcJibi7CwxKeX2wVt++hwywbuSV
+ xZqAf0MhEh9x9ONTEe5JoyELGnzfECfR4+vJGymyNoa4Tm9N3adkluWrx/1XQjK6+ynU
+ p7GA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798105786; x=1798710586;
+ d=1e100.net; s=20260707; t=1798105794; x=1798710594;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=oVWVMvcRtHm4798yXf8p55hY02LHVx6AtVImsoaNt2I=;
- b=qqeYPXwtuMSLo4RjmNswr/3tQrYS9+R+w6W5CBuOAv1hEXUTfjlmb+vpYMNlzFqa/+
- tlGr0I+7r28cymUop7T3y0Fq9QwFPARw7Qkro4duPvm+wvXEFTle22Kjn62kXNfLIO0W
- MC17v+Jk7nxVmNq9acWxIZHy/vEMbLfyixZkIsYfYiTufRHqDxfQWQKPNCvbdSRfA3xB
- 4a1GNywETuEt6RwRUERcANzWFFaCzA+5rO/YTqxap7/Jt+7vfmsnEmgJu1/lekEK0K2z
- Fr5g0VeCL+RHx3wrfsi2o/VUJ3WRN3chwIKj/4rY9aKhmPah27RRh3B617rL5pNu1jWw
- NFjw==
+ bh=Ca7oqpT8s2m2X8b60oCDLqBK0CTuhyuhk+WMcMMnhX0=;
+ b=fNrJ9YviQ+naKy8lVeViffpM/ZU+0qbdVNLNRBVM3aFcoVYU4CBVk+R2QITHkGBFxB
+ 2533opA1guRiAaihrjUJxDQWoSEiVowTgxuPHbyU5RnCndHwv12SYeIyilBRK9K2+Gvg
+ HYiNBpnTHjeS+2kCd+KjNT04fWnE59+vZh2tdG/m5x4RczKRdjjCDGRiXD4bNUg80NWc
+ JZG6WHUDnTBDwbfvJdG1ETeiqcCOK9MlovZL5eFF8TnkrnKhlgZh3yEalv/aHWlyuebK
+ dbDNPRLp6K0QV5iqOcHpZNW7N07CbLJfAEZbysh1eAkrRtIIiBn+tRN/HJXdTmu+rZba
+ aeLw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHgD7W1m2yd3uQznxdiXPqC1N6FTllvlEkuGOKqk65T45+ser6RnfceV+ZZJvcOX09zXc1D7sJfXudW@nongnu.org
-X-Gm-Message-State: AB4q+uG/BPh54YiHeXt722yVH+hFhs2Bpsta+fSybogQzdaH8SwxHeaa
- +q1GbzffZ25yEYyF2v3TowOy0Y/VkZvwiFhiIRjB5XOp0oiPArpDCJPs
-X-Gm-Gg: AZFdTZewI7h22gIQo0f7jTMHxNc5xzgAUE/vMlPFRtYulDIxmWcVhqpe1htJmw+e0jH
- LX2nG2zcm1zKKDEbnC3jQTm00G3q6QKiNndOFr5EviNaN1ah4Reg3ONsAADZ3LZBMLx6O7fCy1p
- PQI6ULoq0MQd7DWvqSvUOlA8x9MMEOVidzYux5uwoAr1exdmQaXlnoO6VNBbdYx9hJ7Ok3Q1Whw
- /GLEDa39hb9if7+RtsBhdPfjB/cUQ7JgPW8U9j+dqJLHuoHEGlOw/iamzgIEgCPudYEIQ5af6Xp
- AiHvSDVeKvkwCG11tjtnwpdpNJetxqbKlwKs8yEfXFdxoYJtFXMWIa/nAi8fHhlMaC2rCk9/yRN
- 3X0chxKrtwWtDW+9tCIwr9Z/EorCTrryEFqgwXgGtbYtrsk92619ocEYwz1JSOY/eWlXQ7pxIY6
- znc/14ZzpFHiQ+2R16D+HsfxVLyUMpneRkteuEBTRGxjFAVWryPAzyYliq4WJsOdWvs4Y3SJ49I
- rPOTO8BgEy9WBvU99QKuEvIhUHFmTW3mfFTn/MBS43uClRpbk2Tzw955N+MkdfCtBehO+Eq09o2
- HC/23IbKr1otzj+sc7SrBkzRHfeokKINqrxXNM4IV+liqLVBfg==
-X-Received: by 2002:a17:903:986:b0:2e8:93b1:49cc with SMTP id
- d9443c01a7336-2f772325d6fmr78560715ad.35.1798105786266; 
- Thu, 24 Dec 2026 01:49:46 -0800 (PST)
+ AL+hErGjl11ghjJR/2GIgtgxveupVZtEGrAUPyTABHE6gyoaQ5X3wxq5HhdPvUY9YBpyH9/juCmY9BAfsEV6@nongnu.org
+X-Gm-Message-State: AB4q+uHcCk+dGHB1SDuaHDAumr3iTtrr799xpL2a0Ayf0cf2Iyiqcyre
+ dc4/2W/QLmObi9Lssx4chH/0SlU0+Xbu5SRM6RKIfnFjK8htoxl5Zln5
+X-Gm-Gg: AZFdTZd/D5KxcUb0uZexGpitpG2D9arjSevfeOpGhXAWAyzQEgCz/9NsvQjHSfALwZ7
+ N4i+MvaDQnQK9W9rQpvbpANhQOmfUA717hpwi88f6wGbX+C1pIcDa3DfWIFFYaHTQ8ikDHWjf22
+ 4mq5Dt5OR+ucBPLuoWqGAk1MFMVixpokREEcM9JVRv1f7GBidBIkQHe7iTCPLjvtEHTF1aigcR4
+ ACQ3wnYVLnykTqr33+YUCu9JXROvFAbwM36PtxMUyl9dp+m6Y8o0g/W4FYpEj9V0cRzPyGEezFU
+ JMSLj1e2TsICpsFdmxP029GP1ba2cFhqAo9+gXZKpPdyWZFmURvk1QeqxqOj/1fg1tSwC4fp4hr
+ CLlpxeN+qu9JX3DlsHTZebeyb7Zb7h+wuGgF8C5LRetZinonbeQjI7OSUzZXCayHP/6kMDzbb2n
+ n/D+Q0kFGfwwzyiw00otC+MzdUJ8hJ4kQW649oD/EOdwyDeU2JNrmq9JOW3iP7tuDIJuCiRLJsY
+ INjd+TU0Ozw7ZjEs6+S5h9ItkI6pZEhpeto44jeq/5Fi4uXuEgbcsMQAbz6Cf+THE5DU5mbJFOu
+ HuuC6XrVzBNbx7YeSH3rDCSBGeXbt88M+yVgRiJJPTUdwDYHpuiv6uVsMYF3ghenArw93Dg=
+X-Received: by 2002:a17:902:cf12:b0:2f7:2ec9:b3f4 with SMTP id
+ d9443c01a7336-2f7722e8920mr73116245ad.20.1798105793865; 
+ Thu, 24 Dec 2026 01:49:53 -0800 (PST)
 Received: from [127.0.1.1] ([183.6.125.102]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f58a1a0120sm113122085ad.2.2026.12.24.01.49.43
+ d9443c01a7336-2f58a1a0120sm113122085ad.2.2026.12.24.01.49.50
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 01:49:45 -0800 (PST)
+ Thu, 24 Dec 2026 01:49:53 -0800 (PST)
 From: WX Chen <wxchen0913@gmail.com>
-Date: Thu, 24 Dec 2026 17:49:25 +0800
-Subject: [PATCH v2 1/5] target/riscv: add RVTSO memory ordering for
- floating-point memory accesses
+Date: Thu, 24 Dec 2026 17:49:27 +0800
+Subject: [PATCH v2 3/5] target/riscv: fix release ordering in Zalasr
+ gen_load_acquire
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-fix-riscv-memory-ordering-20261211-v2-1-f0d2318dd7fa@gmail.com>
+Message-Id: <20261224-fix-riscv-memory-ordering-20261211-v2-3-f0d2318dd7fa@gmail.com>
 References: <20261224-fix-riscv-memory-ordering-20261211-v2-0-f0d2318dd7fa@gmail.com>
 In-Reply-To: <20261224-fix-riscv-memory-ordering-20261211-v2-0-f0d2318dd7fa@gmail.com>
 To: qemu-devel@nongnu.org
@@ -88,15 +88,15 @@ Cc: Palmer Dabbelt <palmer@dabbelt.com>,
  Tao Tang <tangtao1634@phytium.com.cn>, qemu-riscv@nongnu.org, 
  WX Chen <wxchen0913@gmail.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798105776; l=3713;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798105776; l=2284;
  i=wxchen0913@gmail.com; s=20260725; h=from:subject:message-id;
- bh=UIVy3Yke+Conl1UNPoVL+MB107jT07pQumtN7sRPTLg=;
- b=QMeiPF0MFsv8Z6HsCRr1L53Z8T+IV8xnpQWGVHsCXramaoQjeZBrJsKW3cc8y89+ws1ipIWWg
- mkL/frEpnQiCzG8WQkGiFmoVovG7srp2s4Kyw2YEr768xS0I+NG/w35
+ bh=re2cZdySBZiXBGqjC9YERYNm6wTlShwDxMnp6sB+38s=;
+ b=vRK2gywsQdFBJkbr7WX9gObDVbq2AZQzTIuOzRVUzqVKc74Zuke/1IO8I09fj5l2UC1wThCHp
+ 7lIaVlOPBT9Cb20aYWdmmXc7m0oIGL+D5M3pos8wQGoQ/DyuGQJdJwX
 X-Developer-Key: i=wxchen0913@gmail.com; a=ed25519;
  pk=FX63IRxmtz1BCNzHxOOWDPTo8L/D0YUxlIKc1WKi7wo=
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62e;
- envelope-from=wxchen0913@gmail.com; helo=mail-pl1-x62e.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::636;
+ envelope-from=wxchen0913@gmail.com; helo=mail-pl1-x636.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -119,108 +119,64 @@ Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RISC-V Ztso extension provides default memory ordering of:
-    R -> R,  R -> W,  W -> W,  without W -> R,
-but trans_flw, trans_fsw, trans_fld, trans_fsd, trans_flh and trans_fsh
-currently lack the ordering listed above. This may not satisfy the guest
-requirements on hosts with weak memory ordering.
-This patch adds the above ordering in these functions.
+The RCsc ordering required by RVWMO Rule 7 was fixed in gen_store_release
+by commit 1f19e0dea11b.
+But in gen_load_acquire, a release ordering of RVWMO Rule 6
+is needed for .aqrl instructions provided by Zalasr: lb/lh/lw/ld.aqrl.
+Current implementation doesn't provide any memory barrier before the
+.aqrl load instruction.
 
-Fixes: 09c4e887595a ("RISC-V: Add support for Ztso")
-Reviewed-by: Chao Liu <chao.liu@processmission.com>
+Add a memory barrier before the load instruction to satisfy the required
+release ordering.
+
+Also relax the memory barrier after both .aq and .aqrl loads to
+enforce only the ordering required by acquire semantics (R->R and
+R->W).
+
+Fixes: 26154585c69c ("Add RISCV ZALASR extension")
+Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+AI-used-for: code
 Signed-off-by: WX Chen <wxchen0913@gmail.com>
 ---
- target/riscv/tcg/insn_trans/trans_rvd.c.inc   |  9 +++++++++
- target/riscv/tcg/insn_trans/trans_rvf.c.inc   | 10 ++++++++++
- target/riscv/tcg/insn_trans/trans_rvzfh.c.inc |  8 ++++++++
- 3 files changed, 27 insertions(+)
+ target/riscv/tcg/insn_trans/trans_rvzalasr.c.inc | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/target/riscv/tcg/insn_trans/trans_rvd.c.inc b/target/riscv/tcg/insn_trans/trans_rvd.c.inc
-index 1be2bee9465d9d0cdc5195bf0ca37d7c542d09ed..462169002d29e4f3614772f479c6500ec0b78748 100644
---- a/target/riscv/tcg/insn_trans/trans_rvd.c.inc
-+++ b/target/riscv/tcg/insn_trans/trans_rvd.c.inc
-@@ -69,6 +69,10 @@ static bool trans_fld(DisasContext *ctx, arg_fld *a)
-     addr = get_address(ctx, a->rs1, a->imm);
-     tcg_gen_qemu_ld_i64(cpu_fpr[a->rd], addr, ctx->mem_idx, memop);
+diff --git a/target/riscv/tcg/insn_trans/trans_rvzalasr.c.inc b/target/riscv/tcg/insn_trans/trans_rvzalasr.c.inc
+index 28d9b13c55ecf48a6fbb3ba3c7f384b5e978659a..9dec4bcb879d79d5f44b706bbc93ef0cd60efdf1 100644
+--- a/target/riscv/tcg/insn_trans/trans_rvzalasr.c.inc
++++ b/target/riscv/tcg/insn_trans/trans_rvzalasr.c.inc
+@@ -22,7 +22,6 @@ static bool gen_load_acquire(DisasContext *ctx, arg_lb_aqrl *a, MemOp memop)
  
-+    if (ctx->ztso) {
-+        tcg_gen_mb(TCG_MO_LD_LD | TCG_MO_LD_ST | TCG_BAR_LDAQ);
+     TCGv addr = get_address(ctx, a->rs1, 0);
+     TCGv dest = get_gpr(ctx, a->rd, EXT_NONE);
+-    TCGBar bar = (a->rl) ? TCG_BAR_STRL : 0;
+ 
+     /* Check that AQ is set, as this is mandatory */
+     if (!a->aq) {
+@@ -32,11 +31,16 @@ static bool gen_load_acquire(DisasContext *ctx, arg_lb_aqrl *a, MemOp memop)
+     memop |= MO_ALIGN | ctx->mo_endianness;
+     memop |= (ctx->cfg_ptr->ext_zama16b) ? MO_ATOM_WITHIN16 : 0;
+ 
++    /* .aqrl requires release order. */
++    if (a->rl) {
++        tcg_gen_mb(TCG_MO_LD_LD | TCG_MO_ST_LD | TCG_BAR_STRL);
 +    }
 +
-     mark_fs_dirty(ctx);
+     tcg_gen_qemu_ld_tl(dest, addr, ctx->mem_idx, memop);
+     gen_set_gpr(ctx, a->rd, dest);
+ 
+-    /* Add a memory barrier implied by AQ (mandatory) and RL (optional) */
+-    tcg_gen_mb(TCG_MO_ALL | TCG_BAR_LDAQ | bar);
++    /* Both .aq and .aqrl order this load before later loads and stores. */
++    tcg_gen_mb(TCG_MO_LD_LD | TCG_MO_LD_ST | TCG_BAR_LDAQ);
+ 
      return true;
  }
-@@ -95,6 +99,11 @@ static bool trans_fsd(DisasContext *ctx, arg_fsd *a)
- 
-     decode_save_opc(ctx, 0);
-     addr = get_address(ctx, a->rs1, a->imm);
-+
-+    if (ctx->ztso) {
-+        tcg_gen_mb(TCG_MO_LD_ST | TCG_MO_ST_ST | TCG_BAR_STRL);
-+    }
-+
-     tcg_gen_qemu_st_i64(cpu_fpr[a->rs2], addr, ctx->mem_idx, memop);
-     return true;
- }
-diff --git a/target/riscv/tcg/insn_trans/trans_rvf.c.inc b/target/riscv/tcg/insn_trans/trans_rvf.c.inc
-index 636dec1664dea9a80d88d9c1c78f55339c517eb8..45563c624b4a14308687207947596f96233e7738 100644
---- a/target/riscv/tcg/insn_trans/trans_rvf.c.inc
-+++ b/target/riscv/tcg/insn_trans/trans_rvf.c.inc
-@@ -60,6 +60,11 @@ static bool trans_flw(DisasContext *ctx, arg_flw *a)
-     addr = get_address(ctx, a->rs1, a->imm);
-     dest = cpu_fpr[a->rd];
-     tcg_gen_qemu_ld_i64(dest, addr, ctx->mem_idx, memop);
-+
-+    if (ctx->ztso) {
-+        tcg_gen_mb(TCG_MO_LD_LD | TCG_MO_LD_ST | TCG_BAR_LDAQ);
-+    }
-+
-     gen_nanbox_s(dest, dest);
- 
-     mark_fs_dirty(ctx);
-@@ -84,6 +89,11 @@ static bool trans_fsw(DisasContext *ctx, arg_fsw *a)
- 
-     decode_save_opc(ctx, 0);
-     addr = get_address(ctx, a->rs1, a->imm);
-+
-+    if (ctx->ztso) {
-+        tcg_gen_mb(TCG_MO_LD_ST | TCG_MO_ST_ST | TCG_BAR_STRL);
-+    }
-+
-     tcg_gen_qemu_st_i64(cpu_fpr[a->rs2], addr, ctx->mem_idx, memop);
-     return true;
- }
-diff --git a/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc b/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc
-index 4af717ce54caefa1c0fe4e148d781f2990b74d85..88a94d74c970c898dab910c7edc4e21bdad09564 100644
---- a/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc
-+++ b/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc
-@@ -65,6 +65,10 @@ static bool trans_flh(DisasContext *ctx, arg_flh *a)
-     tcg_gen_qemu_ld_i64(dest, t0, ctx->mem_idx, memop);
-     gen_nanbox_h(dest, dest);
- 
-+    if (ctx->ztso) {
-+        tcg_gen_mb(TCG_MO_LD_LD | TCG_MO_LD_ST | TCG_BAR_LDAQ);
-+    }
-+
-     mark_fs_dirty(ctx);
-     return true;
- }
-@@ -89,6 +93,10 @@ static bool trans_fsh(DisasContext *ctx, arg_fsh *a)
-         t0 = temp;
-     }
- 
-+    if (ctx->ztso) {
-+        tcg_gen_mb(TCG_MO_LD_ST | TCG_MO_ST_ST | TCG_BAR_STRL);
-+    }
-+
-     tcg_gen_qemu_st_i64(cpu_fpr[a->rs2], t0, ctx->mem_idx, memop);
- 
-     return true;
 
 -- 
 2.48.1
