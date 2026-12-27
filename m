@@ -1,89 +1,107 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE17606A31A
-	for <qemu-riscv@archiver.kernel.org>; Sun, 27 Dec 2026 07:27:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B03606A32A
+	for <qemu-riscv@archiver.kernel.org>; Sun, 27 Dec 2026 21:57:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=10xengineers.ai header.i=@10xengineers.ai header.a=rsa-sha256 header.s=google header.b=SX6EXA1P
+	dkim=pass (2048-bit key, unprotected) header.d=pilus.me.uk header.i=@pilus.me.uk header.a=rsa-sha256 header.s=google header.b=b6I+/1oA
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xhifE-0004EH-1u; Sun, 27 Dec 2026 02:27:33 -0500
+	id 1xhwEf-000128-EQ; Sun, 27 Dec 2026 16:57:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <bilal.ali@10xengineers.ai>)
- id 1xhif6-0004Dt-LG
- for qemu-riscv@nongnu.org; Sun, 27 Dec 2026 02:27:24 -0500
-Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
+ (Exim 4.90_1) (envelope-from <slav@pilus.me.uk>) id 1xhvFO-0000Jb-5f
+ for qemu-riscv@nongnu.org; Sun, 27 Dec 2026 15:53:42 -0500
+Received: from mail-oa1-x35.google.com ([2001:4860:4864:20::35])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <bilal.ali@10xengineers.ai>)
- id 1xhif4-0000O8-8e
- for qemu-riscv@nongnu.org; Sun, 27 Dec 2026 02:27:23 -0500
-Received: by mail-wr1-x435.google.com with SMTP id
- ffacd0b85a97d-4f1579078b9so1292975f8f.1
- for <qemu-riscv@nongnu.org>; Sat, 26 Dec 2026 23:27:21 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <slav@pilus.me.uk>) id 1xhvFL-0006r6-Gy
+ for qemu-riscv@nongnu.org; Sun, 27 Dec 2026 15:53:41 -0500
+Received: by mail-oa1-x35.google.com with SMTP id
+ 586e51a60fabf-527dbe3ac21so890119fac.0
+ for <qemu-riscv@nongnu.org>; Sun, 27 Dec 2026 12:53:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798404817; cv=none;
+ d=google.com; s=arc-20260327;
+ b=baf08cru7KzUi+0m0axmgus3idGlhbPZXb9MOyWn4DML3SjpQ2T/8g8oLN71DKC/yH
+ 75Wt5IuWeqSnh5Yuoz0EUsrjgc4MaO7B6Ry5Q8e8im3/d3pKopPe5lIhQjSJNLuyXlt7
+ oJdK6foe+aYgb48rDvocdVZWHP6C6yN1lNqyCiOObOWTPnIb7X0FUr51k4psXk1i3uD2
+ aSNss0x0G9spAcIHLCV7D1gQcvhFMsbOh2QbJESxmfLy6ZWDjl/FjKrPikGpHJ12bFOs
+ FspGqnlQd9iJkWpRBiN9YgKqlYJ5gaAYmRCgHj11n6zXDWD4f3xSmLRcam7+/sJN1/W2
+ +bIw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+ bh=Z0Ad4uDQb+50+KFlsPuvbySN2RQKNimhUzw7+yF8FPQ=;
+ fh=pYSO5oK6Q+KPN9oS9aGApimDc3gG7ldlc5rGQ+gsqDc=;
+ b=rIwnnQeHhUoXubMdKQpXRlaxYI6yZ+7kTj2dDFNkvRcm3R2RH3syrwqrA13KdWCd+D
+ iVMo55QlzbvF9ZVhge8bTBnYzpVhkJUD+0ztDZrm/ijvr14iNkcQN1FbLXMJ1sKTzGNg
+ CCpNQ4PGmijXeYKbXshGk6qzRThrb0vVwqydfDr9j1MNzCoX10tdYALUoaf8b7SzALOI
+ w3HC4ijrnOpqpE++N+QDCw8WqHlFmfGZRkGUc3vMcbPldmRGsG9qjWKK+Gy50NJZ3pGJ
+ PbHswhko7IFwvMUeKwUyS7ZmshfZuAQF+qjGojqPAzPsCkFTphwZw/aByLB89MuV9a+W
+ YhfQ==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=10xengineers.ai; s=google; t=1798356440; x=1798961240; darn=nongnu.org;
- h=message-id:date:cc:to:subject:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=IAAa19iswoHoQJf6GTT2Q0+6yMjxMPJWzIrzD6d1fzk=;
- b=SX6EXA1PvT9KHhZb7nvoE18trxEPTFBcsgfAYxQZP0yXMaXAwq1iTi1i0j80EY7nmS
- e8kJdqSzF0Ylu1pu8GEmKV9w0EJjoO8kqGVleluBZjRoC15qas4UQ+Emqej5hMjmi5zu
- Zr/YqoOitfs6C64uIRPH+plncsipvhOOCLjfs3hmh4whlqq6RAbrzlF6LktSuK1T+vC6
- fE/I/TrvanM69/zMtkNC7V+vNZir59JTxsxcUVIIv/aElBMsJCFXn03L3trX+n9gXP9u
- IV/r+0pRuO2p8cU0lSaiHJwIxZ5DW4uqw+pLigZ9w8QTjS7qojxSN+FQlSgAGDdQNQsG
- Ev7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798356440; x=1798961240;
- h=message-id:date:cc:to:subject:from:x-gm-gg:x-gm-message-state:from
+ d=pilus.me.uk; s=google; t=1798404817; x=1799009617; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=IAAa19iswoHoQJf6GTT2Q0+6yMjxMPJWzIrzD6d1fzk=;
- b=fiVbcnIMHCLCH1d6jSayGb0GCdkRHV3GBtBCe4m6qOuEtmRxAS+5l6vRkiKl2iyE3h
- 6uedL9A55QbPhIZtN20xyuqk3rZrXGo6NEZt32NyO18qj4v8FVJDXBHECd0dGC+Bvw0f
- tNgV/Lrm3qdob8pSyjkEa+GV7yRoJczHKwBspuuIxK5ykS4rWqA+dFH6obFU7yM4wkl6
- T+38ABlSiGvb9lnwrJnRc2HEY2W7Egn82WbLRsJ1RkRlPVOlmas/LihK0QLw4iNGyL0W
- Mp6pmK+68T2gF2OAuSQZsKc8n0GodHKUo0JUcA8O5d5VVif0fmvLyQnciWWWOVaoL6XL
- KmCQ==
-X-Gm-Message-State: AB4q+uGwqFA9EiTMHssDiy/atNqJTGTFxP8JJeLdeEsKPSXj9Js3QYVg
- Cpu+VSvdNnntNc08C8bxzo9akQlv15FrHgkWNbPvfS8FE/Bfff8INHWek5joaAPnR1U=
-X-Gm-Gg: AZFdTZe7voPs21LjcAgMYafZ6KnHwZgvA+yIxIpcl13evob2lfPqCKOXoQYlmB6l1at
- YaIk+z90WXRuBxG/BN6A+7UPnATMLfFig2KGLrDGiqFS7iklnF1osJqK43oxV9OkmKjBa9SxGoo
- 9/u8UiJ2RupGdZL0BLfIfaQpRQRUg+Q36mP8iw4uclKblxmacs/D/0qSHqYddNKKc5TAyce0xC1
- gBcry/ufzO2kLjnxaOvsYVTyL+QHhg8TcvmrMff9RFCbtEEXeWlI6hZQQWJKFdRcK96+mLcxfPg
- AK6fseKNkPyi63OeCnCSyD2fi7Lk9RYI4Kef1FRSYNnHg9XFg5GTjetk8lyu07OoYDqIW/xP17f
- ZhFLrFGXnpYbBc0ZfGcnQJMlJHsLsEXrwXh+niDh58vcC3lp/Pr4D91r8e6uAo99Iaz2lscM3zR
- t3BM1YyIrw0LdYAYyH8sKf970jYBKQA/HtxSW8FeSsQuIOI+ztO5oDzlPzouP1XNuK/G/VlZquB
- SQR7HVjS3LdwvVHUJh2NxKJ4x4KObmTYkMBLCG+r1X/y8O4MY3QjYWzPpNtfUH1U1ZPzLCYN3sj
- z0YK0YoQLuavH9yvtWAuZ0ha0cr9JgZt6jbgay3nnW68Jwi2qvZkIoCNkNZdrQ==
-X-Received: by 2002:a5d:59c9:0:b0:4f1:5911:a30 with SMTP id
- ffacd0b85a97d-4f159110e28mr10405871f8f.31.1798356439754; 
- Sat, 26 Dec 2026 23:27:19 -0800 (PST)
-Received: from [192.168.100.150] ([182.180.105.19])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ef7e07b22fsm52317463f8f.44.2026.12.26.23.27.16
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Dec 2026 23:27:19 -0800 (PST)
-From: BilalAli10x <bilal.ali@10xengineers.ai>
-Subject: [PATCH] target/riscv: truncate vector load/store addresses to 32 bits
- on RV32
-To: qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, Alistair Francis <alistair.francis@wdc.com>,
- Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li <liwei1518@gmail.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>
-Date: Sun, 27 Dec 2026 12:27:15 +0500
-Message-ID: <179835643539.875759.8883092922731268637@10xengineers.ai>
-Received-SPF: pass client-ip=2a00:1450:4864:20::435;
- envelope-from=bilal.ali@10xengineers.ai; helo=mail-wr1-x435.google.com
+ bh=Z0Ad4uDQb+50+KFlsPuvbySN2RQKNimhUzw7+yF8FPQ=;
+ b=b6I+/1oAykY7edKyI537qZbHtP+UBjD0SY+IRpQxp4zaL8i2XWDpKZ4HBxayrsxzpg
+ xr1ydjDqRVsycM0Z2C5/ICMSR/UO+k54IEzwNCpqqTD1zn3HctYGRUAjrBmc3o9QOQPh
+ qAnKNpPVd7DAl95D515QK8B1Jg6qYpPOczSEzmLTG+7MtaRq2QknKe5WC8i5MZThxW4W
+ 3XkiZph3kCigavouaDacAjWBN79ucFJvNPOdfemccSGTKOWLXm/1v6l99yDuDMYyZW6y
+ EBDfgOS79nqEvYf08/2RSx4NKQrBSU7E9yuTV8oMqeeGL/snNGs8KTd2Si0BiX3fTn3C
+ g8kA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798404817; x=1799009617;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=Z0Ad4uDQb+50+KFlsPuvbySN2RQKNimhUzw7+yF8FPQ=;
+ b=BnX+ar62xWgMODOTSSrxBE3hzTkyvFY6M29Xs6JyNpWyxkA7VlMjhwK5TabFHaThI7
+ VcQt7QleIs8MrQDCVvFKSBulOHE0HIbs/2gBZsAant62HjXgWS6ENl2LM/UsmXFLajAv
+ wlYwMPSI/0zMJLFnjIGwCSD8J+sFh0spTR/vITx+4+ZPkl5954ZeKPhC7om4bXqeNrzJ
+ Q6W1rZZPodS4jq72WknD1Uaqm6g5cuxMCUKLv1/gGv5C5nnnHKDD4YMw5wqEvEAy9DYJ
+ UOKJAxAMkvZXrtj99YF9AcyxUHud+Iq6uMM0S4PziAxg37CV92WnPmmR568ZKYxAErzu
+ /70A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEU1AmPOgCvN0Yhov/TjPw5FMFkjJ4mkAiuSAgFVWaEbRhP8cuTAUv0ejVs2dumlNr/V/h5KmHIhzMa@nongnu.org
+X-Gm-Message-State: AB4q+uFCuK5xdnP+dHMGtp9DK6G3JP52LF8OgcJQQbVhUT7E5tF2tkjf
+ HxuQsbzVEJ8SXE1ujDX2TjIo1ZEViA1i0BMuYmN2Nq7GDuO9FzYOROeRZQtRWb9XPXU7pDCk3ii
+ EZ1xdulW+GwQj9GT0cooEFZZPFh8LlJvW92ta08r32w==
+X-Gm-Gg: AZFdTZfoM6+bTUkOzA4Xl9EughXL1fFx8WGwaRMzayrQu9GFb/wjBpDNRvAnDFF2v2g
+ mIIfbXX1q/q75AW/TXRsOwGIGbAg0vBLKeHc/Q6G3JrdeZMQJ0kumhe9ACbEd6D9wVBQbtqdLAx
+ 2RHSl+UsubLuRy7C374oBqGOzJg5AVrEHyUkeuykAC0CDfbYtCQVeMAaOElau9LXDA4vzrTy+ZW
+ HvIJxc1W6HJlaq7HznCNsv6rW8KkO6PQVBObDJ+pdufQxNP6uNUWB4OJ9jl12JmsBH79GXbbQly
+ 5LTbAajFfug7gC0hR/jAdD2aX6pBahkdAhWxHfpbJPQUkCtv0lcf6wO8oVE5i4esIbQ8WdOtqfF
+ WhYc5vx6YzEv1Vzkc5Y8yojeCGwh6TgYbDwRAIEC5SZJz4jz5LHDhYuS8rdij/m1oECgyucsZ/F
+ JeccM2MoJtzsHo1gYjwKBk8mSa0Ib7SG8u1YW1/wf/TR0=
+X-Received: by 2002:a05:6808:1384:b0:587:3c88:6deb with SMTP id
+ 5614622812f47-589a3a8b3camr15908093b6e.63.1798404817359; Sun, 27 Dec 2026
+ 12:53:37 -0800 (PST)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+From: slav pilus <slav@pilus.me.uk>
+Date: Sun, 27 Dec 2026 20:53:26 +0000
+X-Gm-Features: Aa3M54qNMRh276qSEUFAgl2-9UbVkz4jbAUdB0srusgIOZ5w5FKmsXhTso5Gkfc
+Message-ID: <CANmFG9sKp6z5s8a3o8OM0RMESQ2mY8JZi-KpkObriC=Hsa9GdQ@mail.gmail.com>
+Subject: Re: [PATCH v4 2/2] target/riscv: Fix icount trigger exception PC
+To: himanshu.chauhan@oss.qualcomm.com
+Cc: qemu-devel@nongnu.org, qemu-riscv@nongnu.org, palmer@dabbelt.com, 
+ alistair.francis@wdc.com, liwei1518@gmail.com, 
+ daniel.barboza@oss.qualcomm.com, zhiwei_liu@linux.alibaba.com, 
+ chao.liu@processmission.com
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2001:4860:4864:20::35;
+ envelope-from=slav@pilus.me.uk; helo=mail-oa1-x35.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Sun, 27 Dec 2026 16:56:58 -0500
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -94,51 +112,40 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-With an RV32 CPU on qemu-system-riscv64, the vector load/store helpers
-get the base address from the GPR as a sign-extended 64-bit value, so
-a base of 0x80000040 becomes 0xffffffff80000040. adjust_addr_body()
-returns the address unchanged for RV32, so the access goes to the
-wrong address and raises an access fault. Strided and indexed
-addresses that should wrap at 4 GiB are also wrong.
+On Fri, 18 Dec 2026 20:51:50 +0530, Himanshu Chauhan wrote:
+> + riscv_itrigger_update_priv(env);
 
-Scalar and whole-register accesses are fine because get_address()
-truncates the address to addr_xl at translate time.
+Hi Himanshu,
 
-Truncate the address to 32 bits in adjust_addr_body() for RV32. This
-covers the vector helpers and the hypervisor load/store helpers.
+With this series applied to master (90f510207e), QEMU segfaults here if the
+CPU has debug=off and sdtrig is not enabled, for example -cpu rv64,debug=off.
+It happens at the first MRET to U-mode.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5281
-Signed-off-by: BilalAli10x <bilal.ali@10xengineers.ai>
----
- target/riscv/internals.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+riscv_trigger_realize() is not called in that configuration, so env->tdata1
+is NULL. env->num_triggers is still 2, the property default, so
+riscv_itrigger_enabled() reads env->tdata1[0].
 
-diff --git a/target/riscv/internals.h b/target/riscv/internals.h
-index 2fa4abc..fb20cd3 100644
---- a/target/riscv/internals.h
-+++ b/target/riscv/internals.h
-@@ -216,9 +216,9 @@ static inline target_ulong adjust_addr_body(CPURISCVState *env,
-     uint32_t pmlen = 0;
-     bool signext = false;
- 
--    /* do nothing for rv32 mode */
-+    /* rv32 has no pointer masking, but the address is 32 bits */
-     if (riscv_cpu_mxl(env) == MXL_RV32) {
--        return addr;
-+        return (uint32_t)addr;
-     }
- 
-     /* get pmm field depending on whether addr is */
--- 
-2.43.7
+The bug itself is older than this series. Master has it since d55ea4cb4e
+("target/riscv: add 'num-triggers' debug property"), but only with -icount,
+because the call is conditional there. Now that the call is unconditional,
+it also crashes without -icount.
 
+Keeping num_triggers at 0 when the arrays are not allocated should fix both
+cases. num-triggers=0 on the command line avoids the crash today.
+
+I filed the details and a reproducer that needs no guest image here:
+https://www.google.com/url?q=https://gitlab.com/qemu-project/qemu/-/work_items/5286&source=gmail&ust=1798491002014000&sa=E
+
+I used an AI assistant to find the cause and write the reproducer, and I ran
+the reproducer myself, with and without this series.
+
+Thanks,
+Slav
 
