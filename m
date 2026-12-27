@@ -1,90 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B5A606A31A
-	for <qemu-riscv@archiver.kernel.org>; Sat, 26 Dec 2026 16:24:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE17606A31A
+	for <qemu-riscv@archiver.kernel.org>; Sun, 27 Dec 2026 07:27:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=10xengineers.ai header.i=@10xengineers.ai header.a=rsa-sha256 header.s=google header.b=DFVuYQj0
+	dkim=pass (2048-bit key, unprotected) header.d=10xengineers.ai header.i=@10xengineers.ai header.a=rsa-sha256 header.s=google header.b=SX6EXA1P
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xhUZC-0006Tb-Go; Sat, 26 Dec 2026 11:24:22 -0500
+	id 1xhifE-0004EH-1u; Sun, 27 Dec 2026 02:27:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <bilal.ali@10xengineers.ai>)
- id 1xhU3x-0001go-PG
- for qemu-riscv@nongnu.org; Sat, 26 Dec 2026 10:52:09 -0500
-Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
+ id 1xhif6-0004Dt-LG
+ for qemu-riscv@nongnu.org; Sun, 27 Dec 2026 02:27:24 -0500
+Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <bilal.ali@10xengineers.ai>)
- id 1xhU3s-0003E9-5Z
- for qemu-riscv@nongnu.org; Sat, 26 Dec 2026 10:52:04 -0500
-Received: by mail-wm1-x32d.google.com with SMTP id
- 5b1f17b1804b1-4bd85564de9so29856765e9.2
- for <qemu-riscv@nongnu.org>; Sat, 26 Dec 2026 07:51:53 -0800 (PST)
+ id 1xhif4-0000O8-8e
+ for qemu-riscv@nongnu.org; Sun, 27 Dec 2026 02:27:23 -0500
+Received: by mail-wr1-x435.google.com with SMTP id
+ ffacd0b85a97d-4f1579078b9so1292975f8f.1
+ for <qemu-riscv@nongnu.org>; Sat, 26 Dec 2026 23:27:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=10xengineers.ai; s=google; t=1798300311; x=1798905111; darn=nongnu.org;
+ d=10xengineers.ai; s=google; t=1798356440; x=1798961240; darn=nongnu.org;
  h=message-id:date:cc:to:subject:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=5Cn5pJG6gwmvae4TkEOA8SKoMchqmZcD9tfdza64xts=;
- b=DFVuYQj0NbI1Q5yb2R48XLS04lZT4GIaLakCil2C1SMPdTvnDhE2HVQ9YRA0gCVXqc
- u/7ywiFbKOlmsUKUwhpNLA6sxJw2wY1D0M/kTolMhjrwN4JqrKgLZdifedGWqyNSbzv8
- 637pGYuKE96+AN8AeQUshIxfyd4tz39nn+ehLCPNB0lvEC+zFUGhv1ZJZWIETtfE4PbA
- 3pLpfPc9Gj18usHIFKfzCinxYhOdgN4pBt0Hp/vjVUuKkgR3Xqnr26HFi9mOCaBMy8ew
- rMLd5fzLmb3kBuLQq5Qt+5HHWTQ8LXW+JMMYmAiH+1agDewVpB9nzPbpOWWqkAAHv0z7
- apIw==
+ bh=IAAa19iswoHoQJf6GTT2Q0+6yMjxMPJWzIrzD6d1fzk=;
+ b=SX6EXA1PvT9KHhZb7nvoE18trxEPTFBcsgfAYxQZP0yXMaXAwq1iTi1i0j80EY7nmS
+ e8kJdqSzF0Ylu1pu8GEmKV9w0EJjoO8kqGVleluBZjRoC15qas4UQ+Emqej5hMjmi5zu
+ Zr/YqoOitfs6C64uIRPH+plncsipvhOOCLjfs3hmh4whlqq6RAbrzlF6LktSuK1T+vC6
+ fE/I/TrvanM69/zMtkNC7V+vNZir59JTxsxcUVIIv/aElBMsJCFXn03L3trX+n9gXP9u
+ IV/r+0pRuO2p8cU0lSaiHJwIxZ5DW4uqw+pLigZ9w8QTjS7qojxSN+FQlSgAGDdQNQsG
+ Ev7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798300311; x=1798905111;
+ d=1e100.net; s=20260707; t=1798356440; x=1798961240;
  h=message-id:date:cc:to:subject:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=5Cn5pJG6gwmvae4TkEOA8SKoMchqmZcD9tfdza64xts=;
- b=cUvXmNKwQtz6XhRtkFN+6Q5ivjXpWTd4dw1cX/5VsNmS9VQqQ7Wd1+MQMXq96jwZR/
- VTD96fSBTxzmku6E8wfAaLszJ0KpfzPu7jyxqe5gruJL7yuGweNAPXHm4ma2WkHlsRe5
- lOu4fxdZBrJTJJcfyrT9vrwdn75ng6cv5Enaw76PZArNnT/B+hGIjiXu/822fVShEm3S
- 5gdIg9DdJmIonFzYWbyZK6OMHHGs/iJBGrf7kEzJIh669fdTyu/E57eCaLqU0GgQtSQU
- 1qoF6fJilNIEHBZd2lTaJ16g/vXoC7jS7HaD14kPFHJ9KhJmb7GX62fOS9DcbaM1nroV
- 2+uw==
-X-Gm-Message-State: AB4q+uFkbI2zImTMt5ApHTXs8RmCdYYntFAUaxgSZN5z3w7pdS3hgqO2
- pJtReoZgBF8o1IpFXvgQ1rUJl7+z0fikHfUCxrYpLpFO4JpkgY04AJImHhefnou65eg=
-X-Gm-Gg: AZFdTZeBVWz6cNSZZO5+zsmJiDam8ekmL7Rb/2Uhhth2ESN15P3rI1M7/66Por6JT+Z
- nK3ZhpmTZ3KtW1A7qDdcGYsmqdZQLTnM+Kq55/akFzwOXbrqOb2jhS05BifhbBFKhyJkmsqUeFL
- 3gyS5PQTrPxdZLH1GksBGmDdz3F7xA6XuDvB8jRO2c1kdg2oqosd0EYqWMopizNsv50bwoqx4hX
- biQ4MjyZfDeb2sWSh28tpDbCBaHZp77EcIHGY/1L8pzkzzFbvYyjw38Ak/UdMUiFuZ3EuqTkHZp
- XxfqryGx3oLtw+GGWFmmloRr2afJg6vjgqfuK1v3sGc1+pGZWIENa7ZAotN0rHLcKSTPjCYJQko
- J2OSD2WnS67DFh7RaBMyuUEAbQ3eYrzanOM1zrlaBezIkChmHhPkLmIf4pqY7BeUPfWDVUx9Nt0
- QLg+9xKOYdoWwhgOh9kVOGthaAV6srjyCAB6H+0hjJISBwb25Q0SZOItql7U8F8pf6hL5ibXPCV
- O3/yuaF5K3Mhg/AoBoh2u/ukP0ucWZlz6P/bxNs4MSI2pUkG5iNAUy2BIZIym+aqVS0eecgICKX
- 8Hts9O/9RioFZV0y2vxIwIhlN9aqacv+yNBNYLRPVSrgoT+WYz+fTAdLvaCw
-X-Received: by 2002:a05:600c:8b74:b0:4bd:c7e8:ae1f with SMTP id
- 5b1f17b1804b1-4bdcf89132emr231420695e9.6.1798300311715; 
- Sat, 26 Dec 2026 07:51:51 -0800 (PST)
+ bh=IAAa19iswoHoQJf6GTT2Q0+6yMjxMPJWzIrzD6d1fzk=;
+ b=fiVbcnIMHCLCH1d6jSayGb0GCdkRHV3GBtBCe4m6qOuEtmRxAS+5l6vRkiKl2iyE3h
+ 6uedL9A55QbPhIZtN20xyuqk3rZrXGo6NEZt32NyO18qj4v8FVJDXBHECd0dGC+Bvw0f
+ tNgV/Lrm3qdob8pSyjkEa+GV7yRoJczHKwBspuuIxK5ykS4rWqA+dFH6obFU7yM4wkl6
+ T+38ABlSiGvb9lnwrJnRc2HEY2W7Egn82WbLRsJ1RkRlPVOlmas/LihK0QLw4iNGyL0W
+ Mp6pmK+68T2gF2OAuSQZsKc8n0GodHKUo0JUcA8O5d5VVif0fmvLyQnciWWWOVaoL6XL
+ KmCQ==
+X-Gm-Message-State: AB4q+uGwqFA9EiTMHssDiy/atNqJTGTFxP8JJeLdeEsKPSXj9Js3QYVg
+ Cpu+VSvdNnntNc08C8bxzo9akQlv15FrHgkWNbPvfS8FE/Bfff8INHWek5joaAPnR1U=
+X-Gm-Gg: AZFdTZe7voPs21LjcAgMYafZ6KnHwZgvA+yIxIpcl13evob2lfPqCKOXoQYlmB6l1at
+ YaIk+z90WXRuBxG/BN6A+7UPnATMLfFig2KGLrDGiqFS7iklnF1osJqK43oxV9OkmKjBa9SxGoo
+ 9/u8UiJ2RupGdZL0BLfIfaQpRQRUg+Q36mP8iw4uclKblxmacs/D/0qSHqYddNKKc5TAyce0xC1
+ gBcry/ufzO2kLjnxaOvsYVTyL+QHhg8TcvmrMff9RFCbtEEXeWlI6hZQQWJKFdRcK96+mLcxfPg
+ AK6fseKNkPyi63OeCnCSyD2fi7Lk9RYI4Kef1FRSYNnHg9XFg5GTjetk8lyu07OoYDqIW/xP17f
+ ZhFLrFGXnpYbBc0ZfGcnQJMlJHsLsEXrwXh+niDh58vcC3lp/Pr4D91r8e6uAo99Iaz2lscM3zR
+ t3BM1YyIrw0LdYAYyH8sKf970jYBKQA/HtxSW8FeSsQuIOI+ztO5oDzlPzouP1XNuK/G/VlZquB
+ SQR7HVjS3LdwvVHUJh2NxKJ4x4KObmTYkMBLCG+r1X/y8O4MY3QjYWzPpNtfUH1U1ZPzLCYN3sj
+ z0YK0YoQLuavH9yvtWAuZ0ha0cr9JgZt6jbgay3nnW68Jwi2qvZkIoCNkNZdrQ==
+X-Received: by 2002:a5d:59c9:0:b0:4f1:5911:a30 with SMTP id
+ ffacd0b85a97d-4f159110e28mr10405871f8f.31.1798356439754; 
+ Sat, 26 Dec 2026 23:27:19 -0800 (PST)
 Received: from [192.168.100.150] ([182.180.105.19])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdb5d3a5f4sm518668055e9.15.2026.12.26.07.51.49
+ ffacd0b85a97d-4ef7e07b22fsm52317463f8f.44.2026.12.26.23.27.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Dec 2026 07:51:50 -0800 (PST)
+ Sat, 26 Dec 2026 23:27:19 -0800 (PST)
 From: BilalAli10x <bilal.ali@10xengineers.ai>
-Subject: [PATCH] target/riscv: use the RNMI exception vector only for traps
- from M-mode
+Subject: [PATCH] target/riscv: truncate vector load/store addresses to 32 bits
+ on RV32
 To: qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, Alistair Francis <alistair.francis@wdc.com>,
  Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li <liwei1518@gmail.com>,
  Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
  LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
  Chao Liu <chao.liu@processmission.com>
-Date: Sat, 26 Dec 2026 20:51:47 +0500
-Message-ID: <179830030773.2316723.11989728782522126405@10xengineers.ai>
-Received-SPF: pass client-ip=2a00:1450:4864:20::32d;
- envelope-from=bilal.ali@10xengineers.ai; helo=mail-wm1-x32d.google.com
+Date: Sun, 27 Dec 2026 12:27:15 +0500
+Message-ID: <179835643539.875759.8883092922731268637@10xengineers.ai>
+Received-SPF: pass client-ip=2a00:1450:4864:20::435;
+ envelope-from=bilal.ali@10xengineers.ai; helo=mail-wr1-x435.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Sat, 26 Dec 2026 11:24:13 -0500
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -104,33 +103,41 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-The Smrnmi spec says that if the hart takes an exception while
-executing in M-mode with mnstatus.NMIE clear, the pc is set to the
-RNMI exception trap handler address. QEMU does not check the current
-privilege mode, so with NMIE = 0 (its reset value) an exception taken
-from U, S, VS or VU-mode also goes to the RNMI exception vector
-instead of mtvec.
+With an RV32 CPU on qemu-system-riscv64, the vector load/store helpers
+get the base address from the GPR as a sign-extended 64-bit value, so
+a base of 0x80000040 becomes 0xffffffff80000040. adjust_addr_body()
+returns the address unchanged for RV32, so the access goes to the
+wrong address and raises an access fault. Strided and indexed
+addresses that should wrap at 4 GiB are also wrong.
 
-Add the missing env->priv == PRV_M check.
+Scalar and whole-register accesses are fine because get_address()
+truncates the address to addr_xl at translate time.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5273
+Truncate the address to 32 bits in adjust_addr_body() for RV32. This
+covers the vector helpers and the hypervisor load/store helpers.
+
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5281
 Signed-off-by: BilalAli10x <bilal.ali@10xengineers.ai>
 ---
- target/riscv/tcg/cpu_helper.c | 1 +
- 1 file changed, 1 insertion(+)
+ target/riscv/internals.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
-index fa891a9..e31b14b 100644
---- a/target/riscv/tcg/cpu_helper.c
-+++ b/target/riscv/tcg/cpu_helper.c
-@@ -2446,6 +2446,7 @@ void riscv_cpu_do_interrupt(CPUState *cs)
-          * the RNMI exception trap handler address.
-          */
-         nnmi_excep = cpu->cfg.ext_smrnmi &&
-+                     env->priv == PRV_M &&
-                      !get_field(env->mnstatus, MNSTATUS_NMIE) &&
-                      !async;
+diff --git a/target/riscv/internals.h b/target/riscv/internals.h
+index 2fa4abc..fb20cd3 100644
+--- a/target/riscv/internals.h
++++ b/target/riscv/internals.h
+@@ -216,9 +216,9 @@ static inline target_ulong adjust_addr_body(CPURISCVState *env,
+     uint32_t pmlen = 0;
+     bool signext = false;
  
+-    /* do nothing for rv32 mode */
++    /* rv32 has no pointer masking, but the address is 32 bits */
+     if (riscv_cpu_mxl(env) == MXL_RV32) {
+-        return addr;
++        return (uint32_t)addr;
+     }
+ 
+     /* get pmm field depending on whether addr is */
 -- 
 2.43.7
 
