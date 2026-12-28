@@ -1,139 +1,139 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6642D606A31F
-	for <qemu-riscv@archiver.kernel.org>; Mon, 28 Dec 2026 12:02:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 625BE606A31F
+	for <qemu-riscv@archiver.kernel.org>; Mon, 28 Dec 2026 12:04:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oid6Oca4;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FQUzY+aO
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F/WRAIX/;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GEp80gSC
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xi9Qi-0000o5-0B; Mon, 28 Dec 2026 07:02:21 -0500
+	id 1xi9Sc-0001a9-B9; Mon, 28 Dec 2026 07:04:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xi9Q4-0000m9-Ku
- for qemu-riscv@nongnu.org; Mon, 28 Dec 2026 07:01:42 -0500
+ id 1xi9SH-0001XR-5g
+ for qemu-riscv@nongnu.org; Mon, 28 Dec 2026 07:04:03 -0500
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xi9Py-0001Aw-Oc
- for qemu-riscv@nongnu.org; Mon, 28 Dec 2026 07:01:38 -0500
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+ id 1xi9SE-0004Fc-GF
+ for qemu-riscv@nongnu.org; Mon, 28 Dec 2026 07:03:56 -0500
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BSBpVZW909872
- for <qemu-riscv@nongnu.org>; Mon, 28 Dec 2026 12:01:29 GMT
+ 6BSBpXZ21161980
+ for <qemu-riscv@nongnu.org>; Mon, 28 Dec 2026 12:03:51 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- vbkGLLkM4PxaERV4JAdlAnUkM6OveUZLxOUx8YJbw6g=; b=oid6Oca4tbsBsZuK
- yd0r5YlEHn+RBs09hiLSq5u1tvDrPxblGZcy3WcskHm3b0aSy8B3KJBYQwMAFCRj
- cwIy2bWal3QCSZ95IgHqOG8693RpBBjhi+yk45WxnVGYwxOkQFaAdLJRIxpXe21H
- V7P2CyHQuL9Z8/wuww7xaX+35+9zLY6mi20DmDcqsuqIjhzDDFinwR+4HTZ2an1M
- TbVKxJLg9TeCjBYTVnqQKw5LeciV0w9hUpt6d+3jolxplBLAV2ef1NKOpBbSa0mH
- Iuu1Gf/d1IQzd2AUuRKbPOpG2PMjuPdsZ42J9S79fjMXHJuO5BeH1FTqb6rf3JCo
- JbxIDg==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5ns52u0-1
+ 6DAHApDAHPJNd71iGD9AmOaHs+GhmyRg3jYFLIUevfo=; b=F/WRAIX/G+dn4XN7
+ yEA8njPDePgAp6rutk5OcjfQ+ZvoKRJhai8a/x5rZIaf9TYaCf6vMq+D97MNJEkT
+ 9f7Q/9JIcZdmqRmn6sNVGNqtcIkJC/s7JscimPqJhRUXVRudRevkUu8M+T74AZJS
+ vbeXP/HZmloi0xQ15aR23gti8VCpkfnJng+FJFqYru4os1tCPz0kO1EjV2a/xx2i
+ 2F3O/hsAlRDs79q1Too9C8e3gq4H/ix4+KP7z/XgC+UgJAehQduv49GjqyQSjDsF
+ scuWDTryWlcUYgnESbKo5BKfWh0HsUoND+nazbmpISUMH9HNp52Vx6cVDPgp3mAD
+ ZHKUAA==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
+ [209.85.160.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jupgn04ww-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Mon, 28 Dec 2026 12:01:28 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-953314b4437so1033254885a.3
- for <qemu-riscv@nongnu.org>; Mon, 28 Dec 2026 04:01:28 -0800 (PST)
+ for <qemu-riscv@nongnu.org>; Mon, 28 Dec 2026 12:03:51 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id
+ d75a77b69052e-5604a2e01a6so48665241cf.2
+ for <qemu-riscv@nongnu.org>; Mon, 28 Dec 2026 04:03:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798459288; x=1799064088; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1798459431; x=1799064231; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=vbkGLLkM4PxaERV4JAdlAnUkM6OveUZLxOUx8YJbw6g=;
- b=FQUzY+aOXQc+tTBUWp2j1An/YNwygKGR87C4a1IjCYFcUFLx1vOAQSY9Tl6ImDItq7
- gvKtFY+KkrwuWrJTACV7Gou2W71xbqXfboGtptanZKqi43pl/TlbwyqtRh4l4yW6Qmwy
- o0CSNq3og99DXVE1/z+cYVhCY1We1RAvPhkRMmWeY+QNaJcXlvjVhABMaiDG5hyQGjqB
- TjJ9Vt0c53x8+BHzuopnLy20QtOWBu8x27ID6ArDzxNsDJpPL2cijj3tUhqVjN2p+q8H
- oTR6mTfhvrd/aZB+TcXZzytJfcvNCz4kH2/V63ZvNjgJon1MSK1NjLuRws/6Wf3K/+yn
- WKqg==
+ bh=6DAHApDAHPJNd71iGD9AmOaHs+GhmyRg3jYFLIUevfo=;
+ b=GEp80gSCpAo4WMiaSJ7SMSGEYbUTQ8N7KIIcfX3X2rHFJEPPA6gg6s8v38VYin7pOb
+ EdBDn2XB/K8ng+BDhuXOPnZRjVxEMn4dx3L7gDee0VE6lv4ww/X/JNCUET1429zs8NUi
+ 7S/bCtMj6uZWhSRaM9SW8fqbXGlF93TB2HTv7wlIAVVLVxjWntHQIwLK2AtCz/87YoZw
+ g6KIXzmrLBaOD4Yot0+4+9pxKmKaXPDGJfblF9xn8giJuy97XqReKlc/nB7s0YLNeq9r
+ wH3CxOhrpkY5FiOf/g+cPdvLZU9JxkhWebWQUrLl2wVr98jbSJX6QKPcIzxWxGV8CNYc
+ F7TQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798459288; x=1799064088;
+ d=1e100.net; s=20260707; t=1798459431; x=1799064231;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=vbkGLLkM4PxaERV4JAdlAnUkM6OveUZLxOUx8YJbw6g=;
- b=sNS6qvUhilqWvU6cDj8r8U9gX2H+rt/eYPnhbKrlR7Jt5lrZDe/KB3s9R2ID6Mb9Lc
- mv8957YTDE20OCCniAyejdG+XHgyTinrBuKIc+PO83tREn3ZGIuyzbxgZ6HVkrj+cG81
- 1LhYk4mwQhe7lhPuj6IawmlhpLP9Rvj36l2OZI53kxZdFV5Yvx9jPcH21bx7RuTfzBEl
- N74mGlgdrHFo5jaDBRemkFZXICSrzfTp6EcoY8tr4GEC/WrxYu/7+KFY6OzlbMw3Q8k3
- MNCYF/V3fv/5HE8cLnQ8WEybwbbT4Ayg610kHlHyhbqYyOB94Ou8N9uhySec4oobDkVr
- lGzw==
+ bh=6DAHApDAHPJNd71iGD9AmOaHs+GhmyRg3jYFLIUevfo=;
+ b=AmBmpfNhrpdJbMpKtYKdg0R0x/GgUBe+gaWk3JQUWHgzVCuy8DkGpcd969UPU/aCGZ
+ HlgHjuujtjY44UG2lKEzUCP2QCsNnNg+iB0TZHSnJz+MIOT3Qnn3akzomsKLEOS9DCyJ
+ JaTZ600wJtlExBaEWdZfGm8Y3lE2kJhofcFzXAzd+OB5UcS1NL0WlpckDD/In5byqdTZ
+ GIhhMDmGW0cPHYRWRxX35GoSIlp/luUKV+80pi66ADFmufUoBTEVv8DMxomf6ZtaqBmm
+ FybpsvoVuYTXCRQIvsCdz4zh/L/ooFIut7CT6XVpsfM/JSTonBjyj5zDVlHw8F9ayB1Z
+ v04A==
 X-Forwarded-Encrypted: i=1;
- AL+hErH2TlsxfhCM1GOs97q4gdcVWKKcfsoqCwkBHRkbL7NmVGJicFwg4vpb6tiEovv47XBxJWZ/1K9iXurp@nongnu.org
-X-Gm-Message-State: AB4q+uG0Eb2NF3m1GYobrruheQELS6FDEHx5Ra6uWBhgSU2EJoaftrfD
- rp56ZmSZxZGY1949alpppBlcSio/XHpcLPkOBdkjAE7oQTLfviD1aef4uQQIORHfip3AttfT38E
- 8X5EQoihDB9U57XRthzcWrGwkRhwIcLaxx4PXU7ViSkU5GOCPVnYMJ1vBHQ==
-X-Gm-Gg: AZFdTZcmMX/0IoXCerIMD3PgBISCNPn7c7RAj57+MPkrmO5BL11YVHsncjLr1kxJJzU
- nDgyTuTkVW2U7hwwEB5st1out3yUIl0wCa7OlXH0rAY3IeRFiesHrjRz2cN8nP3XU+KexKEeFul
- Si7c7jw+DFNzQVE/y/RJD/ihLt+Bw+73ODurnqaebjVNB6Ix3izFi9rDguoiUmTKaw6fZXECHdt
- dUkOp981xmRmggFaIMNd0DzFwHOJ+v5MTWLk5wU/AunxLtREhjZSTX6meqU2GGf8+opPuLp73kv
- mMl+AROzwoNJjJGFoD/IZ+liiTjWAA/FLcKFlrkLz6OLYEMtAV8tiIopUJ+kB8I55dCWG5v1I9E
- TDMs3ZeX+Q0zq/ItIiS/NhdMcgpol46r0wfnMb9Be9rsKACMhT1Fd2RstE4HvOX+QJobXAHzt4A
- Wu74BZgDnaH+7KeTHEkXNl
-X-Received: by 2002:a05:622a:4c9:b0:55d:25a1:72a9 with SMTP id
- d75a77b69052e-5608f46b2d3mr316744331cf.32.1798459288026; 
- Mon, 28 Dec 2026 04:01:28 -0800 (PST)
-X-Received: by 2002:a05:622a:4c9:b0:55d:25a1:72a9 with SMTP id
- d75a77b69052e-5608f46b2d3mr316743651cf.32.1798459287432; 
- Mon, 28 Dec 2026 04:01:27 -0800 (PST)
+ AL+hErE1B1QTBnphU0xAD7EPmM7x+Cl+He22X7MmtcxUhTGUKcREr0Gk53v34BwnksrKEcXLfXL6T7osHw1b@nongnu.org
+X-Gm-Message-State: AB4q+uGPtP9z5oras/7TcUgosudRYH+eKdzBybu+jfbU8L9OZzAzmlxd
+ FVPiCXtc3W0uHN4B73BUO/mKwOKBTKrSVXNYjMHREp8lkjYMSaedTIY/XjDiMKrx1djrmUDevSA
+ KoHAlUChIVOn1xCW5xatGEhZzF3H5zSed5/xxenjfJ3ng8XFIF/EPVPkh2g==
+X-Gm-Gg: AZFdTZcpDeBf0dG6Vms00KgwwwRamD5IEqEg1zGXrApj8fw7PXBm6QK2zAyt8tMQRcO
+ zINTcbmJ4PuV/+gdB9dlHtypU1UVTGc+z4xKlITnKsblaaKMENVrLIPaQ+Uq+qXj/eRnwla6Sf/
+ Dy3Iz3KvEZktlk+vPE+SFl5UKssUpqlK8HmO6Zn5wTRyXJAnS08PbjnfT0JdxZs59G5Prdsn3Nj
+ K+G3gCtmiLy2sdpXqclZia00i/qJ5F2Mbd5fXpQuSYpd6wqM6QQ7CJ2on3G4dVndlQ98ccZs9AN
+ Dg/ycfqthUsbY0WbKW4qlzxBaJhajlfxBwQk6GPVPAj1D7kmoSN5FrZMGKxQXfd4/M9RYZByIub
+ akovdlFvEpbnZcb/viUcyh8qEsbkqhjyyQZ6NgBfKinppsFXbGbOw6mm4XZkAMA4oMSwocmY4DN
+ zLGsMTCym9KbSQikEebz8z
+X-Received: by 2002:a05:622a:5d0:b0:560:8046:aa0e with SMTP id
+ d75a77b69052e-5608f47e2f4mr401538931cf.43.1798459430724; 
+ Mon, 28 Dec 2026 04:03:50 -0800 (PST)
+X-Received: by 2002:a05:622a:5d0:b0:560:8046:aa0e with SMTP id
+ d75a77b69052e-5608f47e2f4mr401538291cf.43.1798459430257; 
+ Mon, 28 Dec 2026 04:03:50 -0800 (PST)
 Received: from [192.168.68.102] ([187.101.184.254])
  by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-5607be11020sm192788371cf.10.2026.12.28.04.01.24
+ 6a1803df08f44-9268410125csm26057796d6.30.2026.12.28.04.03.48
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 28 Dec 2026 04:01:26 -0800 (PST)
-Message-ID: <455ba160-6ac9-4ad4-84bc-b9f6f1e06b25@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 09:01:22 -0300
+ Mon, 28 Dec 2026 04:03:49 -0800 (PST)
+Message-ID: <04ca0a4a-0858-48b4-a31e-c2ef83f36e41@oss.qualcomm.com>
+Date: Mon, 28 Dec 2026 09:03:47 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] target/riscv: gate ziccamoa on A or zaamo
+Subject: Re: [PATCH 2/2] target/riscv: add ziccamoc, gate on zacas
 To: Trevor Gamblin <tgamblin@baylibre.com>, qemu-devel@nongnu.org
 Cc: Palmer Dabbelt <palmer@dabbelt.com>,
  Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
  <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
  Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org
 References: <20261222-ziccamoc-v1-0-bbdd8cb24e8e@baylibre.com>
- <20261222-ziccamoc-v1-1-bbdd8cb24e8e@baylibre.com>
+ <20261222-ziccamoc-v1-2-bbdd8cb24e8e@baylibre.com>
 From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Content-Language: en-US
-In-Reply-To: <20261222-ziccamoc-v1-1-bbdd8cb24e8e@baylibre.com>
+In-Reply-To: <20261222-ziccamoc-v1-2-bbdd8cb24e8e@baylibre.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0NSBTYWx0ZWRfXyV5aWt6WavrN
- 7A5BxJ2ghESf6MSFGxGWf2rNdTm2AE/S5IpblKFgX0Zw0wT+5Boi27H9WSa1N7gJnhPkfNrBCqL
- aIHeKInlS8wU0yekU9jjuvtRvgwqmZo=
-X-Authority-Analysis: v=2.4 cv=NIFAaE6g c=1 sm=1 tr=0 ts=6b324f98 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0NSBTYWx0ZWRfX/4W7rxUfEKyW
+ i4flxy5fS9m1/INoIA6J7/kjKdJv87P8xiqfRO80dkonPGIcYhWy4X6/Cpc+7s16p1E4W3CWKex
+ B7wWrvszE+2RzgSH1iDoBujx9cOhXylKXDD0VncJ+Sco2yHAGJgOZ7+rbHcMlfXFgJiTfiuMVcr
+ WuU6KDbOSV5bt0EzJ8BqqeUkbrcXdBtGEeJJpVvsCdkLHFzanzy2bJJ0I8AwVo+XpcVuzaKW9tD
+ 65to9I++YgTQmb6MiCSPh8y3IM3pa154wXOXo7lWNihkgRSz41rjsU3h48sNIVQKtqnsjAdDDiS
+ zwbV+oYT/+UbSu7dN0LjWO6GWBSzHutY64RKUcYhvUbbtAQJfttCIZnnyUwD07gRY8b4Ev96tVr
+ W5YaX9pOZUlYdpWbPlgBhbvTOM/RrEXrJ76SsgI8tuFEXzZoU4FBGFRwhMlFEp8rgu5ZHZbG7zk
+ 72B6ImtZlcDRfE5Nf4w==
+X-Proofpoint-GUID: vSyJp9qzi4zJ5Qj4V6DYbySKZ8dZVq93
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0NSBTYWx0ZWRfXzAdxPWRNeLJM
+ g2nWVAsIkmXBLGOMoGFVmNw+1MZzOWBPlegs/j/EAVxvlyrFMU1EmLrvc/hOjtDy8F5hNj8DcKR
+ 4Sg02DpLmteECPshwqfWZ4B9KeJda8I=
+X-Proofpoint-ORIG-GUID: vSyJp9qzi4zJ5Qj4V6DYbySKZ8dZVq93
+X-Authority-Analysis: v=2.4 cv=W96txhWk c=1 sm=1 tr=0 ts=6b325027 cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=xvfqbYfxAAAA:20 a=HwFc7jivAAAA:8 a=IpJZQVW2AAAA:8 a=wSg65gezt0APhKGw5bEA:9
- a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22 a=kr7TZk85JJIQSqC0cl8G:22
- a=IawgGOuG5U0WyFbmm1f5:22 a=bA3UWDv6hWIuX7UZL3qL:22
-X-Proofpoint-GUID: Z8QAqlrX-WVGVDM5F7Twbvbud3Q9W-hc
-X-Proofpoint-ORIG-GUID: Z8QAqlrX-WVGVDM5F7Twbvbud3Q9W-hc
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0NSBTYWx0ZWRfX8Aq7pSno5JzH
- 4lLAePtS2CWza1nmvB1zA7XHw5Nt7k+XTTXmXfZpjncAEpY7md8uH0vLzaRuGtLMWScsx7AMEL4
- 4FayaNbpSOO7TxAk1Vg4P63YFxCPdgDPE/wpEyWLrShVkZ0JAQe6i7jLhry1WGiVBWJtLJa1rkA
- pH0sBBonyYldQFF2UWl9rBFtQvUxs1t6s7ZgCCEi1T4Z3tNEujUylV1l0WaHpe30Us6deVaQzgw
- SMHMVyVk9W8Zj7pN1sIqTDbFQSDq0ABm6JrI89BZjTp+WFErhqYBphTKDSNsWlFhGot6d4Mnz63
- EjKq8aLvREOQ7S4S0KtJ7uHC4ch3VaPPLATYZHAm7CCwN3zcg+3mFAg4tsjSxdjDh1RqxKJIyxW
- 5e52tIWis8YSdSqy34Y+fT8vqxHIwaegp8cbUXqlOmvVzxqV4d9cxP1qXqatELB4bQ+PsccDQWz
- mCE0IJXp6a9VHHu2Vbg==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=tqy65RwrAAAA:8 a=xvfqbYfxAAAA:20 a=IpJZQVW2AAAA:8 a=lolkO0EdzKnzTNxiSPAA:9
+ a=qcg49hLlgF0N60+LroqrWnV/Vu4=:19 a=QEXdDO2ut3YA:10 a=uxP6HrT_eTzRwkO_Te1X:22
+ a=2uh6W3AJ8vSoechDVqTH:22 a=IawgGOuG5U0WyFbmm1f5:22 a=bA3UWDv6hWIuX7UZL3qL:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-28_04,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 spamscore=0 phishscore=0 priorityscore=1501
- suspectscore=0 adultscore=0 clxscore=1015 malwarescore=0 impostorscore=0
+ adultscore=0 lowpriorityscore=0 bulkscore=0 spamscore=0 suspectscore=0
+ clxscore=1015 priorityscore=1501 phishscore=0 malwarescore=0 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280045
 Received-SPF: pass client-ip=205.220.180.131;
@@ -144,7 +144,7 @@ X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -160,112 +160,88 @@ X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
 On 12/22/2026 6:13 PM, Trevor Gamblin wrote:
-> QEMU advertises ziccamoa on any TCG CPU with priv 1.11+, even when
-> atomics are turned off. The ziccamoa extension requires zaamo[1], which
-> along with zalrsc comprise A in newer versions of the spec[2].
-> Advertisement of ziccamoa should therefore be gated on zaamo. However,
-> QEMU's minimum for zaamo is priv 1.12, so gating ziccamoa on it alone
-> would mean existing CPUs like thead-c906 (1.11, with A extension) would
-> lose ziccamoa in their riscv,isa string.
+> According to the AMO PMA part of the RISC-V spec[1], "Ziccamoc extension
+> requires AMOCASQ-level support in main memory regions with both the
+> coherence and cacheability PMAs." However, Ziccamoc is not currently
+> advertised for CPUs, even if the Zacas extension (which defines AMOCASQ
+> support) is included. Add it with enablement gated on the presence of
+> Zacas, since Ziccamoc requires it[2]. TCG doesn't have a cache model, so
+> it can guarantee Ziccamoc whenever Zacas is present.
 > 
-> With this change, CPUs without A or zaamo no longer advertise ziccamoa.
+> With the change, CPUs with Zacas will advertise Ziccamoc.
+> 
+> [1]: https://riscv.github.io/riscv-isa-manual/snapshot/spec/#sec:amo-pma
+> [2]: https://github.com/riscv/riscv-unified-db/blob/main/spec/std/isa/ext/Ziccamoc.yaml
+> 
+> Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
+> ---
 
-I appreciate the intention here - we shouldn't break existing CPUs if we can
-help it. In this case though I don't think it can be helped.
+The logic is correct.  We don't need the extra ext_ziccamoc flag though.  Since
+all we're doing with it is:
 
-What we're doing here: ziccamoa is now "RVA || zaamo" in an attempt to not break
-CPUs that uses priv spec < 1.12.  But now we're adding "ziccamoa" to all existing
-CPUs that declares RVA, like sifive-e and sifive-u, priv 1.10 CPUs that predates
-ziccamoa itself.  In an attempt to not change the riscv,isa of thread-c9067 we're
-now changing the riscv,isa of at least other 2 CPUs.  I am not sure if this is
-better than what we currently have.
+ > +    cpu->cfg.ext_ziccamoc = cpu->cfg.ext_zacas;
 
-Even if we amend the logic to something like "RVA && priv_1_11 || zaamo", avoiding
-changing 1.10 priv CPUs, we're still wrong spec wise - if ziccamoa depends on zaamo
-this means that ziccamoa itself is a priv_1_12 extension.  Its current priv spec
-version (1.11) is wrong.
+Might as well skip the new flag use ext_zacas directly:
 
-If the absence of 'ziccamoa' from thead-c906 riscv,isa exposes problems, that's good.
-This means that software was doing something it shouldn't and it was counting on a
-QEMU bug to make it work.  We have conceded on certain cases (e.g. wrong DT names
-for interrupt controllers) and added deprecation notices and kept the wrong code
-along with the correct one and so on, but that's an exception.  Unless proven
-catastrophic the priority is to always fix the bug.
+ > +    ISA_INTERNAL_EXT_DATA_ENTRY(ziccamoc, PRIV_VERSION_1_12_0, ext_zacas),
 
-My suggestion here is changing ziccamoa declaration to:
-
- > +    ISA_INTERNAL_EXT_DATA_ENTRY(ziccamoa, PRIV_VERSION_1_12_0, ext_zaamo),
-
-
-I.e. fix its priv version to 1.12 and enabled it every time ext_zaamo is enabled.
 
 
 Thanks,
 Daniel
 
 
-
-
-
-> 
-> [1]: https://github.com/riscv/riscv-unified-db/blob/main/spec/std/isa/ext/Ziccamoa.yaml
-> [2]: https://docs.riscv.org/reference/isa/v20260120/unpriv/a-st-ext.html
-> 
-> Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
-> ---
->   target/riscv/cpu.c                | 2 +-
+>   target/riscv/cpu.c                | 1 +
 >   target/riscv/cpu_cfg_fields.h.inc | 1 +
->   target/riscv/tcg/tcg-cpu.c        | 8 ++++++++
->   3 files changed, 10 insertions(+), 1 deletion(-)
+>   target/riscv/tcg/tcg-cpu.c        | 7 +++++++
+>   3 files changed, 9 insertions(+)
 > 
 > diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
-> index 68ccd67acd..57526ae118 100644
+> index 57526ae118..968890b863 100644
 > --- a/target/riscv/cpu.c
 > +++ b/target/riscv/cpu.c
-> @@ -167,7 +167,7 @@ const RISCVIsaExtData isa_edata_arr[] = {
->       ISA_EXT_DATA_ENTRY(zicbom, PRIV_VERSION_1_12_0, ext_zicbom),
+> @@ -168,6 +168,7 @@ const RISCVIsaExtData isa_edata_arr[] = {
 >       ISA_EXT_DATA_ENTRY(zicbop, PRIV_VERSION_1_12_0, ext_zicbop),
 >       ISA_EXT_DATA_ENTRY(zicboz, PRIV_VERSION_1_12_0, ext_zicboz),
-> -    ISA_INTERNAL_EXT_DATA_ENTRY(ziccamoa, PRIV_VERSION_1_11_0, has_priv_1_11),
-> +    ISA_INTERNAL_EXT_DATA_ENTRY(ziccamoa, PRIV_VERSION_1_11_0, ext_ziccamoa),
+>       ISA_INTERNAL_EXT_DATA_ENTRY(ziccamoa, PRIV_VERSION_1_11_0, ext_ziccamoa),
+> +    ISA_INTERNAL_EXT_DATA_ENTRY(ziccamoc, PRIV_VERSION_1_12_0, ext_ziccamoc),
 >       ISA_INTERNAL_EXT_DATA_ENTRY(ziccif, PRIV_VERSION_1_11_0, has_priv_1_11),
 >       ISA_EXT_DATA_ENTRY(zicclsm, PRIV_VERSION_1_11_0, ext_zicclsm),
 >       ISA_EXT_DATA_ENTRY(ziccrse, PRIV_VERSION_1_11_0, ext_ziccrse),
 > diff --git a/target/riscv/cpu_cfg_fields.h.inc b/target/riscv/cpu_cfg_fields.h.inc
-> index 85fc3ad8bb..ebd7694ecf 100644
+> index ebd7694ecf..b4e0429e27 100644
 > --- a/target/riscv/cpu_cfg_fields.h.inc
 > +++ b/target/riscv/cpu_cfg_fields.h.inc
-> @@ -127,6 +127,7 @@ BOOL_FIELD(rvv_vsetvl_x0_vill)
->   /* Named features  */
+> @@ -128,6 +128,7 @@ BOOL_FIELD(rvv_vsetvl_x0_vill)
 >   BOOL_FIELD(ext_svade)
 >   BOOL_FIELD(ext_zic64b)
-> +BOOL_FIELD(ext_ziccamoa)
+>   BOOL_FIELD(ext_ziccamoa)
+> +BOOL_FIELD(ext_ziccamoc)
 >   BOOL_FIELD(ext_ssstateen)
 >   BOOL_FIELD(ext_sha)
 >   
 > diff --git a/target/riscv/tcg/tcg-cpu.c b/target/riscv/tcg/tcg-cpu.c
-> index 5834ec1524..561371294d 100644
+> index 561371294d..046dfbeb1a 100644
 > --- a/target/riscv/tcg/tcg-cpu.c
 > +++ b/target/riscv/tcg/tcg-cpu.c
-> @@ -513,6 +513,14 @@ static void riscv_cpu_update_cfg(RISCVCPU *cpu)
->                          cpu->cfg.ext_ssstateen;
->   
->       cpu->cfg.ext_ziccrse = cpu->cfg.has_priv_1_11;
+> @@ -521,6 +521,13 @@ static void riscv_cpu_update_cfg(RISCVCPU *cpu)
+>        * implemented those operations before being split into zaamo and zalrsc.
+>        */
+>       cpu->cfg.ext_ziccamoa = riscv_has_ext(&cpu->env, RVA) || cpu->cfg.ext_zaamo;
 > +
 > +    /*
-> +     * ziccamoa guarantees that main memory with cacheability and coherence PMAs
-> +     * actually support arithmetic atomic operations for the A extension, which
-> +     * are implemented by zaamo, so gate ziccamoa on it or on A, which
-> +     * implemented those operations before being split into zaamo and zalrsc.
+> +     * ziccamoc guarantees that main memory with cacheability and coherence PMAs
+> +     * actually support the amocas.q instruction, which is implemented by zacas,
+> +     * so gate ziccamoc on it.
 > +     */
-> +    cpu->cfg.ext_ziccamoa = riscv_has_ext(&cpu->env, RVA) || cpu->cfg.ext_zaamo;
+> +    cpu->cfg.ext_ziccamoc = cpu->cfg.ext_zacas;
 >   }
 >   
 >   static void riscv_cpu_validate_g(RISCVCPU *cpu)
