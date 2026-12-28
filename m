@@ -1,105 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD23606A682
-	for <qemu-riscv@archiver.kernel.org>; Mon, 28 Dec 2026 08:51:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BE26606A31F
+	for <qemu-riscv@archiver.kernel.org>; Mon, 28 Dec 2026 10:21:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=SPs8Na7h
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G6QGyfw1
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xi6RN-0004u2-PB; Mon, 28 Dec 2026 03:50:49 -0500
+	id 1xi7qu-0002Dn-Dv; Mon, 28 Dec 2026 05:21:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <qingwei.hu@bytedance.com>)
- id 1xi6RL-0004tc-U0
- for qemu-riscv@nongnu.org; Mon, 28 Dec 2026 03:50:47 -0500
-Received: from mail-pg1-x52d.google.com ([2607:f8b0:4864:20::52d])
+ (Exim 4.90_1) (envelope-from <w1355457260@gmail.com>)
+ id 1xi7qc-0002C3-Hu
+ for qemu-riscv@nongnu.org; Mon, 28 Dec 2026 05:20:59 -0500
+Received: from mail-dy2-x08.google.com ([2607:f8b0:4864:36::8])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <qingwei.hu@bytedance.com>)
- id 1xi6RG-0007gU-VR
- for qemu-riscv@nongnu.org; Mon, 28 Dec 2026 03:50:47 -0500
-Received: by mail-pg1-x52d.google.com with SMTP id
- 41be03b00d2f7-ce46f965939so575885a12.2
- for <qemu-riscv@nongnu.org>; Mon, 28 Dec 2026 00:50:38 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <w1355457260@gmail.com>)
+ id 1xi7qa-0008Nx-7y
+ for qemu-riscv@nongnu.org; Mon, 28 Dec 2026 05:20:58 -0500
+Received: by mail-dy2-x08.google.com with SMTP id
+ 5a478bee46e88-38741546de9so2100615eec.0
+ for <qemu-riscv@nongnu.org>; Mon, 28 Dec 2026 02:20:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=bytedance.com; s=google; t=1798447837; x=1799052637; darn=nongnu.org;
- h=to:references:message-id:content-transfer-encoding:cc:date
- :in-reply-to:from:subject:mime-version:content-type:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=PfFfJm4ZSE4Meos4hw2AyhV4elsTKCDsNeQ/JDq7fkE=;
- b=SPs8Na7hIlfwwp6lirM+gqArfqNZh4fU51szyCrPldnDBihcn+YoeCr4cWKoFGgdgP
- msIQcWQQDvRCi4dOkAr90WnaETI3HBCDyBFadGZkrUHNrAoEEFU5oxqHfAyltDLdzAYO
- YNvMwwTiQ5uQ3qpTANeMp5Y8zu7mWPIxf1u3kWB1lKdZXz08ntWdQTy0wfq5fA0yweSk
- uKuCbITPuRFe+dng+9HGVyvyrmO3wDZp62FruHtI/DqrTqz4p6ugOdeZAwHXWoSzQiZY
- k1/xVnYXuzl98S5u6JE8YaeXs4BQSF4oggvXygYbiXOZTUvOy4NGZjoYgw/mF+UglmQj
- 4MpQ==
+ d=gmail.com; s=20260707; t=1798453254; x=1799058054; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=g2zbDuIoxPtEPAU4TRMA3JKLuTZNqKRSNwCsP88v/Ww=;
+ b=G6QGyfw1tl3G7nWGJL77SFrdgNvkCZfjD9CN5j5YVsXMxw93Xdym2jYfwhOYsN6dR0
+ G4Mz+PlDW2JfZczD6A3pg/nevBm20QoLK7JEMTJ2mkcIq/isZ/s9UWA6yjJCe3SNzrvG
+ TiD/QL6BfdzZ3BiYztef2nxLWbi9uPKPFhyOtAOQoe8y6Ygx/PYLkwO+eKPf0o7740A8
+ CPQ8rdH5jcvax9W65jhdN5DKRW+v8tCTxB9YOARkPU+05r92kELW3WWs6FtvoI8GLApl
+ 7/1ZPkAT92Pi+UzBduW31WkrkLuTMe79Aaw3lQuDE/wV2GETTr7b88f6I7Wc4gnUBaLx
+ 5FKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798447837; x=1799052637;
- h=to:references:message-id:content-transfer-encoding:cc:date
- :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=PfFfJm4ZSE4Meos4hw2AyhV4elsTKCDsNeQ/JDq7fkE=;
- b=g59DFehWbNmP0uPbhsLAV/hEvYWI88H8ZYERSY/0Xroed+C59wyj5wkEnX3Qswp0IQ
- lcagKlVzKgszziQcxpfDWFXWzF8qO8CJ3197XffRkBzIO8n3fkQIEriSZn3t9GHWturB
- lQ0uKgF+ifE2Lsf3Agb6iecdiURoSQNA+U8iQtUWmfrOdmGQZf/mNgBnckc8rtjk+kIB
- 1RsMRF7zwBnMPGR59H5Vt6dIrQP854PT6b/9LmFe7EZcc0I6aIaPQiYOfVIwaIlhGGW3
- UAt+q769sfFh2l3ZLoahUwh4r1tl7rrIU0eUwR0WpfK0iTxn/9A4yOKTPaeSloFDiV9/
- MLqA==
+ d=1e100.net; s=20260707; t=1798453254; x=1799058054;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=g2zbDuIoxPtEPAU4TRMA3JKLuTZNqKRSNwCsP88v/Ww=;
+ b=JZbj367dYM0MIqBrR2dATG5/CTgufUjFUJVNzDwVQiUHQo+kP9RcP7u1Pek+TRfjOm
+ eaW1qQFzv13DmOx/CWi+sF9YteFI3F8zPsqTS7iSF7lhsRoWk1SArxngaOt1m3eoxltP
+ g1ptdAqOmp5fgTNlLvJXr+6L0VZoPqXf9vPf8sJA1QHFSmLWgpfHy8UZm/Bpe1iLKiu9
+ JT6BNzwr9Q2xd8CcLx9cogOMNoOthQZzU43zSnhOfxzzquUox6CxB9eTTgp1gk6W0sWR
+ Aq5RMPCR7AXsf5GrShfCvXS4NIisCeH9szAXu2zjOpr+KxLFNOCcE1VilF0DnHtvRf3H
+ lVJQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGALz6RSfwn4STynauxwwDRxgN7dTXqfeNPLt/o8/BvXCaYF+Y6GtJt3X9PyldlPcgHY5zS+R0RS5cI@nongnu.org
-X-Gm-Message-State: AB4q+uEH+KRk1gMkN8Z6779OcKdAT//ESMEB9H1WsPfE8jjCHMo1k8Wj
- UOfm+p2v2W6xeAONT8OMdHtvL7tQawHLIi/3wdPBp1doWMIx9lBTEFuAKgx7/VaLFB8=
-X-Gm-Gg: AZFdTZdJyrbsJDOohgdJU+DAsqjblyHYbTQmF51G8YVTY2s1NbDZIVwuhP/sGWZmTBa
- vnNE7fhMUm2DS8rT+lW8oiB9TVlnzJKMljW7wozk780oDqBbwYtcTePKlxvnsoHBVibb3m0yNxC
- lTK0mc9hNhQoHEKY+H2bzOM1dUJ5h5hMnc7WVGqjyXzKMHoPmq3jCRqMwYtmDtM/clx7NpSwVmP
- 9835WIx1YnM319siOIvP1PfFFJnOEiygz/8JPG9huZiniL250CUiIyZ+asQ+rXLP6a11W6SE86c
- z1/HPS38l/OvcnJqTaW/QizVco7nfXKiJoJ8mmJvsPacGDA3npEg8C2cu9Ztv4F02YxiFyozPrB
- BdYsV8kepm6HvnQ/ysvE/XAnDH/G08z7++cAryYBYIOt7AckCSRkhZ5DPoBFFF2FZR/O9L1RPts
- xKk1rG54vzsX8M+/kHZtq6gUt4bIOX56UC+7xxac91/KGSPvWgQsPZe5tGkdwh7+AWvrEoprVU0
- r+FjD6o/WrZkM3lGWU7h2TW0iFs0j7t4Q92KnNX23pPkVVIWnbQ5i0mufk4pDuHIXF5kaB/ax0R
- YZBCptEuUIONk0G/h4xzRA5qsCjnl9Bkhn8ht3j3lrWhTBYIq8lrsSlnthb2VL35bRtVMecIB+r
- 8CPmS
-X-Received: by 2002:a05:6a20:7d8a:b0:429:eb1a:5f8d with SMTP id
- adf61e73a8af0-430dc83f62dmr17519783637.21.1798447836713; 
- Mon, 28 Dec 2026 00:50:36 -0800 (PST)
-Received: from smtpclient.apple ([186.240.245.239])
- by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce43c12c3e7sm14342561a12.4.2026.12.28.00.50.32
- (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Mon, 28 Dec 2026 00:50:36 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+ AL+hErH26vtoYpdfFtwNtc2zzGBMKzFF9PAtvgvcOpRLUli7M+ST2W6JsuXtJn9hKhG9asEynKxQFsOueceE@nongnu.org
+X-Gm-Message-State: AB4q+uGBn9Ox5o6F/dm+SwJ98rwxeOMVI4AzHeH2DlMP1lOoqsuqEP2M
+ EcPkWthWMJZ7X5Hnw3vpim7AaCS/TwttJtDoeGj0LTjLyYYkNrzLZXtP
+X-Gm-Gg: AZFdTZdmP8UZkoUAAe63eHYncYky4HUkQGSv3h/H/5OC50wRK+gAc+A46FHfe2Y6WKP
+ Hwve1Zv8tO+a90GszAE8HcpUUQ88XqqXH0DuP1jvGgWUMF0HA7f8XCfzUuyi0R0lWhlaTIGrX1u
+ M3WLgmyaXjDaoTzI0A1HkHcbzZE/NxTsQqvse2q1TEmgzZSbmNsXVzox3mAKPvzcvU2S3F0PjkN
+ S43eplsE+ERTC07XCIdN3QdLNmjYRyE8RZQ3WHYgE1DjL0lQgmLXz6QvEMgNB8UtDXlh503Hup7
+ s1NQBKqidajIndwDVVp5qYvL37sjfBqtFAcpIErXZ0y0nHM7GWDRzU3plkd68bsf3RAjYHYR0Di
+ 3NKXsmmgkO/shFVt+9jAjhYbv1s4lxwxxHpiaH2rIVEvGP2OT0aZo85iW19pu/woEcs4VFynZ01
+ E98lGEEaYktR4+NfOKSZWDO0zJvq0ZFJsH4TapLnNBeIzoeAozq54hHxSGDU0dInMXMKPU+IM+k
+ 54moL2lJ2Z0P2ghNw+nANq1mksDBexv5hfB14Kcar60gmXlawiZt2FUaIQGUHdX5XQFyHJ20CzR
+ Xe+vDWcXSm3CBVme4HHss9QVZyzBcHGT8PEnG1htCNmozKPiatVgZjGDn/RaypdNrweOcCqOBhf
+ aqQ==
+X-Received: by 2002:a05:7300:4349:b0:38a:c775:11b8 with SMTP id
+ 5a478bee46e88-38b278484cbmr28014449eec.7.1798453253360; 
+ Mon, 28 Dec 2026 02:20:53 -0800 (PST)
+Received: from world ([108.181.5.105]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38d0f373596sm59924349eec.16.2026.12.28.02.20.49
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 28 Dec 2026 02:20:52 -0800 (PST)
+From: Zixin Wang <w1355457260@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: Zixin Wang <w1355457260@gmail.com>, qemu-riscv@nongnu.org,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Weiwei Li <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+ Chao Liu <chao.liu@processmission.com>
+Subject: [PATCH v2] hw/riscv: riscv-iommu-sys: make wired interrupt count
+ configurable
+Date: Mon, 28 Dec 2026 02:20:45 -0800
+Message-ID: <20261228102045.34835-1-w1355457260@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.300.41.1.7\))
-Subject: Re: [External] [PATCH 1/3] hw/riscv/virt: Add device memory region
- support
-From: Qingwei Hu <qingwei.hu@bytedance.com>
-In-Reply-To: <e464c4fe-912e-46cd-b795-d800418e46a2@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 16:50:20 +0800
-Cc: qemu-devel@nongnu.org, qemu-riscv@nongnu.org, palmer@dabbelt.com,
- alistair.francis@wdc.com, liwei1518@gmail.com,
- zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
- david@kernel.org, mst@redhat.com, pbonzini@redhat.com
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <7897F71B-302A-41FB-8A17-3BAD26F00415@bytedance.com>
-References: <cover.1798018851.git.qingwei.hu@bytedance.com>
- <4a47d1acd65839f33b2ae4c7de58dd8479ecf89e.1798018851.git.qingwei.hu@bytedance.com>
- <d3054602-29a5-4958-93ec-8244bfc2da68@oss.qualcomm.com>
- <85F8A8D6-2C07-4D43-9DF2-C10E2B8BECA9@bytedance.com>
- <e464c4fe-912e-46cd-b795-d800418e46a2@oss.qualcomm.com>
-To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-X-Mailer: Apple Mail (2.3864.300.41.1.7)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52d;
- envelope-from=qingwei.hu@bytedance.com; helo=mail-pg1-x52d.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:36::8;
+ envelope-from=w1355457260@gmail.com; helo=mail-dy2-x08.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -111,235 +104,180 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Daniel,
+The RISC-V IOMMU system platform device always exposes four wired
+interrupts (RISCV_IOMMU_INTR_COUNT) and advertises four available
+vectors through ICVEC (0x3333).  A platform IOMMU with a different
+number of wired interrupts cannot be modelled with the wrapper: the
+SpacemiT K3 T100 IOMMU, for example, has a single wired interrupt, so a
+fixed count of four would claim unused APLIC sources and report four
+available vectors to software.
 
-> On Dec 25, 2026, at 18:10, Daniel Henrique Barboza =
-<daniel.barboza@oss.qualcomm.com> wrote:
->=20
->=20
->=20
-> On 12/25/2026 3:44 AM, Qingwei Hu wrote:
->> Hi Daniel,
->>> On Dec 24, 2026, at 21:16, Daniel Henrique Barboza =
-<daniel.barboza@oss.qualcomm.com> wrote:
->>>=20
->>>=20
->>>=20
->>> On 12/23/2026 7:04 AM, Qingwei Hu wrote:
->>>> Reserve space for memory devices above DRAM on RV64. Calculate the
->>>> 1 GiB-aligned base and the size in virt_get_device_memory_range(),
->>>> including 1 GiB of alignment space per slot as on PC.
->>>> Have virt_init_device_memory() validate the RAM and device memory
->>>> ranges and return the end of memory. Account for slot padding and
->>>> base alignment when checking the limit. On RV64, reserve space for
->>>> the high PCIe MMIO window within the 56-bit physical address space
->>>> and align the window above the returned end address.
->>>> AI-used-for: code
->>>> Signed-off-by: Qingwei Hu <qingwei.hu@bytedance.com>
->>>> ---
->>>=20
->>> LGTM overall.  A few nits:
->>>=20
->>>=20
->>>>  hw/riscv/Kconfig |  1 +
->>>>  hw/riscv/virt.c  | 60 =
-++++++++++++++++++++++++++++++++++++++++++++----
->>>>  2 files changed, 57 insertions(+), 4 deletions(-)
->>>> diff --git a/hw/riscv/Kconfig b/hw/riscv/Kconfig
->>>> index ccdd27d250..8046745f79 100644
->>>> --- a/hw/riscv/Kconfig
->>>> +++ b/hw/riscv/Kconfig
->>>> @@ -56,6 +56,7 @@ config RISCV_VIRT
->>>>      select DEVICE_TREE
->>>>      select RISCV_NUMA
->>>>      select GOLDFISH_RTC
->>>> +    select MEM_DEVICE
->>>>      select PCI
->>>>      select PCI_EXPRESS_GENERIC_BRIDGE
->>>>      select PFLASH_CFI01
->>>> diff --git a/hw/riscv/virt.c b/hw/riscv/virt.c
->>>> index ca4d5bc05b..4a61e1be5b 100644
->>>> --- a/hw/riscv/virt.c
->>>> +++ b/hw/riscv/virt.c
->>>> @@ -19,6 +19,7 @@
->>>>   */
->>>>    #include "qemu/osdep.h"
->>>> +#include "qemu/bitops.h"
->>>>  #include "qemu/units.h"
->>>>  #include "qemu/error-report.h"
->>>>  #include "qemu/guest-random.h"
->>>> @@ -57,6 +58,7 @@
->>>>  #include "hw/pci/pci.h"
->>>>  #include "hw/pci-host/gpex.h"
->>>>  #include "hw/display/ramfb.h"
->>>> +#include "hw/acpi/acpi.h"
->>>>  #include "hw/acpi/aml-build.h"
->>>>  #include "qapi/qapi-type-infos-common.h"
->>>>  #include "hw/virtio/virtio-iommu.h"
->>>> @@ -715,6 +717,55 @@ static void virt_machine_done(Notifier =
-*notifier, void *data)
->>>>      }
->>>>  }
->>>>  +static void virt_get_device_memory_range(RISCVVirtState *s,
->>>> +                                         hwaddr *devmem_base,
->>>> +                                         ram_addr_t *devmem_size)
->>>=20
->>> I suggest changing the function to use a MachineState *ms instead of =
-RISCVVIRTState,
->>> while adding a new 'hwaddr ram_base' parameter to get the =
-s->memmap[VIRT_DRAM].base
->>> val.  It makes the code generic enough to be reused later by other =
-machines.
->> I=E2=80=99ll make the change in v2.
->>>=20
->>>=20
->>>> +{
->>>> +    MachineState *ms =3D MACHINE(s);
->>>> +    ram_addr_t size;
->>>> +    hwaddr addr;
->>>> +
->>>> +    size =3D ms->maxram_size - ms->ram_size;
->>>> +    addr =3D ROUND_UP(s->memmap[VIRT_DRAM].base + ms->ram_size, =
-GiB);
->>>> +
->>>> +    /* Allow for up to 1 GiB alignment per memory slot. */
->>>> +    size +=3D ms->ram_slots * GiB;
->>>> +
->>>> +    *devmem_base =3D addr;
->>>> +    *devmem_size =3D size;
->>>> +}
->>>> +
->>>> +static hwaddr virt_init_device_memory(RISCVVirtState *s, hwaddr =
-mem_limit)
->>>> +{
->>>> +    MachineState *ms =3D MACHINE(s);
->>>> +    const hwaddr ram_base =3D s->memmap[VIRT_DRAM].base;
->>>> +    hwaddr devmem_base;
->>>> +    ram_addr_t devmem_size;
->>>> +
->>>> +    if (MAX(ms->ram_size, ms->maxram_size) > mem_limit - ram_base) =
-{
->>>> +        error_report("maxmem leaves no room for high PCIe MMIO");
->>>> +        exit(EXIT_FAILURE);
->>>> +    }
->>>> +    if (ms->maxram_size <=3D ms->ram_size) {
->>>> +        return ram_base + ms->ram_size;
->>>> +    }
->>>=20
->>>=20
->>> I am not aware of any case where ms->maxram_size will be smaller =
-than ms->ram_size.
->>> Care to give an example?
->> Here's an example that maxram_size can be smaller than ram_size:
->> qemu-system-riscv64 \
->>     -machine virt,memory-backend=3Dram0 \
->>     -object memory-backend-ram,id=3Dram0,size=3D1G \
->>     -m slots=3D1,maxmem=3D512M \
->>     -S -bios none -nodefaults -display none -qmp stdio
->> In this case, machine_set_mem() sets maxram_size to 512 MiB. Later,
->> qemu_resolve_machine_memdev() sets ram_size to 1 GiB, while =
-maxram_size
->> remains at 512 MiB.
->> This can also happen when the -m option is omitted entirely.
->=20
-> Interesting.  I wasn't aware of it.
->=20
->> I'd prefer to keep the current checks to account for this case and =
-avoid
->> an unsigned underflow in maxram_size - ram_size when calculating the =
-device
->> memory size.
->=20
->> Would you prefer to keep these defensive checks or fix the underlying =
-issue
->> in the generic memory initialization code?
->=20
->=20
-> Feel free to fix the generic mem code if you want.  I consider that to =
-be
-> out of scope for this patch/series though.
->=20
->=20
-> For now let's keep the check as is.  If you could add a small comment =
-with a short
-> version of what you just said, e.g. "maxram_size can be smaller than =
-ms->ram_size
-> in cases where -m is omitted because machine_set_mem() set it to =
-512MiB and later
-> qemu_resolve_machine_memdev() set ram_size to 1Gb", that would be =
-great.
->=20
->=20
-> Thanks,
-> Daniel
+Add an "irq-count" property to the system platform device, defaulting
+to RISCV_IOMMU_INTR_COUNT, and an "icvec-avail-vectors" property to the
+RISC-V IOMMU device, defaulting to 0x3333, so existing users (virt,
+server_platform_ref) are unchanged.  Validate both values and that
+icvec-avail-vectors does not allow vectors beyond the configured
+irq-count, create/connect only the requested number of wired IRQs, and
+propagate qdev_realize() failure instead of continuing with a partially
+realized IOMMU.
 
-Thank you for your suggestion. No problem. I will add comment in the v2
-version to explain what the code does.
+Link: https://lore.kernel.org/qemu-devel/20261221-spacemit_k3-v3-0-aa515cbd887b@oss.tenstorrent.com/
+Signed-off-by: Zixin Wang <w1355457260@gmail.com>
+---
+Changes in v2:
+- Add an "icvec-avail-vectors" property (default 0x3333) to the
+  RISC-V IOMMU device instead of deriving the mask from irq-count, as
+  suggested by Daniel Henrique Barboza, and validate it.
+- Validate that icvec-avail-vectors does not select vectors beyond
+  irq-count, and document both properties.
 
-Thanks,
-Qingwei
+ docs/specs/riscv-iommu.rst |  8 ++++++++
+ hw/riscv/riscv-iommu-sys.c | 30 ++++++++++++++++++++++++------
+ hw/riscv/riscv-iommu.c     | 13 +++++++++++++
+ 3 files changed, 45 insertions(+), 6 deletions(-)
 
->=20
->>>=20
->>>> +
->>>> +    if (ms->ram_slots > ACPI_MAX_RAM_SLOTS) {
->>>> +        error_report("Unsupported number of memory slots: %" =
-PRIu64
->>>> +                     " (maximum: %d)", ms->ram_slots, =
-ACPI_MAX_RAM_SLOTS);
->>>> +        exit(EXIT_FAILURE);
->>>> +    }
->>>> +
->>>> +    virt_get_device_memory_range(s, &devmem_base, &devmem_size);
->>>> +    if (devmem_size > mem_limit - devmem_base) {
->>>> +        error_report("maxmem and slots leave no room for high PCIe =
-MMIO");
->>>> +        exit(EXIT_FAILURE);
->>>> +    }
->>>> +
->>>> +    machine_memory_devices_init(ms, devmem_base, devmem_size);
->>>> +    return devmem_base + devmem_size;
->>>> +}
->>>> +
->>>>  static void virt_machine_init(MachineState *machine)
->>>>  {
->>>>      RISCVVirtState *s =3D RISCV_VIRT_MACHINE(machine);
->>>> @@ -877,11 +928,12 @@ static void virt_machine_init(MachineState =
-*machine)
->>>>          virt_high_pcie_memmap.base =3D VIRT32_HIGH_PCIE_MMIO_BASE;
->>>>          virt_high_pcie_memmap.size =3D VIRT32_HIGH_PCIE_MMIO_SIZE;
->>>>      } else {
->>>> +        const hwaddr mem_limit =3D BIT_ULL(56) - =
-VIRT64_HIGH_PCIE_MMIO_SIZE;
->>>=20
->>> Instead of BIT_ULL(56) please add a macro with a meaningful name.
->> I=E2=80=99ll make the change in v2.
->>>=20
->>>=20
->>> Thanks,
->>> Daniel
->>>> +        hwaddr mem_end =3D virt_init_device_memory(s, mem_limit);
->>>> +
->>>>          virt_high_pcie_memmap.size =3D VIRT64_HIGH_PCIE_MMIO_SIZE;
->>>> -        virt_high_pcie_memmap.base =3D s->memmap[VIRT_DRAM].base +
->>>> -                                     machine->ram_size;
->>>> -        virt_high_pcie_memmap.base =3D
->>>> -            ROUND_UP(virt_high_pcie_memmap.base, =
-virt_high_pcie_memmap.size);
->>>> +        virt_high_pcie_memmap.base =3D ROUND_UP(mem_end,
->>>> +                                              =
-VIRT64_HIGH_PCIE_MMIO_SIZE);
->>>>      }
->>>>        /* register system main memory (actual RAM) */
->> Thanks,
->> Qingwei
-
+diff --git a/docs/specs/riscv-iommu.rst b/docs/specs/riscv-iommu.rst
+index 571a6a6cc9..0136df58fd 100644
+--- a/docs/specs/riscv-iommu.rst
++++ b/docs/specs/riscv-iommu.rst
+@@ -74,6 +74,9 @@ Several options are available to control the capabilities of the device, namely:
+ - "g-stage": enable g-stage support
+ - "hpm-counters": number of hardware performance counters available. Maximum value is 31.
+   Default value is 31. Use 0 (zero) to disable HPM support
++- "icvec-avail-vectors": highest selectable interrupt vector number for each
++  interrupt cause, encoded as four 4-bit fields (CIV, FIV, PMIV and PIV).
++  Each field must be between 0 and 3. Default value is 0x3333
+ - "vendor-id"/"device-id": pci device ID. Defaults to 1b36:0014 (Redhat)
+ 
+ riscv-iommu-sys device
+@@ -99,6 +102,11 @@ riscv-iommu options:
+ - "off": on (DMA disabled)
+ - "s-stage": enabled
+ - "g-stage": enabled
++- "irq-count": number of wired interrupts exposed by the device. Must be
++  between 1 and 4. Default value is 4
++- "icvec-avail-vectors": highest selectable interrupt vector number for each
++  interrupt cause; each 4-bit field must be less than "irq-count". Default
++  value is 0x3333
+ 
+ .. _iommu1.0.0: https://github.com/riscv-non-isa/riscv-iommu/releases/download/v1.0.0/riscv-iommu.pdf
+ 
+diff --git a/hw/riscv/riscv-iommu-sys.c b/hw/riscv/riscv-iommu-sys.c
+index cc1c2b8cae..90ff77f419 100644
+--- a/hw/riscv/riscv-iommu-sys.c
++++ b/hw/riscv/riscv-iommu-sys.c
+@@ -31,8 +31,6 @@
+ 
+ #include "riscv-iommu.h"
+ 
+-#define RISCV_IOMMU_SYSDEV_ICVEC_VECTORS 0x3333
+-
+ #define RISCV_IOMMU_PCI_MSIX_VECTORS 5
+ 
+ /* RISC-V IOMMU System Platform Device Emulation */
+@@ -41,6 +39,7 @@ struct RISCVIOMMUStateSys {
+     SysBusDevice     parent;
+     uint64_t         addr;
+     uint32_t         base_irq;
++    uint32_t         irq_count;
+     DeviceState      *irqchip;
+     RISCVIOMMUState  iommu;
+ 
+@@ -259,7 +258,25 @@ static void riscv_iommu_sys_realize(DeviceState *dev, Error **errp)
+     PCIBus *pci_bus;
+     qemu_irq irq;
+ 
+-    qdev_realize(DEVICE(&s->iommu), NULL, errp);
++    if (s->irq_count < 1 || s->irq_count > RISCV_IOMMU_INTR_COUNT) {
++        error_setg(errp, "irq-count must be between 1 and %u",
++                   RISCV_IOMMU_INTR_COUNT);
++        return;
++    }
++
++    for (unsigned int i = 0; i < RISCV_IOMMU_INTR_COUNT; i++) {
++        unsigned int avail = (s->iommu.icvec_avail_vectors >> (4 * i)) & 0xf;
++
++        if (avail >= s->irq_count) {
++            error_setg(errp, "icvec-avail-vectors must be less than "
++                       "irq-count for each interrupt cause");
++            return;
++        }
++    }
++
++    if (!qdev_realize(DEVICE(&s->iommu), NULL, errp)) {
++        return;
++    }
+     sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->iommu.regs_mr);
+     if (s->addr) {
+         sysbus_mmio_map(SYS_BUS_DEVICE(s), 0, s->addr);
+@@ -273,8 +290,8 @@ static void riscv_iommu_sys_realize(DeviceState *dev, Error **errp)
+     s->iommu.notify = riscv_iommu_sysdev_notify;
+     s->iommu.msi_enabled = riscv_iommu_sysdev_msi_enabled;
+ 
+-    /* 4 IRQs are defined starting from s->base_irq */
+-    for (int i = 0; i < RISCV_IOMMU_INTR_COUNT; i++) {
++    /* Wired IRQs are defined starting from s->base_irq */
++    for (unsigned int i = 0; i < s->irq_count; i++) {
+         sysbus_init_irq(sysdev, &s->irqs[i]);
+         irq = qdev_get_gpio_in(s->irqchip, s->base_irq + i);
+         sysbus_connect_irq(sysdev, i, irq);
+@@ -291,7 +308,6 @@ static void riscv_iommu_sys_init(Object *obj)
+     object_initialize_child(obj, "iommu", iommu, TYPE_RISCV_IOMMU);
+     qdev_alias_all_properties(DEVICE(iommu), obj);
+ 
+-    iommu->icvec_avail_vectors = RISCV_IOMMU_SYSDEV_ICVEC_VECTORS;
+     riscv_iommu_set_cap_igs(iommu, RISCV_IOMMU_CAP_IGS_BOTH);
+ }
+ 
+@@ -327,6 +343,8 @@ DeviceState *riscv_create_iommu_sys(DeviceState *mmio_irqchip,
+ static const Property riscv_iommu_sys_properties[] = {
+     DEFINE_PROP_UINT64("addr", RISCVIOMMUStateSys, addr, 0),
+     DEFINE_PROP_UINT32("base-irq", RISCVIOMMUStateSys, base_irq, 0),
++    DEFINE_PROP_UINT32("irq-count", RISCVIOMMUStateSys, irq_count,
++                       RISCV_IOMMU_INTR_COUNT),
+     DEFINE_PROP_LINK("irqchip", RISCVIOMMUStateSys, irqchip,
+                      TYPE_DEVICE, DeviceState *),
+ };
+diff --git a/hw/riscv/riscv-iommu.c b/hw/riscv/riscv-iommu.c
+index 5209ed2c23..4d6ab6ce5f 100644
+--- a/hw/riscv/riscv-iommu.c
++++ b/hw/riscv/riscv-iommu.c
+@@ -2716,6 +2716,16 @@ static void riscv_iommu_realize(DeviceState *dev, Error **errp)
+ {
+     RISCVIOMMUState *s = RISCV_IOMMU(dev);
+ 
++    /*
++     * ICVEC has four 4-bit vector fields; QEMU currently supports up to
++     * four vectors per interrupt cause (0b11 in each field).
++     */
++    if (s->icvec_avail_vectors & ~UINT64_C(0x3333)) {
++        error_setg(errp, "icvec-avail-vectors must be between 0 and 3 for "
++                   "each interrupt cause");
++        return;
++    }
++
+     /* Report QEMU target physical address space limits. */
+     s->cap = set_field(s->cap, RISCV_IOMMU_CAP_PAS, s->pas_bits);
+ 
+@@ -2880,6 +2890,9 @@ static const Property riscv_iommu_properties[] = {
+     DEFINE_PROP_UINT32("version", RISCVIOMMUState, version,
+         RISCV_IOMMU_SPEC_DOT_VER),
+     DEFINE_PROP_UINT32("pas-bits", RISCVIOMMUState, pas_bits, 0),
++    /* 4 available vectors per interrupt cause (0b11 in each field). */
++    DEFINE_PROP_UINT64("icvec-avail-vectors", RISCVIOMMUState,
++                       icvec_avail_vectors, 0x3333),
+     DEFINE_PROP_UINT32("bus", RISCVIOMMUState, bus, 0x0),
+     DEFINE_PROP_UINT32("ioatc-limit", RISCVIOMMUState, iot_limit,
+         LIMIT_CACHE_IOT),
+-- 
+2.98.0
 
 
