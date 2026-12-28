@@ -1,140 +1,138 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4103E606A31F
-	for <qemu-riscv@archiver.kernel.org>; Mon, 28 Dec 2026 14:11:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57014606A31F
+	for <qemu-riscv@archiver.kernel.org>; Mon, 28 Dec 2026 14:32:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fGVI4zOf;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fk/3ZNYj
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=polDvUFb;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MBypY65i
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xiBRQ-0001R9-5o; Mon, 28 Dec 2026 09:11:12 -0500
+	id 1xiBm0-0004cF-7R; Mon, 28 Dec 2026 09:32:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xiBQy-0001Ot-II
- for qemu-riscv@nongnu.org; Mon, 28 Dec 2026 09:10:47 -0500
+ id 1xiBll-0004bc-3t
+ for qemu-riscv@nongnu.org; Mon, 28 Dec 2026 09:32:13 -0500
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xiBQu-0007SA-9P
- for qemu-riscv@nongnu.org; Mon, 28 Dec 2026 09:10:44 -0500
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+ id 1xiBli-0004ae-Qa
+ for qemu-riscv@nongnu.org; Mon, 28 Dec 2026 09:32:12 -0500
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BSBpF3e3147852
- for <qemu-riscv@nongnu.org>; Mon, 28 Dec 2026 14:10:34 GMT
+ 6BSBpWuE1101023
+ for <qemu-riscv@nongnu.org>; Mon, 28 Dec 2026 14:32:09 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 0QQKNN/4bHhpa8XLSMDdTkaz5JOfQ8HtKz3IwJ1HUbY=; b=fGVI4zOfkDKNV45g
- 4dLxccpsna8KwCXUF7TEka5oPHPKspfovl/xG/LYtH/RrMzVPn0ciolduBWDMIvE
- AH+hVCpe8V0F3U3WJ/K3ipg4IdSFZAvfEBRrlR6P2FV04D4+WTksnnkMje1eUccy
- m0DoF6oG3ZU4HaIMValwAi9JhMMtYj91yGqsjLjup1yniSOWqNYGAJQ8nJiZc2Bd
- gpKwQT+uip6Y5PXslCn37eL4VPPA6pv3LUXeMiLheEQbV/mUz/NHoL3/LGGqR24v
- 0t2HXOcBGrwENFue36U4nHW0NaLSdFDDUldQZJVfOvCatKh9NQWZ2xtxgDDf3Cg3
- Kb2I2w==
-Received: from mail-yw1-f198.google.com (mail-yw1-f198.google.com
- [209.85.128.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5t0wdtw-1
+ amXQFFkzCTCX2sd/XblEgkfraW8nJoxpYNZQSvyLNc0=; b=polDvUFbzSl76Edb
+ AuGyRVeMfeQs8C3xFKCLeeUx2Vg4wqGroKFpJFkM/hE7d5oMHqBlvsuL2s+01Qsq
+ gk7pAtTMuJIjT23XziRZHfwSi2CLtZ+pEKUhHq/YtdI8A+45IK9TmlnvTjx3NcAR
+ eu7+ZttdVLiQ5V/8Kdui6ok4/a0iTZjQ3Rxt3b03OKsJo55x5SwE7csQL3HpAOQs
+ NO6dNB7eZqtLunSPMGZCdVPSY+bFuq2YwwI0Jf7ZfxidoRtYQIwLkGHU9vDadW5R
+ hL2XXHgQNp3nAvanUT2OacvYa8ivVKgN76biftjFyPmykCglim/1C8883zEtkNc/
+ B2b8UA==
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
+ [209.85.219.70])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt6rjwc7g-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Mon, 28 Dec 2026 14:10:34 +0000 (GMT)
-Received: by mail-yw1-f198.google.com with SMTP id
- 00721157ae682-8b9384b4076so49205317b3.3
- for <qemu-riscv@nongnu.org>; Mon, 28 Dec 2026 06:10:34 -0800 (PST)
+ for <qemu-riscv@nongnu.org>; Mon, 28 Dec 2026 14:32:08 +0000 (GMT)
+Received: by mail-qv1-f70.google.com with SMTP id
+ 6a1803df08f44-9249f94fccfso88140966d6.1
+ for <qemu-riscv@nongnu.org>; Mon, 28 Dec 2026 06:32:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798467034; x=1799071834; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1798468327; x=1799073127; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=0QQKNN/4bHhpa8XLSMDdTkaz5JOfQ8HtKz3IwJ1HUbY=;
- b=fk/3ZNYjF7HCvAl/HcYxv1U2mLPZvstmo0KgIrlY/AItU+sq2gZbaId9RkkAb1Ws/s
- mlFtO8sveW4q7SX7Hl+tS/nExzcI5XdCzpYrYL6Giug48bsIP86ljQTja4pf+I+vS7R+
- b+Q/hru8pagGffOWn2vreD2tHeZT9LmjptnkmTdbU3rxhEY1kcBYXHV4nOa9I5zSkALh
- JCzPEx7IU5MLG94viR0D5UlGYvJDWM8OXfMy2g0m7y+E3wyZCK6FVfBTRdqNFyu4/UhV
- dT8Q5cJjLOMllkf6zJsqbQpD5sY+nPsBRLCR6hppm/Cf9mc1qsWCdq7Q27MA0ZH73IJy
- FRjA==
+ bh=amXQFFkzCTCX2sd/XblEgkfraW8nJoxpYNZQSvyLNc0=;
+ b=MBypY65iKgU8WVQJf4tMYVNb/mPsVQHypkN1qIInGjiPh69UIknJMICLHdiNqxlOle
+ QRU1hs8KRc2saqpgN5BUUGPIuEemW7Kb0YlWyAiBcPgZNAodL/4bnt1/QA4+lLCiR9fp
+ i0F2A2L1+pxuikFi+MYw7nCCrgvU7dlhqmBdkHuNLwBhCrZvaI+1ZKDEJqubEA+LAHKc
+ o661z+ITKj5BXje9z5ZnA5OycTd5CKoLDUwpOCmeA3B4+5SUCT9jnBFiA8mEXzVpbU99
+ EJoZEJWKB2njB+NDoMRohccZH2lfVl8xKkSd0g/6/DLLzVwhMVVHNe32VvmE5meorWd3
+ LhRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798467034; x=1799071834;
+ d=1e100.net; s=20260707; t=1798468327; x=1799073127;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=0QQKNN/4bHhpa8XLSMDdTkaz5JOfQ8HtKz3IwJ1HUbY=;
- b=ZqIj7eRJf6UsKa0EJ2y7Ns52Cc7xQNOUwjz0pELLyFVtfQm97ZqLhK57ohcJlgG8Hx
- Tc9iB+D1JX8F03rU+zmKm7pLOVDNGJLgut8SDTV9/cfIysvudT1bRApN9TFox6LcatIt
- ctcugvTN7ohZnC4Ov6/hKnUZjSpN7IVQXXSnEywfTQLNDQE6H1VH4r81pplF8PP0a5+7
- 7NEvBJNvA6dHypw8Q60rSh9hjvMdyqpxd7cMD+LAhml8nUoSR/5/Cl5rBhIS/IKivHei
- zxICatDp/XdyxjWJ60Vl575Gr42Am5Fs5MrEbCsrLqziGrKn4/MclxGQ0gxah/LhuGjX
- beOg==
-X-Gm-Message-State: AB4q+uFbt160eh6WZy2SRnRm7Kr8GVYfvtQeoEZ5EHlNKFQGbAl9SNDo
- eOAZC7+OW4A1Jvdnj3yxeybW+wTyQ9cNMIxDKkyJKUMou2WaecKv3KEzVyRekNQxU8EppZd+kYX
- C+Bj96ZW18CIndmXymK3agNhGjcCuhpZ43+eRepxCi85IQSzDAIcGDeia9w==
-X-Gm-Gg: AZFdTZfnj2e9Nb6kg06g4yr2k0GDJWS4+6m8MRIAp0voLkWFSMwli1Eu9ZcWBO4awFX
- KsYU8GmmHwpURS1wRQGKYNA6Fjwfe2w+LoOhCoXQB8Bgu0QhkRbYqwbkIMmJZWUadHucQiG4BY5
- hpAtwluIoWdS2C073pb7LiJdvtNr9cY50/Yzqnfgp0N/Vp61HveLfBr7zDyA3a/jWG1W1oJTeVN
- vJFnS7iFA7jActiRU0vy0BzLDgwxVTBRuzFr+3hRe8z3fWIp8KZft9z1d18v+Lu9xf/eRVdO5ze
- kiiic1te5qrDqwBGzlvI6UStFDoYwwfzTcmBTjjkm5noov06yDVq09mlBzpaM/T+0ZQ68pq3WFo
- gjgZT+xEPCi39inqsRwIylL1GQQgaRIr7xlF4OmxXuul5WBc5uppphjYatYGo2z20uRAKNvSMYn
- 8uBQchgeAJwWKTK7r/kwlW
-X-Received: by 2002:a05:690c:f13:b0:8b9:4f81:e273 with SMTP id
- 00721157ae682-8b94f81e993mr22667087b3.12.1798467033455; 
- Mon, 28 Dec 2026 06:10:33 -0800 (PST)
-X-Received: by 2002:a05:690c:f13:b0:8b9:4f81:e273 with SMTP id
- 00721157ae682-8b94f81e993mr22666987b3.12.1798467032782; 
- Mon, 28 Dec 2026 06:10:32 -0800 (PST)
+ bh=amXQFFkzCTCX2sd/XblEgkfraW8nJoxpYNZQSvyLNc0=;
+ b=Q5H1TiuKoQcZ5LrXZC1LMX8Cg4hNcg3M0WAQgfyfjsBPoAECPu4ZwtcjttkLeanx+b
+ zhTboUHKmnBqTAD9hMHgfmVh0D7ttWA59nw4RE3KB15id0mhNNN3HhDzRoKtb3sCoqjp
+ kC2xr+rbxtVK8GB7UQX0tAT8scR34rXnK76DJ6ykZaz4JHokZUn5badVxum1nad4JnLB
+ PGJx3RXTW6nV9/+QzWEkQQB3gMc8nXQqNGDcShvkv1eH1VRSz3TGLTh+2ZQZXmXBEO2m
+ jhTM+JNnWGDFwrVU6Mv3TqIQSpwBzctll7lrIxADIKh/1DDLd7zQNdFv8gkY5eGPMci4
+ sCdA==
+X-Gm-Message-State: AB4q+uEVT7Mg8xyAciCzWFMRx8lZi/NAON+Xqwoiota6x3dszWqB93ht
+ N/uq+GgRo1uVgBgRx6y9FRhWPE5x8d80AzGiBqFiO+QJTkQOEFRB6uWoYJDP1Miqu1KuzzVXEyf
+ 05hN7gpG/G17pjaiz7aM0W5grJgDl+1TriUOqfgMclwF0S/V+aimwzih0ew==
+X-Gm-Gg: AZFdTZd/ZEIJebVezuNLoAfBy1lDPHIHBtIJlkJ1PInfYbOtrl9R/x0upnaaU2LqXcY
+ 78x7ZhwbmLyjiEkxPQUDnQjZJuBIqllQ1nNGpkefs0Zfrnf6VG1RATkQDPqlSLzWN6TEyIOaD0D
+ SMDjHHUSvg5/ry+L1Bz/bxuirwed+oKWqcaIyb/wXJfZyzkLRB2uDo5In6tzQBV8/Ntm7bE0JPw
+ se1RBVLekSq4xhFou3ha5FVYgmcxUMLBQl66Y9usHO7oWgorvx0mDVXqR8Ws6ovCsz0Ro96cTbs
+ xLM6H8LfPRKgc7gHbMOlIA+p1TY2Gx3/Q0H2caUnrDdR6TJ/IthtpIz0aamIYFZSOIIHVQmtfsn
+ Fhy7pcfHekPlhI/2I/mZQfghEDeLHPHbYG6UhEfI73deJDi4B+KqmEFeecZztXSgBjjgIp5owM2
+ NFzBBLaUJqoYPJ/aO1aKly
+X-Received: by 2002:a05:6214:5096:b0:924:9b15:8a3d with SMTP id
+ 6a1803df08f44-9249fe5319amr347339376d6.28.1798468326833; 
+ Mon, 28 Dec 2026 06:32:06 -0800 (PST)
+X-Received: by 2002:a05:6214:5096:b0:924:9b15:8a3d with SMTP id
+ 6a1803df08f44-9249fe5319amr347338926d6.28.1798468326226; 
+ Mon, 28 Dec 2026 06:32:06 -0800 (PST)
 Received: from [192.168.68.102] ([187.101.184.254])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b90024d6besm103737577b3.28.2026.12.28.06.10.30
+ 6a1803df08f44-9249faef6c8sm170908116d6.2.2026.12.28.06.32.04
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 28 Dec 2026 06:10:32 -0800 (PST)
-Message-ID: <9a46cfb1-6c36-40d7-9440-41dfacce73e9@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 11:10:28 -0300
+ Mon, 28 Dec 2026 06:32:05 -0800 (PST)
+Message-ID: <35316afd-ca11-40eb-8b12-f6ffdc8c3811@oss.qualcomm.com>
+Date: Mon, 28 Dec 2026 11:32:02 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] hw/riscv: riscv-iommu-sys: make wired interrupt count
- configurable
-To: Zixin Wang <w1355457260@gmail.com>, qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, Alistair Francis <alistair.francis@wdc.com>,
- Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li <liwei1518@gmail.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+Subject: Re: [PATCH] target/riscv/tcg: check PMP only for the bytes in the
+ current page
+To: Mahmoud Abumandour <ma.mandourr@gmail.com>, qemu-devel@nongnu.org
+Cc: qemu-riscv@nongnu.org, Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
+ <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
  Chao Liu <chao.liu@processmission.com>
-References: <20261228102045.34835-1-w1355457260@gmail.com>
+References: <20261225074434.2399369-1-ma.mandourr@gmail.com>
 From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Content-Language: en-US
-In-Reply-To: <20261228102045.34835-1-w1355457260@gmail.com>
+In-Reply-To: <20261225074434.2399369-1-ma.mandourr@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=T/8Z3PKQ c=1 sm=1 tr=0 ts=6b326dda cx=c_pps
- a=g1v0Z557R90hA0UpD/5Yag==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=VwQbUJbxAAAA:8 a=t9496tuAAAAA:8 a=V1jnuoLLAAAA:20 a=pGLkceISAAAA:8
- a=EUspDBNiAAAA:8 a=GWB9ulVs7hiY9CZyhgEA:9 a=QEXdDO2ut3YA:10
- a=MFSWADHSvvjO3QEy5MdX:22 a=4wQ91nGE5lQcD7eh5OX0:22 a=bA3UWDv6hWIuX7UZL3qL:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA1NSBTYWx0ZWRfXzQdrx3T86fSb
- U99+0LYcNXsbDDQMNUiy7f5DNXpc0mr5ZlZAGTiE4+BiCudk+dhFDN5ELTu8Adt0ZmOyf+H6X6d
- 7d3RDzB3UnyC3Sg8V2sFXcWjrtJ73r0bxYtrWbuoEr2wobPoObQPTKSH2VQzUrMeqzq8RsLCqxY
- qAldFrHegu4Fd+qF30p4F3nxLN+5FKYnfDrmK2JInjIKaj1EhTPySnHXQbfpNQLKmn1DCvACpxs
- FGn4Ma/kOYuyOe0radMh3JcGCFGXCnb71786NIhIQlwEYMXdsWY0ySqG0kw4gVcR5Y2FT7dGXCd
- KthlcBMcLMSJ5urUfOqREcZ7GfDX0vfNQplGhOXtS9hevBOFPIXrcviyjptjFRxiwUs+hBAl5Ag
- kMXlGiu8hBkwjWj65UShpcWH/psFIWG4NJfbwggwK2yWYHOf3+eRgvAzJ00ktwzZT8kcFcI2AL1
- vwOGcLte3VEK0wA6LCw==
-X-Proofpoint-GUID: HrOmeo6S2lkI4M9XT9l3UoMIg6Qlkatz
-X-Proofpoint-ORIG-GUID: HrOmeo6S2lkI4M9XT9l3UoMIg6Qlkatz
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA1NSBTYWx0ZWRfXyeKGi6CK+0lC
- 8XHZCRLjbY4PDdLjL/J3mrptwU22izInE9pCF5cZVrVNAap2w6I2QOPMycm+B/cAbOtdelu1ya+
- ni0QiK41VkGrv2ymBlx7ZrJ2JV+bo0M=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA1NiBTYWx0ZWRfX64Ko4tmjGUSR
+ yu2W8vGGuUvbGEMaFkiLP1b5+N0Ad62e2DwBgMuL7UmcNvMRgLRheuQvrKrnNLeSVvmEJzF3yzL
+ bg3r13Gujd8vj34R/5W4VokvgLSdF5U=
+X-Proofpoint-ORIG-GUID: N1rZpEpYQnb75QDtV6aeF9huTP4GcEHc
+X-Proofpoint-GUID: N1rZpEpYQnb75QDtV6aeF9huTP4GcEHc
+X-Authority-Analysis: v=2.4 cv=DYGCOftW c=1 sm=1 tr=0 ts=6b3272e8 cx=c_pps
+ a=oc9J++0uMp73DTRD5QyR2A==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
+ a=Q0uMEPEp0LLUO7Rv:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=xeqrRX6Ii6oBZ4MzunYA:9 a=QEXdDO2ut3YA:10
+ a=iYH6xdkBrDN1Jqds4HTS:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA1NiBTYWx0ZWRfX2zf+NUxXKiJq
+ C5gVb8I72qFAkkqmVjyHsHyruo7QPMd6hyXyPfAJ43GJq3Ha0dJxIDCNDpaomy5ro2fkMieDEWi
+ AzIAzf+sHiMdZZA7XtEbW4azneqorHSTFDTZtfy5MWMLimUT8Vxv/ab+6vfslvAnG1ChUWKQpVU
+ cmCNxjkeQuzPPlaJMGePPpRdEgXb7R4ilvHfSiWcYkMWt7pDHH9a+FcjXEVH1+wkdzYusT4cHhS
+ zGEJZyimQM1KF244ZNh44MID+vl1DZTwtSSpyVD7KI2msNquDm8EB+5buiOpejNN+bE/4YHMwyM
+ ceWy9x+dGnyUpHiKoDhVLIzWQjjEavqmMQcTX5OGIRyozL3GI1gMbclViCuwjfdjkOrcwAYuY83
+ qxQp+YJQDEIycQFQ2aaZXJEr5WTYFTUf2cursz4K6RAtcS3HswKfSD/zGuo8Cs0s3YIoLVVMddN
+ zdL72dOAXRqvnQZfwTQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-28_04,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 adultscore=0 priorityscore=1501 impostorscore=0
- clxscore=1015 malwarescore=0 phishscore=0 bulkscore=0 lowpriorityscore=0
+ suspectscore=0 spamscore=0 clxscore=1015 malwarescore=0 priorityscore=1501
+ phishscore=0 adultscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280055
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280056
 Received-SPF: pass client-ip=205.220.168.131;
  envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
 X-Spam_score_int: -27
@@ -155,184 +153,79 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-On 12/28/2026 7:20 AM, Zixin Wang wrote:
-> The RISC-V IOMMU system platform device always exposes four wired
-> interrupts (RISCV_IOMMU_INTR_COUNT) and advertises four available
-> vectors through ICVEC (0x3333).  A platform IOMMU with a different
-> number of wired interrupts cannot be modelled with the wrapper: the
-> SpacemiT K3 T100 IOMMU, for example, has a single wired interrupt, so a
-> fixed count of four would claim unused APLIC sources and report four
-> available vectors to software.
+On 12/25/2026 4:44 AM, Mahmoud Abumandour wrote:
+> Restrict PMP checks to the current page. Accesses that cross the page
+> can require two translations to non-contiguous frames. A check for a
+> single contiguous access can cause a spurious access fault
 > 
-> Add an "irq-count" property to the system platform device, defaulting
-> to RISCV_IOMMU_INTR_COUNT, and an "icvec-avail-vectors" property to the
-> RISC-V IOMMU device, defaulting to 0x3333, so existing users (virt,
-> server_platform_ref) are unchanged.  Validate both values and that
-> icvec-avail-vectors does not allow vectors beyond the configured
-> irq-count, create/connect only the requested number of wired IRQs, and
-> propagate qdev_realize() failure instead of continuing with a partially
-> realized IOMMU.
-> 
-> Link: https://lore.kernel.org/qemu-devel/20261221-spacemit_k3-v3-0-aa515cbd887b@oss.tenstorrent.com/
-> Signed-off-by: Zixin Wang <w1355457260@gmail.com>
+> Signed-off-by: Mahmoud Abumandour <ma.mandourr@gmail.com>
+
+Please add a:
+
+Fixes: db21e6f72721 ("RISC-V: Fix a PMP check with the correct access size")
+
 > ---
+
+
+
+>   target/riscv/tcg/cpu_helper.c | 9 +++++++--
+>   1 file changed, 7 insertions(+), 2 deletions(-)
+> 
+> diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
+> index 27e9f2e179..8a3212b02f 100644
+> --- a/target/riscv/tcg/cpu_helper.c
+> +++ b/target/riscv/tcg/cpu_helper.c
+> @@ -1789,6 +1789,11 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+>       /* default TLB page size */
+>       hwaddr tlb_size = TARGET_PAGE_SIZE;
+>   
+
+No need to add a blank line between 'tlb_size' and the new variables.  It's
+all the same (and rather big) declaration block.
+
+
+With these changes:
+
 
 Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
-> Changes in v2:
-> - Add an "icvec-avail-vectors" property (default 0x3333) to the
->    RISC-V IOMMU device instead of deriving the mask from irq-count, as
->    suggested by Daniel Henrique Barboza, and validate it.
-> - Validate that icvec-avail-vectors does not select vectors beyond
->    irq-count, and document both properties.
-> 
->   docs/specs/riscv-iommu.rst |  8 ++++++++
->   hw/riscv/riscv-iommu-sys.c | 30 ++++++++++++++++++++++++------
->   hw/riscv/riscv-iommu.c     | 13 +++++++++++++
->   3 files changed, 45 insertions(+), 6 deletions(-)
-> 
-> diff --git a/docs/specs/riscv-iommu.rst b/docs/specs/riscv-iommu.rst
-> index 571a6a6cc9..0136df58fd 100644
-> --- a/docs/specs/riscv-iommu.rst
-> +++ b/docs/specs/riscv-iommu.rst
-> @@ -74,6 +74,9 @@ Several options are available to control the capabilities of the device, namely:
->   - "g-stage": enable g-stage support
->   - "hpm-counters": number of hardware performance counters available. Maximum value is 31.
->     Default value is 31. Use 0 (zero) to disable HPM support
-> +- "icvec-avail-vectors": highest selectable interrupt vector number for each
-> +  interrupt cause, encoded as four 4-bit fields (CIV, FIV, PMIV and PIV).
-> +  Each field must be between 0 and 3. Default value is 0x3333
->   - "vendor-id"/"device-id": pci device ID. Defaults to 1b36:0014 (Redhat)
->   
->   riscv-iommu-sys device
-> @@ -99,6 +102,11 @@ riscv-iommu options:
->   - "off": on (DMA disabled)
->   - "s-stage": enabled
->   - "g-stage": enabled
-> +- "irq-count": number of wired interrupts exposed by the device. Must be
-> +  between 1 and 4. Default value is 4
-> +- "icvec-avail-vectors": highest selectable interrupt vector number for each
-> +  interrupt cause; each 4-bit field must be less than "irq-count". Default
-> +  value is 0x3333
->   
->   .. _iommu1.0.0: https://github.com/riscv-non-isa/riscv-iommu/releases/download/v1.0.0/riscv-iommu.pdf
->   
-> diff --git a/hw/riscv/riscv-iommu-sys.c b/hw/riscv/riscv-iommu-sys.c
-> index cc1c2b8cae..90ff77f419 100644
-> --- a/hw/riscv/riscv-iommu-sys.c
-> +++ b/hw/riscv/riscv-iommu-sys.c
-> @@ -31,8 +31,6 @@
->   
->   #include "riscv-iommu.h"
->   
-> -#define RISCV_IOMMU_SYSDEV_ICVEC_VECTORS 0x3333
-> -
->   #define RISCV_IOMMU_PCI_MSIX_VECTORS 5
->   
->   /* RISC-V IOMMU System Platform Device Emulation */
-> @@ -41,6 +39,7 @@ struct RISCVIOMMUStateSys {
->       SysBusDevice     parent;
->       uint64_t         addr;
->       uint32_t         base_irq;
-> +    uint32_t         irq_count;
->       DeviceState      *irqchip;
->       RISCVIOMMUState  iommu;
->   
-> @@ -259,7 +258,25 @@ static void riscv_iommu_sys_realize(DeviceState *dev, Error **errp)
->       PCIBus *pci_bus;
->       qemu_irq irq;
->   
-> -    qdev_realize(DEVICE(&s->iommu), NULL, errp);
-> +    if (s->irq_count < 1 || s->irq_count > RISCV_IOMMU_INTR_COUNT) {
-> +        error_setg(errp, "irq-count must be between 1 and %u",
-> +                   RISCV_IOMMU_INTR_COUNT);
-> +        return;
-> +    }
+
+
+> +    int page_offset = address & ~TARGET_PAGE_MASK;
+> +    int pmp_left = TARGET_PAGE_SIZE - page_offset;
+> +    /* check only within the current page if it crosses page boundary */
+> +    int pmp_size = size > pmp_left ? pmp_left : size;
 > +
-> +    for (unsigned int i = 0; i < RISCV_IOMMU_INTR_COUNT; i++) {
-> +        unsigned int avail = (s->iommu.icvec_avail_vectors >> (4 * i)) & 0xf;
-> +
-> +        if (avail >= s->irq_count) {
-> +            error_setg(errp, "icvec-avail-vectors must be less than "
-> +                       "irq-count for each interrupt cause");
-> +            return;
-> +        }
-> +    }
-> +
-> +    if (!qdev_realize(DEVICE(&s->iommu), NULL, errp)) {
-> +        return;
-> +    }
->       sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->iommu.regs_mr);
->       if (s->addr) {
->           sysbus_mmio_map(SYS_BUS_DEVICE(s), 0, s->addr);
-> @@ -273,8 +290,8 @@ static void riscv_iommu_sys_realize(DeviceState *dev, Error **errp)
->       s->iommu.notify = riscv_iommu_sysdev_notify;
->       s->iommu.msi_enabled = riscv_iommu_sysdev_msi_enabled;
+>       env->guest_phys_fault_addr = 0;
 >   
-> -    /* 4 IRQs are defined starting from s->base_irq */
-> -    for (int i = 0; i < RISCV_IOMMU_INTR_COUNT; i++) {
-> +    /* Wired IRQs are defined starting from s->base_irq */
-> +    for (unsigned int i = 0; i < s->irq_count; i++) {
->           sysbus_init_irq(sysdev, &s->irqs[i]);
->           irq = qdev_get_gpio_in(s->irqchip, s->base_irq + i);
->           sysbus_connect_irq(sysdev, i, irq);
-> @@ -291,7 +308,6 @@ static void riscv_iommu_sys_init(Object *obj)
->       object_initialize_child(obj, "iommu", iommu, TYPE_RISCV_IOMMU);
->       qdev_alias_all_properties(DEVICE(iommu), obj);
+>       qemu_log_mask(CPU_LOG_MMU, "%s ad %" VADDR_PRIx " rw %d mmu_idx %d\n",
+> @@ -1833,7 +1838,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
 >   
-> -    iommu->icvec_avail_vectors = RISCV_IOMMU_SYSDEV_ICVEC_VECTORS;
->       riscv_iommu_set_cap_igs(iommu, RISCV_IOMMU_CAP_IGS_BOTH);
->   }
+>               if (ret == TRANSLATE_SUCCESS) {
+>                   ret = get_physical_address_pmp(env, &prot_pmp, pa,
+> -                                               size, access_type, mode);
+> +                                               pmp_size, access_type, mode);
+>                   tlb_size = pmp_get_tlb_size(env, pa);
 >   
-> @@ -327,6 +343,8 @@ DeviceState *riscv_create_iommu_sys(DeviceState *mmio_irqchip,
->   static const Property riscv_iommu_sys_properties[] = {
->       DEFINE_PROP_UINT64("addr", RISCVIOMMUStateSys, addr, 0),
->       DEFINE_PROP_UINT32("base-irq", RISCVIOMMUStateSys, base_irq, 0),
-> +    DEFINE_PROP_UINT32("irq-count", RISCVIOMMUStateSys, irq_count,
-> +                       RISCV_IOMMU_INTR_COUNT),
->       DEFINE_PROP_LINK("irqchip", RISCVIOMMUStateSys, irqchip,
->                        TYPE_DEVICE, DeviceState *),
->   };
-> diff --git a/hw/riscv/riscv-iommu.c b/hw/riscv/riscv-iommu.c
-> index 5209ed2c23..4d6ab6ce5f 100644
-> --- a/hw/riscv/riscv-iommu.c
-> +++ b/hw/riscv/riscv-iommu.c
-> @@ -2716,6 +2716,16 @@ static void riscv_iommu_realize(DeviceState *dev, Error **errp)
->   {
->       RISCVIOMMUState *s = RISCV_IOMMU(dev);
+>                   qemu_log_mask(CPU_LOG_MMU,
+> @@ -1868,7 +1873,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
 >   
-> +    /*
-> +     * ICVEC has four 4-bit vector fields; QEMU currently supports up to
-> +     * four vectors per interrupt cause (0b11 in each field).
-> +     */
-> +    if (s->icvec_avail_vectors & ~UINT64_C(0x3333)) {
-> +        error_setg(errp, "icvec-avail-vectors must be between 0 and 3 for "
-> +                   "each interrupt cause");
-> +        return;
-> +    }
-> +
->       /* Report QEMU target physical address space limits. */
->       s->cap = set_field(s->cap, RISCV_IOMMU_CAP_PAS, s->pas_bits);
+>           if (ret == TRANSLATE_SUCCESS) {
+>               ret = get_physical_address_pmp(env, &prot_pmp, pa,
+> -                                           size, access_type, mode);
+> +                                           pmp_size, access_type, mode);
+>               tlb_size = pmp_get_tlb_size(env, pa);
 >   
-> @@ -2880,6 +2890,9 @@ static const Property riscv_iommu_properties[] = {
->       DEFINE_PROP_UINT32("version", RISCVIOMMUState, version,
->           RISCV_IOMMU_SPEC_DOT_VER),
->       DEFINE_PROP_UINT32("pas-bits", RISCVIOMMUState, pas_bits, 0),
-> +    /* 4 available vectors per interrupt cause (0b11 in each field). */
-> +    DEFINE_PROP_UINT64("icvec-avail-vectors", RISCVIOMMUState,
-> +                       icvec_avail_vectors, 0x3333),
->       DEFINE_PROP_UINT32("bus", RISCVIOMMUState, bus, 0x0),
->       DEFINE_PROP_UINT32("ioatc-limit", RISCVIOMMUState, iot_limit,
->           LIMIT_CACHE_IOT),
+>               qemu_log_mask(CPU_LOG_MMU,
 
 
