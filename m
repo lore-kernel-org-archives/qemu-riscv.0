@@ -1,80 +1,80 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A02606A6A8
-	for <qemu-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 04:08:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E819606A6AB
+	for <qemu-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 04:08:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vn46p3xc
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iFid7kDt
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xiOVE-0002Ib-4P; Mon, 28 Dec 2026 23:08:00 -0500
+	id 1xiOVp-0002Rd-Ti; Mon, 28 Dec 2026 23:08:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xiOVC-0002I2-2N
- for qemu-riscv@nongnu.org; Mon, 28 Dec 2026 23:07:58 -0500
-Received: from mail-pj1-x1029.google.com ([2607:f8b0:4864:20::1029])
+ id 1xiOVi-0002Qh-Tf
+ for qemu-riscv@nongnu.org; Mon, 28 Dec 2026 23:08:31 -0500
+Received: from mail-pf1-x432.google.com ([2607:f8b0:4864:20::432])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xiOVA-0004t0-Do
- for qemu-riscv@nongnu.org; Mon, 28 Dec 2026 23:07:57 -0500
-Received: by mail-pj1-x1029.google.com with SMTP id
- 98e67ed59e1d1-3bcb3cd4095so390468a91.0
- for <qemu-riscv@nongnu.org>; Mon, 28 Dec 2026 20:07:55 -0800 (PST)
+ id 1xiOVh-0004JK-B0
+ for qemu-riscv@nongnu.org; Mon, 28 Dec 2026 23:08:30 -0500
+Received: by mail-pf1-x432.google.com with SMTP id
+ d2e1a72fcca58-8f242854902so4080556b3a.1
+ for <qemu-riscv@nongnu.org>; Mon, 28 Dec 2026 20:08:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1798517274; x=1799122074; darn=nongnu.org;
+ d=linaro.org; s=google; t=1798517307; x=1799122107; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=Mig3lukE6PmWgCfHkacBFNti14gYX0G0dI9UKtcJ/SQ=;
- b=vn46p3xcLqGXgYxtQ9HbVCb4sAmfVwFmi4VmzQRj2J8ZztAxow66DWXBrrDsWuvypo
- diN/arxKz4oxKoJU+YZbl/8dM6UX1hsmipp8f9xm2snVOLyHrgCF5EYXpior3y+VMBp/
- mzx/svFqAOsoy7Rc/5hY1/6H6izpN0QM730dtvVDmecSAk/67O+/SPWBufxtdBN/STXs
- alvk3sslRLf8sUEvs2gHJe8uOHuZUz95CEwJZXqdMCLIn+dxJllzVKGMTuLwDe9dSdEb
- IADKJj6c5E0TWIvwJKgMHdo57gVKJ8h2ifBLIYD3THy8CImcSLLRZb5P08fmNZwpKyid
- O98A==
+ bh=3Kaq6W1/F3+Gz3ZBBFAk54Y+uPjhx/WMvVpKoSo9tCI=;
+ b=iFid7kDtdq+3XrT9Tw6Nu/GUyu1TqqsVR2T5Hz6HkzlY2KfyQKoELMJ83tB/nctVLI
+ 2NoBSr1ob2/2czTpkI+Htkvq2P7c+m9Nwlzou7yHDW+/RxOyWwmARhy9qub5jSgwzOdg
+ qaW1Je5vnFfa5BaxnFYtiWfCB1Al7pw2Trvb1GO0NKlfOlRAmVDB0o0hozBEGK1EfRrP
+ GJPQNsCbMEAGZPoEN6XLGie39boaqrMT+GxuQYLv7HHQs6xVKZdkkCciwaH6jvW1TDqz
+ gdiTkDRhdyaQ8Q4brnkCMULXn/WHQBJ6A8GUcEk+y0vF6iljfdVq6LKurk9BBoIfbHvA
+ PRGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798517274; x=1799122074;
+ d=1e100.net; s=20260707; t=1798517307; x=1799122107;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Mig3lukE6PmWgCfHkacBFNti14gYX0G0dI9UKtcJ/SQ=;
- b=2nloQfDtsfsNZp/oBj59KQjHct3o4CbSTDuQeFFclpbWhyzNLVZFYVzo2GSzuGFZOI
- NpI/DT0OhEEqUxJ7JJNQvPHeTfbuhdv/bA1qgIZ8Ti3KkEdIxMdnFj01deehfNl/Tf7/
- QgkyoF0bxdQLENfnv2BbwL7ycy/vZlA/4manEMusSotC65AANnXu2bkWJPTfw6bzoAvs
- k/qnjaefYsCKh95v6ekIWUGC4PX70qrThxionXGfG/ojfGUnfa2rW7ZQTg79y7mNacgt
- E7F9Mb1wK1eBT+5mbz/cqzHZ3Q42k9SiXbD0Uw0y5OzoJIA7xbFyFTHfp8rit2axtVX4
- oGBA==
+ bh=3Kaq6W1/F3+Gz3ZBBFAk54Y+uPjhx/WMvVpKoSo9tCI=;
+ b=ei8/l0FX3kW0licqzM2qKz1Mvtfc2UOpLuaVAFfbmr9DnKTwEx1VKmXIyu0AOVSu+x
+ AxEdOgz/a3xHvz//SKMAEQxtDguZkZ0mRJGSIr81/UZIJnfwwcf2cNGNemjyo+zl/2lj
+ u1Xd75MjGQ6yLsTgEZ4V01rol5qPLrkbgCmC3KKsSwsokNZtLf7UMQheiSTG7JJbwWP5
+ /ffG3l0V9y9u3Vi5V1Al3RWUlGQe6z07kigxy/DvEch2rfQdGiyNlhj6FQDqvfh+zSYi
+ MszLSv+LWyRHmZPwOaxUy9IYvXovO0dePMi1ylCh3+/LAk5bURg5GdBXCbD4nA7SNpZA
+ 2/ww==
 X-Forwarded-Encrypted: i=1;
- AL+hErENB13gdIpgJrSeLdzZuW3XG1g2i6kMjsFDjjoQtrs3EnExASsKS6yUINLxTtpXDuUc1od96uwiG4+1@nongnu.org
-X-Gm-Message-State: AB4q+uEjKptI5Q7tTFg2PREOcUtN3IPOSJ6YnRkB/fqT1nmI7LZXlklH
- Vv26FLGGKFBfREkDJhzy/kGV40d8EgHUur61f5ILT4J73dLbm8RkYuqm+qbp+4nk3uFxPgpD3HM
- U1KQAENg=
-X-Gm-Gg: AZFdTZePajeJ4qqQ5/qQp0D2hNEVtChdl/zlFQQPFkVzNWfPwKp7+xoYmslcqRhhB5z
- fcTjPDkpnP7Y46tDdQPI+f+LSO+0E1+j3ouRv27XQjkTqx/ohOaEf4GTV3yljOEgDUu1BXSD+BB
- EvqYUausZyOCTrE1mcE0292l/dtLIGlqO08ZOVIBkiDhOziuO57NoyX8Gm218sNMeLwjY1bC5m8
- iEiuy/aYq7X7Ul/Ux5iX+6FnJxmS3gUiEPtVf6w/PcmbTKenTFtWsMUqLyKbapB3FsTbA+78WfT
- kC70WJA3+xAKqJ4pcPn3hulmzyr4TeBGntv4bGlvr8VUS9BggwDDDKAjLf1pgMrcLoZmyOT+Ocr
- 4oViAnV2WvEk5KErowW54BFm1mB/mSaWNiG+Wd4rR4wALaqCM4kgr8fCIEMV778P9Z/TZHChIWq
- //11uY6ExmIkwUiKNifa06Pl1gEZGWKob9972/jIyY/okg+siUn6q+yoVrIIHbjisN402y1Z2xD
- 1Zp6SVRgN5bWgN4sXHRuX3qSjEO+OEhNXox+UAXePz1ghDlkxCbHMGkdKdnq1ZVmV4Y3MWCsCkm
- SCPR6h13paMg5UYyg0gCED91zheqTS6kKpR8lkyTjPfbf74zK97IOhAs16vtRCfrfQ==
-X-Received: by 2002:a17:90b:3f0d:b0:3bb:ae46:1294 with SMTP id
- 98e67ed59e1d1-3bbbb7c6b6cmr18328088a91.39.1798517274303; 
- Mon, 28 Dec 2026 20:07:54 -0800 (PST)
+ AL+hErGf7G/pTvMN9FZQ9YV8oQpg1O+Lyjz8+pEtTztcUkBUL2MFn2YJl6NnGNGjGZVVU72nRa+6nx6Xqe4Q@nongnu.org
+X-Gm-Message-State: AB4q+uEmoAo6mQaT1ezKXgzFS3MebZSTRwNbfjSjJZs76nFyW+5jqrsF
+ 1F//xaOyghwBCJ5QW14U66q+km6iy/Kzi9avL77KgB50Ydbj3kfx+NsX8vQEmapWSYs=
+X-Gm-Gg: AZFdTZeV6fjsFDrNHWbKKwVL2gwKsuE07gIrFhL/wMrZoibWbFgYz1+i96B6JbRmOVA
+ Zl+XOPDUxXxIz/FQqjkAJ3sg8tW1TFmMOrV742c2Xmqqa1G6wH9CQHmhmDQsFsEMyeBeTW0PXRg
+ kMfK312npEo1QzV/hfDthSKm4+dqe5eLjxf8pE2UNYM/2wTpPBoapWx9MKhIQl+4RE/R0iJSs/W
+ AlU0z2ALeclVcTLrmc8kWW1BghRzEHlYDO0H6V4aSMKI8nJ6IFqJyTGim7Um8z05sSWDoHI4XzQ
+ X6GUrfzZ6RuVwHPNBiFGAneqv/6j+eha/RgiTfTQVaIOVZGUBqToYxLlv3tXBzED/Z9ACRZ3BmB
+ tQqxRJKpIJHbmzX2VbjsudJezkgYDg73vEwppkv0UnWhYOFTZj473VrAynLBGVYC2za2x0Nk/d0
+ RXdTG8J+arKxJbRBM2NRR0/dse+BhxSQKMJBqby6cgkju6aHhb1B1nzqEe7OuOqUZVqFdEFea3O
+ bRdYKSMv8YRuoXKcCeAsAfJgz5essy5rwq/IcYjFAh77vNK/K+XXzG1jApTAhx1qjg57M+SKyK/
+ lrZExziX10qSZV9r1jZ3zV0LTTztZe9BuOk/FylvNs9cOntlEY1VymqrQDq2lPggng==
+X-Received: by 2002:a05:6a00:3ccb:b0:8ee:eb10:b20c with SMTP id
+ d2e1a72fcca58-8f274d79110mr16960709b3a.24.1798517307488; 
+ Mon, 28 Dec 2026 20:08:27 -0800 (PST)
 Received: from [192.168.0.119] ([43.252.115.83])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bb6fb3441asm45816560a91.5.2026.12.28.20.07.49
+ d2e1a72fcca58-8f24628fd41sm21014161b3a.50.2026.12.28.20.08.22
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 28 Dec 2026 20:07:53 -0800 (PST)
-Message-ID: <db1c6f75-f979-44cd-9f05-37ee3253a0b3@linaro.org>
-Date: Tue, 29 Dec 2026 15:07:46 +1100
+ Mon, 28 Dec 2026 20:08:27 -0800 (PST)
+Message-ID: <3e039e4f-f48c-42cb-9255-1993d0acfb0a@linaro.org>
+Date: Tue, 29 Dec 2026 15:07:55 +1100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] tcg: move gvec min/max opcode lists to file scope
+Subject: Re: [PATCH 2/4] tcg: introduce signed and unsigned vector-scalar min
+ operations in gvec
 To: WX Chen <wxchen0913@gmail.com>, qemu-devel@nongnu.org
 Cc: Paolo Bonzini <pbonzini@redhat.com>, Palmer Dabbelt <palmer@dabbelt.com>, 
  Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
@@ -83,21 +83,21 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>, Palmer Dabbelt <palmer@dabbelt.com>,
  LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
  Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org
 References: <20261225-feat-vmin-vmax-gvec-v1-0-55a147ed3dd2@gmail.com>
- <20261225-feat-vmin-vmax-gvec-v1-1-55a147ed3dd2@gmail.com>
+ <20261225-feat-vmin-vmax-gvec-v1-2-55a147ed3dd2@gmail.com>
 From: Richard Henderson <richard.henderson@linaro.org>
 Content-Language: en-US
-In-Reply-To: <20261225-feat-vmin-vmax-gvec-v1-1-55a147ed3dd2@gmail.com>
+In-Reply-To: <20261225-feat-vmin-vmax-gvec-v1-2-55a147ed3dd2@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1029;
- envelope-from=richard.henderson@linaro.org; helo=mail-pj1-x1029.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::432;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pf1-x432.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -112,20 +112,27 @@ Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/25/26 20:04, WX Chen wrote:
-> Move the opcode lists for vector-vector min/max operations to file
-> scope for reuse by the vector-scalar forms.
+> Introduce signed and unsigned vector-scalar min operations in the
+> common gvec layer.
 > 
-> AI-used-for: code
+> Other targets could reuse these operations for instructions with
+> immediate operands, such as Arm SVE SMIN and UMIN or LoongArch LSX
+> VMINI and LASX XVMINI. As in tcg_gen_gvec_addi(), a wrapper could
+> pass tcg_constant_i64(imm) as the scalar operand.
+> 
 > Signed-off-by: WX Chen<wxchen0913@gmail.com>
 > ---
->   tcg/tcg-op-gvec.c | 44 ++++++++++++++++++++++++--------------------
->   1 file changed, 24 insertions(+), 20 deletions(-)
+>   accel/tcg/tcg-runtime-gvec.c     | 24 +++++++++++++
+>   accel/tcg/tcg-runtime.h          | 10 ++++++
+>   include/tcg/tcg-op-gvec-common.h |  5 +++
+>   tcg/tcg-op-gvec.c                | 74 ++++++++++++++++++++++++++++++++++++++++
+>   4 files changed, 113 insertions(+)
 
 Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
 
