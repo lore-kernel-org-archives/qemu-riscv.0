@@ -1,139 +1,143 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33726606A68B
-	for <qemu-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 19:43:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AE25606A31F
+	for <qemu-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 20:00:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S1jgaNuc;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dllZ/QVi
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hYElSUQ7;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hSr8bdzy
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xid6I-0001P3-NU; Tue, 29 Dec 2026 14:43:14 -0500
+	id 1xidND-0007nK-Bl; Tue, 29 Dec 2026 15:00:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xid6H-0001OR-7D
- for qemu-riscv@nongnu.org; Tue, 29 Dec 2026 14:43:13 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ id 1xidN7-0007m9-Bf
+ for qemu-riscv@nongnu.org; Tue, 29 Dec 2026 15:00:37 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xid6F-0003fu-0S
- for qemu-riscv@nongnu.org; Tue, 29 Dec 2026 14:43:12 -0500
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+ id 1xidN4-0005e4-V5
+ for qemu-riscv@nongnu.org; Tue, 29 Dec 2026 15:00:37 -0500
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BTJarQW1870431
- for <qemu-riscv@nongnu.org>; Tue, 29 Dec 2026 19:43:09 GMT
+ 6BTJarjR1110022
+ for <qemu-riscv@nongnu.org>; Tue, 29 Dec 2026 20:00:32 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- G9+mEk7KN5ycK7dM+lx1N8mdflahPfM74T2Qog82RUo=; b=S1jgaNucSsBiItA5
- o+CcJ4J/MGJIyMSYSWdKr3shxnjRwdqyTtqf0fGqLT+YByqXy8Hf4ng7uBbjN7s6
- c34yJ5i7H361j8O+73sr601aM176xDYds9VP8c1kpTkcdjXahUCmnJMpWQ3DCDp9
- HniIIsgjwSNX46Xh08TkT46K0KscbXXmdjv0IpVtdUmgzXsdoaMWPkpbbnFfiuqj
- T2KMKBZXE/WAgYxFfe0p8n8msaa9qTtw397U5qgY461WLotBNGCr6FEkR01Qrc0j
- PnPmrB51Cms5+ASQV1TloBEBOqD5hr/hV60tThDBvFNN+pNdXc6huC+qAnmvDlvd
- R3ZIJw==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
- [209.85.160.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjevr4hr-1
+ mdxtcarNfDmVwFTNLGx9hR7KxuUjMu74CKNNqNrC85s=; b=hYElSUQ7qxfGF9JN
+ 153zws57Xj6weDUpBlT3SN8Q27zhJM0VlH81Klplp0PACw5nLA9CfsVqGPxFXWV/
+ Gf4Bo+fW3J9lqQW0q7PsZ8+Hvrmjjggb0hfYjwfXBW+UKqASehY9VsdzP9IooPE+
+ QBl9PnRjZlfbcf0fQlAkhZ+4FxXE76FiA2SA8wfvCglyu1jx42Yr52c0xb9CGa6r
+ XiEi6hfSnJp8kUuc9KsmLHYPHbg3q8oY7J43kTAPilW2HYUww1OHP9zFOWkLrbDX
+ PUccW+K3tDsyKLBztXttbm2igRmqyqAslxqYd7UbfJ6V/a/90Zq3Y3RP4jh7iAsZ
+ tH3zzg==
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com
+ [209.85.219.69])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jve9x9104-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Tue, 29 Dec 2026 19:43:08 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id
- d75a77b69052e-560292e4c75so7353361cf.3
- for <qemu-riscv@nongnu.org>; Tue, 29 Dec 2026 11:43:08 -0800 (PST)
+ for <qemu-riscv@nongnu.org>; Tue, 29 Dec 2026 20:00:32 +0000 (GMT)
+Received: by mail-qv1-f69.google.com with SMTP id
+ 6a1803df08f44-924807581ebso105099446d6.2
+ for <qemu-riscv@nongnu.org>; Tue, 29 Dec 2026 12:00:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798573388; x=1799178188; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1798574432; x=1799179232; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=G9+mEk7KN5ycK7dM+lx1N8mdflahPfM74T2Qog82RUo=;
- b=dllZ/QViz9sPzi3d7Ro69q0MBaHYsCNxNqGldMNmTXZBFZ7y12CsNdmz85vY+EqhvP
- GFWsmgDu9T+uOxHoCm5VGxAAX5O4HPe+P8UtiZFwLDEkX5Mx/9RTo7N+F+L3ZPW5TEIQ
- NEDwIyoglkd6RI9qZHmb7wO9GuyfraFOUCxMdcNonAv3G7rqkBsuGY2dQ1MxxEKGO9NX
- J5NLHWdCrVhIuZLhBGtwGO3+bgLsTFD+tqo95mneGAEp+2rNc9nWmNZz1A3ofGAZ/wPa
- 1LMH5sNWciqPm++3z+CxtxmFyBeJlgD2fXfclOd8YzgqgLCRkOgN90GUtF2VtJMDwsOJ
- AG/g==
+ bh=mdxtcarNfDmVwFTNLGx9hR7KxuUjMu74CKNNqNrC85s=;
+ b=hSr8bdzyX2p4OSjfnsOq9iWIUV/3h7351gAHtZrpTKyG0VPN2zvy7xqjM5BXTzfbL0
+ R4yAnII9dPZ7B+az6AJ9CsknExmSEGqCPqPwI8x1VcXF51BIs88jQV0lKp8NVwTws04E
+ V8I9DBWInpThy33FX6JxAQwQeeVC/eawCqgsOkXWWo0Iih0k6C5S7oKF9I0frrEiE5Kk
+ PDuEhtUzSu2jiA1Ob9dbWXO90WjtH47B0nekyc+ytfsL0YvpWr6nwG1stzqlMGrYgtPQ
+ hbzUtXtTRD/W3gtmNoQvMdk3znsBVO8dG2Sg8iSYK8S5lAXFj8sfqBK9Iat/R01e/eTz
+ 5GYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798573388; x=1799178188;
+ d=1e100.net; s=20260707; t=1798574432; x=1799179232;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=G9+mEk7KN5ycK7dM+lx1N8mdflahPfM74T2Qog82RUo=;
- b=WE/L5gWVBy7gxfXavz2vGGdftYfz5rGXuyC6ZBLN+AqoZtpCpLgKpXztRjMR0+C+26
- b88i4+y/0Fhtuq/k6gA9hmyVIrYUDzDRFWOEsVhwWqZJ3c6AVUCLB3qfC2SXGogo2WAc
- pepQ9nMhykT/qkCgbeKtTsWbs2hwM7ssJvIaoC7kt+NJcOGA/Nz2pBRQHbPGdLrXGNYF
- sJObMDTDHO/tNq715XoOEn1YzPHSgHRkvee2eMRPy1e4Nz5CHE2tWxlDLBuQjna330+9
- JLiDJeOZJU9apEIWXlwQByoXTxu87l6fmqklEV/UtyyVQr2TDFuH5BKLzwJDtBFbLvZh
- eqhQ==
-X-Gm-Message-State: AB4q+uE7+MiIDOhE5UAg9te0qnqugZ9V5Yx4E+FUBbeibBHzsmjmBC8W
- tQQdAD2adS6Xcb5PIIWsLQdkB6aq1Z6nGdPEILU0hHuDBH3I6sU9c56smkp8ooOduLuJudJZ5hR
- WBTbitvyCAi/Vh1ytL0bcdJcKMDsVD9U6ZbuOJZsknRdv1Ew3UM1D+doj2g==
-X-Gm-Gg: AZFdTZdVDtiTtVjLwOL9XPUentY4yY4STNxyZ4E0nUZpVqMSaEMNdqPAPR5pFmJwyKW
- 0Oopd96AOz78JKktG559NJle32RYPQ/16umz2T/WaFySv26o2HuXZqFRmllv5JOZNdI9Z1ta0M7
- 4GwSQZMRaKW2f/o68nDpvL0vlowjPre8VzAghoXCYBYVU0CuDqCeNCwtSJVax3FuCC4YrSnjWjO
- O/G5JkPpqDYCDidKiNtgruyKZAYSkyLhr6yeRwCjBd+/zi/Koxy+Ughd3mdxVXdvn8hhruKTFQj
- NlWc9KEaonMwBvU8zD4dBN5goxffEFRIQ7+rMrGIX28cl+5uurUih+wOinKqn4ZesSXXqOmTeGr
- wMn/4u2SagbVNGSAocIsrVBpRShyNrSsJKQ4m+Wq0pX99Se0G8y5rDNPvE7RHU/PAk/gfA3ZWb5
- h67cGs9QFnTbJbrrAnAwPQ
-X-Received: by 2002:a05:622a:8c09:b0:560:3a9e:a03 with SMTP id
- d75a77b69052e-5608f4a2d15mr376591751cf.71.1798573387793; 
- Tue, 29 Dec 2026 11:43:07 -0800 (PST)
-X-Received: by 2002:a05:622a:8c09:b0:560:3a9e:a03 with SMTP id
- d75a77b69052e-5608f4a2d15mr376591481cf.71.1798573387327; 
- Tue, 29 Dec 2026 11:43:07 -0800 (PST)
+ bh=mdxtcarNfDmVwFTNLGx9hR7KxuUjMu74CKNNqNrC85s=;
+ b=u3wMGXREC98N+FbnascAkvYlMHuyAM1KopMkhhQZidkJfyN6GXDLFEsMbTHMlPSnAJ
+ iAlGQZBV/iFI+l068fiWxgfutuXQA2kvxkggZjXq2OMmhBGYzjaWrKZ8AcSaTMiJt/Jt
+ 5fxzXXgA9XnP6WFNTFhxeszch5uPJCJyr/4U/zzeVK2V1ZWHmin/vDZ76OS3mJUyfd19
+ bYTJeS98pApdY4GcEpaNkYFOJsj12ckKfYcV5wWHS3JVbyiaifG3WB4pLbz4796Mvl9+
+ BOZPUKOd75+49FsCHSy+FdZYAkncT2zGcMcZ2xFw2SApvfy2syeHvoJxrJjLaUQV1q+r
+ pg7A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEOm3UIj2fJX7TTTYxbXhm4pNIjPbdv3lVjCFBrj5+1zgGaJoxMte7Zc9dgZiJzUzpbBA5iwpbtpPNB@nongnu.org
+X-Gm-Message-State: AB4q+uED4CzBD2lu4yF31gJsrKWCpeNwO9aFOqMotl5b2EQGPf6Z7ym4
+ NIzdcRNgpFBZkflyl8gqj/TVjuDDccaN1bH9Oup2zmDT7RDoEeIGCH9ofznYt7+ygTuCBo83LV0
+ 0fU7CCuQwdg7TpcHhAnXDBUsRNGbl4wsI+sjGpaA0s2FiPsVzBuY2MkHtbw==
+X-Gm-Gg: AZFdTZfu67P/ifa9AgdJla37U4KuFKBoIYjBWjJzwrXUPshPuEp8LCKk8jkh0QDSom1
+ NrQKUWGY9CB9EHPZk5noQA2suqrS+w6mfHpca0+Z0UHYMfuNA5FY7h4MzFDlULGX938vH/gVjYb
+ 5OptKHbWkBSbnodgrf1QHsxzdMbcb+sUFIXEiRz4SbLPxqYdsKYo2Umr3P2MHtMx7CctAG2Tzs7
+ WZ7OUBf4azKnYsayMjvZOWNJzKTWdA4jAjlls3YW1U9XNB3Ybe2z+35TMV/wQyWFFlE7k4TQYOD
+ M1HEO+BYxwmXF0MpKCnikHfUHGKribfVgtP8H9GrOhmtyx1PoJvJyNZ1mj1b++1j4/0wNiQeT6k
+ dLxyH/4AijXTImftwX+YNDfnRqjQHp9l8M3O6XPuLeSg281UYrjTXGmYpPR4U41jB/S4d8FposT
+ S0p6pcDu0ZyTA9CQsZUWZZ
+X-Received: by 2002:a05:6214:1250:b0:917:bfa7:2598 with SMTP id
+ 6a1803df08f44-9249fc66c9amr419051056d6.18.1798574431621; 
+ Tue, 29 Dec 2026 12:00:31 -0800 (PST)
+X-Received: by 2002:a05:6214:1250:b0:917:bfa7:2598 with SMTP id
+ 6a1803df08f44-9249fc66c9amr419049986d6.18.1798574430848; 
+ Tue, 29 Dec 2026 12:00:30 -0800 (PST)
 Received: from [192.168.68.102] ([187.101.184.254])
  by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-5606a6824a1sm249874371cf.23.2026.12.29.11.43.04
+ 6a1803df08f44-9246edc5b2bsm263246536d6.3.2026.12.29.12.00.28
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 29 Dec 2026 11:43:06 -0800 (PST)
-Message-ID: <bbb73bc3-48fc-40d9-b3bb-f8739103e505@oss.qualcomm.com>
-Date: Tue, 29 Dec 2026 16:43:03 -0300
+ Tue, 29 Dec 2026 12:00:30 -0800 (PST)
+Message-ID: <b0c64c1a-fcbf-45a2-8059-649fd583dab6@oss.qualcomm.com>
+Date: Tue, 29 Dec 2026 17:00:27 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] target/riscv: zero-extend rs1 for vclmul.vx and vclmulh.vx
-To: BilalAli10x <bilal.ali@10xengineers.ai>, qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, Alistair Francis <alistair.francis@wdc.com>,
- Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li <liwei1518@gmail.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>
-References: <179846936839.1086697.10536346900533047019@10xengineers.ai>
+Subject: Re: [PATCH RFC] target/riscv: fix mstatus.FS dirty tracking across
+ chained TBs
+To: WX Chen <wxchen0913@gmail.com>, qemu-devel@nongnu.org
+Cc: Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
+ <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org,
+ Max Chou <max.chou@sifive.com>
+References: <20261225-test-riscv-fs-tb-flags-v1-1-716a59b0267a@gmail.com>
 From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Content-Language: en-US
-In-Reply-To: <179846936839.1086697.10536346900533047019@10xengineers.ai>
+In-Reply-To: <20261225-test-riscv-fs-tb-flags-v1-1-716a59b0267a@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA3OCBTYWx0ZWRfX8GWvQhva5wk8
- scGOUIA2mQAO0lZgaRDNdmiL+shCU6ZJIU63KbWdNAdU6UYP3KCCUbQ/zZdl2oWST+vB9ZRZIN6
- UMd7Ta10Ftmus7JlwUbrmux/4joSj6k=
-X-Proofpoint-ORIG-GUID: 1hhdmdsbXH2g7_vI6mTC0Hs1gP2M1iAm
-X-Proofpoint-GUID: 1hhdmdsbXH2g7_vI6mTC0Hs1gP2M1iAm
-X-Authority-Analysis: v=2.4 cv=d/9gWhjE c=1 sm=1 tr=0 ts=6b340d4c cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
+X-Proofpoint-GUID: Jwr-lb7k369hws1VaQ8-Qq7S1AS4E7Ni
+X-Proofpoint-ORIG-GUID: Jwr-lb7k369hws1VaQ8-Qq7S1AS4E7Ni
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA3OSBTYWx0ZWRfX9rf+0CUhsshF
+ xjsdDq9drc8exaax9Jjc0e63R4ghrYSFETL8jXlwOQY1WBNV455tySw3W3RKhj5jbCqJGvc+2u2
+ l/URqXYh3VLYUywJWQKFmwqyYWePyj9zq8ak+HtgIGBhVldK+8I9QzPElcgE6LRkbpDXt3DH6GN
+ u6oi7tTp02FoNSQmSmQtPM2ea12gGn/0VbyaUOBgtGg5K67yhplDL7KMvpWdiBve1xYqA6vDNcC
+ P0TmqVbWsdgGtZLvBXs9yUOYWObGtqGemJqQo5/+gPb1ZNexR5C1rL1CtP/0nxUREy2rt9KSWBo
+ 8LBoff9zas/4LWae4I9q81Ws5GokZiEVyDfdxb3gyR60SEJon7goQPETi++2Pt4eSw7wCEAkTpL
+ HMFF7vkBvdOvWkk56EFZTRFm9I7G16SKfyr9KO0R/Slby3lfDfUztDqFQBB2BivVTpFrf9FRhWA
+ nJ7lVG6G3Onw4dVjS0Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA3OSBTYWx0ZWRfX2HemFiRwAAID
+ YQkW/nOUaxtusEWFDyDjBYuG5o/W7GVMvOgCr6w5lnAvgXzA3XJolXmYsMACGLhhdXbLOWnIS5J
+ oDiZTK5onRgrgfMNfELo7G3EzRjiLpg=
+X-Authority-Analysis: v=2.4 cv=KYxHIgYD c=1 sm=1 tr=0 ts=6b341160 cx=c_pps
+ a=wEM5vcRIz55oU/E2lInRtA==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=p0WdMEafAAAA:8 a=EUspDBNiAAAA:8 a=NfWdyXRC_9tHwuUdE7MA:9 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA3OCBTYWx0ZWRfX4yKHWbDFc620
- envPJqDiNH6CIT5dUMhf7nt7LxCLV3H7Pvk9jnq3HuW6R2arcP5iE0USm6EzBQtSytDLRMy5VA3
- 5bQCWn1A/sdFmZXd/2XcdOebvMX8h4QXJm1CccMli1LrTivuzCDm4qyVEftJ10yNfpfnBikmsyH
- hSN+3d2uPCduU1ykrOAiTiZ8HLKLjG4an+gTlzCyhXV+Vs2LIqNZMfsAsVOoaeX0n0xyqZqIrHv
- yElZFs3KmbJUWp/QEhkkXwddzRViRN8L3XeqWkg32845rxCFxACVKUUMvo/by7vYlIgez7H3gKx
- JxWhiNz/8UHggL6NUz2jQp5aTaEZ1SWSahsiBvnRh1hT7tXIk/wgSbU00CfQop8v5juZHSZfJhx
- R+xxeZRVD+s0AdqBunvaEc5hkarU4W73GqgCJQrMyNj6VzyNRgTglumvYmN6ugXyafnE3vtCYWU
- aub83WV4kiYuhlKgO6g==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=GF_k-Ck5usOFIGSh8r0A:9 a=QEXdDO2ut3YA:10
+ a=OIgjcC2v60KrkQgK7BGD:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-29_05,2026-12-29_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 adultscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0
- priorityscore=1501 phishscore=0 impostorscore=0 clxscore=1015 bulkscore=0
+ priorityscore=1501 spamscore=0 suspectscore=0 adultscore=0 malwarescore=0
+ lowpriorityscore=0 clxscore=1015 impostorscore=0 bulkscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290078
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290079
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -152,129 +156,231 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-On 12/28/2026 11:49 AM, BilalAli10x wrote:
-> The Zvbc spec says for vclmul.vx and vclmulh.vx: "If XLEN < SEW, the
-> value in rs1 is zero-extended to SEW bits." This is different from
-> the other .vx instructions, which sign-extend rs1.
+On 12/25/2026 12:29 AM, WX Chen wrote:
+> The mstatus.FS field is part of the TB lookup key. FS can change
+> during TB execution in several ways:
 > 
-> QEMU sign-extends it in two places: opivx_trans() reads rs1 with
-> EXT_SIGN, and the OPIVX2 helper casts the target_long value to
-> uint64_t. So on RV32 with SEW=64, rs1 = 0x80000000 is used as
-> 0xffffffff80000000 instead of 0x0000000080000000.
+>    1. Unconditional dirtying on floating-point register writes.
+>    2. Conditional dirtying when new floating-point exception flags
+>       are set.
 > 
-> Add opivx_trans_ext() so the extension can be chosen, use EXT_ZERO
-> for vclmul.vx and vclmulh.vx, and read the scalar as target_ulong in
-> their helpers. Nothing changes for RV64, where XLEN = SEW.
+> When a TB contains an instruction that conditionally dirties FS
+> and ends with a direct jump, such as JAL, the same exit slot may
+> be reached with different FS values across executions.
 > 
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5283
-> Fixes: e13c7d3b5bfd ("target/riscv: Add Zvbc ISA extension support")
-> Signed-off-by: BilalAli10x <bilal.ali@10xengineers.ai>
+> For example, run the following code twice. On each run, start TB_A
+> with FS = Clean, fflags = 0, ft1 = +0.0 and a0 = 0x3f800000.
+> 
+>      TB_A:
+>          flt.s   t0, ft0, ft1        # may set FS to Dirty
+>          j       TB_B                # direct chaining to TB_B
+> 
+>      TB_B:
+>          fmv.w.x ft2, a0
+>          csrr    t1, mstatus
+> 
+> On the first run, ft0 holds a quiet NaN. FLT.S sets NV, making FS
+> Dirty. TB_A's exit slot is linked to a translation of TB_B that
+> assumes FS is Dirty.
+> 
+> On the second run, ft0 holds +0.0. FLT.S sets no new flags, so FS
+> remains Clean. The direct link reuses the same translation of TB_B
+> without rechecking FS.
+> 
+> This is okay when TB_B assumes that FS is Clean, because in this case,
+> mark_fs_dirty() will emit code to set FS to Dirty. The problem is that
+> when TB_B assumes that FS is Dirty, mark_fs_dirty() will simply be a
+> no-op. As a result, if FS is actually Clean on entry to TB_B, it will
+> remain Clean even after FMV.W.X modifies ft2, potentially leading to the
+> loss of floating-point state during a context switch.
+> 
+> Fix this by replacing the FS field in the TB lookup key with a single
+> FS_ENABLED bit. This way, runtime changes to FS from Initial or Clean
+> to Dirty no longer affect the TB lookup key.
+> 
+> In system emulation with the F extension, the first call to
+> mark_fs_dirty() in each TB now emits code to set FS to Dirty, even
+> if FS is already Dirty on entry. Subsequent calls within the same
+> TB remain no-ops.
+> 
+> In system emulation tests, SQLite ran faster and required
+> fewer TB translations. However, regressions were also observed. The
+> regression was more pronounced in tight loops like the one below:
+> 
+>      loop:
+>          fmv.w.x ft0, a0
+>          addi    t0, t0, -1
+>          bnez    t0, loop
+> 
+> Signed-off-by: WX Chen <wxchen0913@gmail.com>
 > ---
+
+Please add a:
+
+Fixes: 055b0d88ee ("target/riscv: Set mstatus.FS dirty when scalar FP raises exceptions")
+
+
+The patch LGTM:
+
 
 Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
->   target/riscv/tcg/insn_trans/trans_rvv.c.inc  | 13 ++++++++++---
->   target/riscv/tcg/insn_trans/trans_rvvk.c.inc | 16 ++++++++++++++--
->   target/riscv/tcg/vcrypto_helper.c            |  7 +++++--
->   3 files changed, 29 insertions(+), 7 deletions(-)
+
+But it would be nice to hear if Max has comments/reservations about it.  Max,
+feel free to chime in.
+
+
+Thanks,
+Daniel
+
+
+> SQLite 3.45.1 (RV64GCV)
+>    speedtest1 is a benchmark suite in the official SQLite source tree.
+>    speedtest1 --memdb --testset main --size N --verify
+>    Host: AMD Ryzen AI 9 H 365, pinned to CPU 3
+>    Guest: RV64 Linux 6.11.9, TCG, 1 vCPU, 1 GiB, fresh boot per run
 > 
-> diff --git a/target/riscv/tcg/insn_trans/trans_rvv.c.inc b/target/riscv/tcg/insn_trans/trans_rvv.c.inc
-> index 98573492..a02bca09 100644
-> --- a/target/riscv/tcg/insn_trans/trans_rvv.c.inc
-> +++ b/target/riscv/tcg/insn_trans/trans_rvv.c.inc
-> @@ -1377,8 +1377,9 @@ GEN_OPIVV_GVEC_TRANS(vsub_vv, sub)
->   typedef void gen_helper_opivx(TCGv_ptr, TCGv_ptr, TCGv, TCGv_ptr,
->                                 TCGv_env, TCGv_i32);
+>    Size   Base median (ms)   Patched median (ms)                      %
+>       1              493.8                 425.5                -13.83%
+>       5             1368.4                1294.8                 -5.38%
+>      10             2526.9                2408.3                 -4.69%
+>      25             6246.5                6070.8                 -2.81%
+>      50            13183.6               13083.5                 -0.76%
+>     100            28392.2               27809.8                 -2.05%
+> 
+> NAS Parallel Benchmarks 3.0 (OpenMP C port, 1 thread)
+> 
+>    Test   Base median (ms)   Patched median (ms)                      %
+>    IS.S               87.1                  85.0                 -2.41%
+>    CG.W             1660.4                1691.7                 +1.89%
+>    LU.S              291.9                 296.8                 +1.68%
+>    FT.S              797.2                 809.5                 +1.54%
+>    SP.S              423.3                 427.0                 +0.87%
+>    MG.S               75.2                  75.3                 +0.13%
+>    EP.S             5477.8                5498.6                 +0.38%
+>    BT.S              807.1                 811.2                 +0.51%
+> 
+> The tight loop shown above and its variants (RV64 bare metal)
+>    FS initially Dirty, 100 million iterations, medians of 12 pairs
+> 
+>    FMV.W.X per iteration   Base (ms)   Patched (ms)        %
+>                        1       61.84          80.25  +29.77%
+>                        4       80.30          86.02   +7.12%
+>                       16      229.11         236.56   +3.25%
+> ---
+>   target/riscv/cpu.h           |  2 +-
+>   target/riscv/tcg/tcg-cpu.c   | 24 +++++++++++++++++-------
+>   target/riscv/tcg/translate.c |  3 ++-
+>   3 files changed, 20 insertions(+), 9 deletions(-)
+> 
+> diff --git a/target/riscv/cpu.h b/target/riscv/cpu.h
+> index d0e2a6584d90bfcef35907b92b3ea477e176e8be..b1d67b7961fdba85b163fad582b3a6148ff74c5a 100644
+> --- a/target/riscv/cpu.h
+> +++ b/target/riscv/cpu.h
+> @@ -754,7 +754,7 @@ void cpu_set_exception_base(int vp_index, uint64_t address);
+>   #endif
 >   
-> -static bool opivx_trans(uint32_t vd, uint32_t rs1, uint32_t vs2, uint32_t vm,
-> -                        gen_helper_opivx *fn, DisasContext *s)
-> +static bool opivx_trans_ext(uint32_t vd, uint32_t rs1, uint32_t vs2,
-> +                            uint32_t vm, gen_helper_opivx *fn,
-> +                            DisasContext *s, DisasExtend ext)
+>   FIELD(TB_FLAGS, MEM_IDX, 0, 3)
+> -FIELD(TB_FLAGS, FS, 3, 2)
+> +FIELD(TB_FLAGS, FS_ENABLED, 3, 1)
+>   /* Vector flags */
+>   FIELD(TB_FLAGS, VS, 5, 2)
+>   FIELD(TB_FLAGS, LMUL, 7, 3)
+> diff --git a/target/riscv/tcg/tcg-cpu.c b/target/riscv/tcg/tcg-cpu.c
+> index 5834ec1524f1616a8b18a4ce87a46441f8d9a815..93ec9316e956aa6a79dd3a1ca20eaa126eb23f1a 100644
+> --- a/target/riscv/tcg/tcg-cpu.c
+> +++ b/target/riscv/tcg/tcg-cpu.c
+> @@ -103,7 +103,8 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
 >   {
->       TCGv_ptr dest, src2, mask;
->       TCGv src1;
-> @@ -1388,7 +1389,7 @@ static bool opivx_trans(uint32_t vd, uint32_t rs1, uint32_t vs2, uint32_t vm,
->       dest = tcg_temp_new_ptr();
->       mask = tcg_temp_new_ptr();
->       src2 = tcg_temp_new_ptr();
-> -    src1 = get_gpr(s, rs1, EXT_SIGN);
-> +    src1 = get_gpr(s, rs1, ext);
+>       CPURISCVState *env = cpu_env(cs);
+>       RISCVCPU *cpu = env_archcpu(env);
+> -    RISCVExtStatus fs, vs;
+> +    RISCVExtStatus vs;
+> +    bool fs_enabled;
+>       uint32_t flags = 0;
+>       uint64_t ext_flags = 0;
+>       bool pm_signext = riscv_cpu_virt_mem_enabled(env, false);
+> @@ -156,13 +157,12 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
+>       }
 >   
->       data = FIELD_DP32(data, VDATA, VM, vm);
->       data = FIELD_DP32(data, VDATA, LMUL, s->lmul);
-> @@ -1408,6 +1409,12 @@ static bool opivx_trans(uint32_t vd, uint32_t rs1, uint32_t vs2, uint32_t vm,
->       return true;
->   }
+>   #ifdef CONFIG_USER_ONLY
+> -    fs = EXT_STATUS_DIRTY;
+> +    fs_enabled = true;
+>       vs = EXT_STATUS_DIRTY;
+>   #else
+>       flags = FIELD_DP32(flags, TB_FLAGS, PRIV, env->priv);
 >   
-> +static bool opivx_trans(uint32_t vd, uint32_t rs1, uint32_t vs2, uint32_t vm,
-> +                        gen_helper_opivx *fn, DisasContext *s)
-> +{
-> +    return opivx_trans_ext(vd, rs1, vs2, vm, fn, s, EXT_SIGN);
-> +}
-> +
->   static bool opivx_check(DisasContext *s, arg_rmrr *a)
->   {
->       return require_rvv(s) &&
-> diff --git a/target/riscv/tcg/insn_trans/trans_rvvk.c.inc b/target/riscv/tcg/insn_trans/trans_rvvk.c.inc
-> index 32255d3a..d86ddda8 100644
-> --- a/target/riscv/tcg/insn_trans/trans_rvvk.c.inc
-> +++ b/target/riscv/tcg/insn_trans/trans_rvvk.c.inc
-> @@ -58,8 +58,20 @@ static bool vclmul_vx_check(DisasContext *s, arg_rmrr *a)
->              s->sew == MO_64;
->   }
+>       flags |= riscv_env_mmu_index(env, 0);
+> -    fs = get_field(env->mstatus, MSTATUS_FS);
+>       vs = get_field(env->mstatus, MSTATUS_VS);
 >   
-> -GEN_VX_MASKED_TRANS(vclmul_vx, vclmul_vx_check)
-> -GEN_VX_MASKED_TRANS(vclmulh_vx, vclmul_vx_check)
-> +/* If XLEN < SEW, the value in rs1 is zero-extended to SEW bits. */
-> +#define GEN_VX_ZEXT_MASKED_TRANS(NAME, CHECK)                    \
-> +    static bool trans_##NAME(DisasContext *s, arg_rmrr *a)       \
-> +    {                                                            \
-> +        if (CHECK(s, a)) {                                       \
-> +            return opivx_trans_ext(a->rd, a->rs1, a->rs2, a->vm, \
-> +                                   gen_helper_##NAME, s,         \
-> +                                   EXT_ZERO);                    \
-> +        }                                                        \
-> +        return false;                                            \
-> +    }
-> +
-> +GEN_VX_ZEXT_MASKED_TRANS(vclmul_vx, vclmul_vx_check)
-> +GEN_VX_ZEXT_MASKED_TRANS(vclmulh_vx, vclmul_vx_check)
+>       if (env->virt_enabled) {
+> @@ -171,14 +171,24 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
+>            * Merge DISABLED and !DIRTY states using MIN.
+>            * We will set both fields when dirtying.
+>            */
+> -        fs = MIN(fs, get_field(env->mstatus_hs, MSTATUS_FS));
+>           vs = MIN(vs, get_field(env->mstatus_hs, MSTATUS_VS));
+>       }
 >   
->   /*
->    * Zvbb
-> diff --git a/target/riscv/tcg/vcrypto_helper.c b/target/riscv/tcg/vcrypto_helper.c
-> index 9a0d9b4f..967a1e7f 100644
-> --- a/target/riscv/tcg/vcrypto_helper.c
-> +++ b/target/riscv/tcg/vcrypto_helper.c
-> @@ -52,13 +52,16 @@ static uint64_t clmulh64(uint64_t y, uint64_t x)
->       return result;
->   }
+>       /* With Zfinx, floating point is enabled/disabled by Smstateen. */
+>       if (!riscv_has_ext(env, RVF)) {
+> -        fs = (smstateen_acc_ok(env, 0, SMSTATEEN0_FCSR) == RISCV_EXCP_NONE)
+> -             ? EXT_STATUS_DIRTY : EXT_STATUS_DISABLED;
+> +        fs_enabled =
+> +            (smstateen_acc_ok(env, 0, SMSTATEEN0_FCSR) == RISCV_EXCP_NONE);
+> +    } else {
+> +        /*
+> +         * Only track whether FS is enabled (non-Off), not whether it is
+> +         * already Dirty.  Instructions that raise FP exceptions can
+> +         * conditionally dirty FS at runtime via riscv_cpu_check_fflags(),
+> +         * so assuming FS == Dirty across direct TB chaining is unsound.
+> +         */
+> +        fs_enabled = (env->mstatus & MSTATUS_FS) != 0;
+> +        if (env->virt_enabled) {
+> +            fs_enabled &= (env->mstatus_hs & MSTATUS_FS) != 0;
+> +        }
+>       }
 >   
-> +/* rs1 is zero-extended to SEW, so read it as target_ulong. */
-> +#define OP_UZU_D uint64_t, target_ulong, uint64_t, uint64_t, uint64_t
-> +
->   RVVCALL(OPIVV2, vclmul_vv, OP_UUU_D, H8, H8, H8, clmul64)
->   GEN_VEXT_VV(vclmul_vv, 8)
-> -RVVCALL(OPIVX2, vclmul_vx, OP_UUU_D, H8, H8, clmul64)
-> +RVVCALL(OPIVX2, vclmul_vx, OP_UZU_D, H8, H8, clmul64)
->   GEN_VEXT_VX(vclmul_vx, 8)
->   RVVCALL(OPIVV2, vclmulh_vv, OP_UUU_D, H8, H8, H8, clmulh64)
->   GEN_VEXT_VV(vclmulh_vv, 8)
-> -RVVCALL(OPIVX2, vclmulh_vx, OP_UUU_D, H8, H8, clmulh64)
-> +RVVCALL(OPIVX2, vclmulh_vx, OP_UZU_D, H8, H8, clmulh64)
->   GEN_VEXT_VX(vclmulh_vx, 8)
+>       if ((cpu->cfg.debug || cpu->cfg.ext_sdtrig)
+> @@ -187,7 +197,7 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
+>       }
+>   #endif
 >   
->   RVVCALL(OPIVV2, vror_vv_b, OP_UUU_B, H1, H1, H1, ror8)
+> -    flags = FIELD_DP32(flags, TB_FLAGS, FS, fs);
+> +    flags = FIELD_DP32(flags, TB_FLAGS, FS_ENABLED, fs_enabled);
+>       flags = FIELD_DP32(flags, TB_FLAGS, VS, vs);
+>       flags = FIELD_DP32(flags, TB_FLAGS, XL, env->xl);
+>       flags = FIELD_DP32(flags, TB_FLAGS, AXL, cpu_address_xl(env));
+> diff --git a/target/riscv/tcg/translate.c b/target/riscv/tcg/translate.c
+> index fdf9c39bef64e717c42f6b4723ddb85a6125432e..1b0a665f58f1da846f740ed11bf3ea6e68552033 100644
+> --- a/target/riscv/tcg/translate.c
+> +++ b/target/riscv/tcg/translate.c
+> @@ -1331,7 +1331,8 @@ static void riscv_tr_init_disas_context(DisasContextBase *dcbase, CPUState *cs)
+>       ctx->pc_save = ctx->base.pc_first;
+>       ctx->priv = FIELD_EX32(tb_flags, TB_FLAGS, PRIV);
+>       ctx->mem_idx = FIELD_EX32(tb_flags, TB_FLAGS, MEM_IDX);
+> -    ctx->mstatus_fs = FIELD_EX32(tb_flags, TB_FLAGS, FS);
+> +    ctx->mstatus_fs = FIELD_EX32(tb_flags, TB_FLAGS, FS_ENABLED)
+> +                      ? EXT_STATUS_INITIAL : EXT_STATUS_DISABLED;
+>       ctx->mstatus_vs = FIELD_EX32(tb_flags, TB_FLAGS, VS);
+>       ctx->priv_ver = env->priv_ver;
+>       ctx->virt_enabled = FIELD_EX32(tb_flags, TB_FLAGS, VIRT_ENABLED);
+> 
+> ---
+> base-commit: 096b0687e608d8b29fb16768af27c46bb4a44da1
+> change-id: 20261225-test-riscv-fs-tb-flags-f883693ac466
+> 
+> Best regards,
 
 
