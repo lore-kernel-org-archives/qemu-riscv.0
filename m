@@ -1,140 +1,140 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D10AF606A31F
-	for <qemu-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 13:55:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 513D4606A31F
+	for <qemu-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 14:09:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OW59nAlS;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B6LxRlBf
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aiXCuyTc;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=P6bJpHv8
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xiXfg-0000Yq-6a; Tue, 29 Dec 2026 08:55:24 -0500
+	id 1xiXtN-0003xl-MY; Tue, 29 Dec 2026 09:09:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xiXfX-0000Wr-Kx
- for qemu-riscv@nongnu.org; Tue, 29 Dec 2026 08:55:16 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ id 1xiXtL-0003xF-Tc
+ for qemu-riscv@nongnu.org; Tue, 29 Dec 2026 09:09:31 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xiXfU-0004p8-Vb
- for qemu-riscv@nongnu.org; Tue, 29 Dec 2026 08:55:14 -0500
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+ id 1xiXtI-0001fb-M2
+ for qemu-riscv@nongnu.org; Tue, 29 Dec 2026 09:09:31 -0500
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BTBkkT4834569
- for <qemu-riscv@nongnu.org>; Tue, 29 Dec 2026 13:55:09 GMT
+ 6BTBkbZ51549998
+ for <qemu-riscv@nongnu.org>; Tue, 29 Dec 2026 14:09:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 3ygbTP7oaH4t9Hd57+erjlt5ppj7ZYIDz7PfBJ6i9vo=; b=OW59nAlS76FsGmUP
- uOpnkpHG2hsafddESFyyioJY0/oiKHxiP0pz+ADR3H1YQodgUWh/nMYJKwMFePpt
- DT/c+NV9GaUtR7EsII90GURO1BRVTLYWSgTgqAMQiz51JuuBNe/2D39cPhmkqoru
- gsyb34lfNWqOD4UEbwuBMCAw6wWtDKDnyYuVJPgYSoYZqdHqvkWseQhD2enKInWE
- L35olMlKxFSSM9Si8VuHnxNlz1v/YyOeYoelFzThCNsTusm9evuesYvI19BYeV+f
- 1+JSpRSNgovvv4UK4v3vifyQjVmhx7LonqeBlV7sse1MwafuxZtyYxSvjEqYnNAg
- 8rH/og==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
- [209.85.222.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juuvs38r4-1
+ PrgRRZiaw8WMNIsHpDXqXUQjuczUji8HDezOVLiSzmQ=; b=aiXCuyTc8h1HGju+
+ ctUxOnOCg3c6+KgyPbMyG5tPhgY76zEf0WaCwzvEMkZOXxyedq4ZbeFtkGm5A3zh
+ +TwwLU//6tgosE19KVZrrCgHDnWzQOIttAgl+Lll43dGcWN4r3ylZ6+WF65pS+NV
+ +m5wralzNzEWY5kKcnf45fzfZxu35SvSxCfpnQEvqvL47JTrF+Ndxj7yre3XxtMB
+ i1/kA+neLmlvJbZWJnQ8SVBKD+iQXWDDI5sdRTRT3O1+EVqe1KJijdL6o+tCoWAZ
+ BTuklJjGoTzASQhl9iijYH0f0W27yDa//giRSpdjPtHRwwDoYE4uS/2eHwsmbXyE
+ x7Bm0g==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
+ [209.85.160.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juwsttyu2-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Tue, 29 Dec 2026 13:55:08 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id
- af79cd13be357-9531089004bso1222644985a.0
- for <qemu-riscv@nongnu.org>; Tue, 29 Dec 2026 05:55:08 -0800 (PST)
+ for <qemu-riscv@nongnu.org>; Tue, 29 Dec 2026 14:09:27 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id
+ d75a77b69052e-55f803d850aso4721871cf.2
+ for <qemu-riscv@nongnu.org>; Tue, 29 Dec 2026 06:09:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798552507; x=1799157307; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1798553366; x=1799158166; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=3ygbTP7oaH4t9Hd57+erjlt5ppj7ZYIDz7PfBJ6i9vo=;
- b=B6LxRlBfMDnlqC49mY8Gf+PoS4VmMbpxeHzluwSz6D4xnrU7cWL4G7HMIPA0XOmUO7
- W/GYuDz3mLjQwH6hIrKNFzVQEJQ/ZWMyYRpDN204UVj/3u3v4dDon9Jdf++4slOLUBjA
- T5f8glZOn/SvnJI0qC8j9pYsX13fqnNIdULlSEtkHrUOuAw9CVDiwCCfR+Na/aIY9LIY
- F/sKHSJlay39MS7zo5HzoFsPbekrhKxk6RCpBinSfx6z8OSjcVM/uaoWJVELKbj4xNZm
- oLm9CNSE4gsoSBogKaZad3fk3LfgKVAtwtsge94mQ9lBc0EYB4B8NQLMA4CybOTkD4j2
- waTQ==
+ bh=PrgRRZiaw8WMNIsHpDXqXUQjuczUji8HDezOVLiSzmQ=;
+ b=P6bJpHv8kzN+AF20ELqZS5Tu5MxFZRtdVyRar+6sc0a0W9RCtiLk5dWn//JX/JQC+0
+ CRLT/jETKhhYLZGCAf3kPTdAQpbGg1ahbI+zDkqaYuywCPe1lRgDHC8DlnWbxTPpoxjj
+ c953Y+ToKqOPdny3rOj5MAP00VgsR7YUjkID2iMh0SmjdSez7ffYXJkjxFDWUgK993N8
+ RkN1VsSTTMC5tmZuNxQup8zadTd8WwLTaWm1mDy4NyXAzK75BBuD1bAoDwgBapyZi63e
+ 8GjHuvRHWLe9HR3HTzNI45sb9XjlTFeqb89yZU7CUmG5QN8qmgyx2Mk9TiFSEWlepeC0
+ Qe0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798552507; x=1799157307;
+ d=1e100.net; s=20260707; t=1798553366; x=1799158166;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=3ygbTP7oaH4t9Hd57+erjlt5ppj7ZYIDz7PfBJ6i9vo=;
- b=IjwOvW4WeKZmKeZd0jxNTgR2lLGu5QeTEPDnNq8xqnbzppS122P7/WHnKQnZm5SoDO
- AFuc19jq4oChw5+s5z4Vqtdab/EdYKKJ/zBXXZwUSLG964RNePM2eqclkZxvyBuwUuFV
- +cf/rHx5/rXwohwkew8Ci0x9ZuN/JpNq5KLzGCufFc2bsphVTCGD2Yajo7VUz2twZOjk
- 4OAN+sY18HCFVclj7uqE/fzb680+Xlo+61/NDtIIeLRV2iqB3Bol4BpcNy10q55q32nS
- i5TxhlDxmNRnhqzXyEbbfnoVQ8JaKgzctUz5x4N4jeLvju6e1bgK0N3Ol2KsUtRBYtP8
- mOkA==
-X-Gm-Message-State: AB4q+uGsovv9yw6E4XoYNqj3eHCh84YCMB38Tr3Xq379yYy6VEt18LSu
- LAyVHeGqhWEn73T325rhs+bYAubhFdsCV5mOEMUK5Hh2Ek+DmeQNyLJI/uCTRpO4V+MBs1dgCDv
- 8Hn+2fzm42Kdy2RZuaSmWBSd9PesUXsTOQ43GxMYl3tP0OGNd8Ko+06yJsA==
-X-Gm-Gg: AZFdTZeEbv0RXo80h3GhgqCJIA0P2VgK92t9A1baMP4JT9otG6iJrLyQa306PxyrR/6
- UzZK3XkLpHiotkj8TSWZYWkYQcAQd6Abd2xJVLanGB1MCbkY28spLAnuMI7e/+EEkEqLHKSm1Tv
- nnwhHcFpcnIdmVpufY7gfHozeYW8w3UUQ99n3MtNoXEqgsrtGKND7giXeocNwR+hB+qVY91Z1mR
- G5ipz2ewRHRYFoqDEmWA7fsYAW08i7v4u64c+t6f11n1cByvJipVX6GO8VLqvZOygAYk3Z0YPeZ
- X1oGQZGr2jdNwuKHkXFrMpjM3d0utZ4NJt8mZ33HAfG5InrrS+M/sXlI6PU8jXJmG3OljdP1L4Z
- 1wGkIrQyndmn8BV1P4K1LeBtEDHFyxJ2GEO3JgRNs1DzCwQmwLRjI6RjJyDsPpwHMMkbwrZXT3u
- O18sDOLNdKnhHbYIUI+tII
-X-Received: by 2002:a05:620a:31a1:b0:94c:9f1b:82b6 with SMTP id
- af79cd13be357-9562c8c0c31mr3605110985a.39.1798552507562; 
- Tue, 29 Dec 2026 05:55:07 -0800 (PST)
-X-Received: by 2002:a05:620a:31a1:b0:94c:9f1b:82b6 with SMTP id
- af79cd13be357-9562c8c0c31mr3605105685a.39.1798552507056; 
- Tue, 29 Dec 2026 05:55:07 -0800 (PST)
+ bh=PrgRRZiaw8WMNIsHpDXqXUQjuczUji8HDezOVLiSzmQ=;
+ b=EliEkzPLg7V8lOdBYLz7aHzGty1IpsocBP6Yb10eVIY9O23w24P9rYHlFuS+kXImC3
+ jiXouPraxLIr1TITB9q5rsQzTZAEGpCp4YY++BkuU91hnZhVmSCOZBgmC8YNS4nYCBor
+ VWjwXMgzl9wLuVe/hRzf13ueVZ4i8e8w2qgBJadOeXvOYLNbDe3gPMQ2DvuxXaLlG0Wz
+ 5VdaDu57aAy6NO/ZM51XfNoF1IaP61KWxXIEiFeTl0et2MOyO+cB/+XDjASOUtvqN/TP
+ ZxK+1PAfKBBAIimoFFIacg4jvAJnaKPtLzhuCkn1NxvXRmGZEiyBzVfOpE9CYg1YWufK
+ cnIQ==
+X-Gm-Message-State: AB4q+uFoxhFuw1HFWouAxPCH2phAoiH2qp5CrkAuEiPRVyUvw8a3S3zl
+ g4Rtm+99eFTYvUoU6GsIK8xHoT1Zu1KPV/giSB/hKahd7IuDz8o66QrQxgi3gjvZM7aLx733tbp
+ cKJ+Badyyilh7eJp+4mgpHJXGD+UQAtgpQXR9SCJdO5amZBcJ/jdto4GXSg==
+X-Gm-Gg: AZFdTZcQiC6LwQ+BX+sXj35O7WiSehxEGKVxPlqwIYfSd4rUPIK6FgO8Mk72oqwwmy+
+ uPzyPlDBdVWtixqVotr4amcJoTrRxABEsuXy8Akpa+oY3EAXthnU4FDrAbKOBZiDQXGNQIt7yb5
+ N01MD96fbVu0BdcpAfZi9d7zh419tFHKf/Rcemcnf2r0POev1zTIzyqHVZjuQgzCaMcv8EHkSqi
+ qlAMlBthoybWBS0mmmNFlPb43qfe6YHOA2f6VIktG37z/NImhC6JqTMjEfaDcXcyy7j14qkW7gi
+ KGay0l5T9B9lAKm0wTAzlR88rIrBzckm/YCX0FLtcRjdBlJSVyKkhIkTlN550+YAIMBi+j78vRC
+ pLQEqEDY4nkKE8trtRdZNyyFUHYdk6SIGCa7iEWcbSBp9ZEsu68fxTYGRxVz+WvOnkO+lDCtR53
+ 52FisNLXewoqIeJ7PsSC0o
+X-Received: by 2002:a05:622a:593:b0:560:8988:e9ca with SMTP id
+ d75a77b69052e-5608f45ffbemr371821241cf.22.1798553365629; 
+ Tue, 29 Dec 2026 06:09:25 -0800 (PST)
+X-Received: by 2002:a05:622a:593:b0:560:8988:e9ca with SMTP id
+ d75a77b69052e-5608f45ffbemr371818121cf.22.1798553364914; 
+ Tue, 29 Dec 2026 06:09:24 -0800 (PST)
 Received: from [192.168.68.102] ([187.101.184.254])
  by smtp.gmail.com with ESMTPSA id
- af79cd13be357-951df522d83sm2326755685a.18.2026.12.29.05.55.04
+ d75a77b69052e-5606a4cfcdbsm252396011cf.2.2026.12.29.06.09.22
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 29 Dec 2026 05:55:06 -0800 (PST)
-Message-ID: <c428ef0b-f692-450d-8e5b-071a72fa61c7@oss.qualcomm.com>
-Date: Tue, 29 Dec 2026 10:55:02 -0300
+ Tue, 29 Dec 2026 06:09:24 -0800 (PST)
+Message-ID: <c704ab28-131c-4403-ba09-d3ce692d258f@oss.qualcomm.com>
+Date: Tue, 29 Dec 2026 11:09:21 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hw/riscv/xiangshan_kmh: Add virtio-mmio transports
-To: huyaobo <yaobohu@hengyijiyuan.com>, qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, wangran@bosc.ac.cn, alistair.francis@wdc.com,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+Subject: Re: [PATCH] target/riscv: hard-wire trigger mode bits of absent modes
+ to 0
+To: BilalAli10x <bilal.ali@10xengineers.ai>, qemu-devel@nongnu.org
+Cc: qemu-riscv@nongnu.org, Alistair Francis <alistair.francis@wdc.com>,
  Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li <liwei1518@gmail.com>,
  LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
  Chao Liu <chao.liu@processmission.com>
-References: <20261224114617.186616-1-yaobohu@hengyijiyuan.com>
+References: <179847118064.1199257.8007244259005610455@10xengineers.ai>
 From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Content-Language: en-US
-In-Reply-To: <20261224114617.186616-1-yaobohu@hengyijiyuan.com>
+In-Reply-To: <179847118064.1199257.8007244259005610455@10xengineers.ai>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA1NSBTYWx0ZWRfXyH7Wf86wy29d
- g8YFxl7TWNWHK+C3a2CvKnkbpcYYzGvOJ3f8zSCdtMX8VAAUMjRBfsepWPxjhlIOv6y9cCnTti3
- SkbjlkqlmiAf59sYJiEMj9klEQUZ9Ok=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA1NSBTYWx0ZWRfX6K7cRCZJLsLP
- rrbkRTLAK4dVnl9crV6c0zzT79OMXP+v5V5OWg8O4JF5nXuetb2h0hw8nbzDoq3gK35X770LI8w
- o3gkv4hPIXLDTffebO5ozXdCe1qwFU+4Wal+gqX8WciHnNmyTf2NQqGzcxKir3mMR5CWBWrqodS
- h9g06Zw07e/HKeTxngNOYlC97HVEGbEWoHE0YamwnBNqz5LWxcFwYl36/dTxFCFNvwYJJZiiGq4
- dcvxuDDDzguFDPVtQHM4dWWwomCOp00akqFpxoVPlkgsHkfsJwG3bmz02SHXjR/wav5goVFgsyx
- tcgKottNdSsUQjuiag2SR/0RY0n4nEph2nig1+K+gbW6jYaU4xd4TJj1m6on5v35RhmuvlpjIOi
- d/Fi/jXTbUlVIYMUH+q+pxiY7fBfpUhcWsMuwyZTGWLDaV73/vupR/X7OuNVdInQF/8PI24u8MK
- oLgocIPh3Z0XCX+15NQ==
-X-Proofpoint-GUID: f4jrsDAPe0ztlF5z926sS44K3WGlu8bT
-X-Authority-Analysis: v=2.4 cv=fYM4WEQF c=1 sm=1 tr=0 ts=6b33bbbc cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA1NiBTYWx0ZWRfX2USitxhd/9VX
+ 3ec92FkVAOGSxsOPZr3xkFR57WcurB4mocELoG/K5FGkTZTYR3x0+/kyjC5Bf4pnrwX0R8sBOJY
+ rZ8wBMb2ydPOKnH/9Frg6KhQSRcRDLE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA1NiBTYWx0ZWRfX1t8JOk7iiDmK
+ IQElDc0OEti4bpg/1jNWf92Jj+ZxnSk+LrPRbPJVaLIf0W6E+CLE/ZFZ3PNXoZAkQ71697iIwnw
+ x46hoQ8HjuflxftXxtSgOnE8Pz7no73cGOPuAy/MerJz8jClWChqdoOb5VPoKj9euw1Eyeybel/
+ kHeimjpPZS/bQgnW+1wSJ9Y15zqK3fhUPsJg9tjjyiD9nM+Vi7q5p0Pz+u9Ygxx/Jyg898e7SoB
+ 5DbpvboGglF4H+GJesS26KCnI/8oBPJaRsiMdkI5Hs7+dx5dGDbm6r7ub18bvWhDGRHBfkb3jHD
+ CjlfJkvGSTwyurU6S7wLwzCVHlT+o0N7lejNGMISAUzMszZR/eoUDkHW3gqoYtD5i1uDKJ6FK8j
+ W+Z+PP8nWgXEaoYJVscsMBpOoMx9XUqxrlzEnrGsEmOi/y1J8alU+ufmuOtAxoFKlWPDCUrVPBo
+ 7tr8q8nhWgrxbxHIcoQ==
+X-Proofpoint-ORIG-GUID: MV7fZBq0I60pSk8Juk2YwUHUprkC7gHl
+X-Proofpoint-GUID: MV7fZBq0I60pSk8Juk2YwUHUprkC7gHl
+X-Authority-Analysis: v=2.4 cv=P9yvFSAu c=1 sm=1 tr=0 ts=6b33bf17 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=Y1cTZM0DAAAA:8 a=EUspDBNiAAAA:8 a=NnyBbwBVNoBWaMoWZwIA:9 a=QEXdDO2ut3YA:10
- a=PEH46H7Ffwr30OY-TuGO:22 a=-8VD9NM1oAU_qZ_IhjtB:22
-X-Proofpoint-ORIG-GUID: f4jrsDAPe0ztlF5z926sS44K3WGlu8bT
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=p0WdMEafAAAA:8 a=T-u30xo0Ou-wSRzF3cIA:9 a=QEXdDO2ut3YA:10
+ a=kacYvNCVWA4VmyqE58fU:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-29_03,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 impostorscore=0 malwarescore=0 phishscore=0
- spamscore=0 bulkscore=0 adultscore=0 lowpriorityscore=0 priorityscore=1501
+ priorityscore=1501 adultscore=0 spamscore=0 lowpriorityscore=0 clxscore=1015
+ bulkscore=0 malwarescore=0 phishscore=0 impostorscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290055
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290056
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -153,32 +153,124 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi,
 
 
-On 12/24/2026 8:46 AM, huyaobo wrote:
-> Add virtio-mmio support as this machine has no block device, and
-> it boot os by opensbi payload, but the opensbi can only add one payload
-> so there is no way to test opensbi-->edk-->kernel chain.
+On 12/28/2026 12:19 PM, BilalAli10x wrote:
+> The debug spec says the vs and vu bits of mcontrol6 and icount are
+> hard-wired to 0 if the hart does not support virtualization mode, and
+> the s and u bits of mcontrol, mcontrol6 and icount are hard-wired to 0
+> if the hart does not support S-mode or U-mode.
 > 
-> Signed-off-by: huyaobo <yaobohu@hengyijiyuan.com>
+> QEMU keeps these bits as written. On a hart without H, writing
+> vs|vu|m|s|u|execute to mcontrol6 reads back with vs and vu set, and
+> on an M-only hart s and u are also set.
+> 
+> Clear the bits for modes the hart does not have.
+> 
+> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5284
+> Fixes: 95799e36c15a ("target/riscv: Add initial support for the Sdtrig extension")
+> Fixes: c472c142a755 ("target/riscv: debug: Add initial support of type 6 trigger")
+> Fixes: 2c9d747121aa ("target/riscv: Add itrigger support when icount is not enabled")
+> Signed-off-by: BilalAli10x <bilal.ali@10xengineers.ai>
 > ---
+>   target/riscv/tcg/debug.c | 30 ++++++++++++++++++++++++++++++
+>   1 file changed, 30 insertions(+)
+> 
+> diff --git a/target/riscv/tcg/debug.c b/target/riscv/tcg/debug.c
+> index 988bc815..a398d4e3 100644
+> --- a/target/riscv/tcg/debug.c
+> +++ b/target/riscv/tcg/debug.c
+> @@ -510,6 +510,14 @@ static target_ulong type2_mcontrol_validate(CPURISCVState *env,
+>       val |= (ctrl & (TYPE2_U | TYPE2_S | TYPE2_M |
+>                       TYPE2_LOAD | TYPE2_STORE | TYPE2_EXEC));
+>   
+> +    /* s and u are hard-wired to 0 if the hart has no S-mode or U-mode */
+> +    if (!riscv_has_ext(env, RVS)) {
+> +        val &= ~TYPE2_S;
+> +    }
+> +    if (!riscv_has_ext(env, RVU)) {
+> +        val &= ~TYPE2_U;
+> +    }
+> +
+>       return val;
+>   }
+>   
+> @@ -655,6 +663,17 @@ static target_ulong type6_mcontrol6_validate(CPURISCVState *env,
+>       val |= (ctrl & (TYPE6_VU | TYPE6_VS | TYPE6_U | TYPE6_S | TYPE6_M |
+>                       TYPE6_LOAD | TYPE6_STORE | TYPE6_EXEC));
+>   
+> +    /* mode bits of modes the hart does not have are hard-wired to 0 */
+> +    if (!riscv_has_ext(env, RVH)) {
+> +        val &= ~(TYPE6_VU | TYPE6_VS);
+> +    }
+> +    if (!riscv_has_ext(env, RVS)) {
+> +        val &= ~TYPE6_S;
+> +    }
+> +    if (!riscv_has_ext(env, RVU)) {
+> +        val &= ~TYPE6_U;
+> +    }
+> +
+>       return val;
+>   }
+>   
+> @@ -901,6 +920,17 @@ static target_ulong itrigger_validate(CPURISCVState *env,
+>       val |= ctrl & (ITRIGGER_VU | ITRIGGER_VS | ITRIGGER_U | ITRIGGER_S |
+>                      ITRIGGER_M | ITRIGGER_COUNT);
+>   
+> +    /* mode bits of modes the hart does not have are hard-wired to 0 */
+> +    if (!riscv_has_ext(env, RVH)) {
+> +        val &= ~(ITRIGGER_VU | ITRIGGER_VS);
+> +    }
+> +    if (!riscv_has_ext(env, RVS)) {
+> +        val &= ~ITRIGGER_S;
+> +    }
+> +    if (!riscv_has_ext(env, RVU)) {
+> +        val &= ~ITRIGGER_U;
+> +    }
+> +
+
+The logic is OK but it's repetitive: you're clearing the same bits using the same
+constraints in 3 different functions.
+
+If we take a closer look we can see that 'val' is being retrieved, in all the
+functions changed in this patch, by tdata1_validate():
+
+--------
+     /* validate the generic part first */
+     val = tdata1_validate(env, ctrl, TRIGGER_TYPE_AD_MATCH);
+--------
 
 
-Patch LGTM:
+My suggestion is to move this logic to tdata1_validate(), right before returning
+'tdata1':
 
-Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
-But it would be nice if we have an ack from the board maintainer (Ran Wang,
-already in the Cc) to be sure that adding virtio-mmio support is okay for
-this board.
+     /* mode bits of modes the hart does not have are hard-wired to 0 */
+     if (!riscv_has_ext(env, RVH)) {
+         tdata1 &= ~(ITRIGGER_VU | ITRIGGER_VS);
+     }
+     if (!riscv_has_ext(env, RVS)) {
+         tdata1 &= ~ITRIGGER_S;
+     }
+     if (!riscv_has_ext(env, RVU)) {
+         tdata1 &= ~ITRIGGER_U;
+     }
+
+     return tdata1;
+
+And we centralize the bit clearing logic in a single place for all the callers.  This
+works because tdata1_validate() is called only by the 3 functions you're patching, so
+this change doesn't have side effects .... at least by my own code inspection.  Please
+be sure to test this suggestion using the bug report test case.
 
 
 Thanks,
@@ -186,102 +278,8 @@ Daniel
 
 
 
->   docs/system/riscv/xiangshan-kunminghu.rst |  1 +
->   hw/riscv/xiangshan_kmh.c                  | 21 +++++++++++++++++++++
->   include/hw/riscv/xiangshan_kmh.h          |  6 ++++++
->   3 files changed, 28 insertions(+)
-> 
-> diff --git a/docs/system/riscv/xiangshan-kunminghu.rst b/docs/system/riscv/xiangshan-kunminghu.rst
-> index 46e7ceeda0..1c6c8db6b5 100644
-> --- a/docs/system/riscv/xiangshan-kunminghu.rst
-> +++ b/docs/system/riscv/xiangshan-kunminghu.rst
-> @@ -18,6 +18,7 @@ The ``xiangshan-kunminghu`` machine supports the following devices:
->   * Incoming MSI Controller (IMSIC)
->   * Advanced Platform-Level Interrupt Controller (APLIC)
->   * 1 UART
-> +* 8 virtio-mmio transports
->   
->   Boot options
->   ------------
-> diff --git a/hw/riscv/xiangshan_kmh.c b/hw/riscv/xiangshan_kmh.c
-> index a234c5f352..81abcd8eb8 100644
-> --- a/hw/riscv/xiangshan_kmh.c
-> +++ b/hw/riscv/xiangshan_kmh.c
-> @@ -38,9 +38,11 @@
->   #include "hw/intc/riscv_aplic.h"
->   #include "hw/intc/riscv_imsic.h"
->   #include "hw/core/qdev-properties.h"
-> +#include "hw/core/sysbus.h"
->   #include "hw/riscv/boot.h"
->   #include "hw/riscv/xiangshan_kmh.h"
->   #include "hw/riscv/riscv_hart.h"
-> +#include "hw/virtio/virtio-mmio.h"
->   #include "system/system.h"
->   
->   static const MemMapEntry xiangshan_kmh_memmap[] = {
-> @@ -51,6 +53,9 @@ static const MemMapEntry xiangshan_kmh_memmap[] = {
->       [XIANGSHAN_KMH_APLIC_S] =      { 0x31120000,        0x4000 },
->       [XIANGSHAN_KMH_IMSIC_M] =      { 0x3A800000,       0x10000 },
->       [XIANGSHAN_KMH_IMSIC_S] =      { 0x3B000000,       0x80000 },
-> +    [XIANGSHAN_KMH_VIRTIO] =       { 0x10001000,
-> +                                     XIANGSHAN_KMH_VIRTIO_COUNT *
-> +                                     XIANGSHAN_KMH_VIRTIO_SIZE },
->       [XIANGSHAN_KMH_DRAM] =         { 0x80000000,           0x0 },
->   };
->   
-> @@ -102,6 +107,7 @@ static void xiangshan_kmh_soc_realize(DeviceState *dev, Error **errp)
->       const MemMapEntry *memmap = xiangshan_kmh_memmap;
->       MemoryRegion *system_memory = get_system_memory();
->       uint32_t num_harts = ms->smp.cpus;
-> +    int i;
->   
->       qdev_prop_set_uint32(DEVICE(&s->cpus), "num-harts", num_harts);
->       qdev_prop_set_uint32(DEVICE(&s->cpus), "hartid-base", 0);
-> @@ -117,6 +123,21 @@ static void xiangshan_kmh_soc_realize(DeviceState *dev, Error **errp)
->                      qdev_get_gpio_in(s->irqchip, XIANGSHAN_KMH_UART0_IRQ),
->                      115200, serial_hd(0), DEVICE_LITTLE_ENDIAN);
->   
-> +    /* virtio-mmio */
-> +    for (i = 0; i < XIANGSHAN_KMH_VIRTIO_COUNT; i++) {
-> +        DeviceState *vdev = qdev_new(TYPE_VIRTIO_MMIO);
-> +        SysBusDevice *sbd = SYS_BUS_DEVICE(vdev);
-> +
-> +        qdev_prop_set_bit(vdev, "force-legacy", false);
-> +        sysbus_realize_and_unref(sbd, &error_fatal);
-> +        sysbus_connect_irq(sbd, 0,
-> +                           qdev_get_gpio_in(s->irqchip,
-> +                           XIANGSHAN_KMH_VIRTIO_IRQ_BASE + i));
-> +        sysbus_mmio_map(sbd, 0,
-> +                        memmap[XIANGSHAN_KMH_VIRTIO].base +
-> +                        i * XIANGSHAN_KMH_VIRTIO_SIZE);
-> +    }
-> +
->       /* CLINT */
->       riscv_aclint_swi_create(system_memory,
->                               memmap[XIANGSHAN_KMH_CLINT].base,
-> diff --git a/include/hw/riscv/xiangshan_kmh.h b/include/hw/riscv/xiangshan_kmh.h
-> index 5a5af93dff..e8918c0435 100644
-> --- a/include/hw/riscv/xiangshan_kmh.h
-> +++ b/include/hw/riscv/xiangshan_kmh.h
-> @@ -49,13 +49,19 @@ enum {
->       XIANGSHAN_KMH_APLIC_S,
->       XIANGSHAN_KMH_IMSIC_M,
->       XIANGSHAN_KMH_IMSIC_S,
-> +    XIANGSHAN_KMH_VIRTIO,
->       XIANGSHAN_KMH_DRAM,
->   };
->   
->   enum {
->       XIANGSHAN_KMH_UART0_IRQ = 10,
-> +    XIANGSHAN_KMH_VIRTIO_IRQ_BASE = 20,
->   };
->   
-> +/* virtio-mmio: 8 slots, 0x200 bytes each */
-> +#define XIANGSHAN_KMH_VIRTIO_COUNT 8
-> +#define XIANGSHAN_KMH_VIRTIO_SIZE  0x200
-> +
->   /* Indicating Timebase-freq (1MHZ) */
->   #define XIANGSHAN_KMH_CLINT_TIMEBASE_FREQ 1000000
+>       return val;
+>   }
 >   
 
 
