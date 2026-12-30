@@ -1,105 +1,137 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 232BF606A682
-	for <qemu-riscv@archiver.kernel.org>; Wed, 30 Dec 2026 00:31:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EBC7606A31F
+	for <qemu-riscv@archiver.kernel.org>; Wed, 30 Dec 2026 05:32:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qP6ga7ay
+	dkim=pass (2048-bit key, unprotected) header.d=processmission.com header.i=@processmission.com header.a=rsa-sha256 header.s=selector1 header.b=IhPSwgFt
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xihaQ-0001iF-1l; Tue, 29 Dec 2026 19:30:38 -0500
+	id 1ximI3-0001cv-G6; Wed, 30 Dec 2026 00:31:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zhengxiuyuan3@gmail.com>)
- id 1xiglD-0005NZ-Dz
- for qemu-riscv@nongnu.org; Tue, 29 Dec 2026 18:37:44 -0500
-Received: from mail-qt1-x832.google.com ([2607:f8b0:4864:20::832])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <zhengxiuyuan3@gmail.com>)
- id 1xiglA-00060k-J0
- for qemu-riscv@nongnu.org; Tue, 29 Dec 2026 18:37:43 -0500
-Received: by mail-qt1-x832.google.com with SMTP id
- d75a77b69052e-55fc7e8596fso71876401cf.0
- for <qemu-riscv@nongnu.org>; Tue, 29 Dec 2026 15:37:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798587459; x=1799192259; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Z1A4dsqgMmXIw347DdlLNuZUiP1cwcAxdQCsauowqbk=;
- b=qP6ga7ay12lcL9bvuB27w9r/bT/lGPgwVu2My6uYkgSi3Ouei/a1OqjFmvtzp88be0
- PQx+5Xk/mo6uayVuLYjObnbFvYmNwlro4aKudjyaf8VpFZ8pFZrL7GwxjAjk53eW9Wpz
- 1zKcJMrK68NjDMvU7j6CoyK7vqOVUqmfxyw+sl95sMHtmoqcVNas+Gjoz5Sk3xz0HAfH
- vb+xxizUeSySIFu8hCWrLtj27bYxunjVT4duJKjnF/lyoR6JOMVOw8EO1zQKqUOLf0fH
- UM8GT3rjPIZDPv6Avb8SZKAZ4NpxVYIMCvpMYvlV2nZKAbcbDgbf+O837m8Sui8LDMTg
- jf9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798587459; x=1799192259;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Z1A4dsqgMmXIw347DdlLNuZUiP1cwcAxdQCsauowqbk=;
- b=TYwc+sFA3alzGWmmxa4hubCuiqDYhgYHdiSToAK4fcgGnRFYl9S5H/huG9+fcm6WCV
- 25OMHnpO92s61vBqWomfgvOBBlwxAbJTbdTVSD+pDcuqeQn8hxpum/Lh8b3/gra2dNQ+
- C0vsIU1wvRqZmTOk2O1MdooJUGgF6n5PRs3HAHaxJRT1NslBwWBfKe6NhUkBCW6A1DqC
- WMSXdGlz9elVFjzcYV4wUmND3/flIpRXCifkntnF/epqC1/t4Ni1RKS74AG5au5etbmm
- +TKsprMspEgHiOyoi2VtbBaXUKTQ4MGsjNyvgdF31W8kQtzTlFPeZa8SFmLz6jNnwnq5
- Gx0Q==
-X-Forwarded-Encrypted: i=1;
- AL+hErEDPVxdbcamXc2NWJ41mrVEEIHhhBFH5PP4+mqvPYkYbkGDXdGyd7ygnkOBPoQuM+/j2M9nmVkcscBY@nongnu.org
-X-Gm-Message-State: AB4q+uFGOpNW+oobgh4TZUJ5pX4n5PwLxp/BTbOTrS7BvlJKZKbmrXYJ
- 969HYq/Xv02B1SC4r2HrjxV0TtoNuFwEXsoMgsEmLdloB9uBb3lB6MZbsIpjygUMbqw=
-X-Gm-Gg: AZFdTZcd+or90t8NnwZ5bHlxXowYiON6PaifUodA3rkXtZRfBAw5J9JVPiqNgT5ZRdq
- 17F/J1CAGQPHr07I6J+qEMTKQgheZ9H9ZJVI9GmscGL4RyMgsKaxbuDcOEJQjrBBYhpXnDbM/CD
- 27rPILzMZR9WutoWDNSEFMQqV7r+Ec3CZR1F9x/adjMSxDSa9lyr8GweSLiKU7qm6R7YvXTPZA0
- IC8E2WciC4WdgrX/whpTcOnFWQwcQISJBk9P32mwTQ/17KdFPs3NpELFwOFU1BArvxWHnChwTbk
- 2EfBOQR/OA8x5SJ66G8zTMSYmx8kfE1o2+m1qVisjJ4BboOspG9KucQJi5NXoQqbnqyKBd/Z/Aq
- jr4OvApkErtWdveRBDgxUU9zV8BQf9IfsVwcMNS2Pk8Ib/+tb5YDTM1T1iFNqyhuMYPHNUKmXII
- mBi544SMTE6alF4pbSjD6SpH4mNxGzBGlfllAqZMXMe3OYZop3F/Ih5AFb47C7CKuK6DmOrLoAN
- D7OX18HquC/bcpyQFFM23TScd7pnubPH4dl1YHjHLJNuTVQblwCjrV393fQhrDIXOTE28gl89kL
- Zb1Qowg3iVKMYKIEjyyaTzGN3susmg6WGIPAnni8J+mCvNzNRQP/RTCMt9JVNOFZSLySdI0Vn/X
- OF1K1C+t27NwSwAXO7thESbvGiEFVYJyJjoqST602JdZh74/oKKkXx2+lIfLacwePukVw9v5Z0T
- yjzDU=
-X-Received: by 2002:a05:622a:34a:b0:560:8d2f:6fc9 with SMTP id
- d75a77b69052e-5608f51413cmr378358231cf.74.1798587459008; 
- Tue, 29 Dec 2026 15:37:39 -0800 (PST)
-Received: from garret-gcp.us-east4-c.c.peppy-appliance-482116-q3.internal
- (99.74.48.34.bc.googleusercontent.com. [34.48.74.99])
- by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-5606a698462sm265122361cf.29.2026.12.29.15.37.38
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 15:37:38 -0800 (PST)
-From: Xiuyuan Zheng <zhengxiuyuan3@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: Palmer Dabbelt <palmer@dabbelt.com>,
+ (Exim 4.90_1) (envelope-from <chao.liu@processmission.com>)
+ id 1ximI2-0001cd-A3; Wed, 30 Dec 2026 00:31:58 -0500
+Received: from mail-japaneastazlp170130007.outbound.protection.outlook.com
+ ([2a01:111:f403:c405::7] helo=TYDPR03CU002.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <chao.liu@processmission.com>)
+ id 1ximHz-0004HD-LE; Wed, 30 Dec 2026 00:31:58 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GkEZxPHwaQfxxktcCTAnJoUve0W3TbEexPrSGGkUm8DieFTIr2sy4MT2L0r/cqUI9DcXhg1MyKWMAu7eL7QpPQwbwfZVb5h4Xd+RTg6nkCDoxNN9BEPjl0v5tNJy9u+rjr/WhiOgi9ycu876eOq3Nh8sSTCFtoG8w/CFalRYV5GUrMTA34WtjJxRVdfTIdC0Ft1d32I80LwZwnjDSzo34/NdA1tTYe7DEFKFR7ooPy4pvCxzFgCNzpPpWShrmhq55thUKbuZQt1/YAuSSUahUNFAikI3N2pDoNXGEgOsfaq2hUGVP8VmlAtZhzfg4gFU+mjl1lDDhJ/c/p5kAJV8yQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=fjHYe70Ve4ZFzmSfSQfVJ4WFAvIg+RDbDUHu6F8M9/c=;
+ b=jEjtEj35hPAKpX22kxmisc4zDzexNGcwkOHHbm3I2z+YcfM6+mleDlIORgvkxuwsJBMKTbUUt0G1DBA3e7mrpp4txGQUZuMrEzaftFTpO04Yh4sUFs/jK4KJX66gYDzFHkr9r216c8ABH2lqv4NC4cGQ1qvVl/U8CUWaBNl+NwkEYdtggmS0SR0HK6sYx4Ewb+iEJ6JVqTYc00NpWCmjgy/Rm9YXm/FLC5Ar9+Cp1DoaTjF/TSSM2Rpv2+xJv3e9VrNEu+9q3ckGHP1UTrZlymQJ9G4tr0XK44Y4dLIoDatOZkR1+vjmbFG3RJhk5cGdmpWVvn5yryS3WrQCEgCNoA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=processmission.com; dmarc=pass action=none
+ header.from=processmission.com; dkim=pass header.d=processmission.com;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=processmission.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=fjHYe70Ve4ZFzmSfSQfVJ4WFAvIg+RDbDUHu6F8M9/c=;
+ b=IhPSwgFtyHTEpxeND9DefHUx7idV3yuhkSj9RsGZX9Q0I+MxltnHof47dMo+BrX/SOrZOibDC/yp8ENe34ocdBCDP3mgjQFz/KntsnOGWcEwQau3lQc35x3gEy7m4rLkw2gzqCAbvMfGwGAPYHT3K0qWwvAsba9O14ofdDLtsWqJQAi+85qlzwL8DuMjdYfW1oWDHtid/MCYLRXTU2GWxmDLAp5n/UK8bKsVSIZ82ikLHhy03p8NaPBRXpuPfJNYMbbbvmyAQK4jKDaVCfvXihM7Ueg0zqBNFXiqTgowZ7/zYPwm9c6Yf2iYwhMLPcW46G0iazuCvm7fsFeftCwFfA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=processmission.com;
+Received: from TYNPR02MB9351.apcprd02.prod.outlook.com (2603:1096:405:3d0::15)
+ by SE3PR02MB9322.apcprd02.prod.outlook.com with HTTP via P2P;
+ Wed, 30 Dec 2026 05:31:49 +0000
+Received: from TYNPR02MB9351.apcprd02.prod.outlook.com
+ ([fe80::e5f3:5fb7:3d29:5934]) by TYNPR02MB9351.apcprd02.prod.outlook.com
+ ([fe80::e5f3:5fb7:3d29:5934%5]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
+ 05:31:49 +0000
+From: Chao Liu <chao.liu@processmission.com>
+To: WX Chen <wxchen0913@gmail.com>
+Cc: Chao Liu <chao.liu@processmission.com>, qemu-devel@nongnu.org,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Paolo Bonzini <pbonzini@redhat.com>, Palmer Dabbelt <palmer@dabbelt.com>,
  Alistair Francis <alistair.francis@wdc.com>,
  Weiwei Li <liwei1518@gmail.com>,
  Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org,
- qemu-stable@nongnu.org
-Subject: [PATCH 1/2] target/riscv: Fix STCE enable check in write_henvcfgh()
-Date: Tue, 29 Dec 2026 23:37:12 +0000
-Message-ID: <fd2064e8ae26faf1f6d575efef039b9b25c26cc5.1798585424.git.zhengxiuyuan3@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1798585424.git.zhengxiuyuan3@gmail.com>
-References: <cover.1798585424.git.zhengxiuyuan3@gmail.com>
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>, qemu-riscv@nongnu.org
+Subject: Re: [PATCH 2/4] tcg: introduce signed and unsigned vector-scalar min
+ operations in gvec
+Date: Wed, 30 Dec 2026 13:31:30 +0800
+Message-ID: <20261230053131.26294-1-chao.liu@processmission.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261225-feat-vmin-vmax-gvec-v1-2-55a147ed3dd2@gmail.com>
+References: 
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: BYAPR08CA0036.namprd08.prod.outlook.com
+ (2603:10b6:a03:117::24) To TYNPR02MB9351.apcprd02.prod.outlook.com
+ (2603:1096:405:3d0::15)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::832;
- envelope-from=zhengxiuyuan3@gmail.com; helo=mail-qt1-x832.google.com
-X-Spam_score_int: -1
-X-Spam_score: -0.2
-X-Spam_bar: /
-X-Spam_report: (-0.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-MS-TrafficTypeDiagnostic: TYNPR02MB9351:EE_|SE3PR02MB9322:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 5275ba59-f067-4ec3-9d57-04a57361377d
+request-id: 527483b5-5ea7-4ce7-73e9-08df66363393
+X-MS-Office365-Filtering-Correlation-Id: 527483b5-5ea7-4ce7-73e9-08df66363393
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|261223233116899003|1800799024|23010399003|366016|376014|7416014|18002099003|22082099003|10067099003|260925022911599003|260925021311599003|260925021911599003|261021121427099003|261009221227099003|261009223027099003|261102123227099003|261022075727099003|261022105027099003|261026140227099003|261026121527099003|261028144727099003|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info: pev6mYkAydzYymF3yyNXh5zLSS20mkbkSfJAFG5vfoCGa0XLAmmYUsHvP43CesFZeyHKiAtvHTY/DoUbRd/DZwSu+Jjq4LymCpAN/vwwzGpSvnfBDTGNfhJd0Op7uIxtRuB5yMc6vFtXAQimZc+75OP0vw40ytaDrDwbGLUUA3DvTquK17V6apxwqO9o1p1/8CsN41TqDJC4T8h+BX12sG80vuJzLrJFW6BmiBBejB8qHQqH2NVWsDLUna4HEK7jOq0hBACJ/67upqlHtVcYhaQZf1zgtthPQqPrmlDcRYRQFTgvBZXIK8wDoylMeLShXg3vcNXXCZaTvC1BZcF0ustf/3+1SSi16hagQm/rQ6f7q+ARrdtl7ryUwUEKARafK/ClVDNisXjim6uZdZkB24aFJGQ/gMvdXMSiDdIoJZfUdMxUUjdgzZQvbxmFGGhUb7aV8KBC4ra6+Ye7eAvdl4UkT1tojfWGIdaWJOmEVtbN3GJ2qYdygxEIX7cypl1s9gtcVswq2Now3jzppyBaK0Zf8jtyMODXP9cHFJ2wut8jRn6QdDcTVddR5kZr/U/Wc3aOGYaFIKpX6umTs2GWWQklk+vXkLargANuryvO9cw=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(261223233116899003)(1800799024)(23010399003)(366016)(376014)(7416014)(18002099003)(22082099003)(10067099003)(260925022911599003)(260925021311599003)(260925021911599003)(261021121427099003)(261009221227099003)(261009223027099003)(261102123227099003)(261022075727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(56012099006)(3023799007);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?SapuVk3GTZKBZQflXaLNfwUjAZjgYfU3QflLrQIcL7rG27dHoH6XaYIgz6v8?=
+ =?us-ascii?Q?IRBBgZpfqe5vbgjQqIwEV90XrVx1np5IFCBK6duavJfm8eB6uE1osI7fy8lt?=
+ =?us-ascii?Q?4Ka/Q4f3CRatIdpQ6l5EQNMO3Ln0RuUUQCr9dBdF+OOGTxMyws0RRjT8oHYa?=
+ =?us-ascii?Q?+H8jS3tk3H48dWUeeahSgjYFzLmAF4vrILpqrZWj+Z0I6YThPRDAmGCC5JYb?=
+ =?us-ascii?Q?SwAuWXy4inrsmfh1Wkujqmu7Oj0EnsYlZrOda7DzbP8uVLDMqe978X+bqIB8?=
+ =?us-ascii?Q?/GNeLncU3aoEzvGoXq5ioUdLKf2+QD8HebkKkBVqg4G1CzIKLMesABbw/yaM?=
+ =?us-ascii?Q?lXoEiwlRLTAVS+JHioySp+gJyiLHDLMSw90NbQCMIXXO57DtJlAGPT411r5E?=
+ =?us-ascii?Q?pESpEXNK3J3JCfSyDXdJLHi+YbTHaRe/LTdCQ1QBujJzotQzqXSPMqkcPXjU?=
+ =?us-ascii?Q?4tIQzts3M/K5WLoPU1X2IeIVUrqZaDFK4vk8KnU/gU5cUMCxh+khjMPxSecG?=
+ =?us-ascii?Q?UBy+dgAXVL1I61275vRFjFhQf+siJB8piIsQm546NcSfmhRTJByrDzxz8gzk?=
+ =?us-ascii?Q?tNfS6mN3j14YLpSiDwTkHpOGeQubJZzK9mmWd1YNLp16GE0wXEJtD9jAgp7D?=
+ =?us-ascii?Q?LMM7tPE/dWT/fBQmHdxVdyMvHRaLYfpszZMju0F4RrkNRHNmib6Xd/BPlta5?=
+ =?us-ascii?Q?cG9ZJKES6ZMPCWmIN8OFfZwNNiKR6wMGrfylh+yWSvwiNniXCYzOM4KjPX0r?=
+ =?us-ascii?Q?lfV/nhSRr5qqq7giIEZuDR/ugSx8+wCZO7SKZbJTdVAqhZgPtrd5ixMEUGux?=
+ =?us-ascii?Q?bOetyHRLLcqGp05O5YpPyXHkiiG6TKH/7ZVyfCM/1rCjE44D0y4/zpasOOdI?=
+ =?us-ascii?Q?05nWJ/Dqsx7+gn19ONjF2BReIb7l1zIYX87SNXJHgSb424d3xcHU3cfcQjNj?=
+ =?us-ascii?Q?A6u0zYmeeL1xH5P7+625rxvMwZTR+pqrV9WuLnWtcJevkVDSALWpvZOhl7sL?=
+ =?us-ascii?Q?SLWZxj0x2j3XCbV0PujG3neCAqdYOcNrmytr/FP1ZYT5SlU9A7706YmF6gb1?=
+ =?us-ascii?Q?RTlXoOxtorUmBaFVN/7XA0yxMCoIOfr24oH1bGCY0/8UNj1GHBZYfX+chk9D?=
+ =?us-ascii?Q?y2arHfLc6JLpXzhAcJCo1h8Enps5hTe/2DX8h4NYZgImac5UBAq7bNPrr9+c?=
+ =?us-ascii?Q?+yBPDikVMbMOZeXA+nzEWahTyiPzHQgz5wE12FXHZHzDPvtOOM6xbuiatf3k?=
+ =?us-ascii?Q?BlmljezHJN5NOLczGygZtwz6LCME4gGAaIekbEvehdAf07xqGSGr3p0HuKio?=
+ =?us-ascii?Q?05qMuCM/b/Au/vHSYXzaLclBiClgQYaYIzD7//+tzG/Mi71xtr5JLymR9TxP?=
+ =?us-ascii?Q?/w1XdGZBVQIxNuZbFo8V0bZ/G5SrsPc3QSX94X9hxaoPmkXXvEfYzkaPj3yQ?=
+ =?us-ascii?Q?S3fYNrXDL6ltX8YCc7+LG6CmN5Bum/RJ7JNNxktJg11cLZDwiGT2Zm6g9T19?=
+ =?us-ascii?Q?R3GjCZAD7T4S2j6ZEAdvNsp1jrFuFEjtebEgVuWwzTgO6XtxwBRCwS1JW/fT?=
+ =?us-ascii?Q?KxWFYjPe9p69Rr7ecGDhiz4n0vvfL5siJzyYx4G/+aN+9DyjtIcCGHa8IAUa?=
+ =?us-ascii?Q?WghAL5HwRje/1WSTNaJZB5hypzgmjFJMN5NhvMj+oTuxL5C8Cao6QJkujPPe?=
+ =?us-ascii?Q?/eCDIN7tgTCnbHXRMwF5uUacNVm470APqS5CXOVY33lqU4Njg5I9iKeZL/Xs?=
+ =?us-ascii?Q?Qe+NDPWZoVmavfo8nxDX+QgWinIuUOs=3D?=
+X-OriginatorOrg: processmission.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 527483b5-5ea7-4ce7-73e9-08df66363393
+X-MS-Exchange-CrossTenant-AuthSource: TYNPR02MB9351.apcprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 05:31:49.1090 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: e0544bf7-9765-4630-ab69-0b266dc2169c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: wVg4xqOXmb8Fxbgf2TyiHssIHjQXkHt7z4rP0XNcE4tZ+3kH/f/qCZlxMIero1mD6DvoO0JEB1W8q0aLM3uNSXzZ8ay0O/IiBHWW6uqptA8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SE3PR02MB9322
+Received-SPF: pass client-ip=2a01:111:f403:c405::7;
+ envelope-from=chao.liu@processmission.com;
+ helo=TYDPR03CU002.outbound.protection.outlook.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HK_RANDOM_ENVFROM=0.6,
- HK_RANDOM_FROM=0.999, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Tue, 29 Dec 2026 19:30:31 -0500
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -110,45 +142,206 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On RV32, henvcfg.STCE is accessed through bit 31 of henvcfgh,
-while HENVCFG_STCE represents bit 63 of the full register.
+On Fri, 25 Dec 2026 17:04:16 +0800 WX Chen <wxchen0913@gmail.com> wrote:
 
-write_henvcfgh() correctly uses the shifted value valh to detect
-STCE changes, but uses the unshifted value val when notifying
-riscv_timer_stce_changed(). Consequently, the enable argument is
-always false, preventing the VS timer from being armed when STCE
-is set.
+> Introduce signed and unsigned vector-scalar min operations in the
+> common gvec layer.
+> 
+> Other targets could reuse these operations for instructions with
+> immediate operands, such as Arm SVE SMIN and UMIN or LoongArch LSX
+> VMINI and LASX XVMINI. As in tcg_gen_gvec_addi(), a wrapper could
+> pass tcg_constant_i64(imm) as the scalar operand.
+> 
+> Signed-off-by: WX Chen <wxchen0913@gmail.com>
+Reviewed-by: Chao Liu <chao.liu@processmission.com>
 
-Use valh for the enable check, consistent with write_menvcfgh().
+Thanks,
+Chao
+> ---
+>  accel/tcg/tcg-runtime-gvec.c     | 24 +++++++++++++
+>  accel/tcg/tcg-runtime.h          | 10 ++++++
+>  include/tcg/tcg-op-gvec-common.h |  5 +++
+>  tcg/tcg-op-gvec.c                | 74 ++++++++++++++++++++++++++++++++++++++++
+>  4 files changed, 113 insertions(+)
+> 
+> diff --git a/accel/tcg/tcg-runtime-gvec.c b/accel/tcg/tcg-runtime-gvec.c
+> index 67a741e45e1ffff2a51c344841bdffb50a92a1f4..3857707e7c9f592971a4fa58413e48d4b2b225e0 100644
+> --- a/accel/tcg/tcg-runtime-gvec.c
+> +++ b/accel/tcg/tcg-runtime-gvec.c
+> @@ -1543,6 +1543,30 @@ void HELPER(gvec_umax64)(void *d, void *a, void *b, uint32_t desc)
+>      clear_high(d, oprsz, desc);
+>  }
+>  
+> +#define DO_MINMAXS(NAME, TYPE, OP)                                         \
+> +void HELPER(NAME)(void *d, void *a, uint64_t b64, uint32_t desc)           \
+> +{                                                                          \
+> +    intptr_t oprsz = simd_oprsz(desc);                                     \
+> +    TYPE b = b64;                                                          \
+> +    for (intptr_t i = 0; i < oprsz; i += sizeof(TYPE)) {                   \
+> +        TYPE val = *(TYPE *)(a + i);                                       \
+> +        *(TYPE *)(d + i) = OP(val, b);                                     \
+> +    }                                                                      \
+> +    clear_high(d, oprsz, desc);                                            \
+> +}
+> +
+> +DO_MINMAXS(gvec_smins8,  int8_t,   MIN)
+> +DO_MINMAXS(gvec_smins16, int16_t,  MIN)
+> +DO_MINMAXS(gvec_smins32, int32_t,  MIN)
+> +DO_MINMAXS(gvec_smins64, int64_t,  MIN)
+> +
+> +DO_MINMAXS(gvec_umins8,  uint8_t,  MIN)
+> +DO_MINMAXS(gvec_umins16, uint16_t, MIN)
+> +DO_MINMAXS(gvec_umins32, uint32_t, MIN)
+> +DO_MINMAXS(gvec_umins64, uint64_t, MIN)
+> +
+> +#undef DO_MINMAXS
+> +
+>  void HELPER(gvec_bitsel)(void *d, void *a, void *b, void *c, uint32_t desc)
+>  {
+>      intptr_t oprsz = simd_oprsz(desc);
+> diff --git a/accel/tcg/tcg-runtime.h b/accel/tcg/tcg-runtime.h
+> index 003c963bc7d7ad329802dbdbe537d493543a6713..f4e248eb7097c926ac6944649569ca92ffffcd61 100644
+> --- a/accel/tcg/tcg-runtime.h
+> +++ b/accel/tcg/tcg-runtime.h
+> @@ -176,6 +176,16 @@ DEF_HELPER_FLAGS_4(gvec_umax16, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, i32)
+>  DEF_HELPER_FLAGS_4(gvec_umax32, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, i32)
+>  DEF_HELPER_FLAGS_4(gvec_umax64, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, i32)
+>  
+> +DEF_HELPER_FLAGS_4(gvec_smins8, TCG_CALL_NO_RWG, void, ptr, ptr, i64, i32)
+> +DEF_HELPER_FLAGS_4(gvec_smins16, TCG_CALL_NO_RWG, void, ptr, ptr, i64, i32)
+> +DEF_HELPER_FLAGS_4(gvec_smins32, TCG_CALL_NO_RWG, void, ptr, ptr, i64, i32)
+> +DEF_HELPER_FLAGS_4(gvec_smins64, TCG_CALL_NO_RWG, void, ptr, ptr, i64, i32)
+> +
+> +DEF_HELPER_FLAGS_4(gvec_umins8, TCG_CALL_NO_RWG, void, ptr, ptr, i64, i32)
+> +DEF_HELPER_FLAGS_4(gvec_umins16, TCG_CALL_NO_RWG, void, ptr, ptr, i64, i32)
+> +DEF_HELPER_FLAGS_4(gvec_umins32, TCG_CALL_NO_RWG, void, ptr, ptr, i64, i32)
+> +DEF_HELPER_FLAGS_4(gvec_umins64, TCG_CALL_NO_RWG, void, ptr, ptr, i64, i32)
+> +
+>  DEF_HELPER_FLAGS_3(gvec_neg8, TCG_CALL_NO_RWG, void, ptr, ptr, i32)
+>  DEF_HELPER_FLAGS_3(gvec_neg16, TCG_CALL_NO_RWG, void, ptr, ptr, i32)
+>  DEF_HELPER_FLAGS_3(gvec_neg32, TCG_CALL_NO_RWG, void, ptr, ptr, i32)
+> diff --git a/include/tcg/tcg-op-gvec-common.h b/include/tcg/tcg-op-gvec-common.h
+> index 6d3c2bae57a84ce4b955fb8fc705bb66030cf5a0..901ad439eb1d8a8d227eb92fd6f0eacb504c974c 100644
+> --- a/include/tcg/tcg-op-gvec-common.h
+> +++ b/include/tcg/tcg-op-gvec-common.h
+> @@ -397,6 +397,11 @@ void tcg_gen_gvec_smax(unsigned vece, uint32_t dofs, uint32_t aofs,
+>  void tcg_gen_gvec_umax(unsigned vece, uint32_t dofs, uint32_t aofs,
+>                         uint32_t bofs, uint32_t oprsz, uint32_t maxsz);
+>  
+> +void tcg_gen_gvec_smins(unsigned vece, uint32_t dofs, uint32_t aofs,
+> +                        TCGv_i64 scalar, uint32_t oprsz, uint32_t maxsz);
+> +void tcg_gen_gvec_umins(unsigned vece, uint32_t dofs, uint32_t aofs,
+> +                        TCGv_i64 scalar, uint32_t oprsz, uint32_t maxsz);
+> +
+>  void tcg_gen_gvec_and_var(unsigned vece, TCGv_ptr dbase, uint32_t dofs,
+>                            TCGv_ptr abase, uint32_t aofs,
+>                            TCGv_ptr bbase, uint32_t bofs,
+> diff --git a/tcg/tcg-op-gvec.c b/tcg/tcg-op-gvec.c
+> index 51f92d10074c2a58a4e97460e67a56d060ba4d09..3a9c43c1b2d26a113aa3cd6e5f9fd83c7bd5f159 100644
+> --- a/tcg/tcg-op-gvec.c
+> +++ b/tcg/tcg-op-gvec.c
+> @@ -2527,6 +2527,43 @@ void tcg_gen_gvec_smin(unsigned vece, uint32_t dofs, uint32_t aofs,
+>                            tcg_env, bofs, oprsz, maxsz);
+>  }
+>  
+> +void tcg_gen_gvec_smins(unsigned vece, uint32_t dofs, uint32_t aofs,
+> +                        TCGv_i64 scalar, uint32_t oprsz, uint32_t maxsz)
+> +{
+> +    static const GVecGen2s op[4] = {
+> +        {
+> +            .fniv = tcg_gen_smin_vec,
+> +            .fno = gen_helper_gvec_smins8,
+> +            .opt_opc = vecop_list_smin,
+> +            .vece = MO_8,
+> +        },
+> +        {
+> +            .fniv = tcg_gen_smin_vec,
+> +            .fno = gen_helper_gvec_smins16,
+> +            .opt_opc = vecop_list_smin,
+> +            .vece = MO_16,
+> +        },
+> +        {
+> +            .fni4 = tcg_gen_smin_i32,
+> +            .fniv = tcg_gen_smin_vec,
+> +            .fno = gen_helper_gvec_smins32,
+> +            .opt_opc = vecop_list_smin,
+> +            .vece = MO_32,
+> +        },
+> +        {
+> +            .fni8 = tcg_gen_smin_i64,
+> +            .fniv = tcg_gen_smin_vec,
+> +            .fno = gen_helper_gvec_smins64,
+> +            .opt_opc = vecop_list_smin,
+> +            .prefer_i64 = true,
+> +            .vece = MO_64,
+> +        },
+> +    };
+> +
+> +    tcg_debug_assert(vece <= MO_64);
+> +    tcg_gen_gvec_2s(dofs, aofs, oprsz, maxsz, scalar, &op[vece]);
+> +}
+> +
+>  static const TCGOpcode vecop_list_umin[] = { INDEX_op_umin_vec, 0 };
+>  
+>  void tcg_gen_gvec_umin_var(unsigned vece, TCGv_ptr dbase, uint32_t dofs,
+> @@ -2566,6 +2603,43 @@ void tcg_gen_gvec_umin(unsigned vece, uint32_t dofs, uint32_t aofs,
+>                            tcg_env, bofs, oprsz, maxsz);
+>  }
+>  
+> +void tcg_gen_gvec_umins(unsigned vece, uint32_t dofs, uint32_t aofs,
+> +                        TCGv_i64 scalar, uint32_t oprsz, uint32_t maxsz)
+> +{
+> +    static const GVecGen2s op[4] = {
+> +        {
+> +            .fniv = tcg_gen_umin_vec,
+> +            .fno = gen_helper_gvec_umins8,
+> +            .opt_opc = vecop_list_umin,
+> +            .vece = MO_8,
+> +        },
+> +        {
+> +            .fniv = tcg_gen_umin_vec,
+> +            .fno = gen_helper_gvec_umins16,
+> +            .opt_opc = vecop_list_umin,
+> +            .vece = MO_16,
+> +        },
+> +        {
+> +            .fni4 = tcg_gen_umin_i32,
+> +            .fniv = tcg_gen_umin_vec,
+> +            .fno = gen_helper_gvec_umins32,
+> +            .opt_opc = vecop_list_umin,
+> +            .vece = MO_32,
+> +        },
+> +        {
+> +            .fni8 = tcg_gen_umin_i64,
+> +            .fniv = tcg_gen_umin_vec,
+> +            .fno = gen_helper_gvec_umins64,
+> +            .opt_opc = vecop_list_umin,
+> +            .prefer_i64 = true,
+> +            .vece = MO_64,
+> +        },
+> +    };
+> +
+> +    tcg_debug_assert(vece <= MO_64);
+> +    tcg_gen_gvec_2s(dofs, aofs, oprsz, maxsz, scalar, &op[vece]);
+> +}
+> +
+>  static const TCGOpcode vecop_list_smax[] = { INDEX_op_smax_vec, 0 };
+>  
+>  void tcg_gen_gvec_smax_var(unsigned vece, TCGv_ptr dbase, uint32_t dofs,
+> 
+> -- 
+> 2.48.1
+> 
+> 
+> 
 
-Fixes: dff5f515409f ("target/riscv: Enable/Disable S/VS-mode Timer when STCE bit is changed")
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5146
-Cc: qemu-stable@nongnu.org
-AI-used-for: code
-Signed-off-by: Xiuyuan Zheng <zhengxiuyuan3@gmail.com>
----
- target/riscv/tcg/csr.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
-index c6e63d6..fcb6e21 100644
---- a/target/riscv/tcg/csr.c
-+++ b/target/riscv/tcg/csr.c
-@@ -3789,7 +3789,7 @@ static RISCVException write_henvcfgh(CPURISCVState *env, int csrno,
-     }
- 
-     if (stce_changed) {
--        riscv_timer_stce_changed(env, false, !!(val & HENVCFG_STCE));
-+        riscv_timer_stce_changed(env, false, !!(valh & HENVCFG_STCE));
-     }
- 
-     return RISCV_EXCP_NONE;
+Sent using hkml (https://github.com/sjp38/hackermail)
 
