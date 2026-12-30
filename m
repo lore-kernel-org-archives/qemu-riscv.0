@@ -1,140 +1,139 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24A35606A31F
-	for <qemu-riscv@archiver.kernel.org>; Wed, 30 Dec 2026 17:06:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4331606A31F
+	for <qemu-riscv@archiver.kernel.org>; Wed, 30 Dec 2026 17:07:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kLcBmscU;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TSFHSaYh
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dD1+uGuF;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TCU+LtXk
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xix86-0003bB-2R; Wed, 30 Dec 2026 12:06:26 -0500
+	id 1xix8f-0003rk-AE; Wed, 30 Dec 2026 12:07:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xix84-0003aI-7D
- for qemu-riscv@nongnu.org; Wed, 30 Dec 2026 12:06:24 -0500
+ id 1xix8F-0003kj-NI
+ for qemu-riscv@nongnu.org; Wed, 30 Dec 2026 12:06:35 -0500
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xix82-0004qg-0y
- for qemu-riscv@nongnu.org; Wed, 30 Dec 2026 12:06:23 -0500
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+ id 1xix8D-0004tC-Se
+ for qemu-riscv@nongnu.org; Wed, 30 Dec 2026 12:06:35 -0500
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BUGq1gl1696397
- for <qemu-riscv@nongnu.org>; Wed, 30 Dec 2026 17:06:19 GMT
+ 6BUGqOXL474113
+ for <qemu-riscv@nongnu.org>; Wed, 30 Dec 2026 17:06:30 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- OtKuEvSlP9pqvvcjF0TLQGeCjtBiZ8RXzMmLJD6c3YI=; b=kLcBmscU2u8JegY8
- Oh7LYYHpSgDKkrXXsf64RZPsaA466UvMfRVUxlR6Jnux0T3HwQ1czgsElZz+0OSq
- Hq7TEnHbxLGlRtcE60ToltIr79z8sB83gQ2cK2XGU0hHPJpHt1ml7C9CPEh1WVTu
- bNRB/H66lAoksFCyYD8WzeQQTOe/hnKuFD1HlItB1XtneNIm8ybHJx09ASDJgYah
- CVVZiRLnsHV04VzA+GXhEJu4kCrwVZgJR4/VhASWLxVxp4vzfJ1WrQ6HFRu/OPwy
- Gg9C2jFUWVWNSGRG7AEZXO+3f6VfTreLgBqyDRD1zGHURJrJf2HZvtPUhEbtXljw
- 6wzw/Q==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjnpbf1c-1
+ cfnR/eSirNWB+voCxMaX8PsJYGaxADzdz5gArO8taKM=; b=dD1+uGuFYGZsQVN9
+ IXlR99Hr7vdr3GpafMPF9aMV0qqUeTYyMxcw+kiAa3wm50dWwqVArDFpl34A0Ky7
+ 7bn+QuGOithk4KqnmTjMFh39tZfxdQ+8tBo/pBJ5in0ZxsnZW1/NhI/PnEkGTLzF
+ oaHuHo0iuK6u0eU/9JY58NofvlDLVvvEWeH4sI1p7iMsHyNGKlZEEwFNmTEHODjP
+ B7qlmFo6+zdSJrO3uAOvErJoDHdhuRq0IS7SAAmBliOlSjB7FXqFX2t332eZ5S1E
+ Xyqvk1rS0XDSFPeyDSvTs3Lj/3TE1YtuHyX9wkKvh+vm+5TQikzXVGMnYnY62M6C
+ bTVA2Q==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjevuehq-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Wed, 30 Dec 2026 17:06:19 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id
- af79cd13be357-95452706a02so1016181785a.2
- for <qemu-riscv@nongnu.org>; Wed, 30 Dec 2026 09:06:19 -0800 (PST)
+ for <qemu-riscv@nongnu.org>; Wed, 30 Dec 2026 17:06:30 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-95446817e16so1327450085a.0
+ for <qemu-riscv@nongnu.org>; Wed, 30 Dec 2026 09:06:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798650379; x=1799255179; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1798650390; x=1799255190; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=OtKuEvSlP9pqvvcjF0TLQGeCjtBiZ8RXzMmLJD6c3YI=;
- b=TSFHSaYh1hLxgie4Rv+Nfd4I4u04dfNFFI7qWDGmeNfEMmlKRVwcMc6WfsL0F1abuW
- bQBA9mlsy+jMvylAqbqweah5cU7BIGbd0QgFzrafn9Wp4UMz1nHG5/HiZtp5JdtARZLH
- 1qEsc72MjWllUVLILDRBPtU1p2/wEaJnQmCe/KG78PKHPG7KEgzNPVhbQ7qHF5KRlc+u
- N4Tr9JoIzkVYmcMr7qBhydrjlSRwowV0R48rZOG71J+LSg7lZR5D4+EOZ8lnqEJ4eQg9
- +j8EdonZWpVFBirL7JCjBcKxJpcAZImvZ3AN3/WYHAXtlUsMCMX0scMEMuMEW7fTzA6T
- dSMw==
+ bh=cfnR/eSirNWB+voCxMaX8PsJYGaxADzdz5gArO8taKM=;
+ b=TCU+LtXkqzog4H/eVCKBVfiGmER1L8P/BhxtXN/oZdJpcIRqP0nmeBKtxZ53KGX5ur
+ bNvyfWVo4tNn8DQ/7dDpjO9Yxbdeu2Gvg4QVT8fL92Ul/75p4oHigJqaKLMle/HxpEhl
+ iRRPKmGu3mTs+5rp3A3yo+EGpPIYIN1y40zVttn2F3EB4LtPgpOqRrVCaDKl9qTsAM1a
+ eFu0TM+CMK+pMHtqrVjmWEBUgPoT5hsq7joxofDfWqfKUItZZy+wUU3N4EMQ78WUREuH
+ 8Cg1uXEvBiidW9nhFKTJeSyqTaf4mxSVL2cX558DhXw0CR+KEjnKnQw2Cf/HwF2qSkZQ
+ RoPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798650379; x=1799255179;
+ d=1e100.net; s=20260707; t=1798650390; x=1799255190;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=OtKuEvSlP9pqvvcjF0TLQGeCjtBiZ8RXzMmLJD6c3YI=;
- b=gN1EGQ9KJc/VCiTeeP2z7A2HCDaKVKQnfjraDZ+/zWrYPUShRqeHVzq3DOfqePzmqC
- y0UMFyOGjnmdFtiYzg2HeJ3Zx42TXbVCFoSKcneJGby5hMAEtMOBMEe8wdwTaKDOUwEO
- 0VwjaTLPXNSZYMHvAnPdaBi29nWSyXsb4NPgzxbMl7piN7vTH5v6RkJ1IqRMHTG5MpHF
- vsR5hkRMUOh+5iOtewhHR7ACTgtXh41j4GYiTGMM6xvfdC3aqBAmI0rc7cMVshBRihwB
- FvibDC6MyjS3BajC9DEsHVQFvDKi3TmSBQVi/NC13XeDvrem9t8yZzpZiZmyOJ84cut8
- dylw==
-X-Gm-Message-State: AB4q+uHcisGLN3G61TCaplsjxYzaT/JIXFEfycaRomb78XmcxaQld7X5
- ELhI9k5U8YR9ttbdrzMqS4qIWlwzRYwOgyUZ469NAKDj3ttBdPoPK5SjmW+3NSg7t97JhnV+ljs
- INk0Eb3CDE+NlOTXEI78MeeIQLBoJKDyYWON/WPr/tbqBeiTjSmJzDBYxEA==
-X-Gm-Gg: AZFdTZcEBO3TNiBQG35hYQwz+FRGU3SyQTzjlcxBmaXVJCtquw2oCPq+8UcAUHeElft
- PiBaVeW/loOQxqcFzHSMxSi+6iNou22t0IfMZgZry+F1yKz4is5kvm3ODNmWNvdyJbjz9ZTUPco
- gsUIejGyBkAp+OG+ShHHFZpqu8r2Qo7Vlh9QumMb3D0aOkpmQPitZ3mFsFyu9zRQifDJBzG1RDS
- hIkcC+AOH/0YbRXiE1fYdM5cINZqKd+lNtlCOtNabW4d/jPjEHcgt0TNxiJp1RJHeyI+xWmnTnt
- RA5gSI4vzQE2tDETXBnGeDb2XLCZRVybcGewuiz+qJ1DP+ce55gpE2wcv5UpsfkyoiJxoLjVqFf
- /ARUU10Mw1usvf0N8vyEqUZRGhXm2q6+s9rQa7zyIZmg5PidoPYk94KH56toR/xoHrS0LHuTa34
- Y2FiO/RsaN+RWEeuKoLVOi
-X-Received: by 2002:a05:620a:a802:b0:94c:9729:98e8 with SMTP id
- af79cd13be357-9562d371625mr3656251285a.77.1798650378618; 
- Wed, 30 Dec 2026 09:06:18 -0800 (PST)
-X-Received: by 2002:a05:620a:a802:b0:94c:9729:98e8 with SMTP id
- af79cd13be357-9562d371625mr3656245185a.77.1798650378155; 
- Wed, 30 Dec 2026 09:06:18 -0800 (PST)
+ bh=cfnR/eSirNWB+voCxMaX8PsJYGaxADzdz5gArO8taKM=;
+ b=lstwaA0jMcEBfkk8Lw81wahnRuMObCm+hXR5SG+ynj3b7+rGtNZ6uk+7uYb0f4y2uv
+ CLtqDW1P16OuFSVHgQS4ReFSNgjwRqpivUUdpeXaUFPf2vzdGtGXtmu3CR3nGj4NQ0fD
+ H79tnVNa75Qp04V3+cBwbfVBphCJjMYujaL26jgXg0+5wvzdq18Syi9h6Q7srNbO7t3w
+ Ds3zlJw0LGgYwtcFyyickMnnRp3Q8PnrzjQfm1KrVYt8R9FvjKXYg5w6k44+EsQ34KYF
+ jbierCQvJF7PFhoR+EuKTF4jwPL/H+0hZj8gVUU8zDJs0nYs8YH55HRH6AMwjUEKqyic
+ k5hA==
+X-Gm-Message-State: AB4q+uHmNQW5NM8WKjTpx13VVZNDfpWpg7/7LXsI6GGvoFDXMoAQM1/E
+ XwJrNbiKexKnOO3I4Ye71y5Avv065z4qR/BMKdpRMOVQZGKQeocpatJAqJ0jsfdW/sMvEl5Qstd
+ AWInJUddCoH2KOeOYGtAN2ixq4wzLrZ1M1oTqjwLYzmSooie6leGoZDeVNg==
+X-Gm-Gg: AZFdTZcV1oeoUuybkLrfIH7fujJpWCK7gBge/tlRfjQip18h7UAbJQYMbtgpE0qZU2k
+ 1Y3R/WpPl03uArDYguNHruJu58DtJkl45rEW0FvD2fkZXp0QB2X0ZtAE+7QRrMh0q19eecSpRXm
+ n1V1j0u+qXUpoSROo4MdNX+QFtxyshNdG4851epjDbtOh6LBLFeqXS5rCX0+HueIjYyvjBVOmBW
+ 8TnDZO9h3zXDWMzXhlFGIKeG66IZRW8OMKppTlHQInmaZ6lB6VkVxaUoi0RQrKO81bmk+RfZ+hW
+ dNJa3R0rpE4a+F9gnTgJ6FDASxnqn6K3dx5vBKeedC/4GJIGQRja/F2/7xPUr2jp70ctSYLaPf9
+ TEFwA5uUw+xrjqAh9Lsk6sezgHOML9EO2RmDeb+wCCdZwPrZ0msHkr4EMKSNoZgp8+DdawBOSd8
+ lUJ7JZFm3feVrrKALdYE+Z
+X-Received: by 2002:a05:620a:290d:b0:965:5c09:3e78 with SMTP id
+ af79cd13be357-9655c093ec8mr1542903885a.70.1798650389473; 
+ Wed, 30 Dec 2026 09:06:29 -0800 (PST)
+X-Received: by 2002:a05:620a:290d:b0:965:5c09:3e78 with SMTP id
+ af79cd13be357-9655c093ec8mr1542896985a.70.1798650388927; 
+ Wed, 30 Dec 2026 09:06:28 -0800 (PST)
 Received: from [192.168.68.102] ([187.101.184.254])
  by smtp.gmail.com with ESMTPSA id
- af79cd13be357-95316516c2dsm2437508885a.10.2026.12.30.09.06.16
+ af79cd13be357-95387921531sm2428275685a.39.2026.12.30.09.06.26
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 30 Dec 2026 09:06:17 -0800 (PST)
-Message-ID: <07ed72a3-596a-40a8-9246-8f35d40ae2cc@oss.qualcomm.com>
-Date: Wed, 30 Dec 2026 14:06:15 -0300
+ Wed, 30 Dec 2026 09:06:28 -0800 (PST)
+Message-ID: <0b7e103e-fc3a-4599-a9fa-87148c5993f8@oss.qualcomm.com>
+Date: Wed, 30 Dec 2026 14:06:25 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] target/riscv: read sp with get_gpr() in cm.push and
- cm.pop
+Subject: Re: [PATCH 2/2] tests/tcg/riscv64: test Zcmp push and pop in U-mode
+ with UXL = 32
 To: BilalAli10x <bilal.ali@10xengineers.ai>, qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, Alistair Francis <alistair.francis@wdc.com>,
  Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li <liwei1518@gmail.com>,
  LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
  Chao Liu <chao.liu@processmission.com>
 References: <179863545110.2173482.14206466289824852366@10xengineers.ai>
- <179863756839.2253480.13948169520580941934@10xengineers.ai>
+ <179863967229.2362783.17889445230236230659@10xengineers.ai>
 From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Content-Language: en-US
-In-Reply-To: <179863756839.2253480.13948169520580941934@10xengineers.ai>
+In-Reply-To: <179863967229.2362783.17889445230236230659@10xengineers.ai>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2NiBTYWx0ZWRfX0kmba/j4RpyC
- W4+RuparS2I8qSUXEVE2S2+Ol2zV3WdwGr3DCuz/6rB+GF1WoNPwTUXUxhJuNAZptEQ6eLCeKfX
- Vd0ptOm4plW2TIZEm7FwvmCnXC7H8Bo=
-X-Proofpoint-ORIG-GUID: OO7MVuhkWmqUMPIWpgAjpnJBCMoFgj3u
-X-Authority-Analysis: v=2.4 cv=a/SlZkSF c=1 sm=1 tr=0 ts=6b353a0b cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2NiBTYWx0ZWRfX2JtTSRNsdP+W
+ yhAbGVXGAN/b6pbkTw//NvehOK/+kTYhlPA7GrNcDH/lu4gPVJzPC1D/Zgog5MwE3L9mZDcbko5
+ SdhDGMsCrdWh81iKeDoGPGKf6KwdnWI=
+X-Proofpoint-ORIG-GUID: hZhXid8NVhhXR3vwkgAANUIOfVK3ArE0
+X-Proofpoint-GUID: hZhXid8NVhhXR3vwkgAANUIOfVK3ArE0
+X-Authority-Analysis: v=2.4 cv=d/9gWhjE c=1 sm=1 tr=0 ts=6b353a16 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=p0WdMEafAAAA:8 a=EUspDBNiAAAA:8 a=TvOH_9qfAPfNRlD6NakA:9
- a=0bXxn9q0MV6snEgNplNhOjQmxlI=:19 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2NiBTYWx0ZWRfX3WYcdu82UcTc
- jV+scGzZvufkVorJyH1+ErBK3RYuDAEQfy0ky2qdEh4tHkrTs3xABfQ7v/5YZPDbNU9G2r+4uEe
- 1HSr3SM1pjHiceDDoJKtBePfTg+7a1tazcKIISdp40vHqBab+fvzu74zWzcS9LKH5OacR4RlZSJ
- cVduTq5y2i6ismd0rG91MFWtmJGBZ1qemWHlMha5Zqrksu68jh2BM5fxpRnyMsEdW9b5uYZ0DWx
- hL77o4cHrDflZuZjnUiqrtHBSI3P49bhrQuxnSe8MBl+dD6t+L+dIkVfsHFD/nH3ucBSmD4JAwP
- UlWCLb4HRy4MdxDXUh+YBQVuvtl8LS+LLih4ed0nxdM/v1N5Na5RZBMsT5ay6FF45/f/ylEWGr7
- q4ks8RZwgQQgMGa7vxQw1IJ82Fn77xHKm4sgdsOB+oQJRC1tjiJAuCHWsJQokq3imG+qpKu62M9
- 40JJWuLzMVGgu4MovNQ==
-X-Proofpoint-GUID: OO7MVuhkWmqUMPIWpgAjpnJBCMoFgj3u
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EUspDBNiAAAA:8 a=CNqxtbRZNEzEeUGbK90A:9 a=9ER-MTmK9DKr22Iv:21
+ a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2NiBTYWx0ZWRfX+At7zO8IEmWe
+ Gs+p9jj1z9+VOHpAsPuhFUn3il67qUmsSv3KOgq2BN3QDClGghhR66jj+aEvDD4ZAYQg7hDYtxg
+ kR8Tcqe5mSbaoU1JjaiZHtlc4Ay33Qb+1+UgNZVyh7wtZEG8G4rVXSpi3OT1aYqyfcwNQNvA3MC
+ w2O4qM7zrZdGQ9TWwHh7WDYfHFOKRedIhdHskjTnzL5ytEUbEbaQziBfs149/FAJhIfUu7PMJql
+ nv4yy3i1lALhePpi3Yke1Cb62XZq3HEWEALWveW2okD1E5k8WUnncnuey4q6xGrGD5oBdcPcZ62
+ VsW6mhrh2ttx7TtvUyPcURZ3+Zq5y93pYqqydcB+6DjXPptQ9t3CaX1RQa2r+gViRvy43Sb5RZ4
+ yqac/RhbC94WGxHCAmD3bDk3YWUWceKYhoBRMTmywGLJI/fa8BDSPYissRiq902ZhQfGLApKb2x
+ W24CGpgEk5RN51cbTEw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-30_04,2026-12-29_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 adultscore=0 impostorscore=0 phishscore=0 spamscore=0
- priorityscore=1501 lowpriorityscore=0 malwarescore=0 clxscore=1015
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612300066
+ spamscore=0 adultscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0
+ priorityscore=1501 phishscore=0 impostorscore=0 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300066
 Received-SPF: pass client-ip=205.220.168.131;
  envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
 X-Spam_score_int: -27
@@ -155,88 +154,190 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-On 12/30/2026 10:32 AM, BilalAli10x wrote:
-> cm.push and cm.pop get sp with dest_gpr() and then read from it.
-> dest_gpr() is for the destination of an instruction: when the
-> effective XLEN is smaller than TARGET_LONG_BITS, for example an RV32
-> CPU on qemu-system-riscv64 or U-mode with UXL = 32, it returns a new
-> temporary instead of cpu_gpr[xSP]. The value read is then undefined
-> and TCG aborts with "temp_load: code should not be reached".
+On 12/30/2026 11:07 AM, BilalAli10x wrote:
+> Run cm.push, cm.pop and cm.popretz in U-mode with UXL = 32, so that the
+> effective XLEN is smaller than the target's. Check the new sp, the
+> stored and the restored registers, and that cm.popretz returns with
+> a0 = 0.
 > 
-> Read the old sp with get_gpr() and keep dest_gpr() for the new value.
+> The Zcmp instructions are emitted with .half, so the test does not
+> depend on assembler support for Zcmp.
 > 
-> Sebastian Hesselbarth reported this in the issue and suggested reading
-> sp with get_gpr().
-> 
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/3979
-> Fixes: 193eb522e408 ("target/riscv: add support for Zcmp extension")
 > Signed-off-by: BilalAli10x <bilal.ali@10xengineers.ai>
 > ---
 
 Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
->   target/riscv/tcg/insn_trans/trans_rvzce.c.inc | 10 ++++++----
->   1 file changed, 6 insertions(+), 4 deletions(-)
+>   tests/tcg/riscv64/system/meson.build |   7 ++
+>   tests/tcg/riscv64/test-zcmp-uxl32.S  | 132 +++++++++++++++++++++++++++
+>   2 files changed, 139 insertions(+)
+>   create mode 100644 tests/tcg/riscv64/test-zcmp-uxl32.S
 > 
-> diff --git a/target/riscv/tcg/insn_trans/trans_rvzce.c.inc b/target/riscv/tcg/insn_trans/trans_rvzce.c.inc
-> index 71b4ca54..5270b071 100644
-> --- a/target/riscv/tcg/insn_trans/trans_rvzce.c.inc
-> +++ b/target/riscv/tcg/insn_trans/trans_rvzce.c.inc
-> @@ -179,11 +179,12 @@ static bool gen_pop(DisasContext *ctx, arg_cmpp *a, bool ret, bool ret_val)
->       int reg_size = memop_size(memop);
->       target_ulong stack_adj = ROUND_UP(ctpop32(reg_bitmap) * reg_size, 16) +
->                                a->spimm;
-> +    TCGv old_sp = get_gpr(ctx, xSP, EXT_NONE);
->       TCGv sp = dest_gpr(ctx, xSP);
->       TCGv addr = tcg_temp_new();
->       int i;
+> diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
+> index f3e3a90e..848effbe 100644
+> --- a/tests/tcg/riscv64/system/meson.build
+> +++ b/tests/tcg/riscv64/system/meson.build
+> @@ -75,6 +75,13 @@ tests += {
+>     }
+>   }
 >   
-> -    tcg_gen_addi_tl(addr, sp, stack_adj - reg_size);
-> +    tcg_gen_addi_tl(addr, old_sp, stack_adj - reg_size);
->   
->       memop |= ctx->mo_endianness;
->       for (i = X_Sn + 11; i >= 0; i--) {
-> @@ -195,7 +196,7 @@ static bool gen_pop(DisasContext *ctx, arg_cmpp *a, bool ret, bool ret_val)
->           }
->       }
->   
-> -    tcg_gen_addi_tl(sp, sp, stack_adj);
-> +    tcg_gen_addi_tl(sp, old_sp, stack_adj);
->       gen_set_gpr(ctx, xSP, sp);
->   
->       if (ret_val) {
-> @@ -233,11 +234,12 @@ static bool trans_cm_push(DisasContext *ctx, arg_cm_push *a)
->       int reg_size = memop_size(memop);
->       target_ulong stack_adj = ROUND_UP(ctpop32(reg_bitmap) * reg_size, 16) +
->                                a->spimm;
-> +    TCGv old_sp = get_gpr(ctx, xSP, EXT_NONE);
->       TCGv sp = dest_gpr(ctx, xSP);
->       TCGv addr = tcg_temp_new();
->       int i;
->   
-> -    tcg_gen_subi_tl(addr, sp, reg_size);
-> +    tcg_gen_subi_tl(addr, old_sp, reg_size);
->   
->       memop |= ctx->mo_endianness;
->       for (i = X_Sn + 11; i >= 0; i--) {
-> @@ -248,7 +250,7 @@ static bool trans_cm_push(DisasContext *ctx, arg_cm_push *a)
->           }
->       }
->   
-> -    tcg_gen_subi_tl(sp, sp, stack_adj);
-> +    tcg_gen_subi_tl(sp, old_sp, stack_adj);
->       gen_set_gpr(ctx, xSP, sp);
->   
->       return true;
+> +tests += {
+> +  'test-zcmp-uxl32.S': {
+> +    'cflags': cflags,
+> +    'qemu_args': ['-cpu', 'rv64,zcmp=true,d=false,zcd=false', qemu_args],
+> +  }
+> +}
+> +
+>   tests += {
+>     'test-sdext-sigill.S': {
+>       'cflags': cflags + ['-march=rv64gcv'],
+> diff --git a/tests/tcg/riscv64/test-zcmp-uxl32.S b/tests/tcg/riscv64/test-zcmp-uxl32.S
+> new file mode 100644
+> index 00000000..6c57c3c0
+> --- /dev/null
+> +++ b/tests/tcg/riscv64/test-zcmp-uxl32.S
+> @@ -0,0 +1,132 @@
+> +/*
+> + * Test Zcmp cm.push / cm.pop / cm.popretz in U-mode with UXL = 32.
+> + *
+> + * With an effective XLEN of 32 on a 64-bit target, the stack pointer
+> + * used by cm.push and cm.pop must still be read from sp. Before the fix,
+> + * translating these instructions hit "temp_load: code should not be
+> + * reached" (gitlab issue 3979).
+> + *
+> + * The code below is assembled for RV64, but runs with XLEN = 32, so the
+> + * stack adjustment of each instruction follows the RV32 rules: 16 bytes
+> + * for {ra, s0-s1} with an spimm of 0. The constants need only lui, so
+> + * that no RV64-only instruction such as addiw is emitted for U-mode.
+> + *
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + */
+> +
+> +	.option	norelax
+> +	.option	norvc
+> +
+> +/*
+> + * Emitted with .half so that the test does not depend on assembler
+> + * support for Zcmp. Encoded for RV64, as the assembler sees it.
+> + */
+> +#define CM_PUSH_RA_S0_S1_M32	.half 0xb862	/* cm.push {ra, s0-s1}, -32 */
+> +#define CM_POP_RA_S0_S1_32	.half 0xba62	/* cm.pop {ra, s0-s1}, 32 */
+> +#define CM_POPRETZ_RA_S0_S1_32	.half 0xbc62	/* cm.popretz {ra, s0-s1}, 32 */
+> +
+> +#define MSTATUS_MPP	(3 << 11)
+> +#define MSTATUS_UXL	(3 << 32)
+> +#define UXL_32		(1 << 32)
+> +
+> +	.text
+> +	.global	_start
+> +_start:
+> +	lla	t0, mtrap
+> +	csrw	mtvec, t0
+> +
+> +	/* Let U-mode access all of memory. */
+> +	li	t0, -1
+> +	csrw	pmpaddr0, t0
+> +	li	t0, 0x1f		/* NAPOT, RWX */
+> +	csrw	pmpcfg0, t0
+> +
+> +	/* MPP = U, UXL = 32, in a single write. */
+> +	csrr	t1, mstatus
+> +	li	t0, MSTATUS_MPP | MSTATUS_UXL
+> +	not	t0, t0
+> +	and	t1, t1, t0
+> +	li	t0, UXL_32
+> +	or	t1, t1, t0
+> +	csrw	mstatus, t1
+> +	csrr	t1, mstatus
+> +	li	t0, MSTATUS_UXL
+> +	and	t1, t1, t0
+> +	li	t0, UXL_32
+> +	bne	t1, t0, fail		/* UXL = 32 not supported */
+> +
+> +	lla	t0, user
+> +	csrw	mepc, t0
+> +	lla	sp, stack_top
+> +	mret
+> +
+> +	/* U-mode, XLEN = 32. a0 = 0 on success. */
+> +user:
+> +	li	a0, 1
+> +	mv	s2, sp
+> +	li	ra, 0x0a0a0000
+> +	li	s0, 0x10101000
+> +	li	s1, 0x11111000
+> +	CM_PUSH_RA_S0_S1_M32
+> +	addi	t0, s2, -16
+> +	bne	sp, t0, 1f
+> +	lw	t0, 12(sp)
+> +	li	t1, 0x11111000
+> +	bne	t0, t1, 1f
+> +	lw	t0, 8(sp)
+> +	li	t1, 0x10101000
+> +	bne	t0, t1, 1f
+> +	lw	t0, 4(sp)
+> +	li	t1, 0x0a0a0000
+> +	bne	t0, t1, 1f
+> +
+> +	li	ra, 0
+> +	li	s0, 0
+> +	li	s1, 0
+> +	CM_POP_RA_S0_S1_32
+> +	bne	sp, s2, 1f
+> +	li	t0, 0x0a0a0000
+> +	bne	ra, t0, 1f
+> +	li	t0, 0x10101000
+> +	bne	s0, t0, 1f
+> +	li	t0, 0x11111000
+> +	bne	s1, t0, 1f
+> +
+> +	/* cm.popretz returns to the popped ra with a0 = 0. */
+> +	lla	ra, 2f
+> +	CM_PUSH_RA_S0_S1_M32
+> +	lla	ra, 1f
+> +	CM_POPRETZ_RA_S0_S1_32
+> +1:
+> +	ecall				/* a0 != 0: fail */
+> +2:
+> +	bne	sp, s2, 1b
+> +	ecall				/* a0 = 0: pass */
+> +
+> +	/* Any trap other than the ecall from U-mode is a fail. */
+> +	.balign	4
+> +mtrap:
+> +	csrr	t0, mcause
+> +	li	t1, 8			/* ecall from U-mode */
+> +	beq	t0, t1, _exit
+> +fail:
+> +	li	a0, 1
+> +_exit:
+> +	lla	a1, semiargs
+> +	li	t0, 0x20026		/* ADP_Stopped_ApplicationExit */
+> +	sd	t0, 0(a1)
+> +	sd	a0, 8(a1)
+> +	li	a0, 0x20		/* TARGET_SYS_EXIT_EXTENDED */
+> +	.balign	16
+> +	slli	zero, zero, 0x1f
+> +	ebreak
+> +	srai	zero, zero, 0x7
+> +	j	.
+> +
+> +	.data
+> +	.balign	16
+> +semiargs:
+> +	.space	16
+> +	.balign	16
+> +	.space	256
+> +stack_top:
 
 
