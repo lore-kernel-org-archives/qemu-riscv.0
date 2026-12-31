@@ -1,146 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2736C606A31F
-	for <qemu-riscv@archiver.kernel.org>; Wed, 30 Dec 2026 18:10:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EF63606A683
+	for <qemu-riscv@archiver.kernel.org>; Thu, 31 Dec 2026 03:19:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UHZ41J9n;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B4kDkH7y
+	dkim=pass (2048-bit key, unprotected) header.d=10xengineers.ai header.i=@10xengineers.ai header.a=rsa-sha256 header.s=google header.b=SsIOaZpQ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-riscv-bounces@nongnu.org>)
-	id 1xiy7Y-0001z3-AA; Wed, 30 Dec 2026 13:09:56 -0500
+	id 1xj6h9-0004DY-Tq; Wed, 30 Dec 2026 22:19:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xiy7V-0001yV-H1
- for qemu-riscv@nongnu.org; Wed, 30 Dec 2026 13:09:53 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xiy7S-0007E6-T9
- for qemu-riscv@nongnu.org; Wed, 30 Dec 2026 13:09:53 -0500
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BUGqEkm2676316
- for <qemu-riscv@nongnu.org>; Wed, 30 Dec 2026 18:09:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- jUjqfse0QpfKMc2iF6aRJpn8Wi5d9uR0W6ZQ5b5aVPw=; b=UHZ41J9ndWyrg0Q+
- axIjnPYJevSH+YuTmXEQq59YLeEJvp0p96Br1yRLREBJhQ9JiVRQZUcSxNJfwPM8
- ZIvFdmD1gBRtYvMzl8RP/ngaKHN3goUkfvAOhG8r5Li4aDl2G8euZsvRjbrEWktg
- n6HodvShLsVELCaUDwy+5B1EkgxQ6ZRDgpVfZ7Ppasr8cH1GXebZPKNDMcEoM7L5
- 08XF0wihtqMaiYsWN2R709hNwlvjgR8qUpPVvAreThLvxJ1h5VX7NskWJgXcs+jh
- gThjHS5YwWpPFRuj1PL5TSCn0irmrqNSlYh3sHLIdaiWYE7adIQKT5++K4VBF+qR
- lxCpZQ==
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
- [209.85.219.72])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjnm3muq-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-riscv@nongnu.org>; Wed, 30 Dec 2026 18:09:49 +0000 (GMT)
-Received: by mail-qv1-f72.google.com with SMTP id
- 6a1803df08f44-9247a9ee905so124872286d6.1
- for <qemu-riscv@nongnu.org>; Wed, 30 Dec 2026 10:09:49 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <bilal.ali@10xengineers.ai>)
+ id 1xj6h8-0004D7-34
+ for qemu-riscv@nongnu.org; Wed, 30 Dec 2026 22:19:14 -0500
+Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <bilal.ali@10xengineers.ai>)
+ id 1xj6h3-0003YX-SX
+ for qemu-riscv@nongnu.org; Wed, 30 Dec 2026 22:19:12 -0500
+Received: by mail-wm1-x331.google.com with SMTP id
+ 5b1f17b1804b1-4bdbc3dd062so53567685e9.0
+ for <qemu-riscv@nongnu.org>; Wed, 30 Dec 2026 19:19:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798654188; x=1799258988; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=jUjqfse0QpfKMc2iF6aRJpn8Wi5d9uR0W6ZQ5b5aVPw=;
- b=B4kDkH7y0ikxpVPcdB6dAMFRkIxUniRySEoCZm8iRqVzpuOuls5gxiNawZJINitQhJ
- s/qvJczSBmkACqwcykW3AJoOm5P2X4rAYgk574pLE3g23Tovs6XttvJtsYwnaOBsDBt/
- 8b3gjXd7n+9KOXGF+E61QqpdPibUXHSFR6I9eXXW/3qx62kNvHw3oJB0zY7JbZtslTAW
- 8Bpp6wE4RGyKlydeuE5FFazXvkWAnLFYgEF4cfNITMwJSedZ901ZxYfCVRe5Yibrhdcx
- X6pRQWj4CVCZ3zxHeqpzeN6f418dH3mAWIgCvqn7igJBBxTwmr1+4khvAxSUPlLqcPGz
- aquw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798654188; x=1799258988;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=10xengineers.ai; s=google; t=1798687148; x=1799291948; darn=nongnu.org;
+ h=message-id:date:cc:to:subject:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=jUjqfse0QpfKMc2iF6aRJpn8Wi5d9uR0W6ZQ5b5aVPw=;
- b=iTPoX7LD4XIFbHujSBjoe16Cs7Yy6psW54i6AxLaG7912a/EgtQA5n6w0svjLtdEWn
- kR8WZAAzZ3rlclbq6JbjlOAESy5EEM5Mr6dMS6alwLsomY1RUB5x6ZeL4C/61+K1GaDW
- RY09jTQrKJmYfbRmCniKQbAP0XLH5qS+fFTHH/gehQZ7UtJ0CvliSoM6Q0BxhwDwdIKG
- /+h8TW3+SLMH2eFmaJ7pS7MDlZTfqTQnr+6CWNPPZcKgxlBfeOLE7/CIGM9pyPrO1Rru
- L2auvTfS6wnmp6hDaQqRMT+4O50NDZsSqKHzAi6/fgySZmlxNdIQHLT+PhnxEYZsdEtc
- xL9g==
-X-Gm-Message-State: AB4q+uHEACW5GZS5LlSzxnE9UUt8UOVXCu83VwCK0ajxYUa5Q4Wd6Nim
- DBq1ZQvI0fCP/W0EXhYaGnvxPDjWLdQTZoDau1EB5N0IXlDEIAZ/nhgT83DjKbEfJ0FwJEq+PzJ
- Zxp/mF+S0WcMkucihI1qIUek1K/wjmRU7HHeKOBKJK69NuiTHOuS5d+XqbA==
-X-Gm-Gg: AZFdTZfkTTEz6PmYGo1Be1Kwuiu2gBio5llMJwFtnusTo+5vihs/SDUCIIwhQEaEMHM
- TJGqIsIPKrfFM4/h9aniDUjske4vgV7/YSSGU35VduSro+FkiETFaU89gcLkUArzNJ9VabUNw8f
- 36HEvdy8rDC2JWMquTvqMLGUIELuf5WIn10KQPtSEHNzK8bBx2j0hm4qlcGuNhzNz7niyTx1Tvv
- JY/CE7PrlknOdR4vKaKxB2465UvrTOrVWR2I1DwLm3CjtXUWwrKjNf0cVPfpGKgeS7mYQyUJWHr
- sVE20OumyfOpHmXQowQYo3Q8v+w1spTU0TLb+v54gYFhNkJNI6G8xsgyT+PJPAQDkgOJRBFGdwT
- /ZBD7K7zHshQuaaO9PNRq5L9yDIU1rRBq7zUF/pcuOmXgcrPlCcA1uojIQyXtL8/g31Zn6HWUy3
- evzrgu7iMuz7o7OnO3XRhb
-X-Received: by 2002:ac8:5f4d:0:b0:560:21ec:18f4 with SMTP id
- d75a77b69052e-5608f524bddmr427234971cf.57.1798654188298; 
- Wed, 30 Dec 2026 10:09:48 -0800 (PST)
-X-Received: by 2002:ac8:5f4d:0:b0:560:21ec:18f4 with SMTP id
- d75a77b69052e-5608f524bddmr427234451cf.57.1798654187706; 
- Wed, 30 Dec 2026 10:09:47 -0800 (PST)
-Received: from [192.168.68.102] ([187.101.184.254])
+ bh=Ifl9C5qWNkoymJruxwa2sSFSkyXRUP5yv8WtCdgv4VQ=;
+ b=SsIOaZpQPKe83IxfMHIkS5vfRKRNoV3kqg28ImUPlqqO+sgNoQOUrwGcD0EIzQ7pMy
+ lX4EnNcVZEPax8K+puF4zf5vy7wnI2dTaVNy/b5qy9WIAPcpHmpowYxOMdBiz3jyW9KR
+ kdHXtfbfsrFY/pRZOA2gi7PQ+YT9AOJN4jZQRzribjVnxcC9ErN2T1lEzbIGvZZ19oYm
+ pUg06YLCU4ataGJLGVOmLhgSdRi9kqgkME4/0P6dwjuJwV2nPaSYsdKwtInWVjgcuMBt
+ L5/1Br3o+4GW4XasIXo6itpRMnogjqUCcMz0L/abt5AAdz4IhkBoAO6xFvZVc7PeTi0b
+ UqAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798687148; x=1799291948;
+ h=message-id:date:cc:to:subject:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Ifl9C5qWNkoymJruxwa2sSFSkyXRUP5yv8WtCdgv4VQ=;
+ b=tEk2GpZ4hPjSuEI8w7VPZ1P09OGoqzMtbJ/NG83mXVBb0ne2KKpYBLpT6OCPdyP9TY
+ vdmwoiMl9JNxuIxS6Pds5GwjAWkPTn7ojYcPsDlFnkB+GSNF4ScPBuvWzIDGDMYa0uGf
+ Bng8uLL7oYwBjtiD9fd6LVbyK9PKD2bn2sxwELfpPFcMDQczWOWjy90RCgFUMhF+g+2o
+ +G6K614tKgeyY3cj9Pql059VeblXCZat5LWObzJRNHZmqgZJwB1tQYhnbiBALKS9J+qo
+ CaMTj3WNUf8BTmo959/6dUYsm1TlRzUKPnKXMo5GU5iJhF2uYugp2Q4EcLtNXkRUbmHX
+ 76mw==
+X-Gm-Message-State: AB4q+uGHMwOJ63owe7amlfifJG2gPQfdt0cFKPpe3Tvva3m+53+p7FOr
+ RVBmUwT+5j3cCY5ObZLJSY9Y3kA26wJ3y4IWNdCF1uM+DBcnw9P/1hXahwuNcAySODI=
+X-Gm-Gg: AZFdTZcsFuKWBwlpcDW0p7N3YtnCLjKIYophrHPW1KgYFDj3BoI3xqayAKASrAqdzCE
+ faADa4HPz1wVoyktYujRdZQl30ubUxb2VsHTEcW40lYrUzfr6iBG8cQxX4lTOLcrhC1+dhXY0zy
+ HxVY6Xrllo4iM6GF8W5q+mOwnLKBbgGzbK1fPhpwxBxiQBjHmh8E34dgIjLsHzwmhsAG/GU/nF9
+ mLsWtkxWtUVV/knEeefdWdHFMmmWhWPJP4q3jptw7qWDRj6zOScow7N0WeXzhd7bfXJFKiUrvov
+ 8QkuPyWt6CAAyzO2u25u7XR7pgGRBpVZRhCik45XnIpTaoJcomGZ+r2ZxLt1DblsavXvcTnorsD
+ x+2HjzHHrebYot8pVvfpQsUerMND9nk7wg5sLqaP3m2O8XMWG0qAKiHke6nxaM+gZtNKBwPKum8
+ kGnYD2rmLSnxQqlN1zRoliz/ex8IXoMyYlpaGy3k4lNon6HIoSOWtLmubuqay7W/rG7hurbd1V2
+ GbC1mOOYPZCe+VA2DYqLDDt6WZTR4mSWdmmG8ox8gcu6QHnqlJvzur8XWY3NlcPAtRHI6yq5MFh
+ crRrBgkK4yH+xvB0DzyIeC/CHAHBSgwEwXroLPt9f3HdHECfl8M5vPDVUSnYvZc=
+X-Received: by 2002:a05:600c:4f47:b0:4bd:bed9:22b5 with SMTP id
+ 5b1f17b1804b1-4bdcf8d0815mr485738865e9.23.1798687147773; 
+ Wed, 30 Dec 2026 19:19:07 -0800 (PST)
+Received: from [192.168.100.150] ([182.180.105.19])
  by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-924842dca1dsm260683496d6.29.2026.12.30.10.09.45
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 30 Dec 2026 10:09:47 -0800 (PST)
-Message-ID: <c0ee1d2e-1b6c-4c24-b64a-cf1bc355c366@oss.qualcomm.com>
-Date: Wed, 30 Dec 2026 15:09:44 -0300
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] target/riscv: set GVA for address traps taken from V=1
-To: BilalAli10x <bilal.ali@10xengineers.ai>, qemu-devel@nongnu.org
+ 5b1f17b1804b1-4bf47c57cbdsm29382915e9.4.2026.12.30.19.19.05
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 30 Dec 2026 19:19:07 -0800 (PST)
+From: BilalAli10x <bilal.ali@10xengineers.ai>
+Subject: [PATCH] target/riscv: reset mstatus.MPP to M when U-mode is not
+ implemented
+To: qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, Alistair Francis <alistair.francis@wdc.com>,
  Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li <liwei1518@gmail.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
  LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
  Chao Liu <chao.liu@processmission.com>
-References: <179865202597.3179887.1639362341806787850@10xengineers.ai>
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <179865202597.3179887.1639362341806787850@10xengineers.ai>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3MCBTYWx0ZWRfX+KuA4iT59SDE
- bDn9wbV9Xwg8cHLKg8EyywwSpSmUetOoH4PAHAskSwAWhKoXFHZF6vda8RnoJ+oXfRT9FDt9nSy
- EwIfsOHu8xVLTKak3uJwGK2qr86noM0=
-X-Proofpoint-ORIG-GUID: 3n6ubj5tREMyMMYQxzw2jv411pGdZUdK
-X-Authority-Analysis: v=2.4 cv=WNDqzXsR c=1 sm=1 tr=0 ts=6b3548ed cx=c_pps
- a=7E5Bxpl4vBhpaufnMqZlrw==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=p0WdMEafAAAA:8 a=EUspDBNiAAAA:8 a=kXin4sVpyEQAV3eeEsAA:9
- a=4LiFEIWl2pnzhLcQ:21 a=QEXdDO2ut3YA:10 a=pJ04lnu7RYOZP9TFuWaZ:22
-X-Proofpoint-GUID: 3n6ubj5tREMyMMYQxzw2jv411pGdZUdK
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3MCBTYWx0ZWRfXxF8hozNR97Tc
- bDXBNEup2nnaXGU6X+wVOqqejEt/rKhrv3FCjixw5KgDJS4bqvdCofq2jDYIBIdsTOyWsJXQ/nx
- L+uke3j3ro59rpHSVEUJHXhGqKH9uITI9EvvhMLL4gHvPtXjWUY3/MetB7tW2WhU5crV5MN2y3I
- LawqYehByhtZP8eT1Q2gWsye5H+IVp3UFx7Iifm86BSHlyYqOJ70Kuc2nUJyDuYYGQ/I8eC861C
- +qI2VoFEMQktKcB6sp5h7iL6OiC9xeR36KPSX2ppGe4Hsi1hJe9BxG8h6NSNJQ1A4iFD9KiwULW
- 3eCMdQkJJB3fY4JDaCiWke+SKGSZdbK6xxXh7MMsMBgtE0iNCop1bCjnJ7SHaJrcJ+lRnIlNXaY
- BDZy+7sLkIkU6ZXdi6fjQDqVWx31kfYKtdnu+JzyjEuzR7Z0or0d2tStGr+GEPCJpFpfj5/Bdjb
- xH+LeDsFtTFsjRrXr2w==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-30_04,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 priorityscore=1501 suspectscore=0 impostorscore=0
- phishscore=0 bulkscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300070
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Date: Thu, 31 Dec 2026 08:19:04 +0500
+Message-ID: <179868714440.938399.14074233631887664381@10xengineers.ai>
+Received-SPF: pass client-ip=2a00:1450:4864:20::331;
+ envelope-from=bilal.ali@10xengineers.ai; helo=mail-wm1-x331.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-riscv@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -152,262 +94,151 @@ List-Help: <mailto:qemu-riscv-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-riscv>,
  <mailto:qemu-riscv-request@nongnu.org?subject=subscribe>
 Sender: qemu-riscv-bounces+qemu-riscv=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
+The priv spec says xPP "can hold only privilege mode x and any
+implemented privilege mode lower than x". On a hart with only M-mode,
+MPP must always be M.
 
+Reset leaves MPP at 0, and legalize_mpp() keeps the old value when a
+write is not valid, so MPP stays 0. An MRET then switches to PRV_U.
+Since 6ff57ae57e8e made UXL read-only zero without U-mode, the next GPR
+write in that mode hits g_assert_not_reached() in gen_set_gpri():
 
-On 12/30/2026 2:33 PM, BilalAli10x wrote:
-> The hypervisor spec says that for any trap (breakpoint, address
-> misaligned, access fault, page fault, or guest-page fault) that writes
-> a guest virtual address to mtval or stval, GVA is set to 1.
-> 
-> For these causes, riscv_cpu_do_interrupt() sets GVA from
-> env->two_stage_lookup only. That flag is set by riscv_cpu_tlb_fill(),
-> riscv_cpu_do_transaction_failed() and riscv_cpu_do_unaligned_access(),
-> but some faults are raised directly with badaddr set:
-> 
-> - instruction address misaligned on a jump (gen_exception_inst_addr_mis)
-> - misaligned SC, and SC to an MMIO address (sc_probe_write)
-> - cbo.clean/flush/inval to an MMIO address (check_zicbom_access)
-> 
-> Taken from VS-mode or VU-mode, these write a guest virtual address to
-> mtval or stval, but leave mstatus.GVA or hstatus.GVA at 0.
-> 
-> Any address written to tval for a trap taken from V=1 is a guest
-> virtual address, so also set GVA when V was 1. two_stage_lookup is
-> still needed for HLV/HSV from V=0.
-> 
-> Add a test that takes each of these traps from VS-mode to M-mode and
-> checks mcause, mtval and mstatus.GVA, plus a misaligned sc.w from
-> M-mode that must leave GVA clear.
-> 
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5270
-> Fixes: ec352d0cab58 ("target/riscv: Add proper two-stage lookup exception detection")
-> Fixes: a703a1fd9529 ("target/riscv/tcg: use 'write_gva' to write mstatus.GVA")
-> Signed-off-by: BilalAli10x <bilal.ali@10xengineers.ai>
-> ---
+  ERROR:../target/riscv/tcg/translate.c:444:gen_set_gpri: code should not be reached
 
-Hopefully this will be the last fix around write_gva and mstatus/hstatus.GVA
-for awhile.  riscv_cpu_do_interrupt()  has been quite "popular" in Gitlab this
-year, with every intervetion made to remediate a bug breaking something else
-in the sidelines ...
+Set MPP to M at reset when U-mode is not implemented. helper_mret()
+already writes MPP back as M in that case.
 
+Add a test that checks MPP after reset, after a write of 00b, and
+after an MRET on an M-mode-only CPU.
 
-Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5322
+Fixes: 6ff57ae57e8e ("target/riscv: change mstatus bits for read-only if S or U unsupported")
+Signed-off-by: BilalAli10x <bilal.ali@10xengineers.ai>
+---
+ target/riscv/cpu.c                         |  4 ++
+ tests/tcg/riscv64/system/meson.build       |  5 ++
+ tests/tcg/riscv64/test-mstatus-mpp-monly.S | 71 ++++++++++++++++++++++
+ 3 files changed, 80 insertions(+)
+ create mode 100644 tests/tcg/riscv64/test-mstatus-mpp-monly.S
 
->   target/riscv/tcg/cpu_helper.c                 |   4 +-
->   tests/tcg/riscv64/system/meson.build          |   6 +
->   tests/tcg/riscv64/test-mstatus-gva-vs-traps.S | 157 ++++++++++++++++++
->   3 files changed, 165 insertions(+), 2 deletions(-)
->   create mode 100644 tests/tcg/riscv64/test-mstatus-gva-vs-traps.S
-> 
-> diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
-> index fa891a9b..9e1ff18b 100644
-> --- a/target/riscv/tcg/cpu_helper.c
-> +++ b/target/riscv/tcg/cpu_helper.c
-> @@ -2247,7 +2247,7 @@ void riscv_cpu_do_interrupt(CPUState *cs)
->               if (always_storeamo) {
->                   cause = promote_load_fault(cause);
->               }
-> -            write_gva = env->two_stage_lookup;
-> +            write_gva = env->two_stage_lookup || env->virt_enabled;
->               tval = env->badaddr;
->               if (env->two_stage_indirect_lookup) {
->                   /*
-> @@ -2271,7 +2271,7 @@ void riscv_cpu_do_interrupt(CPUState *cs)
->           case RISCV_EXCP_INST_ADDR_MIS:
->           case RISCV_EXCP_INST_ACCESS_FAULT:
->           case RISCV_EXCP_INST_PAGE_FAULT:
-> -            write_gva = env->two_stage_lookup;
-> +            write_gva = env->two_stage_lookup || env->virt_enabled;
->               tval = env->badaddr;
->               if (env->two_stage_indirect_lookup) {
->                   /*
-> diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
-> index f3e3a90e..7865838c 100644
-> --- a/tests/tcg/riscv64/system/meson.build
-> +++ b/tests/tcg/riscv64/system/meson.build
-> @@ -212,6 +212,12 @@ tests += {
->       'qemu_args': ['-cpu', 'max', qemu_args],
->     },
->   
-> +  'test-mstatus-gva-vs-traps.S': {
-> +    'cflags': cflags + ['-march=rv64gcvh'],
-> +    'qemu_args': ['-cpu', 'rv64,h=true,c=false,zca=false,zcd=false,zicbom=true',
-> +                  qemu_args],
-> +  },
-> +
->     'test-hs-csrs-vs-trap.S': {
->       'cflags': cflags,
->       'qemu_args': ['-cpu', 'max', qemu_args],
-> diff --git a/tests/tcg/riscv64/test-mstatus-gva-vs-traps.S b/tests/tcg/riscv64/test-mstatus-gva-vs-traps.S
-> new file mode 100644
-> index 00000000..6dfe4e03
-> --- /dev/null
-> +++ b/tests/tcg/riscv64/test-mstatus-gva-vs-traps.S
-> @@ -0,0 +1,157 @@
-> +/*
-> + * Test that traps from VS-mode which write a guest virtual address to
-> + * mtval also set mstatus.GVA, and that the same traps from M-mode leave
-> + * it clear.
-> + *
-> + * Covered: misaligned jump target, misaligned sc.w, sc.w and cbo.clean
-> + * to an MMIO address. These faults are not raised through the TLB fill
-> + * or unaligned access hooks.
-> + *
-> + * SPDX-License-Identifier: GPL-2.0-or-later
-> + */
-> +
-> +#define MSTATUS_MPP		(3 << 11)
-> +#define MSTATUS_MPV		(1 << 39)
-> +#define MSTATUS_GVA		(1 << 38)
-> +#define ENVCFG_CBCFE		(1 << 6)
-> +
-> +#define CAUSE_INST_ADDR_MIS	0
-> +#define CAUSE_STORE_ADDR_MIS	6
-> +#define CAUSE_STORE_ACCESS	7
-> +
-> +#define MMIO_ADDR		0x10000000	/* virt UART */
-> +
-> +/* cbo.clean (a0) */
-> +#define CBO_CLEAN_A0		.word 0x0015200f
-> +
-> +	.option	norvc
-> +	.text
-> +	.global	_start
-> +_start:
-> +	lla	t0, mtrap
-> +	csrw	mtvec, t0
-> +	csrw	medeleg, zero
-> +
-> +	li	t0, -1
-> +	csrw	pmpaddr0, t0
-> +	li	t0, 0x1f		/* NAPOT, RWX */
-> +	csrw	pmpcfg0, t0
-> +
-> +	li	t0, ENVCFG_CBCFE
-> +	csrs	menvcfg, t0
-> +	csrs	henvcfg, t0
-> +	csrw	hgatp, zero
-> +	csrw	vsatp, zero
-> +
-> +	/*
-> +	 * Each case sets:
-> +	 *   s1 = expected mcause, s2 = expected mtval,
-> +	 *   s3 = expected mstatus.GVA, s4 = where mtrap continues.
-> +	 */
-> +
-> +	/* Misaligned jump target from VS-mode. */
-> +	lla	s2, target
-> +	addi	s2, s2, 2
-> +	li	s1, CAUSE_INST_ADDR_MIS
-> +	li	s3, MSTATUS_GVA
-> +	lla	s4, 1f
-> +	lla	a0, vs_jump
-> +	j	enter_vs
-> +1:
-> +	/* Misaligned sc.w from VS-mode. */
-> +	lla	s2, buf
-> +	addi	s2, s2, 2
-> +	li	s1, CAUSE_STORE_ADDR_MIS
-> +	li	s3, MSTATUS_GVA
-> +	lla	s4, 1f
-> +	lla	a0, vs_sc
-> +	j	enter_vs
-> +1:
-> +	/* The same from M-mode: GVA must be clear again. */
-> +	lla	s2, buf
-> +	addi	s2, s2, 2
-> +	li	s1, CAUSE_STORE_ADDR_MIS
-> +	li	s3, 0
-> +	lla	s4, 1f
-> +	mv	a0, s2
-> +	sc.w	t0, zero, (a0)
-> +	j	fail
-> +1:
-> +	/* sc.w to MMIO from VS-mode. */
-> +	li	s2, MMIO_ADDR
-> +	li	s1, CAUSE_STORE_ACCESS
-> +	li	s3, MSTATUS_GVA
-> +	lla	s4, 1f
-> +	lla	a0, vs_sc
-> +	j	enter_vs
-> +1:
-> +	/* cbo.clean to MMIO from VS-mode. */
-> +	li	s2, MMIO_ADDR
-> +	li	s1, CAUSE_STORE_ACCESS
-> +	li	s3, MSTATUS_GVA
-> +	lla	s4, 1f
-> +	lla	a0, vs_cbo
-> +	j	enter_vs
-> +1:
-> +	li	a0, 0
-> +	j	_exit
-> +
-> +	/* mret to the VS-mode code at a0, passing s2 in a1. */
-> +enter_vs:
-> +	li	t0, MSTATUS_MPP
-> +	csrc	mstatus, t0
-> +	li	t0, (1 << 11) | MSTATUS_MPV	/* MPP = S, MPV = 1 */
-> +	csrs	mstatus, t0
-> +	csrw	mepc, a0
-> +	mv	a1, s2
-> +	mret
-> +
-> +vs_jump:
-> +	jr	a1
-> +vs_sc:
-> +	sc.w	t0, zero, (a1)
-> +	ecall
-> +vs_cbo:
-> +	mv	a0, a1
-> +	CBO_CLEAN_A0
-> +	ecall
-> +
-> +	.balign	8
-> +target:
-> +	nop
-> +	nop
-> +	ecall
-> +
-> +	.balign	4
-> +mtrap:
-> +	csrr	t0, mcause
-> +	bne	t0, s1, fail
-> +	csrr	t0, mtval
-> +	bne	t0, s2, fail
-> +	csrr	t0, mstatus
-> +	li	t1, MSTATUS_GVA
-> +	and	t0, t0, t1
-> +	bne	t0, s3, fail
-> +	jr	s4
-> +
-> +fail:
-> +	li	a0, 1
-> +_exit:
-> +	lla	a1, semiargs
-> +	li	t0, 0x20026		/* ADP_Stopped_ApplicationExit */
-> +	sd	t0, 0(a1)
-> +	sd	a0, 8(a1)
-> +	li	a0, 0x20		/* TARGET_SYS_EXIT_EXTENDED */
-> +	.balign	16
-> +	slli	zero, zero, 0x1f
-> +	ebreak
-> +	srai	zero, zero, 0x7
-> +	j	.
-> +
-> +	.data
-> +	.balign	16
-> +semiargs:
-> +	.space	16
-> +	.balign	16
-> +buf:
-> +	.space	16
+diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
+index 39d836ca..ce0dc752 100644
+--- a/target/riscv/cpu.c
++++ b/target/riscv/cpu.c
+@@ -1006,6 +1006,10 @@ static void riscv_cpu_reset_hold(Object *obj, ResetType type)
+     env->misa_mxl = mcc->def->misa_mxl_max;
+     env->priv = PRV_M;
+     env->mstatus &= ~(MSTATUS_MIE | MSTATUS_MPRV);
++    /* MPP can only hold M when U-mode is not implemented */
++    if (!riscv_has_ext(env, RVU)) {
++        env->mstatus = set_field(env->mstatus, MSTATUS_MPP, PRV_M);
++    }
+     if (env->misa_mxl > MXL_RV32) {
+         /*
+          * The reset status of SXL/UXL is undefined, but mstatus is WARL
+diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
+index f3e3a90e..bc7d45c1 100644
+--- a/tests/tcg/riscv64/system/meson.build
++++ b/tests/tcg/riscv64/system/meson.build
+@@ -162,6 +162,11 @@ tests += {
+     'qemu_args': ['-cpu', 'max,smpmpmt=false,smdbltrp=true,ssdbltrp=true,smrnmi=true', qemu_args],
+   },
+ 
++  'test-mstatus-mpp-monly.S': {
++    'cflags': cflags,
++    'qemu_args': ['-cpu', 'rv64i,zicsr=true,pmp=true', qemu_args],
++  },
++
+   'test-misa-G.S': {
+     'cflags': cflags,
+     'qemu_args': ['-cpu', 'max', qemu_args],
+diff --git a/tests/tcg/riscv64/test-mstatus-mpp-monly.S b/tests/tcg/riscv64/test-mstatus-mpp-monly.S
+new file mode 100644
+index 00000000..93c7461f
+--- /dev/null
++++ b/tests/tcg/riscv64/test-mstatus-mpp-monly.S
+@@ -0,0 +1,71 @@
++/*
++ * On a hart with only M-mode, mstatus.MPP can only hold M (11b),
++ * and MRET must stay in M-mode. See Gitlab 5322.
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++.option norvc
++	.text
++	.global _start
++
++_start:
++	lla	t0, trap
++	csrw	mtvec, t0
++	li	t2, 3
++
++	/* mstatus.MPP must be 11b after reset */
++	csrr	s0, mstatus
++	srli	s0, s0, 11
++	and	s0, s0, t2
++	bne	s0, t2, _fail
++
++	/* Writing 00b (U-mode, not implemented) must leave MPP at 11b */
++	li	t0, 3
++	slli	t0, t0, 11
++	csrc	mstatus, t0
++	csrr	s0, mstatus
++	srli	s0, s0, 11
++	and	s0, s0, t2
++	bne	s0, t2, _fail
++
++	/* MRET must return to M-mode: the csrr below would trap otherwise */
++	lla	t0, 1f
++	csrw	mepc, t0
++	mret
++1:
++	csrr	s0, mstatus
++	srli	s0, s0, 11
++	and	s0, s0, t2
++	bne	s0, t2, _fail
++
++	li	a0, 0
++	j	_exit
++
++_fail:
++	li	a0, 1
++	j	_exit
++
++trap:
++	# Any trap is a fail code 1
++	li	a0, 1
++
++# Exit code in a0
++_exit:
++	lla	a1, semiargs
++	li	t0, 0x20026	# ADP_Stopped_ApplicationExit
++	sd	t0, 0(a1)
++	sd	a0, 8(a1)
++	li	a0, 0x20	# TARGET_SYS_EXIT_EXTENDED
++
++	# Semihosting call sequence
++.balign	16
++	slli	zero, zero, 0x1f
++	ebreak
++	srai	zero, zero, 0x7
++	j	.
++
++	.data
++	.balign	16
++semiargs:
++	.space	16
+-- 
+2.43.7
 
 
